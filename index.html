@@ -114,6 +114,34 @@
     #svg-map { display: none; }
     body.no-leaflet #map { display: none; }
     body.no-leaflet #svg-map { display: block; }
+
+    /* Planned-route waypoint labels: permanent, readable on mobile, quiet on the map */
+    .wp-label {
+      background: none;
+      border: none;
+      box-shadow: none;
+      color: var(--ink);
+      font: 650 12px/1.2 var(--sans);
+      margin: 0;
+      padding: 0 1px;
+      white-space: nowrap;
+      pointer-events: none;
+      text-shadow:
+        0 0 3px var(--bg),
+        0 1px 0 var(--bg),
+        1px 0 0 var(--bg),
+        0 -1px 0 var(--bg),
+        -1px 0 0 var(--bg);
+    }
+    @media (max-width: 520px) {
+      .wp-label { font-size: 12px; }
+    }
+    .leaflet-tooltip-top.wp-label::before,
+    .leaflet-tooltip-bottom.wp-label::before,
+    .leaflet-tooltip-left.wp-label::before,
+    .leaflet-tooltip-right.wp-label::before {
+      display: none;
+    }
     .map-tools {
       position: absolute;
       top: 10px;
@@ -329,6 +357,24 @@
       return res.json();
     }
 
+    async function loadWaypoints(fallbackRoute) {
+      try {
+        const res = await fetch("waypoints.json", { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          const list = data.waypoints || data;
+          if (Array.isArray(list) && list.length) return list;
+        }
+      } catch (err) { /* use the data.json route if the static file is missing */ }
+      return (fallbackRoute || []).map((p) => ({
+        id: p.name || p.id,
+        lat: p.lat,
+        lon: p.lon,
+        desc: p.label || p.desc || "",
+        label: p.name || p.label || "",
+      }));
+    }
+
     function renderText(data) {
       const LIV = data.live || {};
       $("lede").textContent =
@@ -413,8 +459,68 @@
 
     let map, tiles, routeLine, trackLine, boatMarker, routeBounds, boatBounds;
 
-    function setupLeaflet(data) {
-      const route = (data.route || []).map((p) => [p.lat, p.lon]);
+    function waypointStyle(wp) {
+      const dest = !!wp.destination || wp.id === "GEORGETOWN" || wp.label === "George Town";
+      const start = wp.id === "WP0";
+      return {
+        radius: dest || start ? 5 : 3.5,
+        color: cssVar("--route") || "#7a746a",
+        weight: 1.5,
+        fillColor: cssVar("--paper") || "#fffcf6",
+        fillOpacity: 1,
+        opacity: 0.95,
+      };
+    }
+
+    function addWaypointLayer(map, waypoints) {
+      const items = [];
+      (waypoints || []).forEach((wp) => {
+        if (wp.lat == null || wp.lon == null) return;
+        const label = wp.label || wp.id || wp.name || "";
+        const dest = !!wp.destination || wp.id === "GEORGETOWN" || label === "George Town";
+        const start = wp.id === "WP0";
+        const marker = L.circleMarker([wp.lat, wp.lon], waypointStyle(wp)).addTo(map);
+        const title = [label, wp.desc].filter(Boolean).join(" · ");
+        if (title) marker.bindPopup(title);
+        const dir = dest || start ? "left" : "right";
+        marker.bindTooltip(label, {
+          permanent: true,
+          direction: dir,
+          offset: dest || start ? [-6, 0] : [6, 0],
+          className: "wp-label",
+          opacity: 1,
+        });
+        items.push({
+          marker,
+          force: dest || start,
+          label,
+        });
+      });
+
+      function refreshLabels() {
+        const placed = [];
+        const minPx = 34;
+        const order = items.slice().sort((a, b) => (b.force - a.force));
+        order.forEach((item) => {
+          const pt = map.latLngToLayerPoint(item.marker.getLatLng());
+          const clash = placed.some((q) => Math.hypot(pt.x - q.x, pt.y - q.y) < minPx);
+          if (item.force || !clash) {
+            item.marker.openTooltip();
+            placed.push(pt);
+          } else {
+            item.marker.closeTooltip();
+          }
+        });
+      }
+      map.on("zoomend moveend", refreshLabels);
+      map.whenReady(refreshLabels);
+      setTimeout(refreshLabels, 0);
+      return items;
+    }
+
+    function setupLeaflet(data, waypoints) {
+      const wps = (waypoints && waypoints.length) ? waypoints : (data.route || []);
+      const route = wps.map((p) => [p.lat, p.lon]);
       const track = (data.track || []).map((p) => [p.lat, p.lon]);
       const live = data.live || {};
       const boat = live.lat != null && live.lon != null
@@ -428,9 +534,9 @@
       if (route.length) {
         routeLine = L.polyline(route, {
           color: cssVar("--route") || "#7a746a",
-          weight: 2,
-          dashArray: "7 6",
-          opacity: 0.95,
+          weight: 1.75,
+          dashArray: "6 7",
+          opacity: 0.7,
         }).addTo(map);
         routeLine.bindPopup("Planned route · La Palma to George Town");
       }
@@ -443,18 +549,7 @@
         trackLine.bindPopup("Track so far");
       }
 
-      const start = (data.route || []).find((p) => p.label === "La Palma") || (data.route || [])[0];
-      const end = (data.route || []).find((p) => p.label === "George Town") || (data.route || [])[(data.route || []).length - 1];
-      if (start) {
-        L.circleMarker([start.lat, start.lon], {
-          radius: 5, color: cssVar("--ink"), weight: 1.5, fillColor: cssVar("--paper"), fillOpacity: 1,
-        }).addTo(map).bindPopup("La Palma · departure");
-      }
-      if (end) {
-        L.circleMarker([end.lat, end.lon], {
-          radius: 5, color: cssVar("--ink"), weight: 1.5, fillColor: cssVar("--paper"), fillOpacity: 1,
-        }).addTo(map).bindPopup("George Town, Exumas · destination");
-      }
+      addWaypointLayer(map, wps);
       if (boat) {
         boatMarker = L.marker(boat, { icon: boatIcon(live.cogTrueDeg), zIndexOffset: 600 })
           .addTo(map)
@@ -509,7 +604,7 @@
       return { x, y };
     }
 
-    function setupSvg(data) {
+    function setupSvg(data, waypoints) {
       document.body.classList.add("no-leaflet");
       const svg = $("svg-map");
       const ink = cssVar("--ink");
@@ -534,7 +629,8 @@
         [[-74.45,19.9],[-72.2,19.95],[-69.9,19.65],[-68.35,18.7],[-68.65,18],[-71.15,17.5],[-72.5,18],[-74.3,18.35]],
       ];
 
-      const route = (data.route || []).map((x) => [x.lon, x.lat]);
+      const wps = (waypoints && waypoints.length) ? waypoints : (data.route || []);
+      const route = wps.map((x) => [x.lon, x.lat]);
       const track = (data.track || []).map((x) => [x.lon, x.lat]);
       const live = data.live || {};
       const ns = "http://www.w3.org/2000/svg";
@@ -559,13 +655,25 @@
         const t = add("text", { x: a.x, y: box.y + box.h + 14, "text-anchor": "middle", fill: muted, "font-size": "11", "font-family": "var(--sans)" });
         t.textContent = Math.abs(lon) + "°W";
       });
-      if (route.length) add("polyline", { points: pts(route), fill: "none", stroke: routeC, "stroke-width": "2", "stroke-dasharray": "6 4", "stroke-linejoin": "round" });
+      if (route.length) add("polyline", { points: pts(route), fill: "none", stroke: routeC, "stroke-width": "1.6", "stroke-dasharray": "6 5", "stroke-linejoin": "round", opacity: "0.75" });
       if (track.length > 1) add("polyline", { points: pts(track), fill: "none", stroke: trackC, "stroke-width": "2.8", "stroke-linejoin": "round" });
-      const start = p(-17.76, 28.68), dest = p(-75.75, 23.6);
-      const t1 = add("text", { x: start.x - 10, y: start.y - 10, "text-anchor": "end", fill: ink, "font-size": "12" });
-      t1.textContent = "La Palma";
-      const t2 = add("text", { x: dest.x + 8, y: dest.y - 8, "text-anchor": "start", fill: ink, "font-size": "12" });
-      t2.textContent = "George Town";
+      const placed = [];
+      wps.forEach((wp) => {
+        const q = p(wp.lon, wp.lat);
+        const dest = !!wp.destination || wp.id === "GEORGETOWN" || wp.label === "George Town";
+        const start = wp.id === "WP0";
+        add("circle", { cx: q.x, cy: q.y, r: dest || start ? "3.2" : "2.4", fill: land, stroke: routeC, "stroke-width": "1.2" });
+        const label = wp.label || wp.id || "";
+        const force = dest || start;
+        const clash = placed.some((s) => Math.hypot(q.x - s.x, q.y - s.y) < 22);
+        if (!label || (clash && !force)) return;
+        const anchor = dest || start ? "end" : "start";
+        const tx = dest || start ? q.x - 6 : q.x + 6;
+        const ty = q.y - 5;
+        const text = add("text", { x: tx, y: ty, "text-anchor": anchor, fill: ink, "font-size": "11", "font-family": "var(--sans)", "font-weight": "650" });
+        text.textContent = label;
+        placed.push(q);
+      });
       if (live.lat != null && live.lon != null) {
         const b = p(live.lon, live.lat);
         const cog = live.cogTrueDeg || 0;
@@ -589,14 +697,15 @@
         $("error").textContent = err.message || "Could not load the latest position.";
         return;
       }
+      const waypoints = await loadWaypoints(data.route);
       renderText(data);
       if (window.L && typeof L.map === "function") {
-        setupLeaflet(data);
+        setupLeaflet(data, waypoints);
       } else {
-        setupSvg(data);
+        setupSvg(data, waypoints);
       }
       $("btn-route").addEventListener("click", () => {
-        if (!map) setupSvg(data);
+        if (!map) setupSvg(data, waypoints);
       });
     }
 
