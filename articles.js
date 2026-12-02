@@ -9,7 +9,7 @@ window.DISCOVOLANTE_HISTORY = [
     href: "history-design-build.html",
     year: "1992",
     source: "Domus n.740, July/August 1992",
-    summary: "Bruce Farr and Nauta Yachts’ Nauta 70, reproduced in full with the kind permission of Domus — cover, original magazine pages, photographs and the Italian and English text as printed."
+    summary: "Bruce Farr and Nauta Yachts’ Nauta 70, reproduced with the kind permission of Domus — photographs and the Italian and English text as printed."
   },
   {
     id: "drug-bust",
