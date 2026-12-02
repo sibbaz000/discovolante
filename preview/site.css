@@ -254,8 +254,8 @@ body.no-leaflet #svg-map { display: block; }
 .a-hero .title { grid-column: 1 / span 8; }
 .a-hero .year { grid-column: 9 / -1; text-align: right; align-self: end; font-family: var(--display); font-weight: 300; color: var(--tangerine); font-size: clamp(72px, 13vw, 210px); line-height: .8; letter-spacing: -0.05em; }
 .a-hero .subtitle { grid-column: 1 / -1; margin-top: clamp(22px, 3vw, 40px); padding-top: 18px; border-top: 1px solid var(--hair); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.a-hero.long .title { grid-column: 1 / span 9; font-size: clamp(52px, 8.4vw, 132px); }
-.a-hero.long .year { grid-column: 10 / -1; font-size: clamp(52px, 7.2vw, 112px); white-space: nowrap; }
+.a-hero.long .title { grid-column: 1 / span 8; font-size: clamp(52px, 8.4vw, 132px); }
+.a-hero.long .year { grid-column: 9 / -1; font-size: clamp(40px, 5.4vw, 92px); white-space: nowrap; }
 @media (max-width: 860px) { .a-hero.long .title, .a-hero.long .year { grid-column: 1 / -1; text-align: left; } }
 @media (max-width: 860px) { .a-hero .title, .a-hero .year { grid-column: 1 / -1; text-align: left; } .a-hero .year { margin-top: 12px; } }
 .fig-panel { background: var(--ocean); color: var(--offwhite); position: relative; overflow: hidden; }
