@@ -4,15 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Follow the Nauta 70 Discovolante from La Palma to George Town, Exumas. Position, wind, speed and the arrival estimate update whenever you open this page.">
-  <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f0e8">
+  <meta name="color-scheme" content="light">
   <title>Discovolante's Atlantic crossing</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%231a5a7a' d='M8 1 L13 13 L8 10.5 L3 13 Z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
     :root {
-      color-scheme: light dark;
+      color-scheme: light;
       --bg: #f3f0e8;
       --paper: #fffcf6;
       --ink: #1b1915;
@@ -26,20 +25,6 @@
       --map-h: min(52vh, 440px);
       --sans: "Segoe UI", "Helvetica Neue", ui-sans-serif, system-ui, -apple-system, sans-serif;
       --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121418;
-        --paper: #1b1e24;
-        --ink: #eeeae3;
-        --muted: #a8a197;
-        --line: #2c3138;
-        --accent: #9dcee4;
-        --track: #6eb6d8;
-        --route: #9a948a;
-        --note-bg: #243038;
-        --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-      }
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; }
@@ -345,7 +330,6 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script>
     const $ = (id) => document.getElementById(id);
-    const darkMq = window.matchMedia("(prefers-color-scheme: dark)");
 
     function cssVar(name) {
       return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -445,12 +429,6 @@
     }
 
     function tileUrl() {
-      if (darkMq.matches) {
-        return {
-          url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-          attr: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
-        };
-      }
       return {
         url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
         attr: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
@@ -581,15 +559,6 @@
         if (boatMarker) boatMarker.openPopup();
       });
 
-      darkMq.addEventListener("change", () => {
-        if (!tiles) return;
-        map.removeLayer(tiles);
-        const next = tileUrl();
-        tiles = L.tileLayer(next.url, { attribution: next.attr, maxZoom: 18 }).addTo(map);
-        if (routeLine) routeLine.setStyle({ color: cssVar("--route") });
-        if (trackLine) trackLine.setStyle({ color: cssVar("--track") });
-        if (boatMarker && boat) boatMarker.setIcon(boatIcon(live.cogTrueDeg));
-      });
     }
 
     function mercatorY(lat) {
