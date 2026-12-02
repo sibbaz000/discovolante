@@ -222,10 +222,60 @@
       100% { opacity: 0; transform: scale(1.7); }
     }
     .hidden { display: none !important; }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.2rem;
+      margin: 0 0 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+    .site-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .site-nav a:hover { color: var(--accent); }
+    .site-nav a[aria-current="page"] {
+      color: var(--accent);
+      font-weight: 650;
+    }
+    .visitors {
+      margin-top: 1.15rem;
+      padding: 0.55rem 0.65rem;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      display: inline-block;
+      max-width: 100%;
+      line-height: 0;
+    }
+    .visitors img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: middle;
+    }
   </style>
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
   <div class="wrap">
+    <div id="site-nav">
+      <nav class="site-nav" aria-label="Site">
+        <a href="index.html" aria-current="page">Tracker</a>
+        <details class="nav-drop">
+          <summary>History</summary>
+          <ul>
+            <li><a href="history.html">All articles</a></li>
+            <li><a href="history-design-build.html">Design &amp; Build (1992)</a></li>
+            <li><a href="history-drug-bust.html">Drug Bust (2015)</a></li>
+          </ul>
+        </details>
+      </nav>
+    </div>
+
     <header>
       <h1>Discovolante's Atlantic crossing</h1>
       <p class="lede" id="lede">Follow the Nauta 70 Discovolante from La Palma to George Town in the Exumas.</p>
@@ -255,8 +305,11 @@
     <div class="error hidden" id="error"></div>
 
     <footer>
-      Position and conditions come from the boat. Arrival times are estimates, not a schedule.
-      This page is for family and friends and is not for navigation.
+      <p>Position and conditions come from the boat. Arrival times are estimates, not a schedule.
+      This page is for family and friends and is not for navigation.</p>
+      <div class="visitors">
+        <a href="https://info.flagcounter.com/xeX9" rel="nofollow noopener"><img src="https://s05.flagcounter.com/count2/xeX9/bg_FFFFFF/txt_1B1915/border_E2DCD0/columns_6/maxflags_24/viewers_0/labels_0/pageviews_0/flags_1/percent_0/" alt="Flag Counter: visitors by country" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></a>
+      </div>
     </footer>
   </div>
 
@@ -548,5 +601,7 @@
 
     main();
   </script>
+  <script src="articles.js"></script>
+  <script src="site-nav.js"></script>
 </body>
 </html>
