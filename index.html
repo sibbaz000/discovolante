@@ -254,7 +254,7 @@
         const pct = Math.max(0, Math.min(100, Number(L_.progressPct)));
         $("p-fill").style.width = pct + "%";
         $("p-dot").style.left = pct + "%";
-        $("p-pct").textContent = fmtNum(pct, pct < 10 ? 1 : 0) + "% complete";
+        $("p-pct").textContent = fmtNum(pct, 2) + "% complete";
         $("progress").classList.remove("hidden");
       } else $("progress").classList.add("hidden");
 
