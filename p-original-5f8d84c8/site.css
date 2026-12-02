@@ -1,0 +1,352 @@
+/* Shared styles for the public Discovolante site (nav + history pages). */
+:root {
+  color-scheme: light;
+  --bg: #f3f0e8;
+  --paper: #fffcf6;
+  --ink: #1b1915;
+  --muted: #5d5850;
+  --line: #e2dcd0;
+  --accent: #173f5c;
+  --shadow: 0 1px 2px rgba(27, 25, 21, 0.06);
+  --sans: "Segoe UI", "Helvetica Neue", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.2rem;
+  margin: 0 0 1.2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+  font-family: var(--sans);
+  position: relative;
+  z-index: 20;
+}
+.site-nav > a,
+.site-nav .nav-drop summary {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  font: inherit;
+  cursor: pointer;
+  list-style: none;
+}
+.site-nav > a:hover,
+.site-nav .nav-drop summary:hover,
+.site-nav > a[aria-current="page"],
+.site-nav .nav-drop.is-active summary,
+.site-nav .nav-drop summary[aria-current="page"] {
+  color: var(--accent);
+}
+.site-nav > a[aria-current="page"],
+.site-nav .nav-drop.is-active summary,
+.site-nav .nav-drop summary[aria-current="page"] {
+  font-weight: 650;
+}
+.site-nav .nav-drop summary::-webkit-details-marker { display: none; }
+.site-nav .nav-drop summary::marker { content: ""; }
+.site-nav .nav-drop summary::after {
+  content: " ▾";
+  font-size: 0.8em;
+  opacity: 0.8;
+}
+.site-nav .nav-drop { position: relative; }
+.site-nav .nav-drop ul {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.3rem);
+  min-width: 16.5rem;
+  max-width: calc(100vw - 2.5rem);
+  margin: 0;
+  padding: 0.35rem 0;
+  list-style: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow), 0 8px 24px rgba(27, 25, 21, 0.12);
+  z-index: 30;
+}
+.site-nav .nav-drop a {
+  display: block;
+  padding: 0.62rem 0.95rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+}
+.site-nav .nav-drop a:hover,
+.site-nav .nav-drop a[aria-current="page"] {
+  color: var(--accent);
+  background: var(--bg);
+}
+@media (max-width: 520px) {
+  .site-nav .nav-drop ul {
+    left: 0;
+    right: auto;
+  }
+}
+
+/* History pages */
+body.history-page {
+  margin: 0;
+  padding: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 1rem;
+  -webkit-font-smoothing: antialiased;
+}
+body.history-page a { color: var(--accent); }
+body.history-page .wrap {
+  width: min(760px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.6rem 0 3rem;
+}
+body.history-page header h1,
+body.history-page h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 5vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5rem;
+}
+body.history-page .lede { margin: 0 0 1.1rem; }
+body.history-page .kicker {
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 650;
+  margin: 0 0 0.45rem;
+}
+body.history-page h2 {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 2rem 0 0.7rem;
+}
+body.history-page h3 {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.5rem;
+}
+body.history-page .credit,
+body.history-page .note-box {
+  background: var(--paper);
+  border-left: 3px solid var(--accent);
+  padding: 0.85rem 1rem;
+  margin: 0 0 1.4rem;
+  border-radius: 0 8px 8px 0;
+  box-shadow: var(--shadow);
+}
+body.history-page .credit p,
+body.history-page .note-box p { margin: 0; }
+body.history-page .note-box + .note-box { margin-top: -0.6rem; }
+body.history-page footer {
+  margin-top: 2.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+body.history-page footer p { margin: 0 0 0.4rem; }
+
+.article-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem 1.2rem;
+  margin: 0 0 1rem;
+  box-shadow: var(--shadow);
+}
+.article-card h2 { margin: 0 0 0.3rem; font-size: 1.3rem; }
+.article-card h2 a { text-decoration: none; }
+.article-card h2 a:hover { text-decoration: underline; }
+.article-card .card-meta {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 0 0 0.5rem;
+}
+.article-card p { margin: 0; }
+
+.specs {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  margin: 0 0 1.4rem;
+  box-shadow: var(--shadow);
+}
+.specs h2 { margin-top: 0; }
+.specs dl { margin: 0; }
+.specs div {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.35rem 0.8rem;
+  padding: 0.28rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.specs div:last-child { border-bottom: 0; }
+.specs dt { color: var(--muted); font-weight: 500; }
+.specs dd { margin: 0; }
+@media (max-width: 520px) {
+  .specs div { grid-template-columns: 1fr; gap: 0.1rem; }
+}
+
+figure.shot,
+figure.page {
+  margin: 1.3rem 0;
+}
+figure.shot img,
+figure.page img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+figcaption {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0;
+}
+figcaption p { margin: 0 0 0.25rem; }
+figcaption p:last-child { margin-bottom: 0; }
+figcaption [lang="en"] { font-style: italic; }
+
+.article-body p { margin: 0 0 0.9rem; }
+.article-body p:last-child { margin-bottom: 0; }
+.dek {
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  line-height: 1.45;
+  margin: 0 0 0.8rem;
+}
+.byline { color: var(--muted); margin: 0 0 1.2rem; }
+
+.page-gallery { margin: 1.2rem 0 2rem; }
+.page-gallery figure { margin: 1.1rem 0; }
+
+.continuation {
+  font-style: italic;
+  color: var(--muted);
+  margin: 0.6rem 0 1.2rem;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  margin: 1.2rem 0;
+}
+.photo-grid figure { margin: 0; }
+@media (max-width: 560px) {
+  .photo-grid { grid-template-columns: 1fr; }
+}
+.photo-grid.cols-4 { grid-template-columns: 1fr 1fr; }
+
+.photo-credit { margin-top: 0.15rem; }
+
+/* Design & Build: two-column IT/EN article, photos full width */
+body.history-page.design-build .wrap {
+  width: min(920px, calc(100% - 2rem));
+}
+body.history-page.design-build .article-title {
+  margin: 1.6rem 0 0.9rem;
+  font-size: clamp(1.45rem, 3.6vw, 1.85rem);
+  letter-spacing: -0.015em;
+}
+body.history-page.design-build .byline {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin: 0 0 1.4rem;
+  line-height: 1.5;
+}
+body.history-page.design-build .specs h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.55rem;
+}
+body.history-page.design-build .specs-note {
+  margin: 0.7rem 0 0;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 2.25rem;
+  align-items: start;
+  margin: 1.7rem 0 1.8rem;
+}
+.pair .it,
+.pair .en {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+.pair .en p { margin: 0 0 0.7rem; }
+.pair .en p:last-child { margin-bottom: 0; }
+.dek-pair {
+  margin: 0 0 0.85rem;
+}
+.dek-pair .dek {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  line-height: 1.48;
+}
+body.history-page.design-build figure.shot {
+  margin: 1.5rem 0;
+}
+body.history-page.design-build figure.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  background: var(--paper);
+  border: 0;
+  box-shadow: none;
+}
+body.history-page.design-build figcaption {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  margin: 0.55rem 0 0;
+}
+@media (max-width: 680px) {
+  .pair,
+  .dek-pair {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    margin: 1.25rem 0;
+  }
+  .pair .en { margin-top: 0.05rem; }
+  .pair .it { margin-bottom: 0; }
+}
+
+/* Design & Build: English column and English captions in italic; Italian stays roman.
+   The page XXII continuation note is already italic and is left as is. */
+body.history-page.design-build .pair .en,
+body.history-page.design-build .dek-pair .en,
+body.history-page.design-build figcaption [lang="en"] {
+  font-style: italic;
+}
+body.history-page.design-build .pair .it,
+body.history-page.design-build .dek-pair .it,
+body.history-page.design-build figcaption [lang="it"] {
+  font-style: normal;
+}
+
+.owner-note {
+  color: var(--muted);
+  font-size: 0.88em;
+  font-style: italic;
+  white-space: nowrap;
+}

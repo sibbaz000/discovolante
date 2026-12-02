@@ -1,4 +1,9 @@
-/* Shared site navigation. Reads window.DISCOVOLANTE_HISTORY (articles.js). */
+/* Shared site navigation for the redesigned site.
+ * Reads window.DISCOVOLANTE_HISTORY (articles.js) to build:
+ *  - the top bar (wordmark, Tracker / History submenu, hamburger panel)
+ *  - the archive index on history.html (#article-index)
+ *  - chapter numbers: any element with data-chapter-of="<article id>" gets "Chapter 0N"
+ */
 (function () {
   "use strict";
 
@@ -7,71 +12,95 @@
     var name = parts[parts.length - 1] || "";
     return name === "" ? "index.html" : name;
   }
-
   function esc(s) {
-    return String(s)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-
-  function isCurrent(href, page) {
-    if (href === page) return true;
-    if (href === "index.html" && (page === "" || page === "index.html")) return true;
-    return false;
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function cur(href, page) {
+    return href === page || (href === "index.html" && (page === "" || page === "index.html")) ? ' aria-current="page"' : "";
   }
-
-  function attrCurrent(href, page) {
-    return isCurrent(href, page) ? ' aria-current="page"' : "";
-  }
+  function shortTitle(a) { return String(a.title || "").replace(/\s*\([^)]*\)\s*$/, ""); }
 
   function renderNav(page, articles) {
     var onHistory = page === "history.html" || /^history-/.test(page);
-    var items = articles.map(function (a) {
-      return "<li><a href=\"" + esc(a.href) + "\"" + attrCurrent(a.href, page) + ">" + esc(a.title) + "</a></li>";
+    var items = articles.map(function (a, i) {
+      return '<li><a href="' + esc(a.href) + '"' + cur(a.href, page) + '><span class="n">' + pad(i + 1) + "</span><span>" + esc(a.title) + "</span></a></li>";
+    }).join("");
+    var panelItems = articles.map(function (a, i) {
+      return '<a href="' + esc(a.href) + '"' + cur(a.href, page) + '><span class="n">' + pad(i + 1) + "</span>" + esc(a.title) + "</a>";
     }).join("");
     return (
-      '<nav class="site-nav" aria-label="Site">' +
-        '<a href="index.html"' + attrCurrent("index.html", page) + ">Tracker</a>" +
-        '<details class="nav-drop' + (onHistory ? " is-active" : "") + '">' +
-          "<summary" + (onHistory ? ' aria-current="page"' : "") + ">History</summary>" +
-          "<ul>" +
-            '<li><a href="history.html"' + attrCurrent("history.html", page) + ">All articles</a></li>" +
-            items +
-          "</ul>" +
-        "</details>" +
-      "</nav>"
+      '<div class="topbar">' +
+        '<div class="container topbar-inner">' +
+          '<a class="wordmark" href="index.html">Discovolante</a>' +
+          '<nav class="navlinks" aria-label="Site">' +
+            '<a href="index.html"' + cur("index.html", page) + ">Tracker</a>" +
+            '<details class="nav-drop' + (onHistory ? " is-active" : "") + '">' +
+              "<summary" + (onHistory ? ' aria-current="page"' : "") + ">History</summary>" +
+              "<ul>" +
+                '<li><a href="history.html"' + cur("history.html", page) + '><span class="n">—</span><span>All articles</span></a></li>' +
+                items +
+              "</ul>" +
+            "</details>" +
+          "</nav>" +
+          '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span></button>' +
+        "</div>" +
+        '<div class="menu-panel" id="menu-panel" hidden>' +
+          '<div class="container">' +
+            '<a href="index.html"' + cur("index.html", page) + '><span class="n">001</span>Tracker</a>' +
+            '<a href="history.html"' + cur("history.html", page) + '><span class="n">—</span>History · all articles</a>' +
+            panelItems +
+          "</div>" +
+        "</div>" +
+      "</div>"
     );
   }
 
   function renderIndex(articles) {
-    return articles.map(function (a) {
-      var meta = [a.year, a.source].filter(Boolean).join(" · ");
+    return articles.map(function (a, i) {
       return (
-        '<article class="article-card">' +
-          "<h2><a href=\"" + esc(a.href) + "\">" + esc(a.title) + "</a></h2>" +
-          (meta ? '<p class="card-meta">' + esc(meta) + "</p>" : "") +
-          (a.summary ? "<p>" + esc(a.summary) + "</p>" : "") +
-        "</article>"
+        '<a class="idx-item" href="' + esc(a.href) + '">' +
+          '<h2 class="display">' + esc(shortTitle(a)) + ".</h2>" +
+          '<div class="yr">' + esc(a.year || "") + "</div>" +
+          '<div class="desc">' +
+            (a.summary ? "<p>" + esc(a.summary) + "</p>" : "") +
+            (a.source ? '<p class="src">' + esc(a.source) + "</p>" : "") +
+            '<p class="go">Read →</p>' +
+          "</div>" +
+        "</a>"
       );
     }).join("");
   }
 
-  function closeDrops(except) {
-    var nodes = document.querySelectorAll("details.nav-drop[open]");
+  function fillChapters(articles) {
+    var nodes = document.querySelectorAll("[data-chapter-of]");
     for (var i = 0; i < nodes.length; i++) {
-      if (nodes[i] !== except) nodes[i].removeAttribute("open");
+      var id = nodes[i].getAttribute("data-chapter-of");
+      for (var j = 0; j < articles.length; j++) {
+        if (articles[j].id === id) { nodes[i].textContent = "Chapter " + pad(j + 1); break; }
+      }
     }
   }
 
-  function bindDrop(root) {
+  function bind(root) {
+    var burger = root.querySelector(".burger");
+    var panel = root.querySelector("#menu-panel");
+    if (burger && panel) {
+      burger.addEventListener("click", function () {
+        var open = burger.getAttribute("aria-expanded") === "true";
+        burger.setAttribute("aria-expanded", open ? "false" : "true");
+        panel.hidden = open;
+      });
+    }
     document.addEventListener("click", function (e) {
-      var open = document.querySelector("details.nav-drop[open]");
-      if (open && !open.contains(e.target)) closeDrops();
+      var d = document.querySelector("details.nav-drop[open]");
+      if (d && !d.contains(e.target)) d.removeAttribute("open");
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeDrops();
+      if (e.key !== "Escape") return;
+      var d = document.querySelector("details.nav-drop[open]");
+      if (d) d.removeAttribute("open");
+      if (burger && panel && !panel.hidden) { panel.hidden = true; burger.setAttribute("aria-expanded", "false"); }
     });
   }
 
@@ -79,15 +108,11 @@
     var articles = window.DISCOVOLANTE_HISTORY || [];
     var page = fileName();
     var mount = document.getElementById("site-nav");
-    if (mount) mount.innerHTML = renderNav(page, articles);
+    if (mount) { mount.innerHTML = renderNav(page, articles); bind(mount); }
     var index = document.getElementById("article-index");
     if (index) index.innerHTML = renderIndex(articles) || "<p>No articles yet.</p>";
-    bindDrop();
+    fillChapters(articles);
   }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
 })();

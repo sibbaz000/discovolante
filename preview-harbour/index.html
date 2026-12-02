@@ -182,7 +182,7 @@
       const ul = $("visitor-list");
       if (!ul) return;
       let data;
-      try { data = await fetchFirst(["../preview/visitors.json?t=" + Date.now(), "visitors.json?t=" + Date.now()]); }
+      try { data = await fetchFirst(["../visitors.json?t=" + Date.now(), "visitors.json?t=" + Date.now()]); }
       catch (err) { return; }
       const rows = (data.countries || []).slice().sort((a, b) => (b.count - a.count) || String(a.name).localeCompare(b.name));
       if (!rows.length) return;
