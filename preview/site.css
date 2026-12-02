@@ -255,18 +255,26 @@ body.no-leaflet #svg-map { display: block; }
 @media (max-width: 860px) { .a-hero.long .title, .a-hero.long .year { grid-column: 1 / -1; text-align: left; } }
 @media (max-width: 860px) { .a-hero .title, .a-hero .year { grid-column: 1 / -1; text-align: left; } .a-hero .year { margin-top: 12px; } }
 .fig-panel { background: var(--ocean); color: var(--offwhite); position: relative; overflow: hidden; }
-.fig-panel .inner { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); column-gap: 24px; align-items: end; padding-top: clamp(36px, 5vw, 72px); }
+/* Empty ocean around the plate may change the panel's proportions; the drawing is contained, never cropped or stretched. */
+.fig-panel .inner {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0,1fr));
+  column-gap: 24px;
+  align-items: start;
+  padding: clamp(48px, 7vw, 96px) 0 clamp(40px, 5vw, 80px);
+}
 .fig-panel img, .fig-panel picture {
   grid-column: 3 / span 8;
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: min(86vh, 920px);
+  max-height: min(70vh, 800px);
   object-fit: contain;
+  object-position: center;
   justify-self: center;
 }
 .fig-panel picture { display: flex; justify-content: center; }
-.fig-panel picture img { max-height: min(86vh, 920px); width: auto; max-width: 100%; height: auto; object-fit: contain; }
+.fig-panel picture img { max-height: min(70vh, 800px); width: auto; max-width: 100%; height: auto; object-fit: contain; }
 .fig-panel .figlabel { grid-column: 1 / span 2; align-self: start; color: var(--offwhite); }
 .fig-panel .figlabel p { margin: 0 0 6px; }
 .fig-panel .label, .fig-strip .label { color: var(--offwhite); }
