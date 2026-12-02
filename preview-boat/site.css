@@ -143,13 +143,10 @@ a:hover { color: var(--navy); text-decoration-color: var(--pink); }
 /* ---------- Tracker ---------- */
 .t-hero {
   padding: clamp(36px, 6vw, 80px) 0 clamp(28px, 4vw, 48px);
-  background: var(--navy);
-  color: var(--offwhite);
-  --muted: rgba(243, 241, 236, 0.72);
-  --hair: var(--hair-light);
-  --ink: var(--offwhite);
+  background: transparent;
+  color: var(--navy);
 }
-.t-hero .label { color: var(--offwhite); }
+.t-hero .label { color: var(--navy); }
 .t-hero .label { grid-column: 1 / -1; margin-bottom: clamp(20px, 3vw, 36px); }
 .t-hero h1 { grid-column: 1 / span 9; }
 .t-hero .route-meta { grid-column: 10 / -1; align-self: end; text-align: right; }
@@ -167,7 +164,10 @@ a:hover { color: var(--navy); text-decoration-color: var(--pink); }
 .block .sub { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; margin: 0; }
 .block .sub2 { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; opacity: .75; margin: 6px 0 0; }
 .block-ocean { background: var(--ocean); color: var(--offwhite); }
-.block-tangerine { background: var(--beige); color: var(--navy); }
+.block-tangerine { background: var(--pink); color: var(--navy); }
+.block-tangerine .label,
+.block-tangerine .sub,
+.block-tangerine .sub2 { opacity: 1; color: var(--navy); }
 @media (max-width: 640px) { .blocks { grid-template-columns: 1fr; } }
 
 .map-sec { position: relative; margin-top: 0; }
@@ -265,14 +265,11 @@ body.no-leaflet #svg-map { display: block; }
 /* ---------- Archive / history ---------- */
 .a-hero {
   padding: clamp(36px, 6vw, 84px) 0 clamp(28px, 4vw, 52px);
-  background: var(--navy);
-  color: var(--offwhite);
-  --muted: rgba(243, 241, 236, 0.72);
-  --hair: var(--hair-light);
-  --ink: var(--offwhite);
+  background: transparent;
+  color: var(--navy);
 }
-.a-hero .label { color: var(--offwhite); }
-.a-hero .title { color: var(--offwhite); }
+.a-hero .label { color: var(--navy); }
+.a-hero .title { color: var(--navy); }
 .a-hero .label { grid-column: 1 / -1; margin-bottom: clamp(20px, 3vw, 36px); }
 .a-hero .title { grid-column: 1 / span 8; }
 .a-hero .year { grid-column: 9 / -1; text-align: right; align-self: end; font-family: var(--display); font-weight: 300; color: var(--tangerine); font-size: clamp(72px, 13vw, 210px); line-height: .8; letter-spacing: -0.05em; }
@@ -474,3 +471,38 @@ body.no-leaflet #svg-map { display: block; }
 /* Boat-palette refinements */
 .visitors-sec { background: var(--beige); margin-top: 8px; padding: 28px 0 48px; }
 .visitor-list .v-name, .visitor-list .v-count { color: var(--navy); }
+
+/* Design & Build photographs: one shared column width, height from the
+ * natural aspect ratio. No crop, no object-fit, no frame or letterbox,
+ * no 92vh cap — portrait images simply run taller. Diagram plates are
+ * left on their existing padded panels. */
+body.design-build .photos-lead {
+  width: 100%;
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 var(--gutter) clamp(24px, 4vw, 56px);
+  box-sizing: border-box;
+}
+body.design-build .photos-lead .shot.lead figcaption {
+  max-width: none;
+  margin-left: 0;
+  margin-right: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+body.design-build .shot.lead img,
+body.design-build .shot.lead picture,
+body.design-build .shot.lead picture img,
+body.design-build .shot.lead.is-portrait img,
+body.design-build .shot.lead.is-portrait picture img,
+body.design-build .shot.lead.tall img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  background: transparent;
+  object-fit: unset;
+  display: block;
+}
