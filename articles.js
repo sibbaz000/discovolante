@@ -4,6 +4,14 @@
  */
 window.DISCOVOLANTE_HISTORY = [
   {
+    id: "nauta70-story",
+    title: "The Nauta 70 Story (1991–92)",
+    href: "history-nauta70-story.html",
+    year: "1991–92",
+    source: "Google AI Mode summary, 2 Dec 2026",
+    summary: "The four Nauta 70 hulls from the Farr and Nauta collaboration: My Song, Discovolante (Hull 2, per the current owner), Tropic of Capricorn, and a fourth hull whose name is not publicly detailed."
+  },
+  {
     id: "design-build",
     title: "Design & Build (1992)",
     href: "history-design-build.html",

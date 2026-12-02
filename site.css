@@ -341,3 +341,23 @@ body.history-page.design-build figcaption {
   .pair .en { margin-top: 0.05rem; }
   .pair .it { margin-bottom: 0; }
 }
+
+/* Design & Build: English column and English captions in italic; Italian stays roman.
+   The page XXII continuation note is already italic and is left as is. */
+body.history-page.design-build .pair .en,
+body.history-page.design-build .dek-pair .en,
+body.history-page.design-build figcaption [lang="en"] {
+  font-style: italic;
+}
+body.history-page.design-build .pair .it,
+body.history-page.design-build .dek-pair .it,
+body.history-page.design-build figcaption [lang="it"] {
+  font-style: normal;
+}
+
+.owner-note {
+  color: var(--muted);
+  font-size: 0.88em;
+  font-style: italic;
+  white-space: nowrap;
+}
