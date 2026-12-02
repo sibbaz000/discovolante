@@ -352,12 +352,12 @@ body.no-leaflet #svg-map { display: block; }
 }
 
 
-/* Full-width / large photographs at the start of Design & Build */
+/* Large, uncropped photographs: racing lead, then others in the article */
 .photos-lead { width: 100%; padding: 0 0 clamp(24px, 4vw, 56px); }
 .photos-lead .shot.lead { margin: 0 0 clamp(32px, 5vw, 72px); }
-.photos-lead .shot.lead img,
-.photos-lead .shot.lead picture,
-.photos-lead .shot.lead picture img {
+.shot.lead img,
+.shot.lead picture,
+.shot.lead picture img {
   width: 100%;
   height: auto;
   max-height: none;
@@ -365,9 +365,9 @@ body.no-leaflet #svg-map { display: block; }
   display: block;
   background: #e6e3d8;
 }
-.photos-lead .shot.lead.tall img { max-height: none; width: 100%; margin: 0; }
-.photos-lead .shot.lead.is-portrait img,
-.photos-lead .shot.lead.is-portrait picture img {
+.shot.lead.tall img { max-height: none; width: 100%; margin: 0; }
+.shot.lead.is-portrait img,
+.shot.lead.is-portrait picture img {
   width: auto;
   max-width: 100%;
   max-height: min(92vh, 1400px);
@@ -383,6 +383,7 @@ body.no-leaflet #svg-map { display: block; }
   padding-right: var(--gutter);
   box-sizing: border-box;
 }
+.feature .shot.lead { margin: 32px 0 clamp(32px, 5vw, 72px); }
 .diagrams .shot { margin: 0 0 48px; }
 
 .domus { display: grid; grid-template-columns: 7fr 5fr; gap: 0; align-items: stretch; }
