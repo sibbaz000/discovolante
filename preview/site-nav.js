@@ -32,7 +32,7 @@
     return (
       '<div class="topbar">' +
         '<div class="container topbar-inner">' +
-          '<a class="wordmark" href="index.html">Discovolante<sup>®</sup></a>' +
+          '<a class="wordmark" href="index.html">Discovolante</a>' +
           '<nav class="navlinks" aria-label="Site">' +
             '<a href="index.html"' + cur("index.html", page) + ">Tracker</a>" +
             '<details class="nav-drop' + (onHistory ? " is-active" : "") + '">' +
@@ -60,7 +60,6 @@
     return articles.map(function (a, i) {
       return (
         '<a class="idx-item" href="' + esc(a.href) + '">' +
-          '<div class="ch"><p class="label">Chapter ' + pad(i + 1) + '</p></div>' +
           '<h2 class="display">' + esc(shortTitle(a)) + ".</h2>" +
           '<div class="yr">' + esc(a.year || "") + "</div>" +
           '<div class="desc">' +
