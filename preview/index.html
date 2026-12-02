@@ -519,6 +519,7 @@
       }
       const waypoints = await loadWaypoints(data.route);
       renderText(data);
+      await renderVisitors();
       if (window.L && typeof L.map === "function") setupLeaflet(data, waypoints);
       else setupSvg(data, waypoints);
       $("btn-route").addEventListener("click", () => { if (!map) setupSvg(data, waypoints); });
