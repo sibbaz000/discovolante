@@ -1,18 +1,21 @@
-/* Discovolante — editorial redesign, boat-palette preview (unlinked, noindex).
- * Palette from a photo of Discovolante hauled out:
- *   Navy (hull) #1A243F · Off White #F3F1EC · Fluo Pink (rudder) #F0375F · Beige (fender) #E2C79C
+/* Discovolante — boat-colours site.
+ * Palette: Navy (hull) #1A243F · Off White #F3F1EC · Fluo Yellow (rudder) #E8FF00
+ *   · Beige (fender) #E2C79C. Yellow is #E8FF00, from a swatch Sebi sent of the
+ *   Nautix A4 / A9 fluo yellow (a greenish fluo lime-yellow).
  * Type: Space Grotesk (display/numbers) · IBM Plex Mono (labels) · Inter (body/UI)
- * Pink is reserved for accents (rules, underlines, large years, buttons as fills
- * on dark, boat marker and track). Body text is never pink.
+ * Yellow is reserved for accents (fills, underlines, marker highlights, boat
+ * marker and track). Body text is never yellow: on off-white it is unreadable,
+ * so large years and numerals are navy with a yellow marker underline.
  */
 :root {
   --offwhite: #F3F1EC;
   --navy: #1A243F;
   --beige: #E2C79C;
-  --pink: #F0375F;
+  --yellow: #E8FF00;
+  --pink: var(--yellow);
   --ocean: var(--navy);
   --petrol: var(--beige);
-  --tangerine: var(--pink);
+  --tangerine: var(--yellow);
   --ink: var(--navy);
   --muted: #5C6578;
   --hair: rgba(26, 36, 63, 0.18);
@@ -36,8 +39,8 @@ body {
   text-rendering: optimizeLegibility;
 }
 img { max-width: 100%; height: auto; display: block; }
-a { color: inherit; text-decoration-color: var(--pink); text-underline-offset: 3px; }
-a:hover { color: var(--navy); text-decoration-color: var(--pink); }
+a { color: inherit; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+a:hover { color: var(--navy); text-decoration-color: var(--yellow); }
 .hidden { display: none !important; }
 
 /* Layout */
@@ -56,7 +59,8 @@ a:hover { color: var(--navy); text-decoration-color: var(--pink); }
   font-weight: 500;
 }
 .label { color: var(--ink); margin: 0; }
-.label .sep { color: var(--tangerine); padding: 0 0.5em; }
+.label .sep { color: var(--navy); padding: 0 0.5em; }
+.cta-band .label .sep { color: var(--yellow); }
 .display {
   font-family: var(--display);
   font-weight: 500;
@@ -74,7 +78,8 @@ a:hover { color: var(--navy); text-decoration-color: var(--pink); }
   line-height: 0.9;
   font-variant-numeric: tabular-nums;
 }
-.accent { color: var(--tangerine); }
+.accent { color: var(--navy); }
+.cta-band .accent, .fig-panel .accent { color: var(--yellow); }
 
 /* ---------- Top navigation ---------- */
 .topbar {
@@ -151,7 +156,7 @@ a:hover { color: var(--navy); text-decoration-color: var(--pink); }
 .t-hero h1 { grid-column: 1 / span 9; }
 .t-hero .route-meta { grid-column: 10 / -1; align-self: end; text-align: right; }
 .route-meta p { margin: 0 0 6px; }
-.route-meta .arrow { color: var(--tangerine); }
+.route-meta .arrow { color: var(--navy); }
 @media (max-width: 860px) {
   .t-hero h1, .t-hero .route-meta { grid-column: 1 / -1; }
   .t-hero .route-meta { text-align: left; margin-top: 24px; }
@@ -208,7 +213,7 @@ a:hover { color: var(--navy); text-decoration-color: var(--pink); }
 @keyframes ping { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(1.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .boat-dot b { animation: none; opacity: .5; } }
 #svg-map { display: none; width: 100%; height: auto; background: var(--navy);
-  --bg: #1A243F; --paper: #F3F1EC; --ink: #F3F1EC; --muted: rgba(243,241,236,.75); --line: rgba(243,241,236,.18); --route: #E2C79C; --track: #F0375F; }
+  --bg: #1A243F; --paper: #F3F1EC; --ink: #F3F1EC; --muted: rgba(243,241,236,.75); --line: rgba(243,241,236,.18); --route: #E2C79C; --track: #E8FF00; }
 body.no-leaflet #map { display: none; }
 body.no-leaflet #svg-map { display: block; }
 
@@ -272,12 +277,12 @@ body.no-leaflet #svg-map { display: block; }
 .a-hero .title { color: var(--navy); }
 .a-hero .label { grid-column: 1 / -1; margin-bottom: clamp(20px, 3vw, 36px); }
 .a-hero .title { grid-column: 1 / span 8; }
-.a-hero .year { grid-column: 9 / -1; text-align: right; align-self: end; font-family: var(--display); font-weight: 300; color: var(--tangerine); font-size: clamp(72px, 13vw, 210px); line-height: .8; letter-spacing: -0.05em; }
+.a-hero .year { grid-column: 9 / -1; text-align: right; align-self: end; font-family: var(--display); font-weight: 300; color: var(--navy); font-size: clamp(72px, 13vw, 210px); line-height: .8; letter-spacing: -0.05em; width: fit-content; margin-left: auto; padding: 0 0.04em 0.08em; background-image: linear-gradient(var(--yellow), var(--yellow)); background-repeat: no-repeat; background-size: 100% 0.22em; background-position: 0 88%; }
 .a-hero .subtitle { grid-column: 1 / -1; margin-top: clamp(22px, 3vw, 40px); padding-top: 18px; border-top: 1px solid var(--hair); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .a-hero.long .title { grid-column: 1 / span 8; font-size: clamp(52px, 8.4vw, 132px); }
 .a-hero.long .year { grid-column: 9 / -1; font-size: clamp(40px, 5.4vw, 92px); white-space: nowrap; }
-@media (max-width: 860px) { .a-hero.long .title, .a-hero.long .year { grid-column: 1 / -1; text-align: left; } }
-@media (max-width: 860px) { .a-hero .title, .a-hero .year { grid-column: 1 / -1; text-align: left; } .a-hero .year { margin-top: 12px; } }
+@media (max-width: 860px) { .a-hero.long .title, .a-hero.long .year { grid-column: 1 / -1; text-align: left; } .a-hero.long .year { margin-left: 0; } }
+@media (max-width: 860px) { .a-hero .title, .a-hero .year { grid-column: 1 / -1; text-align: left; } .a-hero .year { margin-top: 12px; margin-left: 0; } }
 .fig-panel { background: var(--ocean); color: var(--offwhite); position: relative; overflow: hidden; }
 /* Empty ocean around the plate may change the panel's proportions; the drawing is contained, never cropped or stretched. */
 .fig-panel .inner {
@@ -428,7 +433,8 @@ body.no-leaflet #svg-map { display: block; }
 @media (max-width: 860px) { .prose, .side { grid-column: 1 / -1; } .side { margin-bottom: 18px; } }
 .hulls { list-style: none; padding: 0; margin: 0 0 24px; border-top: 1px solid var(--ink); }
 .hulls li { display: grid; grid-template-columns: 90px 1fr; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--hair); }
-.hulls .hn { font-family: var(--display); font-weight: 300; font-size: 52px; line-height: .9; color: var(--tangerine); letter-spacing: -0.04em; }
+.hulls .hn { font-family: var(--display); font-weight: 300; font-size: 52px; line-height: .9; color: var(--navy); letter-spacing: -0.04em; width: fit-content; position: relative; }
+.hulls .hn::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 100%; height: 0.16em; background: var(--yellow); pointer-events: none; }
 .hulls .hn small { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: var(--muted); margin-top: 8px; font-weight: 500; }
 .hulls p { margin: 0; }
 .hulls .hname { font-family: var(--display); font-size: 24px; letter-spacing: -0.02em; font-weight: 500; margin-bottom: 6px; display: block; }
@@ -441,11 +447,11 @@ body.no-leaflet #svg-map { display: block; }
 /* Archive index */
 .idx { border-top: 1px solid var(--ink); }
 .idx-item { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); column-gap: 24px; padding: clamp(24px, 3vw, 40px) 0; border-bottom: 1px solid var(--hair); text-decoration: none; color: inherit; align-items: start; }
-.idx-item:hover h2 { color: var(--tangerine); }
+.idx-item:hover h2 { color: var(--navy); text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 4px; text-underline-offset: 6px; }
 .idx-item .ch { display: none; }
 .idx-item .ch .label + .label { color: var(--muted); margin-top: 6px; }
 .idx-item h2 { grid-column: 1 / span 7; font-size: clamp(32px, 4vw, 60px); transition: color .15s; }
-.idx-item .yr { grid-column: 8 / span 2; text-align: right; padding-right: 8px; font-family: var(--display); font-weight: 300; font-size: clamp(28px, 3vw, 44px); color: var(--tangerine); letter-spacing: -0.04em; line-height: 1; white-space: nowrap; }
+.idx-item .yr { grid-column: 8 / span 2; text-align: right; padding-right: 8px; font-family: var(--display); font-weight: 300; font-size: clamp(28px, 3vw, 44px); color: var(--navy); letter-spacing: -0.04em; line-height: 1; white-space: nowrap; width: fit-content; margin-left: auto; padding-bottom: 0.08em; background-image: linear-gradient(var(--yellow), var(--yellow)); background-repeat: no-repeat; background-size: 100% 0.22em; background-position: 0 88%; }
 .idx-item .desc { grid-column: 10 / -1; }
 .idx-item .desc p { margin: 0 0 10px; font-size: 15px; }
 .idx-item .desc .src { font-family: var(--mono); font-size: 11px; letter-spacing: .04em; color: var(--muted); text-transform: uppercase; }
