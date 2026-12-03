@@ -24,6 +24,7 @@
   function nm(v) { return Number(v).toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " nm"; }
   function nm0(v) { return Number(v).toLocaleString("en-GB", { maximumFractionDigits: 0 }) + " nm"; }
   function kn(v) { return Number(v).toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " kn"; }
+  function kn0(v) { return String(Math.round(Number(v))) + " kn"; }
   function hrs(h) { return (Math.abs(h - Math.round(h)) < 0.05 ? String(Math.round(h)) : Number(h).toFixed(1)) + " h"; }
   function rose(deg) {
     var pts = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
@@ -31,7 +32,7 @@
   }
   function windText(w) {
     if (!w) return null;
-    if (w.twsKn != null && w.twdDeg != null) return kn(w.twsKn) + " " + rose(w.twdDeg);
+    if (w.twsKn != null && w.twdDeg != null) return kn0(w.twsKn) + " " + rose(w.twdDeg);
     return w.text || null;
   }
 
