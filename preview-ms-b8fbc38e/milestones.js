@@ -1,14 +1,25 @@
 /* Distance milestones: renders milestones.json (computed by milestones.py from the
  * recorded track). The client never detects anything: it shows the banner for 24 h,
  * the timeline, rings on the map and ticks on the progress bar.
- * Test overrides (preview): ?milestone=run1000|halfway|dtg1000|zone-1..zone-4|all|none
+ * Test overrides (preview):
+ *   ?milestone=zone-1|run1000|sail72|halfway|zone-3|dtg1000|sail7d|sail14d|speed10
+ *     one id, several comma-separated ids at once (?milestone=halfway,sail72 stacks two
+ *     banners, one confetti), all (the whole list reached, spread over the passage) or none
  *   &ago=HOURS (default 2; try 30 to see it after the banner has expired)
+ *   &engine=running  show the unreached "pure sailing" rows as "clock not started"
+ *   &engine=off&offh=19  ...or as an engine-off streak of 19 h
+ *   &open=1 opens the 'Milestones achieved' list on load
  *   &confetti=0 to silence the confetti, &t=ISO for the page clock (shared with theme.js)
  */
 (function () {
   "use strict";
   var params = new URLSearchParams(location.search);
   var DEMO = params.get("milestone");
+  var DEMO_IDS = (DEMO || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+  var DEMO_ALL = DEMO_IDS.indexOf("all") >= 0;
+  var DEMO_NONE = DEMO_IDS.length === 1 && DEMO_IDS[0] === "none";
+  var ENGINE_OVR = params.get("engine");
+  var OFFH = parseFloat(params.get("offh"));
   var AGO = parseFloat(params.get("ago"));
   if (!isFinite(AGO)) AGO = 2;
   var NO_CONFETTI = params.get("confetti") === "0";
@@ -30,6 +41,16 @@
   function zoneLabel(off) { return off === 0 ? "UTC+0" : "UTC" + (off > 0 ? "+" : "") + off; }
   function shipHM(d, off) { return fmtHM(new Date(d.getTime() + (off || 0) * 3600000)); }
   function nm(n) { return Number(n).toLocaleString("en-GB"); }
+  var ICON_KEY = { zone: "zone", run: "run", halfway: "halfway", dtg: "dtg", speed: "speed" };
+  function iconEl(it, cls) {
+    var set = window.__dvMsIcons || {};
+    var key = it.kind === "streak" ? it.id : ICON_KEY[it.kind];
+    var e = document.createElement("span");
+    e.className = "ms-ico " + (cls || "");
+    e.setAttribute("aria-hidden", "true");
+    if (key && set[key]) e.innerHTML = set[key];     // static, generated SVG (make_icons.py)
+    return e;
+  }
   function el(tag, cls, text) {
     var e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -58,26 +79,48 @@
   function resolveItems() {
     var now = nowDate();
     var items = (doc.items || []).map(function (i) { return Object.assign({}, i); });
-    if (DEMO && DEMO !== "none") {
+    if (DEMO_IDS.length && !DEMO_NONE) {
       var demo = doc.demo || {};
       var dep = doc.departureUtc ? new Date(doc.departureUtc) : new Date(now.getTime() - 3 * 86400000);
-      var picked = items.filter(function (it) { return (DEMO === "all" || DEMO === it.id) && demo[it.id]; })
-        .sort(function (a, b) { return (a.progressPct || 0) - (b.progressPct || 0); });
+      var picked = items.filter(function (it) { return (DEMO_ALL || DEMO_IDS.indexOf(it.id) >= 0) && demo[it.id]; })
+        .sort(function (a, b) { return (demo[a.id].progressPct || 0) - (demo[b.id].progressPct || 0); });
       var newest = now.getTime() - AGO * 3600000;
       picked.forEach(function (it, idx) {
         var d = demo[it.id];
         it.reached = true;
         it.demo = true;
-        // newest one is AGO hours old; the others are spread back towards departure, in route order
-        var f = picked.length === 1 ? 1 : (idx + 1) / picked.length;
-        it.utc = new Date(dep.getTime() + (newest - dep.getTime()) * f).toISOString();
+        var t;
+        if (DEMO_ALL) {
+          // spread over the passage, in route order; the newest one is AGO hours old
+          var f = picked.length === 1 ? 1 : (idx + 1) / picked.length;
+          t = dep.getTime() + (newest - dep.getTime()) * f;
+        } else {
+          // an explicit list is awarded at (almost) the same moment, the last one first
+          t = newest - (picked.length - 1 - idx) * 25 * 60000;
+        }
+        it.utc = new Date(t).toISOString();
         it.lat = d.lat; it.lon = d.lon; it.positionText = d.positionText;
         it.runNm = d.runNm; it.dtgNm = d.dtgNm; it.shipOffsetHours = d.shipOffsetHours;
+        it.progressPct = d.progressPct;
+        if (d.sogKn != null) { it.sogKn = d.sogKn; it.peak = d.peak; }
+        if (it.kind === "streak") it.streakStartUtc = new Date(t - it.thresholdHours * 3600000).toISOString();
       });
-    } else if (DEMO === "none") {
+    } else if (DEMO_NONE) {
       items.forEach(function (it) { if (it.demo) it.reached = false; });
     }
-    items.forEach(function (it) { it.when = it.utc ? new Date(it.utc) : (it.etaUtc ? new Date(it.etaUtc) : null); });
+    items.forEach(function (it) {
+      if (it.kind === "streak" && !it.reached && ENGINE_OVR) {
+        if (ENGINE_OVR === "running") {
+          it.engineState = "running"; it.etaUtc = null; it.hoursLeft = null; it.offHours = null; it.offSinceUtc = null;
+        } else if (ENGINE_OVR === "off") {
+          var h = isFinite(OFFH) ? OFFH : 19;
+          it.engineState = "off"; it.offHours = h;
+          it.offSinceUtc = new Date(now.getTime() - h * 3600000).toISOString();
+          it.etaUtc = new Date(now.getTime() + Math.max(0, it.thresholdHours - h) * 3600000).toISOString();
+        }
+      }
+      it.when = it.utc ? new Date(it.utc) : (it.etaUtc ? new Date(it.etaUtc) : null);
+    });
     return { items: items, now: now };
   }
 
@@ -86,11 +129,25 @@
     return dep ? Math.max(1, Math.floor((d - dep) / 86400000) + 1) : null;
   }
 
+  function fmtHours(h) {
+    var m = Math.round(h * 60), hh = Math.floor(m / 60), mm = m % 60;
+    return hh + " h" + (hh < 24 && mm ? " " + pad(mm) + " min" : "");
+  }
+  function sinceText(it) {
+    if (it.demo) return "";
+    var st = it.streakStartUtc ? new Date(it.streakStartUtc) : (it.when ? new Date(it.when.getTime() - it.thresholdHours * 3600000) : null);
+    return st ? "Engine off since " + fmtUtc(st) + "." : "";
+  }
+
   function copy(it) {
-    var reached = it.when;
     if (it.kind === "run") return ["1,000 nm sailed.", "A thousand nautical miles since leaving Santa Cruz de La Palma."];
     if (it.kind === "halfway") return ["Halfway.", "About " + nm(it.dtgNm) + " nm still to go to George Town."];
     if (it.kind === "dtg") return ["1,000 nm to go.", "The last thousand miles to George Town."];
+    if (it.id === "sail72") return ["72 hours under sail.", "Three days of pure sailing, no engine. " + sinceText(it)];
+    if (it.id === "sail7d") return ["A week under sail.", "Seven days of pure sailing, no engine. " + sinceText(it)];
+    if (it.id === "sail14d") return ["Two weeks under sail.", "Fourteen days of pure sailing, no engine. " + sinceText(it)];
+    if (it.kind === "speed") return ["10 knots.", "Top speed so far: " + Number(it.sogKn || 10).toFixed(1) + " kn over the ground" +
+      (it.peak === "single-fix" ? ", at the peak of a surge." : ".")];
     var n = Math.abs(it.zoneOffset || 0);
     return ["New time zone.", "Ship\u2019s time is now " + (it.zoneLabel || zoneLabel(it.zoneOffset)) + ", " +
       (n === 1 ? "one hour" : n + " hours") + " behind UTC."];
@@ -102,7 +159,7 @@
     var hours = doc.bannerHours || 24;
     var active = state.items.filter(function (it) {
       return it.reached && it.when && (state.now - it.when) >= 0 && (state.now - it.when) < hours * 3600000;
-    }).sort(function (a, b) { return b.when - a.when; }).slice(0, 2);
+    }).sort(function (a, b) { return b.when - a.when; });      // all of them, newest first
     var key = active.map(function (i) { return i.id + (i.demo ? ":d" : ""); }).join("|");
     if (key === lastBannerKey) return;
     lastBannerKey = key;
@@ -111,6 +168,7 @@
     active.forEach(function (it) {
       var c = copy(it);
       var b = el("div", "ms-banner");
+      b.appendChild(iconEl(it, "ms-ico-banner"));
       var head = el("div", "ms-b-head");
       head.appendChild(el("p", "label", it.demo ? "Milestone \u00b7 preview" : "Milestone"));
       head.appendChild(el("p", "label", "Reached " + fmtUtc(it.when)));
@@ -127,49 +185,101 @@
     celebrate(active, wrap);
   }
 
+  var doneOpen = params.get("open") === "1";
+  var toggleBound = false;
+
+  function buildRow(it) {
+    var li = el("li", "ms-row" + (it.reached ? " is-reached" : ""));
+    li.appendChild(iconEl(it, "ms-ico-row"));
+    var main = el("div", "ms-main");
+    main.appendChild(el("p", "ms-name", it.title));
+    var meta = [];
+    var when = el("div", "ms-when");
+    var bar = null;
+    if (it.reached) {
+      var day = dayNumber(it.when);
+      meta = [it.kind === "speed" && it.sogKn != null ? Number(it.sogKn).toFixed(1) + " kn over ground" : null,
+        it.positionText, day ? "Day " + day : null, it.dtgNm != null ? nm(it.dtgNm) + " nm to go" : null];
+      when.appendChild(el("span", "ms-chip", "Reached"));
+      when.appendChild(el("span", "", fmtUtc(it.when)));
+      when.appendChild(el("span", "ms-when-sub", shipHM(it.when, it.shipOffsetHours) + " ship\u2019s time (" + zoneLabel(it.shipOffsetHours || 0) + ")"));
+    } else if (it.kind === "streak") {
+      var running = it.engineState === "running", unknown = it.engineState === "unknown";
+      var thr = it.thresholdHours, off = it.offHours;
+      if (running) {
+        meta = ["Engine running \u00b7 clock not started"];
+        when.appendChild(el("span", "", "Clock not started"));
+        when.appendChild(el("span", "ms-when-sub", "needs " + fmtHours(thr) + " with the engine off"));
+      } else if (unknown || off == null) {
+        meta = ["Engine data unavailable \u00b7 clock not started"];
+        when.appendChild(el("span", "ms-when-sub", "no engine signal right now"));
+      } else {
+        meta = ["Engine off for " + fmtHours(off) + " of " + fmtHours(thr) + (it.offSinceUtc ? " \u00b7 since " + fmtUtc(new Date(it.offSinceUtc)) : "")];
+        when.appendChild(el("span", "", "Projected " + fmtDate(it.when)));
+        when.appendChild(el("span", "ms-when-sub", "about " + fmtHM(it.when) + " UTC, if the engine stays off"));
+        bar = el("span", "ms-streak");
+        var fill = el("i"); fill.style.width = Math.max(1, Math.min(100, off / thr * 100)) + "%";
+        bar.appendChild(fill);
+        bar.setAttribute("role", "img");
+        bar.setAttribute("aria-label", "Engine off for " + fmtHours(off) + " of " + fmtHours(thr));
+      }
+    } else if (it.kind === "speed") {
+      meta = [it.bestKn ? "Best so far " + Number(it.bestKn).toFixed(1) + " kn over ground" : null];
+      when.appendChild(el("span", "", "Not yet"));
+      when.appendChild(el("span", "ms-when-sub", "first plausible 10.0 kn fix counts"));
+    } else {
+      meta = [it.plannedPositionText ? "Planned near " + it.plannedPositionText : null,
+        it.toGoNm != null ? nm(it.toGoNm) + " nm to go" : null];
+      if (it.when) {
+        var r = new Date(Math.round(it.when.getTime() / 3600000) * 3600000);
+        when.appendChild(el("span", "", "ETA about " + fmtDate(r)));
+        when.appendChild(el("span", "ms-when-sub", "around " + fmtHM(r) + " UTC"));
+      } else {
+        when.appendChild(el("span", "ms-when-sub", "ETA not available yet"));
+      }
+    }
+    main.appendChild(el("p", "ms-meta", meta.filter(Boolean).join(" \u00b7 ")));
+    if (bar) main.appendChild(bar);
+    li.appendChild(main);
+    li.appendChild(when);
+    return li;
+  }
+
+  function setOpen(open) {
+    doneOpen = open;
+    var btn = $("ms-toggle"), ol = $("ms-done");
+    if (!btn || !ol) return;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    ol.hidden = !open;
+    var w = $("ms-done-wrap"); if (w) w.classList.toggle("is-open", open);
+  }
+
   function renderList(state) {
-    var sec = $("milestones"), ol = $("ms-list");
-    if (!sec || !ol) return;
+    var sec = $("milestones"), ol = $("ms-list"), done = $("ms-done");
+    if (!sec || !ol || !done) return;
     var items = state.items.slice();
     var reached = items.filter(function (i) { return i.reached; }).sort(function (a, b) { return a.when - b.when; });
     var upcoming = items.filter(function (i) { return !i.reached; }).sort(function (a, b) {
       return (a.when ? a.when.getTime() : 9e15) - (b.when ? b.when.getTime() : 9e15);
     });
-    ol.textContent = "";
-    reached.concat(upcoming).forEach(function (it) {
-      var li = el("li", "ms-row" + (it.reached ? " is-reached" : ""));
-      li.appendChild(el("span", "ms-dot"));
-      var main = el("div", "ms-main");
-      main.appendChild(el("p", "ms-name", it.title));
-      var meta = [];
-      var when = el("div", "ms-when");
-      if (it.reached) {
-        var day = dayNumber(it.when);
-        meta = [it.positionText, day ? "Day " + day : null, it.dtgNm != null ? nm(it.dtgNm) + " nm to go" : null];
-        when.appendChild(el("span", "ms-chip", "Reached"));
-        when.appendChild(el("span", "", fmtUtc(it.when)));
-        when.appendChild(el("span", "ms-when-sub", shipHM(it.when, it.shipOffsetHours) + " ship\u2019s time (" + zoneLabel(it.shipOffsetHours || 0) + ")"));
-      } else {
-        meta = [it.plannedPositionText ? "Planned near " + it.plannedPositionText : null,
-          it.toGoNm != null ? nm(it.toGoNm) + " nm to go" : null];
-        if (it.when) {
-          var r = new Date(Math.round(it.when.getTime() / 3600000) * 3600000);
-          when.appendChild(el("span", "", "ETA about " + fmtDate(r)));
-          when.appendChild(el("span", "ms-when-sub", "around " + fmtHM(r) + " UTC"));
-        } else {
-          when.appendChild(el("span", "ms-when-sub", "ETA not available yet"));
-        }
-      }
-      main.appendChild(el("p", "ms-meta", meta.filter(Boolean).join(" \u00b7 ")));
-      li.appendChild(main);
-      li.appendChild(when);
-      ol.appendChild(li);
-    });
+    ol.textContent = ""; done.textContent = "";
+    reached.forEach(function (it) { done.appendChild(buildRow(it)); });
+    upcoming.forEach(function (it) { ol.appendChild(buildRow(it)); });
+    var wrap = $("ms-done-wrap"), upH = $("ms-up-h");
+    wrap.hidden = reached.length === 0;
+    $("ms-toggle-n").textContent = "(" + reached.length + ")";
+    upH.hidden = upcoming.length === 0 || reached.length === 0;
+    if (!toggleBound) {
+      toggleBound = true;
+      $("ms-toggle").addEventListener("click", function () { setOpen(!doneOpen); });
+    }
+    setOpen(doneOpen);
     $("ms-count").textContent = reached.length + " of " + items.length + " reached";
     var note = $("ms-note");
     if (note) {
       note.textContent = (state.items.some(function (i) { return i.demo; }) ? "Preview: milestones marked reached are a test override, positions are on the planned route. " : "") +
-        "ETAs use her recent average speed and will move. Time zones follow ship\u2019s time, one hour per 15\u00b0 of longitude west.";
+        "ETAs use her recent average speed and will move. Time zones follow ship\u2019s time, one hour per 15\u00b0 of longitude west. " +
+        "Pure-sailing streaks count from the last time the engine was seen running (read from the house battery voltage: the alternator shows up as a charge above 27 V) and start again if it runs.";
     }
     sec.hidden = false;
   }
@@ -215,7 +325,7 @@
     if (reduce || NO_CONFETTI) return;
     var seen = seenSet();
     var fresh = active.filter(function (i) { return i.demo || seen.indexOf(i.id) < 0; });
-    if (!fresh.length) return;
+    if (!fresh.length) return;        // one confetti for the whole set of banners
     if (!active.some(function (i) { return i.demo; })) {
       try { localStorage.setItem("dv-ms-seen", JSON.stringify(seen.concat(fresh.map(function (i) { return i.id; })))); } catch (e) {}
     }
@@ -230,25 +340,29 @@
     cv.width = window.innerWidth * dpr; cv.height = window.innerHeight * dpr;
     document.body.appendChild(cv);
     var ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
-    var cols = [["#E8FF00", "#1A243F"], ["#E2C79C", "#1A243F"], ["#1A243F", "#1A243F"], ["#E8FF00", "#E8FF00"], ["#F3F1EC", "#1A243F"]];
+    // turquoise, fluo lime, white, navy, plus a brighter blue so the blue never vanishes on the dark theme
+    var dark = document.documentElement.classList.contains("theme-dark");
+    var cols = [["#2EC4B6", "#1A243F"], ["#E8FF00", "#1A243F"], ["#F3F1EC", "#1A243F"], ["#FFFFFF", "#1A243F"],
+      [dark ? "#4C8DFF" : "#1A243F", dark ? "#F3F1EC" : "#1A243F"], ["#2EC4B6", "#2EC4B6"], ["#E8FF00", "#E8FF00"],
+      ["#2F6BFF", "#1A243F"]];
     var parts = [];
-    for (var i = 0; i < 54; i++) {
+    for (var i = 0; i < 90; i++) {
       var c = cols[i % cols.length];
       parts.push({
         x: cx + (Math.random() - 0.5) * spread * 0.6, y: cy,
-        vx: (Math.random() - 0.5) * 7, vy: -2 - Math.random() * 5.5,
+        vx: (Math.random() - 0.5) * 8, vy: -3 - Math.random() * 6.5,
         w: 5 + Math.random() * 6, h: 3 + Math.random() * 4, rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3,
         fill: c[0], stroke: c[1]
       });
     }
-    var t0 = performance.now(), DUR = 2600;
+    var t0 = performance.now(), DUR = 5000;
     (function frame(t) {
       var k = (t - t0) / DUR;
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       if (k >= 1) { cv.remove(); return; }
-      var alpha = k < 0.7 ? 1 : 1 - (k - 0.7) / 0.3;
+      var alpha = k < 0.75 ? 1 : 1 - (k - 0.75) / 0.25;
       parts.forEach(function (p) {
-        p.vy += 0.16; p.vx *= 0.992; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        p.vy += 0.1; p.vx *= 0.993; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
         ctx.save(); ctx.globalAlpha = alpha; ctx.translate(p.x, p.y); ctx.rotate(p.rot);
         ctx.fillStyle = p.fill; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
         ctx.lineWidth = 1; ctx.strokeStyle = p.stroke; ctx.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h);

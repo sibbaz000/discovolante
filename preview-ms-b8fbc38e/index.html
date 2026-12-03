@@ -24,7 +24,7 @@
     })();
   </script>
   <link rel="stylesheet" href="dark.css?v=20261203-darklive5">
-  <link rel="stylesheet" href="milestones.css?v=20261203-ms1">
+  <link rel="stylesheet" href="milestones.css?v=20261203-ms4">
 </head>
 <body class="tracker">
   <header id="site-nav">
@@ -40,6 +40,7 @@
     </div></div>
   </header>
   <main>
+    <section class="container ms-banner-wrap" id="ms-banner" aria-label="Milestone" aria-live="polite" hidden></section>
     <section class="t-hero">
       <div class="container grid12">
         <p class="label">001<span class="sep">/</span>The Atlantic crossing</p>
@@ -52,8 +53,6 @@
     </section>
 
     <div class="error hidden" id="error"></div>
-
-    <section class="container ms-banner-wrap" id="ms-banner" aria-label="Milestone" aria-live="polite" hidden></section>
 
     <section class="container" aria-label="Time at sea and arrival">
       <div class="blocks">
@@ -111,6 +110,14 @@
           <p class="label">Milestones</p>
           <p class="label" id="ms-count" style="color:var(--muted)"></p>
         </div>
+        <div class="ms-done-wrap" id="ms-done-wrap" hidden>
+          <h3 class="ms-h"><button type="button" class="ms-toggle" id="ms-toggle" aria-expanded="false" aria-controls="ms-done">
+            <span class="ms-toggle-t">Milestones achieved</span><span class="ms-toggle-n" id="ms-toggle-n"></span>
+            <svg class="ms-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
+          </button></h3>
+          <ol class="ms-list ms-list-done" id="ms-done" hidden></ol>
+        </div>
+        <h3 class="ms-h ms-h-up" id="ms-up-h" hidden>Coming up</h3>
         <ol class="ms-list" id="ms-list"></ol>
         <p class="ms-note" id="ms-note"></p>
       </div>
@@ -890,6 +897,7 @@
   <script src="noon.js?v=20261203-noon-live1" defer></script>
   <script src="theme.js?v=20261203-darklive5" defer></script>
   <script src="sun-arc.js?v=20261203-darklive5" defer></script>
-  <script src="milestones.js?v=20261203-ms1" defer></script>
+  <script src="milestones-icons.js?v=20261203-ms4" defer></script>
+  <script src="milestones.js?v=20261203-ms4" defer></script>
 </body>
 </html>
