@@ -162,3 +162,50 @@ html.theme-dark .cta-band a.btn {
 }
 
 #map { --map-sea: 26, 36, 63; --map-land: 243, 241, 236; }
+
+/* Sun path sitting on the top edge of the map (the horizon). */
+section.map-sec {
+  position: relative;
+  padding-top: clamp(72px, 12vw, 112px);
+}
+.sun-arc {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: clamp(72px, 12vw, 112px);
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+.sun-arc svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--navy);
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sun-arc .sun-horizon { opacity: 0.8; }
+.sun-arc .sun-trail { opacity: 0.28; }
+.sun-arc .sun-now { stroke: var(--navy); stroke-width: 1.35; }
+.sun-arc .sun-label {
+  fill: currentColor;
+  stroke: none;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+}
+html.theme-dark .sun-arc svg { color: #F3F1EC; }
+html.theme-dark .sun-arc .sun-now { stroke: var(--yellow); }
+html.theme-dark .sun-arc .sun-horizon { opacity: 0.65; }
+html.theme-dark .sun-arc .sun-trail { opacity: 0.26; }
+html.theme-dark .sun-arc .sun-label { opacity: 0.5; }
+@media (max-width: 760px) {
+  .sun-arc .sun-label { font-size: 8px; }
+}

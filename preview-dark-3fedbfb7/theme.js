@@ -17,6 +17,7 @@
     shipOffsetHours: 0,
     shipZoneLabel: "UTC",
     sunrise: null,
+    solarNoon: null,
     sunset: null,
     now: null
   };
@@ -88,7 +89,7 @@
     var t = julianCentury(jd);
     var noon = 720 - 4 * lon - eqTime(t);
     var ha = hourAngleSunrise(lat, sunDeclination(t));
-    return { rise: noon - 4 * ha, set: noon + 4 * ha };
+    return { rise: noon - 4 * ha, noon: noon, set: noon + 4 * ha };
   }
   function minutesToDate(y, m, d, minutes) {
     return new Date(Date.UTC(y, m - 1, d, 0, 0, 0) + minutes * 60000);
@@ -99,12 +100,12 @@
   }
   function eventsForDate(lat, lon, y, m, d) {
     var ev = sunriseSunsetMinutes(lat, lon, y, m, d);
-    return { sunrise: minutesToDate(y, m, d, ev.rise), sunset: minutesToDate(y, m, d, ev.set) };
+    return { sunrise: minutesToDate(y, m, d, ev.rise), solarNoon: minutesToDate(y, m, d, ev.noon), sunset: minutesToDate(y, m, d, ev.set) };
   }
   function isDarkAt(lat, lon, date, offsetHours) {
     var p = shipDateParts(date, offsetHours);
     var ev = eventsForDate(lat, lon, p.y, p.m, p.d);
-    return { dark: date < ev.sunrise || date >= ev.sunset, sunrise: ev.sunrise, sunset: ev.sunset };
+    return { dark: date < ev.sunrise || date >= ev.sunset, sunrise: ev.sunrise, solarNoon: ev.solarNoon, sunset: ev.sunset };
   }
 
   function clearStoredOverride() {
@@ -163,6 +164,7 @@
     }
     var ev = isDarkAt(state.lat, state.lon, state.now, state.shipOffsetHours);
     state.sunrise = ev.sunrise;
+    state.solarNoon = ev.solarNoon;
     state.sunset = ev.sunset;
     applyEffective(ev.dark ? "dark" : "light");
   }
