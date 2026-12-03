@@ -23,6 +23,7 @@
     })();
   </script>
   <link rel="stylesheet" href="dark.css?v=20261203-darklive5">
+  <link rel="stylesheet" href="milestones.css?v=20261203-mslive1">
 </head>
 <body class="tracker">
   <header id="site-nav">
@@ -38,6 +39,7 @@
     </div></div>
   </header>
   <main>
+    <section class="container ms-banner-wrap" id="ms-banner" aria-label="Milestone" aria-live="polite" hidden></section>
     <section class="t-hero">
       <div class="container grid12">
         <p class="label">001<span class="sep">/</span>The Atlantic crossing</p>
@@ -101,6 +103,17 @@
       </div>
     </section>
 
+    <section class="section ms-sec" id="milestones" aria-label="Milestones" hidden>
+      <div class="container">
+        <h2 class="ms-h"><button type="button" class="ms-toggle" id="ms-toggle" aria-expanded="false" aria-controls="ms-panel">
+          <span class="daily-word">Milestones</span><span class="daily-chev" aria-hidden="true"></span>
+        </button></h2>
+        <div id="ms-panel" hidden>
+          <ol class="ms-list" id="ms-list"></ol>
+          <p class="ms-note" id="ms-note"></p>
+        </div>
+      </div>
+    </section>
     <hr class="rule">
 
     <section class="section">
@@ -876,6 +889,8 @@
   <script src="site-nav.js"></script>
   <script src="noon.js?v=20261203-noon-live1" defer></script>
   <script src="theme.js?v=20261203-darklive5" defer></script>
+  <script src="milestones-icons.js?v=20261203-mslive1" defer></script>
+  <script src="milestones.js?v=20261203-mslive1" defer></script>
   <script src="sun-arc.js?v=20261203-darklive5" defer></script>
 </body>
 </html>
