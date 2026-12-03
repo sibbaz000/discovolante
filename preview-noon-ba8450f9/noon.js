@@ -110,11 +110,10 @@
     if (!reports.length) { root.hidden = true; return; }
     root.hidden = false;
     root.textContent = "";
-    var head = el("div", "noon-head-row");
-    head.appendChild(el("p", "label", "Noon report"));
     var zone = data.shipZoneLabel || (reports[0] && reports[0].shipZoneLabel) || "";
-    head.appendChild(el("p", "label", "Ship's noon · 12:00" + (zone ? " " + zone : "")));
-    root.appendChild(head);
+    root.appendChild(el("p", "label", "Ship's noon · 12:00" + (zone ? " " + zone : "")));
+    var title = el("h2", "display", "Noon report");
+    root.appendChild(title);
     var box = el("div", "noon-box");
     box.id = "noon-box";
     var list = el("ol", "noon-list");

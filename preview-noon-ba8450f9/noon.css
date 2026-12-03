@@ -2,16 +2,31 @@
  * Lime is used as text on the dark ground. Cards are newest first; the list
  * shows two and then scroll-drags, like the crew notes. */
 .noon {
+  /* Box layout copied from .logbook in web/site.css: padding, flex column, gap. */
   margin-top: clamp(28px, 4vw, 48px);
   background: var(--navy);
   color: var(--offwhite);
   padding: clamp(24px, 3.4vw, 48px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 28px;
 }
 .noon[hidden] { display: none; }
-.noon .label { color: var(--offwhite); }
-.noon-head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 16px; flex-wrap: wrap; margin: 0 0 16px; }
-.noon-head-row .label { margin: 0; }
-.noon-head-row .label + .label { color: rgba(243, 241, 236, 0.72); }
+/* Kicker: same typography as .logbook .label / .label; off-white on navy (logbook uses navy on lime). */
+.noon > .label { color: var(--offwhite); margin: 0; }
+/* Title: same values as .display + .logbook h2, colour off-white for contrast on navy. */
+.noon h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  margin: 0;
+  font-size: clamp(40px, 5vw, 76px);
+  color: var(--offwhite);
+  text-align: left;
+}
 .noon-box {
   overflow-y: auto;
   overscroll-behavior: contain;
