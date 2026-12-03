@@ -678,3 +678,7 @@ body.design-build .shot.lead.tall img {
 }
 .strait-prose p { margin: 0 0 20px; }
 .strait-prose p:last-child { margin-bottom: 0; }
+.strait-photo.is-landscape {
+  max-width: min(100%, 1120px);
+  margin: clamp(28px, 4vw, 56px) 0;
+}
