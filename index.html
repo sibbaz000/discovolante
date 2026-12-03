@@ -13,6 +13,16 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="site.css?v=20261203-speed5">
   <link rel="stylesheet" href="noon.css?v=20261203-noon-live1">
+  <!-- theme-fouc -->
+  <script>
+    (function () {
+      try {
+        localStorage.removeItem("dv-theme");
+        localStorage.removeItem("dv-theme-effective");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="dark.css?v=20261203-darklive1">
 </head>
 <body class="tracker">
   <header id="site-nav">
@@ -384,16 +394,23 @@
       }).addTo(map);
     }
 
+
+      function mapSeaLand() {
+        const el = document.getElementById("map") || document.documentElement;
+        const cs = getComputedStyle(el);
+        const parse = (prop, fallback) => (cs.getPropertyValue(prop) || fallback).split(",").map((s) => parseInt(s.trim(), 10));
+        return { SEA: parse("--map-sea", "26, 36, 63"), LAND: parse("--map-land", "243, 241, 236") };
+      }
     // Base map: Esri World Ocean Base (no labels), recoloured per tile into the
     // boat palette: sea -> Navy #1A243F, land -> Off White #F3F1EC.
     function duotoneLayer() {
-      const SEA = [26, 36, 63], LAND = [243, 241, 236];
       const URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}";
       const Layer = L.GridLayer.extend({
         createTile(coords, done) {
           const tile = document.createElement("canvas");
           tile.width = tile.height = 256;
           const ctx = tile.getContext("2d", { willReadFrequently: true });
+          const { SEA, LAND } = mapSeaLand();
           const img = new Image();
           img.crossOrigin = "anonymous";
           img.onload = () => {
@@ -412,15 +429,21 @@
             } catch (e) { /* tainted canvas: leave the original grey tile */ }
             done(null, tile);
           };
-          img.onerror = () => { ctx.fillStyle = "rgb(26,36,63)"; ctx.fillRect(0, 0, 256, 256); done(null, tile); };
+          img.onerror = () => { const c = mapSeaLand().SEA; ctx.fillStyle = "rgb("+c[0]+","+c[1]+","+c[2]+")"; ctx.fillRect(0, 0, 256, 256); done(null, tile); };
           img.src = L.Util.template(URL, coords);
           return tile;
         },
       });
-      return new Layer({
+      const layer = new Layer({
         maxZoom: 16, maxNativeZoom: 13,
         attribution: 'Tiles &copy; Esri &mdash; Sources: GEBCO, NOAA, CHS, OSU, UNH, CSUMB, National Geographic, DeLorme, NAVTEQ, and Esri',
       });
+      window.__dvOceanLayer = layer;
+      document.addEventListener("discovolante-theme", function () {
+        try { layer.redraw(); } catch (e) {}
+        try { if (map && map.invalidateSize) map.invalidateSize(); } catch (e) {}
+      });
+      return layer;
     }
 
     function setupLeaflet(data, waypoints) {
@@ -802,5 +825,7 @@
   <script src="articles.js"></script>
   <script src="site-nav.js"></script>
   <script src="noon.js?v=20261203-noon-live1" defer></script>
+  <script src="theme.js?v=20261203-darklive1" defer></script>
+  <script src="sun-arc.js?v=20261203-darklive1" defer></script>
 </body>
 </html>
