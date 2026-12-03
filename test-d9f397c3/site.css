@@ -513,22 +513,40 @@ body.design-build .shot.lead.tall img {
   display: block;
 }
 
-/* ---------- Crew logbook (inside the beige "News from the boat" block) ---------- */
-.crew-log { max-width: 36em; }
-.cl-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(26, 36, 63, 0.35); }
-.cl-nav { display: flex; gap: 8px; }
-.cl-nav button { font-family: var(--mono); font-size: 18px; line-height: 1; width: 44px; height: 44px; background: transparent; color: var(--navy); border: 1px solid var(--navy); border-radius: 0; cursor: pointer; padding: 0; }
-.cl-nav button:hover:not(:disabled) { background: var(--yellow); }
-.cl-nav button:focus-visible, .cl-card:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
-.cl-nav button:disabled { opacity: .3; cursor: default; }
-.cl-card { padding-top: 16px; touch-action: pan-y; }
-.cl-when { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 10px; }
-.cl-text { font-family: var(--sans); font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-.cl-photos { display: grid; gap: 12px; margin-top: 14px; }
+/* ---------- Crew notes (below Sailing conditions; not inside the beige News block) ---------- */
+.crew-log-sec { padding-top: 8px; padding-bottom: 8px; }
+.crew-log-sec > .container { max-width: var(--maxw); }
+.crew-log-sec .label { margin: 0 0 14px; }
+.cl-box {
+  background: var(--beige);
+  color: var(--navy);
+  padding: 0 20px;
+  /* Tall enough for 3 notes of ~3 lines of text plus a meta line, especially on a 390px phone. */
+  --cl-line: 1.45em;
+  max-height: calc(3 * (3 * var(--cl-line) + 0.55em + 12px * 1.45 + 28px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  font-size: clamp(17px, 1.4vw, 20px);
+}
+.cl-box.is-empty { max-height: none; }
+.cl-note { padding: 14px 0; border-bottom: 1px solid rgba(26, 36, 63, 0.35); }
+.cl-note:last-child { border-bottom: 0; }
+.cl-text { font-family: var(--sans); font-size: inherit; line-height: 1.45; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cl-photos { display: grid; gap: 12px; margin-top: 12px; }
 .cl-photos:empty { display: none; }
 .cl-photos img { width: 100%; max-width: 100%; height: auto; display: block; }
-.cl-by { font-family: var(--display); font-size: 22px; letter-spacing: -0.02em; margin: 16px 0 0; }
-.cl-by:empty, .cl-pos:empty { display: none; }
-.cl-pos { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin: 4px 0 0; }
-.crew-log + #note-wrap { border-top: 1px solid rgba(26, 36, 63, 0.35); padding-top: 16px; }
+.cl-meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  margin: 0.55em 0 0;
+  color: var(--navy);
+}
+.cl-meta .cl-name { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
+.cl-meta .cl-day, .cl-meta .cl-pos { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.04em; }
+.cl-dot { margin: 0 0.55em; color: var(--navy); }
+.cl-empty { font-family: var(--sans); font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; margin: 0; padding: 18px 0; }
 @media (max-width: 860px) { .logbook { min-height: 0; } }

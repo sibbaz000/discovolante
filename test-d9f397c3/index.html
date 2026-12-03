@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261203-logbook">
+  <link rel="stylesheet" href="site.css?v=20261203-logbook2">
 </head>
 <body class="tracker">
   <header id="site-nav">
@@ -100,22 +100,6 @@
           <div>
             <h2 class="display">News from<br>the boat.</h2>
           </div>
-          <div class="crew-log hidden" id="crew-log" aria-label="Crew logbook">
-            <div class="cl-head">
-              <p class="label" id="cl-count">Crew notes</p>
-              <div class="cl-nav" id="cl-nav">
-                <button type="button" id="cl-older" aria-label="Older note">&larr;</button>
-                <button type="button" id="cl-newer" aria-label="Newer note">&rarr;</button>
-              </div>
-            </div>
-            <article class="cl-card" id="cl-card" tabindex="0" aria-live="polite">
-              <p class="cl-when" id="cl-when"></p>
-              <p class="cl-text" id="cl-text"></p>
-              <div class="cl-photos" id="cl-photos"></div>
-              <p class="cl-by" id="cl-by"></p>
-              <p class="cl-pos" id="cl-pos"></p>
-            </article>
-          </div>
           <div id="note-wrap">
             <p class="note-text" id="note-text"></p>
             <p class="note-date" id="note-date"></p>
@@ -126,6 +110,15 @@
           <dl id="facts"></dl>
           <p class="asof" id="as-of"></p>
           <p class="eta" id="eta"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section crew-log-sec hidden" id="crew-log" aria-label="Crew notes">
+      <div class="container">
+        <p class="label" id="cl-count">Crew notes</p>
+        <div class="cl-box" id="cl-box">
+          <div class="cl-list" id="cl-list"></div>
         </div>
       </div>
     </section>
@@ -609,98 +602,74 @@
     // ---- Crew logbook (Google Form -> logbook/logbook.json, built by fetch_logbook.py) ----
     // Photos are built into the pipeline but dormant: set LOGBOOK_PHOTOS = true to show them.
     const LOGBOOK_PHOTOS = false;
+    const DEPARTURE_MS = Date.parse("2026-12-02T08:30:00Z");
     let logEntries = [];
-    let logIdx = 0;          // 0 = newest
-    let logFollowLatest = true;
     let logLoaded = false;
 
-    function logShip(e) {
-      // Show ship's time only when it differs from UTC.
-      return e.shipLabel && !/\(UTC\+0\)/.test(e.shipLabel) ? e.shipLabel : "";
+    function dayAtSea(utc) {
+      const t = Date.parse(utc || "");
+      if (!isFinite(t)) return "";
+      // Same rule as refresh_family.py: Day 1 starts at departure, a new day every 24 hours.
+      return "Day " + Math.max(1, Math.floor((t - DEPARTURE_MS) / 86400000) + 1);
     }
-    function renderLogEntry(dir) {
+    function el(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    function renderLogbook() {
       const wrap = $("crew-log");
+      const list = $("cl-list");
       if (!logLoaded) { wrap.classList.add("hidden"); return; }
       wrap.classList.remove("hidden");
+      list.textContent = "";
       const n = logEntries.length;
-      const card = $("cl-card");
       if (!n) {
         $("cl-count").textContent = "Crew notes";
-        $("cl-nav").classList.add("hidden");
-        $("cl-when").textContent = "";
-        $("cl-text").textContent = "No notes from the crew yet.";
-        $("cl-photos").textContent = "";
-        $("cl-by").textContent = "";
-        $("cl-pos").textContent = "";
+        $("cl-box").classList.add("is-empty");
+        list.appendChild(el("p", "cl-empty", "No notes from the crew yet."));
         return;
       }
-      $("cl-nav").classList.toggle("hidden", n < 2);
-      logIdx = Math.max(0, Math.min(n - 1, logIdx));
-      const e = logEntries[logIdx];
-      $("cl-count").textContent = (logIdx === 0 ? "Latest note \u00b7 " : "Note ") + (n - logIdx) + " of " + n;
-      $("cl-older").disabled = logIdx >= n - 1;
-      $("cl-newer").disabled = logIdx <= 0;
-      const ship = logShip(e);
-      $("cl-when").textContent = (e.utcLabel || "") + (ship ? " \u00b7 " + ship : "");
-      $("cl-text").textContent = e.text || "";
-      $("cl-by").textContent = e.name || "Crew";
-      $("cl-pos").textContent = e.positionText ? "Position " + e.positionText : "";
-      const ph = $("cl-photos");
-      ph.textContent = "";
-      if (LOGBOOK_PHOTOS && Array.isArray(e.photos)) {
-        e.photos.forEach((p) => {
-          if (!p || !/^photos\/[\w.-]+\.jpg$/.test(p.src || "")) return;
-          const a = document.createElement("a");
-          a.href = "logbook/" + p.src; a.target = "_blank"; a.rel = "noopener";
-          const img = document.createElement("img");
-          img.src = "logbook/" + p.src; img.alt = "Photo from " + (e.name || "the crew");
-          img.loading = "lazy";
-          if (p.w && p.h) { img.width = p.w; img.height = p.h; }
-          a.appendChild(img); ph.appendChild(a);
-        });
-      }
-      if (dir && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && card.animate) {
-        card.animate([{ opacity: 0, transform: "translateX(" + (dir * 24) + "px)" }, { opacity: 1, transform: "none" }], { duration: 200, easing: "ease-out" });
-      }
-    }
-    function stepLog(delta) {   // delta +1 = older, -1 = newer
-      const next = logIdx + delta;
-      if (next < 0 || next >= logEntries.length) return;
-      logIdx = next;
-      logFollowLatest = logIdx === 0;
-      renderLogEntry(delta > 0 ? -1 : 1);
+      $("cl-count").textContent = n === 1 ? "Crew notes \u00b7 1" : "Crew notes \u00b7 " + n;
+      $("cl-box").classList.remove("is-empty");
+      logEntries.forEach((e) => {
+        const art = el("article", "cl-note");
+        const text = el("p", "cl-text", e.text || "");
+        art.appendChild(text);
+        if (LOGBOOK_PHOTOS && Array.isArray(e.photos)) {
+          const ph = el("div", "cl-photos");
+          e.photos.forEach((p) => {
+            if (!p || !/^photos\/[\w.-]+\.jpg$/.test(p.src || "")) return;
+            const a = document.createElement("a");
+            a.href = "logbook/" + p.src; a.target = "_blank"; a.rel = "noopener";
+            const img = document.createElement("img");
+            img.src = "logbook/" + p.src;
+            img.alt = "Photo from " + (e.name || "the crew");
+            img.loading = "lazy";
+            if (p.w && p.h) { img.width = p.w; img.height = p.h; }
+            a.appendChild(img); ph.appendChild(a);
+          });
+          if (ph.childNodes.length) art.appendChild(ph);
+        }
+        const meta = el("p", "cl-meta");
+        meta.appendChild(el("strong", "cl-name", e.name || "Crew"));
+        const day = dayAtSea(e.utc);
+        if (day) { meta.appendChild(el("span", "cl-dot", "\u00b7")); meta.appendChild(el("span", "cl-day", day)); }
+        if (e.positionText) { meta.appendChild(el("span", "cl-dot", "\u00b7")); meta.appendChild(el("span", "cl-pos", e.positionText)); }
+        art.appendChild(meta);
+        list.appendChild(art);
+      });
     }
     async function loadLogbook() {
       try {
         const res = await fetch("logbook/logbook.json?t=" + Date.now(), { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const doc = await res.json();
-        const list = Array.isArray(doc.entries) ? doc.entries.filter((e) => e && typeof e.text === "string") : [];
-        const keep = !logFollowLatest && logEntries[logIdx] ? logEntries[logIdx].id : null;
-        logEntries = list;
-        logIdx = 0;
-        if (keep) { const i = list.findIndex((e) => e.id === keep); if (i >= 0) logIdx = i; else logFollowLatest = true; }
+        logEntries = Array.isArray(doc.entries) ? doc.entries.filter((e) => e && typeof e.text === "string") : [];
         logLoaded = true;
-        renderLogEntry(0);
+        renderLogbook();
       } catch (err) { /* keep whatever is showing; stay hidden if never loaded */ }
-    }
-    function setupLogbook() {
-      $("cl-older").addEventListener("click", () => stepLog(1));
-      $("cl-newer").addEventListener("click", () => stepLog(-1));
-      const card = $("cl-card");
-      card.addEventListener("keydown", (ev) => {
-        if (ev.key === "ArrowLeft") { stepLog(1); ev.preventDefault(); }
-        else if (ev.key === "ArrowRight") { stepLog(-1); ev.preventDefault(); }
-      });
-      let sx = null, sy = null;
-      const area = $("crew-log");
-      area.addEventListener("touchstart", (ev) => { const t = ev.changedTouches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
-      area.addEventListener("touchend", (ev) => {
-        if (sx == null) return;
-        const t = ev.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-        sx = sy = null;
-        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) stepLog(dx > 0 ? 1 : -1);  // swipe right = older
-      }, { passive: true });
     }
 
     async function refreshLive() {
@@ -734,7 +703,6 @@
       const waypoints = await loadWaypoints(data.route);
       renderText(data);
       await renderVisitors();
-      setupLogbook();
       loadLogbook();
       if (window.L && typeof L.map === "function") setupLeaflet(data, waypoints);
       else setupSvg(data, waypoints);
