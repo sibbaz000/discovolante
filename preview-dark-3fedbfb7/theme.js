@@ -237,7 +237,15 @@
 
   function boot() {
     state.mode = storedMode();
-    ensureSwitch();
+    // site-nav.js also waits for DOMContentLoaded; if this deferred script
+    // runs first, .topbar-inner is not there yet — keep trying briefly.
+    function placeSwitch() { ensureSwitch(); }
+    placeSwitch();
+    document.addEventListener("DOMContentLoaded", placeSwitch);
+    var tries = 0, id = setInterval(function () {
+      placeSwitch();
+      if ($(".theme-switch") || ++tries > 40) clearInterval(id);
+    }, 25);
     loadBoat().then(function () { refresh(); }).catch(function () { refresh(); });
     setInterval(function () {
       if (document.hidden) return;
