@@ -1,8 +1,9 @@
 /* Distance milestones: banner, timeline, map rings, progress ticks.
- * Lime surfaces always carry navy #1A243F text, in both modes. */
+ * Light mode: lime banners, navy text. Dark mode: off-white #F3F1EC banners, navy text.
+ * Banner icons stay navy tile / lime glyph / lime border in both modes. */
 .ms-banner-wrap { margin-top: 12px; margin-bottom: 0; }
 .ms-banner-wrap[hidden], .ms-sec[hidden] { display: none; }
-/* compact lime banner: icon + name + description only; navy on lime in both themes */
+/* compact banner: icon + name + description only */
 .ms-banner {
   position: relative; overflow: hidden;
   background: var(--yellow); color: #1A243F;
@@ -106,8 +107,9 @@ html.theme-dark .ms-streak i { background: var(--yellow); }
 .ms-ring.is-new b { animation: ms-pulse 2.6s ease-out 3; }
 @keyframes ms-pulse { 0% { transform: scale(.6); opacity: .95; } 100% { transform: scale(2.1); opacity: 0; } }
 
-/* navy on lime wins over the dark theme's off-white labels */
-html.theme-dark .ms-banner,
+/* dark mode: off-white banners (same #F3F1EC as the light-mode page), navy text.
+ * Icons keep the navy tile, thin lime border and lime glyph. */
+html.theme-dark .ms-banner { background: #F3F1EC; color: #1A243F; }
 html.theme-dark .ms-banner .ms-title,
 html.theme-dark .ms-banner .ms-sub,
 html.theme-dark .ms-chip { color: #1A243F; }
