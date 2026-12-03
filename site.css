@@ -561,7 +561,8 @@ body.design-build .shot.lead.tall img {
   grid-template-columns: 1fr auto;
   grid-template-areas:
     "dt dd"
-    "daily since";
+    ". since"
+    ". daily";
   column-gap: 16px;
   row-gap: 4px;
   align-items: baseline;
@@ -585,7 +586,7 @@ body.design-build .shot.lead.tall img {
   display: inline-flex;
   align-items: baseline;
   gap: 5px;
-  justify-self: start;
+  justify-self: end;
   background: none;
   border: 0;
   padding: 0;
