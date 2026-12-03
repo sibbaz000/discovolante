@@ -2,7 +2,7 @@
  * recorded track). The client never detects anything: it shows the banner for 24 h,
  * the timeline, rings on the map and ticks on the progress bar.
  * Test overrides (preview):
- *   ?milestone=zone-1|run1000|sail72|halfway|zone-3|dtg1000|sail7d|sail14d|speed10|speed11|speed11_5 ...
+ *   ?milestone=zone-1|run1000|sail24|sail72|halfway|zone-3|dtg1000|sail7d|sail14d|speed10|speed11|speed11_5 ...
  *     one id, several comma-separated ids at once (?milestone=halfway,sail72 stacks two
  *     banners, one confetti), all (the whole list reached, spread over the passage) or none
  *   &ago=HOURS (default 2; try 30 to see it after the banner has expired)
@@ -144,6 +144,7 @@
     if (it.kind === "run") return ["1,000 nm sailed.", "1,000 nm since La Palma"];
     if (it.kind === "halfway") return ["Halfway.", "About " + nm(it.dtgNm) + " nm to go"];
     if (it.kind === "dtg") return ["1,000 nm to go.", "1,000 nm to George Town"];
+    if (it.id === "sail24") return ["24 hours under sail.", "One full day, no engine"];
     if (it.id === "sail72") return ["72 hours under sail.", "Three days, no engine"];
     if (it.id === "sail7d") return ["A week under sail.", "Seven days, no engine"];
     if (it.id === "sail14d") return ["Two weeks under sail.", "Fourteen days, no engine"];
