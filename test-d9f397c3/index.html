@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261203-logbook3">
+  <link rel="stylesheet" href="site.css?v=20261203-logbook4">
 </head>
 <body class="tracker">
   <header id="site-nav">
@@ -105,10 +105,6 @@
           <p class="label">Logbook<span class="sep" style="color:var(--offwhite)">/</span>001</p>
           <div>
             <h2 class="display">News from<br>the boat.</h2>
-          </div>
-          <div id="note-wrap">
-            <p class="note-text" id="note-text"></p>
-            <p class="note-date" id="note-date"></p>
           </div>
           <div class="crew-log hidden" id="crew-log" aria-label="Crew notes">
             <p class="label" id="cl-count">Crew notes</p>
@@ -262,13 +258,6 @@
         $("p-pct").textContent = fmtNum(pct, 2) + "% complete";
         $("progress").classList.remove("hidden");
       } else $("progress").classList.add("hidden");
-
-      // Logbook
-      if (L_.note) {
-        $("note-wrap").classList.remove("hidden");
-        $("note-text").textContent = L_.note;
-        setText("note-date", short ? "Page updated " + short.d + " " + short.m + " " + short.y + ", " + short.hm + " UTC" : "");
-      } else $("note-wrap").classList.add("hidden");
 
       // Conditions
       const facts = [
@@ -622,14 +611,8 @@
       wrap.classList.remove("hidden");
       list.textContent = "";
       const n = logEntries.length;
-      if (!n) {
-        $("cl-count").textContent = "Crew notes";
-        $("cl-box").classList.add("is-empty");
-        list.appendChild(el("p", "cl-empty", "No notes from the crew yet."));
-        return;
-      }
       $("cl-count").textContent = n === 1 ? "Crew notes \u00b7 1" : "Crew notes \u00b7 " + n;
-      $("cl-box").classList.remove("is-empty");
+      $("cl-box").classList.toggle("is-empty", n === 0);
       logEntries.forEach((e) => {
         const art = el("article", "cl-note");
         const text = el("p", "cl-text", e.text || "");
