@@ -1,0 +1,88 @@
+/* Distance milestones: banner, timeline, map rings, progress ticks.
+ * Lime surfaces always carry navy #1A243F text, in both modes. */
+.ms-banner-wrap { margin-top: 20px; margin-bottom: 20px; }
+.ms-banner-wrap[hidden], .ms-sec[hidden] { display: none; }
+.ms-banner {
+  position: relative; overflow: hidden;
+  background: var(--yellow); color: #1A243F;
+  padding: clamp(16px, 2.2vw, 26px) clamp(18px, 2.6vw, 34px);
+  display: grid; gap: 6px;
+}
+.ms-banner + .ms-banner { margin-top: 10px; }
+.ms-banner .ms-b-head { display: flex; justify-content: space-between; gap: 6px 18px; flex-wrap: wrap; }
+.ms-banner .label, .ms-banner .ms-title, .ms-banner .ms-sub { color: #1A243F; }
+.ms-banner .ms-title {
+  font-family: var(--display); font-weight: 500; letter-spacing: -0.02em;
+  font-size: clamp(28px, 4.2vw, 52px); line-height: 1.02; margin: 4px 0 0;
+}
+.ms-banner .ms-sub { font-family: var(--sans); font-size: clamp(15px, 1.25vw, 18px); line-height: 1.4; margin: 0; max-width: 46em; }
+.ms-banner .ms-pos { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; margin: 4px 0 0; color: #1A243F; }
+/* one calm sweep of a navy hairline along the banner's foot, once */
+.ms-banner::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+  background: #1A243F; transform-origin: left center; transform: scaleX(0);
+  animation: ms-sweep 1.4s cubic-bezier(.2,.7,.2,1) .15s forwards;
+}
+@keyframes ms-sweep { to { transform: scaleX(1); } }
+.ms-banner { animation: ms-in .5s ease-out both; }
+@keyframes ms-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* timeline */
+.ms-sec { padding-top: 0; }
+.ms-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.ms-row {
+  position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto;
+  column-gap: clamp(14px, 2vw, 28px); padding: 20px 0; border-bottom: 1px solid var(--hair);
+}
+.ms-row::before { /* connecting line */
+  content: ""; position: absolute; left: 10px; top: 46px; bottom: -20px; width: 1px; background: var(--hair);
+}
+.ms-row:last-child::before { display: none; }
+.ms-dot { width: 21px; height: 21px; border-radius: 50%; border: 1.5px solid var(--ink); margin-top: 3px; position: relative; z-index: 1; background: var(--page, var(--offwhite)); }
+.ms-row.is-reached .ms-dot { background: var(--yellow); border-color: #1A243F; }
+html.theme-dark .ms-row.is-reached .ms-dot { border-color: var(--yellow); }
+.ms-row.is-reached .ms-dot::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: #1A243F; }
+.ms-name { font-family: var(--display); font-weight: 500; font-size: clamp(20px, 2vw, 28px); letter-spacing: -0.01em; line-height: 1.15; margin: 0; color: var(--ink); }
+.ms-meta { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); margin: 6px 0 0; line-height: 1.5; }
+.ms-when { display: flex; flex-direction: column; align-items: flex-end; text-align: right; font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; line-height: 1.5; color: var(--ink); }
+.ms-when .ms-when-sub { color: var(--muted); }
+.ms-chip { display: inline-block; background: var(--yellow); color: #1A243F; font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; margin-bottom: 6px; }
+html.theme-dark .ms-chip { color: #1A243F; }
+.ms-row:not(.is-reached) .ms-name { color: var(--ink); opacity: .86; }
+.ms-note { font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em; color: var(--muted); margin: 16px 0 0; }
+@media (max-width: 640px) {
+  .ms-row { grid-template-columns: 26px minmax(0, 1fr); }
+  .ms-when { grid-column: 2; text-align: left; align-items: flex-start; margin-top: 8px; }
+  .ms-row::before { left: 9px; }
+}
+
+/* map rings */
+.ms-ring { width: 18px; height: 18px; position: relative; }
+.ms-ring i { position: absolute; inset: 3px; border-radius: 50%; background: var(--yellow); border: 2px solid #1A243F; box-shadow: 0 0 0 1.5px #F3F1EC; }
+.ms-ring b { position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--yellow); opacity: 0; }
+.ms-ring.is-new b { animation: ms-pulse 2.6s ease-out 3; }
+@keyframes ms-pulse { 0% { transform: scale(.6); opacity: .95; } 100% { transform: scale(2.1); opacity: 0; } }
+
+/* navy on lime wins over the dark theme's off-white labels */
+html.theme-dark .ms-banner,
+html.theme-dark .ms-banner .label,
+html.theme-dark .ms-banner .ms-title,
+html.theme-dark .ms-banner .ms-sub,
+html.theme-dark .ms-banner .ms-pos,
+html.theme-dark .ms-chip { color: #1A243F; }
+
+/* progress ticks */
+.progress .track .ms-tick {
+  position: absolute; top: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+  border: 1.5px solid var(--ink); background: var(--page, var(--offwhite)); z-index: 1;
+}
+.progress .track .ms-tick.is-reached { background: var(--yellow); border-color: #1A243F; }
+html.theme-dark .progress .track .ms-tick.is-reached { border-color: var(--yellow); }
+
+#ms-confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-banner, .ms-banner::after, .ms-ring.is-new b { animation: none; }
+  .ms-banner::after { transform: scaleX(1); }
+  #ms-confetti { display: none; }
+}

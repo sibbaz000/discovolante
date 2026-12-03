@@ -1,0 +1,167 @@
+{
+ "version": 1,
+ "generatedUtc": "2026-12-03T20:18:02Z",
+ "bannerHours": 24,
+ "departureUtc": "2026-12-02T08:30:00Z",
+ "basis": {
+  "totalNm": 3392.0,
+  "note": "Total is the planned route length used by the progress bar; halfway = progress 50%.",
+  "runNm": 246.8,
+  "dtgNm": 3173,
+  "progressPct": 6.45,
+  "speedKn": 7.9,
+  "zoneRule": "UTC+0 near La Palma; one hour earlier per 15° of longitude west (refresh_family.ship_offset_hours)."
+ },
+ "items": [
+  {
+   "id": "run1000",
+   "kind": "run",
+   "title": "1,000 nm sailed",
+   "short": "1,000 nm",
+   "thresholdNm": 1000.0,
+   "progressPct": 29.48,
+   "reached": false,
+   "etaUtc": "2026-12-07T19:51:38Z",
+   "toGoNm": 753,
+   "plannedPositionText": "21°44.94'N 33°30.59'W"
+  },
+  {
+   "id": "halfway",
+   "kind": "halfway",
+   "title": "Halfway",
+   "short": "Halfway",
+   "thresholdNm": 1696.0,
+   "progressPct": 50.0,
+   "reached": false,
+   "etaUtc": "2026-12-11T15:42:48Z",
+   "toGoNm": 1477,
+   "plannedPositionText": "21°00.20'N 45°56.05'W"
+  },
+  {
+   "id": "dtg1000",
+   "kind": "dtg",
+   "title": "1,000 nm to go",
+   "short": "1,000 to go",
+   "thresholdNm": 1000.0,
+   "progressPct": 70.52,
+   "reached": false,
+   "etaUtc": "2026-12-15T08:01:05Z",
+   "toGoNm": 2173,
+   "plannedPositionText": "21°47.63'N 58°21.03'W"
+  },
+  {
+   "id": "zone-1",
+   "kind": "zone",
+   "title": "New time zone · UTC-1",
+   "short": "UTC-1",
+   "zoneLabel": "UTC-1",
+   "zoneOffset": -1,
+   "west": 25.265,
+   "progressPct": 15.56,
+   "reached": false,
+   "etaUtc": "2026-12-05T11:30:18Z",
+   "toGoNm": 309,
+   "plannedPositionText": "23°03.10'N 25°15.90'W"
+  },
+  {
+   "id": "zone-2",
+   "kind": "zone",
+   "title": "New time zone · UTC-2",
+   "short": "UTC-2",
+   "zoneLabel": "UTC-2",
+   "zoneOffset": -2,
+   "west": 40.26,
+   "progressPct": 40.63,
+   "reached": false,
+   "etaUtc": "2026-12-09T23:22:42Z",
+   "toGoNm": 1159,
+   "plannedPositionText": "21°17.22'N 40°15.60'W"
+  },
+  {
+   "id": "zone-3",
+   "kind": "zone",
+   "title": "New time zone · UTC-3",
+   "short": "UTC-3",
+   "zoneLabel": "UTC-3",
+   "zoneOffset": -3,
+   "west": 55.26,
+   "progressPct": 65.4,
+   "reached": false,
+   "etaUtc": "2026-12-14T10:00:29Z",
+   "toGoNm": 2000,
+   "plannedPositionText": "21°27.78'N 55°15.60'W"
+  },
+  {
+   "id": "zone-4",
+   "kind": "zone",
+   "title": "New time zone · UTC-4",
+   "short": "UTC-4",
+   "zoneLabel": "UTC-4",
+   "zoneOffset": -4,
+   "west": 70.26,
+   "progressPct": 90.21,
+   "reached": false,
+   "etaUtc": "2026-12-18T20:45:31Z",
+   "toGoNm": 2841,
+   "plannedPositionText": "23°24.85'N 70°15.60'W"
+  }
+ ],
+ "demo": {
+  "run1000": {
+   "lat": 21.74902,
+   "lon": -33.5098,
+   "shipOffsetHours": -1,
+   "positionText": "21°44.94'N 33°30.59'W",
+   "runNm": 1000.0,
+   "dtgNm": 2392
+  },
+  "halfway": {
+   "lat": 21.0033,
+   "lon": -45.93409,
+   "shipOffsetHours": -2,
+   "positionText": "21°00.20'N 45°56.05'W",
+   "runNm": 1696.0,
+   "dtgNm": 1696
+  },
+  "dtg1000": {
+   "lat": 21.79382,
+   "lon": -58.35052,
+   "shipOffsetHours": -3,
+   "positionText": "21°47.63'N 58°21.03'W",
+   "runNm": 2392.0,
+   "dtgNm": 1000
+  },
+  "zone-1": {
+   "lat": 23.05161,
+   "lon": -25.265,
+   "shipOffsetHours": -1,
+   "positionText": "23°03.10'N 25°15.90'W",
+   "runNm": 527.8,
+   "dtgNm": 2864
+  },
+  "zone-2": {
+   "lat": 21.287,
+   "lon": -40.26,
+   "shipOffsetHours": -2,
+   "positionText": "21°17.22'N 40°15.60'W",
+   "runNm": 1378.1,
+   "dtgNm": 2014
+  },
+  "zone-3": {
+   "lat": 21.463,
+   "lon": -55.26,
+   "shipOffsetHours": -3,
+   "positionText": "21°27.78'N 55°15.60'W",
+   "runNm": 2218.5,
+   "dtgNm": 1173
+  },
+  "zone-4": {
+   "lat": 23.41422,
+   "lon": -70.26,
+   "shipOffsetHours": -4,
+   "positionText": "23°24.85'N 70°15.60'W",
+   "runNm": 3059.9,
+   "dtgNm": 332
+  }
+ }
+}
