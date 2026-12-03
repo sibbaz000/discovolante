@@ -43,7 +43,7 @@
     li.appendChild(el("p", "noon-when", when));
     if (r.bestKn != null) {
       var top = el("p", "noon-top");
-      top.appendChild(el("span", "lab", "Top"));
+      top.appendChild(el("span", "lab", "Top Speed"));
       top.appendChild(document.createTextNode(kn(r.bestKn)));
       li.appendChild(top);
     }
@@ -51,7 +51,7 @@
     var runLabel = r.partial ? "Run" : "Run, " + hrs(r.periodHours);
     var runVal = r.partial ? nm(r.runNm) + " · " + hrs(r.periodHours) : nm(r.runNm);
     dl.appendChild(fact(runLabel, runVal));
-    if (r.avgKn != null) dl.appendChild(fact("Avg", kn(r.avgKn)));
+    if (r.avgKn != null) dl.appendChild(fact("AVG Speed", kn(r.avgKn)));
     var w = windText(r.wind);
     if (w) dl.appendChild(fact("Wind", w));
     if (r.dtgNm != null) dl.appendChild(fact("To go", nm0(r.dtgNm)));
@@ -110,7 +110,11 @@
     if (!reports.length) { root.hidden = true; return; }
     root.hidden = false;
     root.textContent = "";
-    root.appendChild(el("p", "label", "Noon report"));
+    var head = el("div", "noon-head-row");
+    head.appendChild(el("p", "label", "Noon report"));
+    var zone = data.shipZoneLabel || (reports[0] && reports[0].shipZoneLabel) || "";
+    head.appendChild(el("p", "label", "Ship's noon · 12:00" + (zone ? " " + zone : "")));
+    root.appendChild(head);
     var box = el("div", "noon-box");
     box.id = "noon-box";
     var list = el("ol", "noon-list");
