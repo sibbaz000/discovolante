@@ -1,26 +1,33 @@
 /* Distance milestones: banner, timeline, map rings, progress ticks.
  * Lime surfaces always carry navy #1A243F text, in both modes. */
-.ms-banner-wrap { margin-top: 20px; margin-bottom: 0; }
+.ms-banner-wrap { margin-top: 12px; margin-bottom: 0; }
 .ms-banner-wrap[hidden], .ms-sec[hidden] { display: none; }
+/* compact lime banner, half the earlier size; navy text on lime in both themes */
 .ms-banner {
   position: relative; overflow: hidden;
   background: var(--yellow); color: #1A243F;
-  padding: clamp(16px, 2.2vw, 26px) clamp(18px, 2.6vw, 34px);
-  display: grid; gap: 6px; grid-template-columns: auto minmax(0, 1fr); column-gap: clamp(14px, 2.4vw, 30px); align-items: start;
+  padding: clamp(8px, 1.1vw, 13px) clamp(10px, 1.4vw, 17px);
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: clamp(10px, 1.3vw, 16px); row-gap: 1px; align-items: center;
 }
-.ms-banner > *:not(.ms-ico) { grid-column: 2; min-width: 0; }
-.ms-banner + .ms-banner { margin-top: 10px; }
-.ms-banner .ms-b-head { display: flex; justify-content: space-between; gap: 6px 18px; flex-wrap: wrap; }
+.ms-banner + .ms-banner { margin-top: 6px; }
+.ms-banner > .ms-b-head, .ms-banner > .ms-title { grid-column: 2 / -1; min-width: 0; }
+.ms-banner > .ms-sub { grid-column: 2; min-width: 0; }
+.ms-banner > .ms-pos { grid-column: 3; text-align: right; }
+.ms-banner .ms-b-head { display: flex; justify-content: space-between; gap: 2px 14px; flex-wrap: wrap; }
 .ms-banner .label, .ms-banner .ms-title, .ms-banner .ms-sub { color: #1A243F; }
+.ms-banner .label { font-size: 10px; line-height: 1.5; margin: 0; }
 .ms-banner .ms-title {
   font-family: var(--display); font-weight: 500; letter-spacing: -0.02em;
-  font-size: clamp(28px, 4.2vw, 52px); line-height: 1.02; margin: 4px 0 0;
+  font-size: clamp(20px, 2.2vw, 27px); line-height: 1.05; margin: 0;
 }
-.ms-banner .ms-sub { font-family: var(--sans); font-size: clamp(15px, 1.25vw, 18px); line-height: 1.4; margin: 0; max-width: 46em; }
-.ms-banner .ms-pos { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; margin: 4px 0 0; color: #1A243F; }
+.ms-banner .ms-sub { font-family: var(--sans); font-size: clamp(12px, 0.75vw, 13.5px); line-height: 1.35; margin: 0; max-width: 46em; }
+.ms-banner .ms-pos { font-family: var(--mono); font-size: 10px; letter-spacing: 0.03em; margin: 0; color: #1A243F; line-height: 1.4; }
+@media (max-width: 760px) {
+  .ms-banner > .ms-pos { grid-column: 2; text-align: left; margin-top: 2px; }
+}
 /* one calm sweep of a navy hairline along the banner's foot, once */
 .ms-banner::after {
-  content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+  content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
   background: #1A243F; transform-origin: left center; transform: scaleX(0);
   animation: ms-sweep 1.4s cubic-bezier(.2,.7,.2,1) .15s forwards;
 }
@@ -33,7 +40,7 @@
  * in the lime banners the glyph is navy on lime. */
 .ms-ico { display: block; flex: none; aspect-ratio: 1; box-sizing: border-box; line-height: 0; }
 .ms-ico svg { display: block; width: 100%; height: 100%; }
-.ms-ico-banner, html.theme-dark .ms-ico-banner { grid-column: 1; grid-row: 1 / span 4; width: clamp(54px, 8vw, 104px); padding: 8%; background: transparent; color: #1A243F; border: 3px solid #1A243F; }
+.ms-ico-banner, html.theme-dark .ms-ico-banner { grid-column: 1; grid-row: 1 / span 3; width: clamp(38px, 4vw, 52px); padding: 6%; background: transparent; color: #1A243F; border: 2px solid #1A243F; }
 .ms-ico-row { --ico: 52px; width: var(--ico); padding: 7px; border: 1.5px solid var(--hair); color: #1A243F; position: relative; z-index: 1; background: var(--page, var(--offwhite)); }
 html.theme-dark .ms-ico-row { color: #F3F1EC; }
 .ms-row.is-reached .ms-ico-row { background: #1A243F; border-color: #1A243F; color: #E8FF00; }
@@ -65,32 +72,28 @@ html.theme-dark .ms-chip { color: #1A243F; }
 @media (max-width: 640px) {
   .ms-row { grid-template-columns: 42px minmax(0, 1fr); }
   .ms-ico-row { --ico: 42px; padding: 5px; }
-  .ms-ico-banner, html.theme-dark .ms-ico-banner { width: 52px; padding: 7%; border-width: 2.5px; }
+  .ms-ico-banner, html.theme-dark .ms-ico-banner { grid-column: 1; grid-row: 1 / span 3; width: clamp(38px, 4vw, 52px); padding: 6%; background: transparent; color: #1A243F; border: 2px solid #1A243F; }
   .ms-when { grid-column: 2; text-align: left; align-items: flex-start; margin-top: 8px; }
   .ms-row::before { left: 21px; top: 62px; }
 }
 
-/* collapsible "Milestones achieved" */
+/* the single "Milestones" toggle */
 .ms-h { margin: 0; font-weight: 400; }
 .ms-toggle {
   all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
-  display: flex; align-items: center; gap: 10px; padding: 18px 0;
+  display: flex; align-items: center; gap: 12px; padding: 16px 0;
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--ink); border-bottom: 1px solid var(--hair);
 }
 .ms-toggle:hover .ms-toggle-t { text-decoration: underline; text-underline-offset: 4px; }
 .ms-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 html.theme-dark .ms-toggle:focus-visible { outline-color: var(--yellow); }
-.ms-toggle-n { color: var(--muted); }
-.ms-chev { margin-left: auto; transition: transform .2s ease; flex: none; }
+.ms-toggle-n { color: var(--muted); margin-left: auto; }
+.ms-chev { transition: transform .2s ease; flex: none; }
 .ms-toggle[aria-expanded="true"] .ms-chev { transform: rotate(180deg); }
-.ms-done-wrap .ms-list-done { border-top: 1px solid var(--hair); }
-.ms-done-wrap.is-open { margin-bottom: 8px; }
-.ms-done-wrap[hidden], .ms-list[hidden], .ms-h[hidden] { display: none; }
-.ms-h-up { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); padding: 18px 0; border-top: 1px solid var(--ink); }
-.ms-done-wrap + .ms-h-up { margin-top: 0; }
-.ms-done-wrap ~ .ms-list { border-top: 1px solid var(--hair); }
-.ms-done-wrap.is-open ~ .ms-h-up { margin-top: 0; }
+.ms-toggle[aria-expanded="true"] { border-bottom-color: var(--ink); }
+#ms-panel[hidden] { display: none; }
+#ms-panel .ms-list { border-top: 0; }
 @media (prefers-reduced-motion: reduce) { .ms-chev { transition: none; } }
 
 /* engine-off streak bar in the timeline */

@@ -24,7 +24,7 @@
     })();
   </script>
   <link rel="stylesheet" href="dark.css?v=20261203-darklive5">
-  <link rel="stylesheet" href="milestones.css?v=20261203-ms4">
+  <link rel="stylesheet" href="milestones.css?v=20261203-ms5">
 </head>
 <body class="tracker">
   <header id="site-nav">
@@ -106,23 +106,16 @@
 
     <section class="section ms-sec" id="milestones" aria-label="Milestones" hidden>
       <div class="container">
-        <div class="numbers-head">
-          <p class="label">Milestones</p>
-          <p class="label" id="ms-count" style="color:var(--muted)"></p>
+        <h2 class="ms-h"><button type="button" class="ms-toggle" id="ms-toggle" aria-expanded="false" aria-controls="ms-panel">
+          <span class="ms-toggle-t">Milestones</span><span class="ms-toggle-n" id="ms-count"></span>
+          <svg class="ms-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
+        </button></h2>
+        <div id="ms-panel" hidden>
+          <ol class="ms-list" id="ms-list"></ol>
+          <p class="ms-note" id="ms-note"></p>
         </div>
-        <div class="ms-done-wrap" id="ms-done-wrap" hidden>
-          <h3 class="ms-h"><button type="button" class="ms-toggle" id="ms-toggle" aria-expanded="false" aria-controls="ms-done">
-            <span class="ms-toggle-t">Milestones achieved</span><span class="ms-toggle-n" id="ms-toggle-n"></span>
-            <svg class="ms-chev" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
-          </button></h3>
-          <ol class="ms-list ms-list-done" id="ms-done" hidden></ol>
-        </div>
-        <h3 class="ms-h ms-h-up" id="ms-up-h" hidden>Coming up</h3>
-        <ol class="ms-list" id="ms-list"></ol>
-        <p class="ms-note" id="ms-note"></p>
       </div>
     </section>
-
     <hr class="rule">
 
     <section class="section">
@@ -897,7 +890,7 @@
   <script src="noon.js?v=20261203-noon-live1" defer></script>
   <script src="theme.js?v=20261203-darklive5" defer></script>
   <script src="sun-arc.js?v=20261203-darklive5" defer></script>
-  <script src="milestones-icons.js?v=20261203-ms4" defer></script>
-  <script src="milestones.js?v=20261203-ms4" defer></script>
+  <script src="milestones-icons.js?v=20261203-ms5" defer></script>
+  <script src="milestones.js?v=20261203-ms5" defer></script>
 </body>
 </html>

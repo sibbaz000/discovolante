@@ -2,13 +2,13 @@
  * recorded track). The client never detects anything: it shows the banner for 24 h,
  * the timeline, rings on the map and ticks on the progress bar.
  * Test overrides (preview):
- *   ?milestone=zone-1|run1000|sail72|halfway|zone-3|dtg1000|sail7d|sail14d|speed10
+ *   ?milestone=zone-1|run1000|sail72|halfway|zone-3|dtg1000|sail7d|sail14d|speed10|speed11|speed11_5 ...
  *     one id, several comma-separated ids at once (?milestone=halfway,sail72 stacks two
  *     banners, one confetti), all (the whole list reached, spread over the passage) or none
  *   &ago=HOURS (default 2; try 30 to see it after the banner has expired)
  *   &engine=running  show the unreached "pure sailing" rows as "clock not started"
  *   &engine=off&offh=19  ...or as an engine-off streak of 19 h
- *   &open=1 opens the 'Milestones achieved' list on load
+ *   &open=1 opens the Milestones list on load
  *   &confetti=0 to silence the confetti, &t=ISO for the page clock (shared with theme.js)
  */
 (function () {
@@ -133,6 +133,7 @@
     var m = Math.round(h * 60), hh = Math.floor(m / 60), mm = m % 60;
     return hh + " h" + (hh < 24 && mm ? " " + pad(mm) + " min" : "");
   }
+  function fmtKn(k) { return String(Number(k)); }
   function sinceText(it) {
     if (it.demo) return "";
     var st = it.streakStartUtc ? new Date(it.streakStartUtc) : (it.when ? new Date(it.when.getTime() - it.thresholdHours * 3600000) : null);
@@ -146,7 +147,7 @@
     if (it.id === "sail72") return ["72 hours under sail.", "Three days of pure sailing, no engine. " + sinceText(it)];
     if (it.id === "sail7d") return ["A week under sail.", "Seven days of pure sailing, no engine. " + sinceText(it)];
     if (it.id === "sail14d") return ["Two weeks under sail.", "Fourteen days of pure sailing, no engine. " + sinceText(it)];
-    if (it.kind === "speed") return ["10 knots.", "Top speed so far: " + Number(it.sogKn || 10).toFixed(1) + " kn over the ground" +
+    if (it.kind === "speed") return [fmtKn(it.thresholdKn) + " knots.", "Top speed so far: " + Number(it.sogKn || it.thresholdKn).toFixed(1) + " kn over the ground" +
       (it.peak === "single-fix" ? ", at the peak of a surge." : ".")];
     var n = Math.abs(it.zoneOffset || 0);
     return ["New time zone.", "Ship\u2019s time is now " + (it.zoneLabel || zoneLabel(it.zoneOffset)) + ", " +
@@ -170,7 +171,7 @@
       var b = el("div", "ms-banner");
       b.appendChild(iconEl(it, "ms-ico-banner"));
       var head = el("div", "ms-b-head");
-      head.appendChild(el("p", "label", it.demo ? "Milestone \u00b7 preview" : "Milestone"));
+      head.appendChild(el("p", "label", it.demo ? "Preview" : "Milestone"));
       head.appendChild(el("p", "label", "Reached " + fmtUtc(it.when)));
       b.appendChild(head);
       b.appendChild(el("h2", "ms-title", c[0]));
@@ -185,7 +186,7 @@
     celebrate(active, wrap);
   }
 
-  var doneOpen = params.get("open") === "1";
+  var listOpen = params.get("open") === "1";
   var toggleBound = false;
 
   function buildRow(it) {
@@ -224,9 +225,9 @@
         bar.setAttribute("aria-label", "Engine off for " + fmtHours(off) + " of " + fmtHours(thr));
       }
     } else if (it.kind === "speed") {
-      meta = [it.bestKn ? "Best so far " + Number(it.bestKn).toFixed(1) + " kn over ground" : null];
-      when.appendChild(el("span", "", "Not yet"));
-      when.appendChild(el("span", "ms-when-sub", "first plausible 10.0 kn fix counts"));
+      meta = ["Next top-speed target" + (it.bestKn ? " \u00b7 best fix so far " + Number(it.bestKn).toFixed(1) + " kn" : "")];
+      when.appendChild(el("span", "", "No ETA"));
+      when.appendChild(el("span", "ms-when-sub", "first recorded " + fmtKn(it.thresholdKn) + " kn fix counts"));
     } else {
       meta = [it.plannedPositionText ? "Planned near " + it.plannedPositionText : null,
         it.toGoNm != null ? nm(it.toGoNm) + " nm to go" : null];
@@ -246,40 +247,37 @@
   }
 
   function setOpen(open) {
-    doneOpen = open;
-    var btn = $("ms-toggle"), ol = $("ms-done");
-    if (!btn || !ol) return;
+    listOpen = open;
+    var btn = $("ms-toggle"), panel = $("ms-panel");
+    if (!btn || !panel) return;
     btn.setAttribute("aria-expanded", open ? "true" : "false");
-    ol.hidden = !open;
-    var w = $("ms-done-wrap"); if (w) w.classList.toggle("is-open", open);
+    panel.hidden = !open;
   }
 
   function renderList(state) {
-    var sec = $("milestones"), ol = $("ms-list"), done = $("ms-done");
-    if (!sec || !ol || !done) return;
+    var sec = $("milestones"), ol = $("ms-list");
+    if (!sec || !ol) return;
     var items = state.items.slice();
     var reached = items.filter(function (i) { return i.reached; }).sort(function (a, b) { return a.when - b.when; });
     var upcoming = items.filter(function (i) { return !i.reached; }).sort(function (a, b) {
       return (a.when ? a.when.getTime() : 9e15) - (b.when ? b.when.getTime() : 9e15);
     });
-    ol.textContent = ""; done.textContent = "";
-    reached.forEach(function (it) { done.appendChild(buildRow(it)); });
-    upcoming.forEach(function (it) { ol.appendChild(buildRow(it)); });
-    var wrap = $("ms-done-wrap"), upH = $("ms-up-h");
-    wrap.hidden = reached.length === 0;
-    $("ms-toggle-n").textContent = "(" + reached.length + ")";
-    upH.hidden = upcoming.length === 0 || reached.length === 0;
+    ol.textContent = "";
+    reached.concat(upcoming).forEach(function (it) { ol.appendChild(buildRow(it)); });
     if (!toggleBound) {
       toggleBound = true;
-      $("ms-toggle").addEventListener("click", function () { setOpen(!doneOpen); });
+      $("ms-toggle").addEventListener("click", function () { setOpen(!listOpen); });
     }
-    setOpen(doneOpen);
-    $("ms-count").textContent = reached.length + " of " + items.length + " reached";
+    setOpen(listOpen);
+    // the speed ladder is open-ended: count the fixed milestones plus the speed awards reached (not the next target)
+    var total = items.filter(function (i) { return !(i.kind === "speed" && !i.reached); }).length;
+    $("ms-count").textContent = reached.length + " of " + total;
     var note = $("ms-note");
     if (note) {
       note.textContent = (state.items.some(function (i) { return i.demo; }) ? "Preview: milestones marked reached are a test override, positions are on the planned route. " : "") +
         "ETAs use her recent average speed and will move. Time zones follow ship\u2019s time, one hour per 15\u00b0 of longitude west. " +
-        "Pure-sailing streaks count from the last time the engine was seen running (read from the house battery voltage: the alternator shows up as a charge above 27 V) and start again if it runs.";
+        "Pure-sailing streaks count from the last time the engine was seen running (read from the house battery voltage: the alternator shows up as a charge above 27 V) and start again whenever it runs. " +
+        "Top speed is the first recorded fix at each target, then the target rises (10, 11, 11.5, 12 kn ...).";
     }
     sec.hidden = false;
   }
