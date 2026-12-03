@@ -15,7 +15,7 @@
   var ICON_MAX = 34;
   var SUN_RAYS = 8;
   var YELLOW = "#E8FF00";
-  var ORANGE = "#FF5F1F";
+  var ORANGE = "#FFBD00";
   var NAVY = "#1A243F";
   var root, svg;
 
