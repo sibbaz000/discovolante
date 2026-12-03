@@ -138,7 +138,7 @@
     svg.setAttribute("preserveAspectRatio", "xMidYMax meet");
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
-    var yBase = 126;
+    var yBase = 138;
     var bulge = 6;
     var amp = 0.75 * VB_H; // noon is ~3/4 of the drawing height above the horizon
     var padX = Math.max(36, W * 0.04);
@@ -201,8 +201,8 @@
       // Sit in the side insets, just above the horizon, so they never cover the map or its tools.
       var hy0 = horizonY(padX, W, yBase, bulge);
       var hy1 = horizonY(W - padX, W, yBase, bulge);
-      cap(hmUtc(rise) + " UTC", 8, hy0 - 10, "start");
-      cap(hmUtc(set) + " UTC", W - 8, hy1 - 10, "end");
+      cap(hmUtc(rise) + " UTC", 8, hy0 - 20, "start");
+      cap(hmUtc(set) + " UTC", W - 8, hy1 - 20, "end");
       svg.appendChild(labels);
     }
   }
