@@ -553,3 +553,87 @@ body.design-build .shot.lead.tall img {
 .cl-empty { font-family: var(--sans); font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; margin: 0; padding: 18px 0 0; }
 @media (max-width: 860px) { .logbook { min-height: 0; } }
 
+/* Daily average-speed disclosure in Sailing conditions */
+.conditions dl > div.fact-avg { display: block; padding: 0; }
+.fact-avg details { margin: 0; }
+.fact-avg summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 16px 0;
+  cursor: pointer;
+  list-style: none;
+  color: inherit;
+}
+.fact-avg summary::-webkit-details-marker, .fact-avg summary::marker { display: none; content: ""; }
+.fact-avg summary:focus { outline: none; }
+.fact-avg summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+.avg-lab { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.avg-dt {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.daily-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: var(--beige);
+  border: 1px solid var(--navy);
+  padding: 2px 7px 2px 8px;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+.daily-chev {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 3.5px solid transparent;
+  border-right: 3.5px solid transparent;
+  border-top: 4px solid var(--navy);
+  transform: translateY(1px);
+}
+.fact-avg details[open] .daily-chev { transform: translateY(-1px) rotate(180deg); }
+.avg-dd {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  text-align: right;
+}
+.avg-dd small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: .04em;
+  text-transform: none;
+}
+.daily-avg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 8px;
+}
+.daily-avg-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 8px 0;
+  border-top: 1px solid var(--hair);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+}
+.daily-avg-list .d-day { font-weight: 500; }
+.daily-avg-list .d-kn { text-align: right; font-variant-numeric: tabular-nums; }

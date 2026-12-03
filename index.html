@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261203-logbook2">
+  <link rel="stylesheet" href="site.css?v=20261203-speed">
 </head>
 <body class="tracker">
   <header id="site-nav">
@@ -212,6 +212,8 @@
       else { el.textContent = ""; el.classList.add("hidden"); }
     }
 
+    let dailyAvgOpen = false;
+
     function renderText(data) {
       const L_ = data.live || {};
       const dep = parseDeparture(L_.departureText);
@@ -263,16 +265,69 @@
       // Conditions
       const facts = [
         ["True wind", L_.twsKn != null ? fmtNum(L_.twsKn, 1) + " kn" : "", L_.twsText ? L_.twsText.replace(/^[\d.]+ kn\s*/, "") : ""],
-        ["Average speed", L_.avgText || "", "Since departure"],
+        ["Average speed", L_.avgText || "", "Since departure", L_.dailyAvgSpeeds],
         ["Day at sea", L_.dayText || "", ""],
         ["Position", L_.positionText || "", ""],
       ].filter((f) => f[1]);
-      $("facts").innerHTML = facts.map(() => "<div><dt></dt><dd></dd></div>").join("");
-      Array.from($("facts").children).forEach((row, i) => {
-        row.querySelector("dt").textContent = facts[i][0];
-        const dd = row.querySelector("dd");
-        dd.textContent = facts[i][1];
-        if (facts[i][2]) { const s = document.createElement("small"); s.textContent = facts[i][2]; dd.appendChild(s); }
+      $("facts").textContent = "";
+      facts.forEach((f) => {
+        const row = document.createElement("div");
+        const days = Array.isArray(f[3]) ? f[3].filter((d) => d && d.day != null && d.kn != null) : [];
+        if (f[0] === "Average speed" && days.length) {
+          row.className = "fact-avg";
+          const det = document.createElement("details");
+          det.id = "avg-details";
+          det.open = dailyAvgOpen;
+          const sum = document.createElement("summary");
+          const lab = document.createElement("span");
+          lab.className = "avg-lab";
+          const dt = document.createElement("span");
+          dt.className = "avg-dt";
+          dt.textContent = f[0];
+          const pill = document.createElement("span");
+          pill.className = "daily-pill";
+          pill.appendChild(document.createTextNode("Daily"));
+          const chev = document.createElement("i");
+          chev.className = "daily-chev";
+          chev.setAttribute("aria-hidden", "true");
+          pill.appendChild(chev);
+          lab.appendChild(dt);
+          lab.appendChild(pill);
+          const dd = document.createElement("span");
+          dd.className = "avg-dd";
+          dd.appendChild(document.createTextNode(f[1]));
+          if (f[2]) { const s = document.createElement("small"); s.textContent = f[2]; dd.appendChild(s); }
+          sum.appendChild(lab);
+          sum.appendChild(dd);
+          det.appendChild(sum);
+          const list = document.createElement("ol");
+          list.className = "daily-avg-list";
+          list.id = "daily-avg-list";
+          days.forEach((d) => {
+            const li = document.createElement("li");
+            const day = document.createElement("span");
+            day.className = "d-day";
+            day.textContent = "Day " + d.day;
+            const kn = document.createElement("span");
+            kn.className = "d-kn";
+            kn.textContent = d.text || (fmtNum(d.kn, 1) + " kn" + (d.partial ? " so far" : ""));
+            li.appendChild(day);
+            li.appendChild(kn);
+            list.appendChild(li);
+          });
+          det.appendChild(list);
+          det.addEventListener("toggle", () => { dailyAvgOpen = det.open; });
+          row.appendChild(det);
+        } else {
+          const dt = document.createElement("dt");
+          dt.textContent = f[0];
+          const dd = document.createElement("dd");
+          dd.textContent = f[1];
+          if (f[2]) { const s = document.createElement("small"); s.textContent = f[2]; dd.appendChild(s); }
+          row.appendChild(dt);
+          row.appendChild(dd);
+        }
+        $("facts").appendChild(row);
       });
       setText("as-of", L_.updatedText ? "Figures as of " + L_.updatedText + "." : "");
       setText("eta", L_.etaText || "");
