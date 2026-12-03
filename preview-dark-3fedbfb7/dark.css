@@ -171,8 +171,8 @@ section.map-sec {
   position: relative;
   padding-top: clamp(53px, 8.75vw, 112px);
 }
-.map-frame { padding-top: 22px; }
-.map-frame .map-tools { top: 38px; }
+.map-frame { padding-top: 30px; }
+.map-frame .map-tools { top: 46px; }
 .sun-arc {
   position: absolute;
   left: 0;
@@ -203,7 +203,7 @@ section.map-sec {
   vector-effect: non-scaling-stroke;
 }
 .sun-arc .moon-lit {
-  fill: #F3F1EC;
+  fill: #1A243F; /* light mode: navy, as asked */
   stroke: none;
 }
 html.theme-dark .sun-arc .moon-lit { fill: #F3F1EC; }
@@ -212,6 +212,9 @@ html.theme-dark .sun-arc .moon-lit { fill: #F3F1EC; }
   top: 100%;
   bottom: auto;
   margin: 6px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
   font-family: var(--mono);
   font-size: 9px;
   font-weight: 500;
@@ -222,11 +225,13 @@ html.theme-dark .sun-arc .moon-lit { fill: #F3F1EC; }
   line-height: 1;
   white-space: nowrap;
 }
-.sun-arc .sun-label-rise { left: 10px; }
-.sun-arc .sun-label-set { right: 10px; }
+.sun-arc .sun-label-rise { left: 10px; align-items: flex-start; }
+.sun-arc .sun-label-set { right: 10px; align-items: flex-end; text-align: right; }
+.sun-arc .lab-sun[hidden],
+.sun-arc .lab-moon[hidden] { display: none; }
 html.theme-dark .sun-arc .sun-label { color: #F3F1EC; opacity: 0.72; }
 @media (max-width: 760px) {
-  .map-frame { padding-top: 20px; }
-  .map-frame .map-tools { top: 32px; }
+  .map-frame { padding-top: 28px; }
+  .map-frame .map-tools { top: 42px; }
   .sun-arc .sun-label { font-size: 8px; margin-top: 5px; }
 }

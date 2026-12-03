@@ -65,14 +65,27 @@
       svg = svgEl("svg", { xmlns: "http://www.w3.org/2000/svg" });
       root.appendChild(svg);
     }
-    if (!root.querySelector(".sun-label-rise")) {
-      var a = document.createElement("span");
-      a.className = "sun-label sun-label-rise";
-      var b = document.createElement("span");
-      b.className = "sun-label sun-label-set";
-      root.appendChild(a);
-      root.appendChild(b);
+    function ensureLabel(side) {
+      var el = root.querySelector(".sun-label-" + side);
+      if (!el) {
+        el = document.createElement("span");
+        el.className = "sun-label sun-label-" + side;
+        root.appendChild(el);
+      }
+      if (!el.querySelector(".lab-sun")) {
+        var su = document.createElement("span");
+        su.className = "lab-sun";
+        el.appendChild(su);
+      }
+      if (!el.querySelector(".lab-moon")) {
+        var mo = document.createElement("span");
+        mo.className = "lab-moon";
+        el.appendChild(mo);
+      }
+      return el;
     }
+    ensureLabel("rise");
+    ensureLabel("set");
     return root;
   }
 
@@ -246,58 +259,54 @@
     var padX = Math.max(iconR + 12 * unit, W * 0.06);
 
     var sunP = (rise && noon && set && now) ? dayProgress(now, rise, noon, set) : null;
+    var moonP = (moonUp && moonRise && moonTransit && moonSet && now)
+      ? dayProgress(now, moonRise, moonTransit, moonSet) : null;
+    var sunUp = sunP != null;
+    var showMoon = moonP != null;
 
+    var bits = [];
+    if (sunUp) bits.push("Sun at the boat. Sunrise " + hmUtc(rise) + " UTC, sunset " + hmUtc(set) + " UTC");
+    if (showMoon) bits.push("Moon up. Moonrise " + hmUtc(moonRise) + " UTC, moonset " + hmUtc(moonSet) + " UTC");
+    else if (!sunUp && moonRise) bits.push("Next moonrise " + hmUtc(moonRise) + " UTC");
     svg.setAttribute("role", "img");
-    if (dark) {
-      svg.setAttribute("aria-label",
-        "Moon at the boat" +
-        (moonRise ? (". Moonrise " + hmUtc(moonRise) + " UTC") : "") +
-        (moonSet ? (", moonset " + hmUtc(moonSet) + " UTC") : "") +
-        ".");
-    } else if (rise && set) {
-      svg.setAttribute("aria-label",
-        "Sun at the boat. Sunrise " + hmUtc(rise) + " UTC, solar noon " +
-        (noon ? hmUtc(noon) + " UTC, " : "") + "sunset " + hmUtc(set) + " UTC.");
-    }
+    if (bits.length) svg.setAttribute("aria-label", bits.join(". ") + ".");
 
-    var liveP, lp, color, moonR;
-    if (!dark && sunP != null) {
+    var lp;
+    if (sunUp) {
       lp = arcXY(sunP, W, padX, yBase, bulge, amp);
-      color = sunColor(sunP);
-      drawSun(svg, lp.x, lp.y, color, unit, iconPx);
-    } else if (dark) {
-      if (moonUp && moonRise && moonTransit && moonSet && now) {
-        liveP = dayProgress(now, moonRise, moonTransit, moonSet);
-      } else {
-        liveP = null;
-      }
-      // Below the horizon: rest the current-phase moon at the moonrise end.
-      if (liveP == null) liveP = 0; // rest at the moonrise end when down
-      lp = arcXY(liveP, W, padX, yBase, bulge, amp);
-      if (!moonUp) lp.y = horizonY(lp.x, W, yBase, bulge);
-      moonR = (iconPx / 2) * unit; // same overall size as the sun
-      drawMoon(svg, lp.x, lp.y, moonR, fraction, waxing, "sun-now moon-now");
+      drawSun(svg, lp.x, lp.y, sunColor(sunP), unit, iconPx);
+    }
+    if (showMoon) {
+      lp = arcXY(moonP, W, padX, yBase, bulge, amp);
+      drawMoon(svg, lp.x, lp.y, (iconPx / 2) * unit, fraction, waxing, "moon-now");
     }
 
+    function setLab(el, text) {
+      if (!el) return;
+      el.textContent = text || "";
+      el.hidden = !text;
+    }
     var lr = root.querySelector(".sun-label-rise");
     var ls = root.querySelector(".sun-label-set");
     if (lr && ls) {
-      if (dark && moonRise && moonSet) {
-        lr.textContent = "Moonrise " + hmUtc(moonRise) + " UTC";
-        ls.textContent = "Moonset " + hmUtc(moonSet) + " UTC";
-        lr.hidden = false;
-        ls.hidden = false;
-      } else if (!dark && rise && set) {
-        lr.textContent = "Sunrise " + hmUtc(rise) + " UTC";
-        ls.textContent = "Sunset " + hmUtc(set) + " UTC";
-        lr.hidden = false;
-        ls.hidden = false;
+      var lrS = lr.querySelector(".lab-sun"), lrM = lr.querySelector(".lab-moon");
+      var lsS = ls.querySelector(".lab-sun"), lsM = ls.querySelector(".lab-moon");
+      setLab(lrS, sunUp && rise ? ("Sunrise " + hmUtc(rise) + " UTC") : "");
+      setLab(lsS, sunUp && set ? ("Sunset " + hmUtc(set) + " UTC") : "");
+      if (showMoon && moonRise && moonSet) {
+        setLab(lrM, "Moonrise " + hmUtc(moonRise) + " UTC");
+        setLab(lsM, "Moonset " + hmUtc(moonSet) + " UTC");
+      } else if (!sunUp && !showMoon && moonRise) {
+        // Night, moon down: next moonrise only.
+        setLab(lrM, "Moonrise " + hmUtc(moonRise) + " UTC");
+        setLab(lsM, "");
       } else {
-        lr.textContent = "";
-        ls.textContent = "";
-        lr.hidden = true;
-        ls.hidden = true;
+        setLab(lrM, "");
+        setLab(lsM, "");
       }
+      lr.hidden = !(lrS && !lrS.hidden) && !(lrM && !lrM.hidden);
+      ls.hidden = !(lsS && !lsS.hidden) && !(lsM && !lsM.hidden);
+      root.classList.toggle("has-two-labs", sunUp && showMoon);
     }
   }
 
