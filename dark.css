@@ -253,8 +253,8 @@ html.theme-dark .sun-arc .moon-lit { fill: #F3F1EC; }
   line-height: 1;
   white-space: nowrap;
 }
-.sun-arc .sun-label-rise { left: 0; align-items: flex-start; }
-.sun-arc .sun-label-set { right: 0; align-items: flex-end; text-align: right; }
+.sun-arc .sun-label-rise { right: 0; left: auto; align-items: flex-end; text-align: right; }
+.sun-arc .sun-label-set { left: 0; right: auto; align-items: flex-start; text-align: left; }
 .sun-arc .lab-sun[hidden],
 .sun-arc .lab-moon[hidden] { display: none; }
 html.theme-dark .sun-arc .sun-label { color: #F3F1EC; opacity: 0.72; }

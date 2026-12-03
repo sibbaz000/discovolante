@@ -103,8 +103,9 @@
     return yBase - bulge * 4 * t * (1 - t);
   }
   function arcXY(p, W, padX, yBase, bulge, amp) {
+    // Right is east, left is west: p=0 (rise) on the right, p=1 (set) on the left.
     var span = W - 2 * padX;
-    var x = padX + span * p;
+    var x = padX + span * (1 - p);
     var y = horizonY(x, W, yBase, bulge) - amp * Math.sin(Math.PI * p);
     return { x: x, y: y };
   }
