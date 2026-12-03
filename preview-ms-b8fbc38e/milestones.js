@@ -261,7 +261,8 @@
     setOpen(listOpen);
     // the speed ladder is open-ended: count the fixed milestones plus the speed awards reached (not the next target)
     var total = items.filter(function (i) { return !(i.kind === "speed" && !i.reached); }).length;
-    $("ms-count").textContent = reached.length + " of " + total;
+    var btn = $("ms-toggle");
+    if (btn) btn.setAttribute("aria-label", "Milestones, " + reached.length + " of " + total + " reached");
     var note = $("ms-note");
     if (note) {
       note.textContent = (state.items.some(function (i) { return i.demo; }) ? "Preview: milestones marked reached are a test override, positions are on the planned route. " : "") +
