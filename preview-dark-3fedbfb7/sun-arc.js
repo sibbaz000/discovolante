@@ -7,8 +7,9 @@
 (function () {
   "use strict";
   var VB_H = 140;
-  var SUN_ICON_PX = 34;
-  var SUN_STROKE_PX = 2.5; // slightly exceeds IBM Plex Mono 500 12px stem (2px)
+  var ICON_MIN = 18;
+  var ICON_MAX = 34;
+  var ICON_VW = 0.032; // clamp(18px, 3.2vw, 34px)
   var SUN_RAYS = 8;
   var YELLOW = "#E8FF00";
   var ORANGE = "#FF5F1F";
@@ -32,6 +33,18 @@
   function asDate(d) {
     if (!d) return null;
     return (d instanceof Date) ? d : new Date(d);
+  }
+  // Icon size follows the viewport: clamp(18px, 3.2vw, 34px).
+  function iconSizePx() {
+    var w = window.innerWidth || document.documentElement.clientWidth || 1280;
+    return Math.max(ICON_MIN, Math.min(ICON_MAX, ICON_VW * w));
+  }
+  // Stroke stays at least 2px (IBM Plex Mono stem); 2px on phone, 2.5px on desktop.
+  function strokeSizePx(iconPx) {
+    var t = (iconPx - ICON_MIN) / (ICON_MAX - ICON_MIN);
+    if (t < 0) t = 0;
+    if (t > 1) t = 1;
+    return 2 + 0.5 * t;
   }
 
   function ensure() {
@@ -138,10 +151,10 @@
     );
   }
 
-  function drawSun(parent, cx, cy, color, unit) {
-    // Geometry in CSS pixels, converted to viewBox units so the icon is ~34px
-    // on both phone and desktop. Stroke is set in CSS px with non-scaling-stroke.
-    var half = SUN_ICON_PX / 2;
+  function drawSun(parent, cx, cy, color, unit, iconPx) {
+    // Geometry in CSS pixels, converted to viewBox units. Rays and gaps
+    // scale with the icon. Stroke is CSS px with non-scaling-stroke.
+    var half = iconPx / 2;
     var rPx = half * 0.52;
     var gapPx = half * 0.16;
     var lenPx = half * 0.32;
@@ -214,13 +227,16 @@
     var wPx = root.clientWidth || root.getBoundingClientRect().width || 800;
     var hPx = root.clientHeight || 88;
     if (wPx < 10) return;
+    var iconPx = iconSizePx();
+    var strokePx = strokeSizePx(iconPx);
+    root.style.setProperty("--sun-stroke", strokePx + "px");
     var W = wPx * (VB_H / hPx);
     var unit = VB_H / hPx; // viewBox units per CSS pixel
     svg.setAttribute("viewBox", "0 0 " + W + " " + VB_H);
     svg.setAttribute("preserveAspectRatio", "xMidYMax meet");
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
-    var iconR = (SUN_ICON_PX / 2) * unit;
+    var iconR = (iconPx / 2) * unit;
     var yBase = VB_H - iconR - 2;
     var bulge = 6;
     var amp = Math.min(0.75 * VB_H, yBase - iconR - 4);
@@ -245,7 +261,7 @@
     if (!dark && sunP != null) {
       lp = arcXY(sunP, W, padX, yBase, bulge, amp);
       color = sunColor(sunP);
-      drawSun(svg, lp.x, lp.y, color, unit);
+      drawSun(svg, lp.x, lp.y, color, unit, iconPx);
     } else if (dark) {
       if (moonUp && moonRise && moonTransit && moonSet && now) {
         liveP = dayProgress(now, moonRise, moonTransit, moonSet);
@@ -256,7 +272,7 @@
       if (liveP == null) liveP = 0; // rest at the moonrise end when down
       lp = arcXY(liveP, W, padX, yBase, bulge, amp);
       if (!moonUp) lp.y = horizonY(lp.x, W, yBase, bulge);
-      moonR = 15 * unit; // ~30px, similar presence to the sun
+      moonR = (iconPx / 2) * unit; // same overall size as the sun
       drawMoon(svg, lp.x, lp.y, moonR, fraction, waxing, "sun-now moon-now");
     }
 
@@ -301,7 +317,11 @@
     dayProgress: dayProgress,
     moonLitPath: moonLitPath,
     sunColor: sunColor,
-    SUN_STROKE_PX: SUN_STROKE_PX,
-    SUN_ICON_PX: SUN_ICON_PX
+    iconSizePx: iconSizePx,
+    strokeSizePx: strokeSizePx,
+    sizes: function () {
+      var i = iconSizePx();
+      return { icon: i, stroke: strokeSizePx(i) };
+    }
   };
 })();
