@@ -7,9 +7,12 @@
 (function () {
   "use strict";
   var VB_H = 140;
-  var ICON_MIN = 18;
+  // Desktop screenshots (sun-arc-desktop-*.png) were captured at 1280px
+  // wide with a 34px icon. Size scales as 34 * (viewport / 1280).
+  var REF_WIDTH = 1280;
+  var REF_ICON = 34;
+  var ICON_MIN = 16;
   var ICON_MAX = 34;
-  var ICON_VW = 0.032; // clamp(18px, 3.2vw, 34px)
   var SUN_RAYS = 8;
   var YELLOW = "#E8FF00";
   var ORANGE = "#FF5F1F";
@@ -34,10 +37,10 @@
     if (!d) return null;
     return (d instanceof Date) ? d : new Date(d);
   }
-  // Icon size follows the viewport: clamp(18px, 3.2vw, 34px).
+  // Icon size = 34px * (viewport width / 1280), clamped to 16–34px.
   function iconSizePx() {
-    var w = window.innerWidth || document.documentElement.clientWidth || 1280;
-    return Math.max(ICON_MIN, Math.min(ICON_MAX, ICON_VW * w));
+    var w = window.innerWidth || document.documentElement.clientWidth || REF_WIDTH;
+    return Math.max(ICON_MIN, Math.min(ICON_MAX, REF_ICON * (w / REF_WIDTH)));
   }
   // Stroke stays at least 2px (IBM Plex Mono stem); 2px on phone, 2.5px on desktop.
   function strokeSizePx(iconPx) {

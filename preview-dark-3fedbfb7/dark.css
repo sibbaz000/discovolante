@@ -169,7 +169,7 @@ html.theme-dark .cta-band a.btn {
  * so they do not cover map tools. */
 section.map-sec {
   position: relative;
-  padding-top: clamp(60px, 10.5vw, 112px);
+  padding-top: clamp(53px, 8.75vw, 112px);
 }
 .map-frame { padding-top: 22px; }
 .map-frame .map-tools { top: 38px; }
@@ -178,7 +178,7 @@ section.map-sec {
   left: 0;
   right: 0;
   bottom: 100%;
-  height: clamp(60px, 10.5vw, 112px);
+  height: clamp(53px, 8.75vw, 112px);
   --sun-stroke: 2.5px;
   pointer-events: none;
   z-index: 2;
