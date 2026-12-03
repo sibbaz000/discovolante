@@ -16,13 +16,12 @@
   <script>
     (function () {
       try {
-        var m = localStorage.getItem("dv-theme") || "auto";
-        var a = localStorage.getItem("dv-theme-effective");
-        if (m === "dark" || (m !== "light" && a === "dark")) document.documentElement.classList.add("theme-dark");
+        localStorage.removeItem("dv-theme");
+        localStorage.removeItem("dv-theme-effective");
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="dark.css?v=20261203-dark2">
+  <link rel="stylesheet" href="dark.css?v=20261203-dark3">
 </head>
 <body class="archive">
   <header id="site-nav">
@@ -90,6 +89,6 @@
   </footer>
   <script src="articles.js"></script>
   <script src="site-nav.js"></script>
-  <script src="theme.js?v=20261203-dark2" defer></script>
+  <script src="theme.js?v=20261203-dark3" defer></script>
 </body>
 </html>

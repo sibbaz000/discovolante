@@ -1,14 +1,12 @@
 /* Theme controller for the dark-mode preview.
- * Default: follow sunrise/sunset at the boat (data.json lat/lon), NOAA solar
+ * Follows sunrise/sunset at the boat (data.json lat/lon), NOAA solar
  * algorithm, computed in the browser. Dark from sunset to the next sunrise.
- * Manual Light / Dark overrides this and is stored in localStorage; Auto
- * (boat sun) clears the override. Re-checks every 2 minutes.
+ * No manual switch. Clears any leftover dv-theme localStorage keys.
+ * Re-checks every 2 minutes.
  * Test: append ?t=2026-12-03T22:00:00Z (or a unix timestamp) to force "now".
  */
 (function () {
   "use strict";
-  var STORAGE = "dv-theme";
-  var STORAGE_EFF = "dv-theme-effective";
   var CHECK_MS = 2 * 60 * 1000;
   var ZENITH = 90.8333; // official sunrise, with refraction
   var state = {
@@ -109,81 +107,19 @@
     return { dark: date < ev.sunrise || date >= ev.sunset, sunrise: ev.sunrise, sunset: ev.sunset };
   }
 
-  function storedMode() {
-    try { return localStorage.getItem(STORAGE) || "auto"; } catch (e) { return "auto"; }
-  }
-  function storeMode(mode) {
-    try { localStorage.setItem(STORAGE, mode); } catch (e) {}
-  }
-  function storeEffective(eff) {
-    try { localStorage.setItem(STORAGE_EFF, eff); } catch (e) {}
+  function clearStoredOverride() {
+    try {
+      localStorage.removeItem("dv-theme");
+      localStorage.removeItem("dv-theme-effective");
+    } catch (e) {}
   }
 
   function applyEffective(eff) {
+    state.mode = "auto";
     state.effective = eff;
-    storeEffective(eff);
     document.documentElement.classList.toggle("theme-dark", eff === "dark");
     if (document.body) document.body.classList.toggle("theme-dark", eff === "dark");
-    document.dispatchEvent(new CustomEvent("discovolante-theme", { detail: { mode: state.mode, effective: eff, state: state } }));
-    syncSwitch();
-  }
-
-  function formatHM(date, offsetHours) {
-    if (!date) return "—";
-    var x = new Date(date.getTime() + offsetHours * 3600000);
-    var hh = String(x.getUTCHours()).padStart(2, "0");
-    var mm = String(x.getUTCMinutes()).padStart(2, "0");
-    return hh + ":" + mm;
-  }
-
-  function syncSwitch() {
-    var root = $(".theme-switch");
-    if (!root) return;
-    root.querySelectorAll("button[data-theme]").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-theme") === state.mode ? "true" : "false");
-    });
-    var st = $(".theme-state", root);
-    if (st) {
-      if (state.mode === "auto" && state.sunrise && state.sunset) {
-        st.textContent = state.effective === "dark"
-          ? "night · until " + formatHM(state.sunrise, 0) + " UTC"
-          : "day · until " + formatHM(state.sunset, 0) + " UTC";
-      } else if (state.mode === "auto") {
-        st.textContent = "boat sun";
-      } else {
-        st.textContent = "";
-      }
-    }
-    var autoBtn = root.querySelector('button[data-theme="auto"]');
-    if (autoBtn) autoBtn.title = "Auto (boat sun)";
-  }
-
-  function ensureSwitch() {
-    if ($(".theme-switch")) return;
-    var bar = $(".topbar-inner");
-    if (!bar) return;
-    var el = document.createElement("div");
-    el.className = "theme-switch";
-    el.setAttribute("role", "group");
-    el.setAttribute("aria-label", "Colour theme");
-    el.innerHTML = '<span class="theme-lab">Theme</span>'
-      + '<button type="button" data-theme="auto" title="Auto (boat sun)"><span class="full">Auto (boat sun)</span><span class="short">Auto</span></button>'
-      + '<button type="button" data-theme="light">Light</button>'
-      + '<button type="button" data-theme="dark">Dark</button>'
-      + '<span class="theme-state" aria-live="polite"></span>';
-    el.addEventListener("click", function (ev) {
-      var btn = ev.target.closest("button[data-theme]");
-      if (!btn) return;
-      setMode(btn.getAttribute("data-theme"));
-    });
-    bar.appendChild(el);
-    syncSwitch();
-  }
-
-  function setMode(mode) {
-    state.mode = mode === "light" || mode === "dark" ? mode : "auto";
-    storeMode(state.mode);
-    refresh();
+    document.dispatchEvent(new CustomEvent("discovolante-theme", { detail: { mode: "auto", effective: eff, state: state } }));
   }
 
   function dataUrls() {
@@ -221,10 +157,6 @@
 
   function refresh() {
     state.now = now();
-    if (state.mode === "light" || state.mode === "dark") {
-      applyEffective(state.mode);
-      return;
-    }
     if (state.lat == null || state.lon == null) {
       applyEffective("light");
       return;
@@ -236,25 +168,15 @@
   }
 
   function boot() {
-    state.mode = storedMode();
-    // site-nav.js also waits for DOMContentLoaded; if this deferred script
-    // runs first, .topbar-inner is not there yet — keep trying briefly.
-    function placeSwitch() { ensureSwitch(); }
-    placeSwitch();
-    document.addEventListener("DOMContentLoaded", placeSwitch);
-    var tries = 0, id = setInterval(function () {
-      placeSwitch();
-      if ($(".theme-switch") || ++tries > 40) clearInterval(id);
-    }, 25);
+    clearStoredOverride();
+    state.mode = "auto";
     loadBoat().then(function () { refresh(); }).catch(function () { refresh(); });
     setInterval(function () {
       if (document.hidden) return;
-      if (state.mode === "auto") {
-        loadBoat().then(function () { refresh(); }).catch(function () { refresh(); });
-      }
+      loadBoat().then(function () { refresh(); }).catch(function () { refresh(); });
     }, CHECK_MS);
     document.addEventListener("visibilitychange", function () {
-      if (!document.hidden && state.mode === "auto") {
+      if (!document.hidden) {
         loadBoat().then(function () { refresh(); }).catch(function () { refresh(); });
       }
     });
@@ -265,6 +187,5 @@
 
   window.__dvTheme = state;
   window.__dvThemeRefresh = refresh;
-  window.__dvThemeSetMode = setMode;
   window.__dvThemeSun = { eventsForDate: eventsForDate, isDarkAt: isDarkAt, parseOverrideTime: parseOverrideTime };
 })();
