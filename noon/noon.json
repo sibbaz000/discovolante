@@ -1,0 +1,72 @@
+{
+  "generatedUtc": "2026-12-03T16:42:11Z",
+  "dataUtc": "2026-12-03T16:40:37Z",
+  "order": "newest first",
+  "definition": "Ship's local noon (12:00 ship's time). Day numbers follow the logbook: Day 1 starts at departure, 2 Dec 2026 08:30 UTC, and Day N's noon is the noon inside logbook day N. The first report covers departure to the first noon only.",
+  "shipZoneLabel": "UTC+0",
+  "noSeaState": "Sea state is not recorded by the boat, so it is not shown.",
+  "reports": [
+    {
+      "day": 2,
+      "noonUtc": "2026-12-03T12:00:00Z",
+      "noonUtcLabel": "3 Dec 2026 12:00 UTC",
+      "noonShipLabel": "3 Dec 2026 12:00 ship's time (UTC+0)",
+      "noonMadridLabel": "3 Dec 2026 13:00 CET (Europe/Madrid)",
+      "dateLabel": "3 Dec 2026",
+      "shipZoneLabel": "UTC+0",
+      "partial": false,
+      "fromLabel": "Since previous noon",
+      "periodStartUtc": "2026-12-02T12:00:00Z",
+      "periodHours": 24.0,
+      "lat": 26.17189,
+      "lon": -19.49243,
+      "positionText": "26°10'N 19°30'W",
+      "fixGapMin": 20,
+      "runNm": 159.5,
+      "avgKn": 6.6,
+      "bestKn": 8.9,
+      "wind": {
+        "twsKn": 14.9,
+        "twdDeg": 65,
+        "text": "15 kn from the ENE (065°)",
+        "readings": 8,
+        "fromUtc": "2026-12-03T11:06:52Z",
+        "toUtc": "2026-12-03T12:49:31Z",
+        "basis": "Mean of 8 recorded true-wind readings, 11:06–12:49 UTC"
+      },
+      "sailedNm": 182,
+      "dtgNm": 3231
+    },
+    {
+      "day": 1,
+      "noonUtc": "2026-12-02T12:00:00Z",
+      "noonUtcLabel": "2 Dec 2026 12:00 UTC",
+      "noonShipLabel": "2 Dec 2026 12:00 ship's time (UTC+0)",
+      "noonMadridLabel": "2 Dec 2026 13:00 CET (Europe/Madrid)",
+      "dateLabel": "2 Dec 2026",
+      "shipZoneLabel": "UTC+0",
+      "partial": true,
+      "fromLabel": "From departure",
+      "periodStartUtc": "2026-12-02T08:30:00Z",
+      "periodHours": 3.5,
+      "lat": 28.34478,
+      "lon": -17.89531,
+      "positionText": "28°21'N 17°54'W",
+      "fixGapMin": 86,
+      "runNm": 22.5,
+      "avgKn": 6.4,
+      "bestKn": 7.0,
+      "wind": {
+        "twsKn": 13.1,
+        "twdDeg": 46,
+        "text": "13 kn from the NE (046°)",
+        "readings": 2,
+        "fromUtc": "2026-12-02T11:11:54Z",
+        "toUtc": "2026-12-02T12:38:23Z",
+        "basis": "Mean of 2 recorded true-wind readings, 11:11–12:38 UTC"
+      },
+      "sailedNm": 22,
+      "dtgNm": 3375
+    }
+  ]
+}
