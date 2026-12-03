@@ -41,14 +41,13 @@
   function zoneLabel(off) { return off === 0 ? "UTC+0" : "UTC" + (off > 0 ? "+" : "") + off; }
   function shipHM(d, off) { return fmtHM(new Date(d.getTime() + (off || 0) * 3600000)); }
   function nm(n) { return Number(n).toLocaleString("en-GB"); }
-  var ICON_KEY = { zone: "zone", run: "run", halfway: "halfway", dtg: "dtg", speed: "speed" };
   function iconEl(it, cls) {
     var set = window.__dvMsIcons || {};
-    var key = it.kind === "streak" ? it.id : ICON_KEY[it.kind];
+    var key = it.kind === "speed" ? "speed10" : it.id;
     var e = document.createElement("span");
     e.className = "ms-ico " + (cls || "");
     e.setAttribute("aria-hidden", "true");
-    if (key && set[key]) e.innerHTML = set[key];     // static, generated SVG (make_icons.py)
+    if (key && set[key]) e.innerHTML = set[key];
     return e;
   }
   function el(tag, cls, text) {
@@ -170,16 +169,8 @@
       var c = copy(it);
       var b = el("div", "ms-banner");
       b.appendChild(iconEl(it, "ms-ico-banner"));
-      var head = el("div", "ms-b-head");
-      head.appendChild(el("p", "label", it.demo ? "Preview" : "Milestone"));
-      head.appendChild(el("p", "label", "Reached " + fmtUtc(it.when)));
-      b.appendChild(head);
       b.appendChild(el("h2", "ms-title", c[0]));
       b.appendChild(el("p", "ms-sub", c[1]));
-      var day = dayNumber(it.when);
-      b.appendChild(el("p", "ms-pos", [it.positionText, day ? "Day " + day : null,
-        "ship\u2019s time " + shipHM(it.when, it.shipOffsetHours) + " (" + zoneLabel(it.shipOffsetHours || 0) + ")"]
-        .filter(Boolean).join(" \u00b7 ")));
       wrap.appendChild(b);
     });
     wrap.hidden = false;
@@ -200,7 +191,7 @@
     if (it.reached) {
       var day = dayNumber(it.when);
       meta = [it.kind === "speed" && it.sogKn != null ? Number(it.sogKn).toFixed(1) + " kn over ground" : null,
-        it.positionText, day ? "Day " + day : null, it.dtgNm != null ? nm(it.dtgNm) + " nm to go" : null];
+        day ? "Day " + day : null, it.dtgNm != null ? nm(it.dtgNm) + " nm to go" : null];
       when.appendChild(el("span", "ms-chip", "Reached"));
       when.appendChild(el("span", "", fmtUtc(it.when)));
       when.appendChild(el("span", "ms-when-sub", shipHM(it.when, it.shipOffsetHours) + " ship\u2019s time (" + zoneLabel(it.shipOffsetHours || 0) + ")"));
@@ -229,8 +220,7 @@
       when.appendChild(el("span", "", "No ETA"));
       when.appendChild(el("span", "ms-when-sub", "first recorded " + fmtKn(it.thresholdKn) + " kn fix counts"));
     } else {
-      meta = [it.plannedPositionText ? "Planned near " + it.plannedPositionText : null,
-        it.toGoNm != null ? nm(it.toGoNm) + " nm to go" : null];
+      meta = [it.toGoNm != null ? nm(it.toGoNm) + " nm to go" : null];
       if (it.when) {
         var r = new Date(Math.round(it.when.getTime() / 3600000) * 3600000);
         when.appendChild(el("span", "", "ETA about " + fmtDate(r)));
@@ -286,8 +276,9 @@
     var track = document.querySelector("#progress .track");
     if (!track) return;
     Array.prototype.forEach.call(track.querySelectorAll(".ms-tick"), function (t) { t.remove(); });
+    var TICK_IDS = { "zone-1": 1, "zone-3": 1, "run1000": 1, halfway: 1, dtg1000: 1 };
     state.items.forEach(function (it) {
-      if (it.progressPct == null) return;
+      if (!TICK_IDS[it.id] || it.progressPct == null) return;
       var t = el("span", "ms-tick" + (it.reached ? " is-reached" : ""));
       t.style.left = it.progressPct + "%";
       t.title = it.title + (it.reached ? " \u00b7 reached " + fmtUtc(it.when) : "");
@@ -353,7 +344,7 @@
         fill: c[0], stroke: c[1]
       });
     }
-    var t0 = performance.now(), DUR = 5000;
+    var t0 = performance.now(), DUR = 10000;
     (function frame(t) {
       var k = (t - t0) / DUR;
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
