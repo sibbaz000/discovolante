@@ -230,6 +230,40 @@
     return g;
   }
 
+  // Next occurrence of a sun/moon event at or after `now`. Today's event
+  // is used until it has passed, then tomorrow's (or the next day that
+  // actually has one — some days have no moonrise or moonset).
+  function validDate(d) {
+    return d && isFinite(+d) ? d : null;
+  }
+  function nextSunEvent(kind, now, lat, lon) {
+    var api = window.__dvThemeSun;
+    if (!api || !api.eventsForDate || now == null || lat == null || lon == null) return null;
+    var off, day, ev, t;
+    for (off = -1; off <= 3; off++) {
+      day = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + off));
+      ev = api.eventsForDate(lat, lon, day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate());
+      t = validDate(ev && ev[kind]);
+      if (t && t >= now) return t;
+    }
+    return null;
+  }
+  function nextMoonEvent(kind, now, lat, lon) {
+    var api = window.__dvThemeMoon;
+    if (!api || !api.getMoonTimes || now == null || lat == null || lon == null) return null;
+    var off, day, t, ev;
+    for (off = -1; off <= 3; off++) {
+      day = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + off));
+      t = api.getMoonTimes(day, lat, lon);
+      ev = validDate(t && t[kind]);
+      if (ev && ev >= now) return ev;
+    }
+    return null;
+  }
+  function eventLabel(name, d) {
+    return d ? (name + " " + hmUtc(d) + " UTC") : "";
+  }
+
   function render() {
     if (!ensure()) return;
     var s = window.__dvTheme || {};
@@ -264,10 +298,17 @@
     var sunUp = sunP != null;
     var showMoon = moonP != null;
 
+    var labRise = nextSunEvent("sunrise", now, s.lat, s.lon);
+    var labSet = nextSunEvent("sunset", now, s.lat, s.lon);
+    var labMoonRise = nextMoonEvent("rise", now, s.lat, s.lon);
+    var labMoonSet = nextMoonEvent("set", now, s.lat, s.lon);
     var bits = [];
-    if (sunUp) bits.push("Sun at the boat. Sunrise " + hmUtc(rise) + " UTC, sunset " + hmUtc(set) + " UTC");
-    if (showMoon) bits.push("Moon up. Moonrise " + hmUtc(moonRise) + " UTC, moonset " + hmUtc(moonSet) + " UTC");
-    else if (!sunUp && moonRise) bits.push("Next moonrise " + hmUtc(moonRise) + " UTC");
+    if (sunUp) bits.push("Sun at the boat");
+    if (showMoon) bits.push("Moon up");
+    if (labRise) bits.push(eventLabel("Sunrise", labRise));
+    if (labSet) bits.push(eventLabel("Sunset", labSet));
+    if (labMoonRise) bits.push(eventLabel("Moonrise", labMoonRise));
+    if (labMoonSet) bits.push(eventLabel("Moonset", labMoonSet));
     svg.setAttribute("role", "img");
     if (bits.length) svg.setAttribute("aria-label", bits.join(". ") + ".");
 
@@ -281,6 +322,8 @@
       drawMoon(svg, lp.x, lp.y, (iconPx / 2) * unit, fraction, waxing, "moon-now");
     }
 
+    // Labels always show all four times (when known). Icon positions
+    // still use the current passage (icons only while the body is up).
     function setLab(el, text) {
       if (!el) return;
       el.textContent = text || "";
@@ -291,22 +334,13 @@
     if (lr && ls) {
       var lrS = lr.querySelector(".lab-sun"), lrM = lr.querySelector(".lab-moon");
       var lsS = ls.querySelector(".lab-sun"), lsM = ls.querySelector(".lab-moon");
-      setLab(lrS, sunUp && rise ? ("Sunrise " + hmUtc(rise) + " UTC") : "");
-      setLab(lsS, sunUp && set ? ("Sunset " + hmUtc(set) + " UTC") : "");
-      if (showMoon && moonRise && moonSet) {
-        setLab(lrM, "Moonrise " + hmUtc(moonRise) + " UTC");
-        setLab(lsM, "Moonset " + hmUtc(moonSet) + " UTC");
-      } else if (!sunUp && !showMoon && moonRise) {
-        // Night, moon down: next moonrise only.
-        setLab(lrM, "Moonrise " + hmUtc(moonRise) + " UTC");
-        setLab(lsM, "");
-      } else {
-        setLab(lrM, "");
-        setLab(lsM, "");
-      }
+      setLab(lrS, eventLabel("Sunrise", labRise));
+      setLab(lsS, eventLabel("Sunset", labSet));
+      setLab(lrM, eventLabel("Moonrise", labMoonRise));
+      setLab(lsM, eventLabel("Moonset", labMoonSet));
       lr.hidden = !(lrS && !lrS.hidden) && !(lrM && !lrM.hidden);
       ls.hidden = !(lsS && !lsS.hidden) && !(lsM && !lsM.hidden);
-      root.classList.toggle("has-two-labs", sunUp && showMoon);
+      root.classList.toggle("has-two-labs", !!(labRise || labMoonRise) && !!(labSet || labMoonSet));
     }
   }
 
@@ -328,6 +362,8 @@
     render: render,
     dayProgress: dayProgress,
     moonLitPath: moonLitPath,
+    nextSunEvent: nextSunEvent,
+    nextMoonEvent: nextMoonEvent,
     sunColor: sunColor,
     iconSizePx: iconSizePx,
     strokeSizePx: strokeSizePx,
