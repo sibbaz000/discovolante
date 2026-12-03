@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261203">
+  <link rel="stylesheet" href="site.css?v=20261203-logbook">
 </head>
 <body class="tracker">
   <header id="site-nav">
@@ -93,22 +93,24 @@
     <hr class="rule">
 
     <section class="section">
-      <div class="container bottom">
-        <div class="logbook" id="logbook">
-          <p class="label">Logbook<span class="sep" style="color:var(--offwhite)">/</span>001</p>
-          <div>
-            <h2 class="display">News from<br>the boat.</h2>
-          </div>
-          <div id="note-wrap">
-            <p class="note-text" id="note-text"></p>
-            <p class="note-date" id="note-date"></p>
-          </div>
-        </div>
+      <div class="container">
         <div class="conditions">
           <p class="label">Sailing conditions</p>
           <dl id="facts"></dl>
           <p class="asof" id="as-of"></p>
           <p class="eta" id="eta"></p>
+        </div>
+        <div class="logbook" id="logbook">
+          <p class="label">Logbook<span class="sep">/</span>001</p>
+          <div>
+            <h2 class="display">News from<br>the boat.</h2>
+          </div>
+          <div class="crew-log hidden" id="crew-log" aria-label="Crew notes">
+            <p class="label" id="cl-count">Crew notes</p>
+            <div class="cl-box" id="cl-box">
+              <div class="cl-list" id="cl-list"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -257,13 +259,6 @@
         $("p-pct").textContent = fmtNum(pct, 2) + "% complete";
         $("progress").classList.remove("hidden");
       } else $("progress").classList.add("hidden");
-
-      // Logbook
-      if (L_.note) {
-        $("note-wrap").classList.remove("hidden");
-        $("note-text").textContent = L_.note;
-        setText("note-date", short ? "Page updated " + short.d + " " + short.m + " " + short.y + ", " + short.hm + " UTC" : "");
-      } else $("note-wrap").classList.add("hidden");
 
       // Conditions
       const facts = [
@@ -590,6 +585,108 @@
       }
     }
 
+    // ---- Crew logbook (Google Form -> logbook/logbook.json, built by fetch_logbook.py) ----
+    // Photos are built into the pipeline but dormant: set LOGBOOK_PHOTOS = true to show them.
+    const LOGBOOK_PHOTOS = false;
+    const DEPARTURE_MS = Date.parse("2026-12-02T08:30:00Z");
+    let logEntries = [];
+    let logLoaded = false;
+
+    function dayAtSea(utc) {
+      const t = Date.parse(utc || "");
+      if (!isFinite(t)) return "";
+      // Same rule as refresh_family.py: Day 1 starts at departure, a new day every 24 hours.
+      return "Day " + Math.max(1, Math.floor((t - DEPARTURE_MS) / 86400000) + 1);
+    }
+    function el(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    function renderLogbook() {
+      const wrap = $("crew-log");
+      const list = $("cl-list");
+      if (!logLoaded) { wrap.classList.add("hidden"); return; }
+      wrap.classList.remove("hidden");
+      list.textContent = "";
+      const n = logEntries.length;
+      $("cl-count").textContent = n === 1 ? "Crew notes \u00b7 1" : "Crew notes \u00b7 " + n;
+      $("cl-box").classList.toggle("is-empty", n === 0);
+      logEntries.forEach((e) => {
+        const art = el("article", "cl-note");
+        const text = el("p", "cl-text", e.text || "");
+        art.appendChild(text);
+        if (LOGBOOK_PHOTOS && Array.isArray(e.photos)) {
+          const ph = el("div", "cl-photos");
+          e.photos.forEach((p) => {
+            if (!p || !/^photos\/[\w.-]+\.jpg$/.test(p.src || "")) return;
+            const a = document.createElement("a");
+            a.href = "logbook/" + p.src; a.target = "_blank"; a.rel = "noopener";
+            const img = document.createElement("img");
+            img.src = "logbook/" + p.src;
+            img.alt = "Photo from " + (e.name || "the crew");
+            img.loading = "lazy";
+            if (p.w && p.h) { img.width = p.w; img.height = p.h; }
+            a.appendChild(img); ph.appendChild(a);
+          });
+          if (ph.childNodes.length) art.appendChild(ph);
+        }
+        const meta = el("p", "cl-meta");
+        meta.appendChild(el("strong", "cl-name", e.name || "Crew"));
+        const day = dayAtSea(e.utc);
+        if (day) { meta.appendChild(el("span", "cl-dot", "\u00b7")); meta.appendChild(el("span", "cl-day", day)); }
+        if (e.positionText) { meta.appendChild(el("span", "cl-dot", "\u00b7")); meta.appendChild(el("span", "cl-pos", e.positionText)); }
+        art.appendChild(meta);
+        list.appendChild(art);
+      });
+    }
+    async function loadLogbook() {
+      try {
+        const res = await fetch("logbook/logbook.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const doc = await res.json();
+        logEntries = Array.isArray(doc.entries) ? doc.entries.filter((e) => e && typeof e.text === "string") : [];
+        logLoaded = true;
+        renderLogbook();
+        setupLogDrag();
+      } catch (err) { /* keep whatever is showing; stay hidden if never loaded */ }
+    }
+    // Desktop: click-and-drag scrolls the list (phones already scroll by touch).
+    // Ignore fine pointer movement so a short click can still select text.
+    function setupLogDrag() {
+      const box = $("cl-box");
+      if (!box || box.dataset.dragReady) return;
+      box.dataset.dragReady = "1";
+      let dragging = false, startY = 0, startScroll = 0, moved = false;
+      const THRESH = 6;
+      box.addEventListener("pointerdown", (ev) => {
+        if (ev.pointerType !== "mouse" || ev.button !== 0) return;
+        dragging = true; moved = false;
+        startY = ev.clientY; startScroll = box.scrollTop;
+        box.classList.add("is-grabbing");
+      });
+      window.addEventListener("pointermove", (ev) => {
+        if (!dragging) return;
+        const dy = ev.clientY - startY;
+        if (!moved && Math.abs(dy) < THRESH) return;
+        if (!moved) {
+          moved = true;
+          try { box.setPointerCapture(ev.pointerId); } catch (err) {}
+        }
+        ev.preventDefault();
+        box.scrollTop = startScroll - dy;
+      }, { passive: false });
+      const stop = (ev) => {
+        if (!dragging) return;
+        dragging = false;
+        box.classList.remove("is-grabbing");
+        try { if (ev && ev.pointerId != null) box.releasePointerCapture(ev.pointerId); } catch (err) {}
+      };
+      window.addEventListener("pointerup", stop);
+      window.addEventListener("pointercancel", stop);
+    }
+
     async function refreshLive() {
       if (document.hidden) return;
       try {
@@ -598,6 +695,7 @@
         renderText(data);
         updateLiveMap(data);
         await renderVisitors();
+        await loadLogbook();
       } catch (err) { /* keep last good data */ }
     }
 
@@ -620,6 +718,7 @@
       const waypoints = await loadWaypoints(data.route);
       renderText(data);
       await renderVisitors();
+      loadLogbook();
       if (window.L && typeof L.map === "function") setupLeaflet(data, waypoints);
       else setupSvg(data, waypoints);
       $("btn-route").addEventListener("click", () => { if (!map) setupSvg(data, waypoints); });
