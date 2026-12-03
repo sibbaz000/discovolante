@@ -439,9 +439,16 @@
         attribution: 'Tiles &copy; Esri &mdash; Sources: GEBCO, NOAA, CHS, OSU, UNH, CSUMB, National Geographic, DeLorme, NAVTEQ, and Esri',
       });
       window.__dvOceanLayer = layer;
-      document.addEventListener("discovolante-theme", function () {
+      // theme.js fires "discovolante-theme" on every 2-minute check, not only when
+      // the theme flips. Recolour the tiles only on a real flip, and never touch
+      // the view or the map size here.
+      let lastEff = (window.__dvTheme && window.__dvTheme.effective) || null;
+      document.addEventListener("discovolante-theme", function (ev) {
+        const eff = (ev && ev.detail && ev.detail.effective) || (window.__dvTheme && window.__dvTheme.effective) || null;
+        if (eff === lastEff) return;
+        lastEff = eff;
         try { layer.redraw(); } catch (e) {}
-        try { if (map && map.invalidateSize) map.invalidateSize(); } catch (e) {}
+        try { if (window.__dvMapSync) window.__dvMapSync("theme"); } catch (e) {}
       });
       return layer;
     }
@@ -481,8 +488,48 @@
         boatBounds = L.latLngBounds([boat[0] - pad, boat[1] - pad], [boat[0] + pad, boat[1] + pad]);
         if (track.length > 1) boatBounds.extend(L.latLngBounds(track).pad(0.3));
       }
-      if (routeBounds) map.fitBounds(routeBounds);
-      else if (boat) map.setView(boat, 7);
+      if (routeBounds) map.fitBounds(routeBounds, { animate: false });
+      else if (boat) map.setView(boat, 7, { animate: false });
+
+      // ---- View stability --------------------------------------------------
+      // The map only changes view (a) on the first fit above, (b) when the visitor
+      // moves it, (c) via the two buttons. Nothing else may call setView/fitBounds.
+      // If the container size really changes (resize, rotation, layout shift) the
+      // current view is kept and every layer is re-projected, so the tiles, track,
+      // boat marker, waypoints and labels cannot drift apart.
+      let userMoved = false;
+      const mapEl = map.getContainer();
+      ["pointerdown", "wheel", "touchstart", "keydown"].forEach((t) =>
+        mapEl.addEventListener(t, () => { userMoved = true; }, { passive: true }));
+      ["btn-route", "btn-boat"].forEach((id) => $(id).addEventListener("click", () => { userMoved = true; }));
+
+      function reprojectOverlays() {
+        [routeLine, trackLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+      }
+      let syncQueued = false;
+      function syncMap(reason) {
+        if (syncQueued) return;
+        syncQueued = true;
+        requestAnimationFrame(() => {
+          syncQueued = false;
+          const w = mapEl.clientWidth, hgt = mapEl.clientHeight;
+          if (!w || !hgt) return;            // hidden: nothing to measure
+          const sz = map.getSize();
+          if (sz.x !== w || sz.y !== hgt) {
+            const center = map.getCenter(), zoom = map.getZoom();
+            map.invalidateSize({ animate: false, pan: false });
+            if (!userMoved && routeBounds) map.fitBounds(routeBounds, { animate: false });
+            else map.setView(center, zoom, { animate: false, reset: true });
+          }
+          reprojectOverlays();
+        });
+      }
+      window.__dvMapSync = syncMap;
+      if (window.ResizeObserver) new ResizeObserver(() => syncMap("resize")).observe(mapEl);
+      window.addEventListener("load", () => syncMap("load"));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncMap("fonts"));
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) syncMap("visible"); });
+      map.on("zoomend moveend", reprojectOverlays);
 
       $("btn-route").addEventListener("click", () => { if (routeBounds) map.fitBounds(routeBounds); });
       $("btn-boat").addEventListener("click", () => {
@@ -620,6 +667,9 @@
           boatBounds = L.latLngBounds([boat[0] - pad, boat[1] - pad], [boat[0] + pad, boat[1] + pad]);
           if (trackLatLngs.length > 1) boatBounds.extend(L.latLngBounds(trackLatLngs).pad(0.3));
         }
+        // Keep the visitor's view; just re-project overlays so they match the tiles.
+        try { if (trackLine) trackLine.redraw(); } catch (e) {}
+        if (window.__dvMapSync) window.__dvMapSync("data");
         return;
       }
 
@@ -825,7 +875,7 @@
   <script src="articles.js"></script>
   <script src="site-nav.js"></script>
   <script src="noon.js?v=20261203-noon-live1" defer></script>
-  <script src="theme.js?v=20261203-darklive3" defer></script>
-  <script src="sun-arc.js?v=20261203-darklive3" defer></script>
+  <script src="theme.js?v=20261203-darklive4" defer></script>
+  <script src="sun-arc.js?v=20261203-darklive4" defer></script>
 </body>
 </html>
