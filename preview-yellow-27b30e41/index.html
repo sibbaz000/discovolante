@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#F3F1EC">
   <meta name="description" content="Follow the Nauta 70 Discovolante from La Palma to George Town, Exumas. Position, wind, speed and the arrival estimate update whenever you open this page.">
   <title>Atlantic Crossing</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23FEE719'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23E8FF00'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
@@ -297,7 +297,7 @@
         const start = wp.id === "WP0";
         const marker = L.circleMarker([wp.lat, wp.lon], {
           radius: dest || start ? 4.5 : 3, color: "#F3F1EC", weight: 1.4,
-          fillColor: dest ? "#FEE719" : "#1A243F", fillOpacity: 1, opacity: 0.95,
+          fillColor: dest ? "#E8FF00" : "#1A243F", fillOpacity: 1, opacity: 0.95,
         }).addTo(map);
         const title = [label, wp.desc].filter(Boolean).join(" · ");
         if (title) marker.bindPopup(title);
@@ -382,7 +382,7 @@
         routeLine.bindPopup("Planned route · La Palma to George Town");
       }
       if (track.length > 1) {
-        trackLine = L.polyline(track, { color: "#FEE719", weight: 3.5, opacity: 1 }).addTo(map);
+        trackLine = L.polyline(track, { color: "#E8FF00", weight: 3.5, opacity: 1 }).addTo(map);
         trackLine.bindPopup("Track so far");
       }
       addWaypointLayer(map, wps);
@@ -523,7 +523,7 @@
         if (trackLatLngs.length > 1) {
           if (trackLine) trackLine.setLatLngs(trackLatLngs);
           else {
-            trackLine = L.polyline(trackLatLngs, { color: "#FEE719", weight: 3.5, opacity: 1 }).addTo(map);
+            trackLine = L.polyline(trackLatLngs, { color: "#E8FF00", weight: 3.5, opacity: 1 }).addTo(map);
             trackLine.bindPopup("Track so far");
           }
         }
