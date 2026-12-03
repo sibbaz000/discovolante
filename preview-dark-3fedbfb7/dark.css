@@ -163,9 +163,10 @@ html.theme-dark .cta-band a.btn {
 
 #map { --map-sea: 26, 36, 63; --map-land: 243, 241, 236; }
 
-/* Sun / moon path sitting on the top edge of the map (the horizon).
- * A slim navy band under the horizon holds the UTC labels so they
- * sit below the line without covering map tools. */
+/* Sun / moon path above the map. No horizon line, no trail:
+ * only the current sun (day) or current moon (night).
+ * A slim navy band holds the Sunrise/Sunset or Moonrise/Moonset labels
+ * so they do not cover map tools. */
 section.map-sec {
   position: relative;
   padding-top: clamp(72px, 12vw, 112px);
@@ -187,39 +188,24 @@ section.map-sec {
   width: 100%;
   height: 100%;
   overflow: visible;
-  color: var(--navy);
 }
-.sun-arc .sun-horizon {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.15;
-  stroke-linecap: round;
-  opacity: 0.8;
-}
-.sun-arc .sun-trail { opacity: 0.92; }
-.sun-arc .sun-disc,
-.sun-arc .sun-rays {
-  fill: #1A243F;
-  stroke: none;
-}
-.sun-arc .sun-now .sun-disc,
-.sun-arc .sun-now .sun-rays {
-  fill: #E8FF00;
+.sun-arc .sun-disc {
   stroke: #1A243F;
-  stroke-width: 1.1;
-  stroke-linejoin: miter;
-  stroke-linecap: butt;
-  paint-order: stroke fill;
+  stroke-width: 2.5px;
+  vector-effect: non-scaling-stroke;
+}
+.sun-arc .sun-ray {
+  fill: none;
+  stroke: #1A243F;
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
 }
 .sun-arc .moon-lit {
   fill: #F3F1EC;
   stroke: none;
 }
-html.theme-dark .sun-arc { color: #F3F1EC; }
-html.theme-dark .sun-arc .sun-horizon { opacity: 0.65; }
-html.theme-dark .sun-arc .sun-trail { opacity: 0.28; }
 html.theme-dark .sun-arc .moon-lit { fill: #F3F1EC; }
-html.theme-dark .sun-arc .sun-now .moon-lit { fill: #F3F1EC; }
 .sun-arc .sun-label {
   position: absolute;
   top: 100%;
@@ -229,6 +215,7 @@ html.theme-dark .sun-arc .sun-now .moon-lit { fill: #F3F1EC; }
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.08em;
+  text-transform: none;
   color: #F3F1EC;
   opacity: 0.78;
   line-height: 1;

@@ -1,18 +1,18 @@
-/* Sun and moon path along the top edge of the map. Horizon = map's top edge.
- * Day: one identical solid sun icon at every station, current sun highlighted.
- * Night: the same idea with the current moon phase (lit part only).
- * Times under the horizon are sunrise/sunset by day, moonrise/moonset by night.
+/* Current sun or moon along an invisible arc above the map.
+ * Day: one minimal line-art sun, colour fading from fluo orange at
+ * sunrise/sunset to fluo yellow at solar noon.
+ * Night: the current moon phase (lit part only). No horizon, no trail.
  * Test with the same ?t= override as theme.js.
  */
 (function () {
   "use strict";
   var VB_H = 140;
-  var SUN_R = 7.6;
-  var SUN_RAYS = 12;
-  var SUN_GAP = 2.15;
-  var SUN_RAY_LEN = 5.4;
-  var SUN_RAY_HALF = 1.05;
-  var MOON_R = 11;
+  var SUN_ICON_PX = 34;
+  var SUN_STROKE_PX = 2.5; // slightly exceeds IBM Plex Mono 500 12px stem (2px)
+  var SUN_RAYS = 8;
+  var YELLOW = "#E8FF00";
+  var ORANGE = "#FF5F1F";
+  var NAVY = "#1A243F";
   var root, svg;
 
   function $(sel, el) { return (el || document).querySelector(sel); }
@@ -80,29 +80,92 @@
     return { x: x, y: y };
   }
 
-  // One identical solid sun: filled disc + 12 tapered triangular rays.
-  function drawSun(parent, cx, cy, cls) {
-    var g = svgEl("g", { "class": cls });
-    var rays = [];
-    var i, a, c, s, px, py, x0, y0, tipX, tipY;
+  /* OKLCH helpers (Ottosson). Mix orange (t=0) → yellow (t=1). */
+  function hexToRgb(hex) {
+    var n = parseInt(hex.slice(1), 16);
+    return { r: (n >> 16) / 255, g: ((n >> 8) & 255) / 255, b: (n & 255) / 255 };
+  }
+  function lin(c) { return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function delin(c) { return c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; }
+  function rgbToOklch(r, g, b) {
+    r = lin(r); g = lin(g); b = lin(b);
+    var l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    var m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    var s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    var L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+    var a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+    var b2 = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+    var C = Math.sqrt(a * a + b2 * b2);
+    var h = Math.atan2(b2, a) * 180 / Math.PI;
+    if (h < 0) h += 360;
+    return { L: L, C: C, h: h };
+  }
+  function oklchToHex(L, C, h) {
+    var hr = h * Math.PI / 180;
+    var a = C * Math.cos(hr), b = C * Math.sin(hr);
+    var l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+    var m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+    var s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+    var l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_;
+    var r = +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
+    var g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
+    var b2 = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s;
+    function u(x) {
+      x = Math.max(0, Math.min(1, delin(x)));
+      return Math.round(x * 255).toString(16).padStart(2, "0");
+    }
+    return "#" + u(r) + u(g) + u(b2);
+  }
+  var _orange = (function () { var c = hexToRgb(ORANGE); return rgbToOklch(c.r, c.g, c.b); })();
+  var _yellow = (function () { var c = hexToRgb(YELLOW); return rgbToOklch(c.r, c.g, c.b); })();
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function lerpHue(a, b, t) {
+    var d = b - a;
+    if (d > 180) d -= 360;
+    if (d < -180) d += 360;
+    var h = a + d * t;
+    if (h < 0) h += 360;
+    if (h >= 360) h -= 360;
+    return h;
+  }
+  // p: 0 sunrise, 0.5 noon, 1 sunset. Fluo orange at the ends, fluo yellow at noon.
+  function sunColor(p) {
+    var t = 1 - Math.abs(2 * (Number(p) || 0) - 1);
+    return oklchToHex(
+      lerp(_orange.L, _yellow.L, t),
+      lerp(_orange.C, _yellow.C, t),
+      lerpHue(_orange.h, _yellow.h, t)
+    );
+  }
+
+  function drawSun(parent, cx, cy, color, unit) {
+    // Geometry in CSS pixels, converted to viewBox units so the icon is ~34px
+    // on both phone and desktop. Stroke is set in CSS px with non-scaling-stroke.
+    var half = SUN_ICON_PX / 2;
+    var rPx = half * 0.52;
+    var gapPx = half * 0.16;
+    var lenPx = half * 0.32;
+    var r = rPx * unit, gap = gapPx * unit, len = lenPx * unit;
+    var g = svgEl("g", { "class": "sun-now" });
+    g.appendChild(svgEl("circle", {
+      cx: cx, cy: cy, r: r,
+      "class": "sun-disc",
+      fill: color
+    }));
+    var i, a, c, s, x1, y1, x2, y2;
     for (i = 0; i < SUN_RAYS; i++) {
       a = -Math.PI / 2 + (i * 2 * Math.PI) / SUN_RAYS;
       c = Math.cos(a);
       s = Math.sin(a);
-      px = -s;
-      py = c;
-      x0 = cx + c * (SUN_R + SUN_GAP);
-      y0 = cy + s * (SUN_R + SUN_GAP);
-      tipX = cx + c * (SUN_R + SUN_GAP + SUN_RAY_LEN);
-      tipY = cy + s * (SUN_R + SUN_GAP + SUN_RAY_LEN);
-      rays.push(
-        "M " + (x0 + px * SUN_RAY_HALF) + " " + (y0 + py * SUN_RAY_HALF) +
-        " L " + tipX + " " + tipY +
-        " L " + (x0 - px * SUN_RAY_HALF) + " " + (y0 - py * SUN_RAY_HALF) + " Z"
-      );
+      x1 = cx + c * (r + gap);
+      y1 = cy + s * (r + gap);
+      x2 = cx + c * (r + gap + len);
+      y2 = cy + s * (r + gap + len);
+      g.appendChild(svgEl("line", {
+        x1: x1, y1: y1, x2: x2, y2: y2,
+        "class": "sun-ray"
+      }));
     }
-    g.appendChild(svgEl("path", { d: rays.join(" "), "class": "sun-rays" }));
-    g.appendChild(svgEl("circle", { cx: cx, cy: cy, r: SUN_R, "class": "sun-disc" }));
     parent.appendChild(g);
     return g;
   }
@@ -130,9 +193,9 @@
       " A " + rx + " " + r + " 0 0 " + (limb > 0 ? 0 : 1) + " " + cx + " " + ny + " Z";
   }
 
-  function drawMoon(parent, cx, cy, fraction, waxing, cls) {
+  function drawMoon(parent, cx, cy, r, fraction, waxing, cls) {
     var g = svgEl("g", { "class": cls });
-    var d = moonLitPath(cx, cy, MOON_R, fraction, waxing);
+    var d = moonLitPath(cx, cy, r, fraction, waxing);
     if (d) g.appendChild(svgEl("path", { d: d, "class": "moon-lit" }));
     parent.appendChild(g);
     return g;
@@ -152,30 +215,16 @@
     var hPx = root.clientHeight || 88;
     if (wPx < 10) return;
     var W = wPx * (VB_H / hPx);
+    var unit = VB_H / hPx; // viewBox units per CSS pixel
     svg.setAttribute("viewBox", "0 0 " + W + " " + VB_H);
     svg.setAttribute("preserveAspectRatio", "xMidYMax meet");
     while (svg.firstChild) svg.removeChild(svg.firstChild);
 
-    var yBase = 138;
+    var iconR = (SUN_ICON_PX / 2) * unit;
+    var yBase = VB_H - iconR - 2;
     var bulge = 6;
-    var amp = 0.75 * VB_H;
-    var sunExtent = SUN_R + SUN_GAP + SUN_RAY_LEN;
-    var labelReserve = 76 * (VB_H / hPx);
-    var padX = Math.max(40, W * 0.05, labelReserve + sunExtent + 10);
-
-    svg.appendChild(svgEl("path", {
-      "class": "sun-horizon",
-      fill: "none",
-      d: (function () {
-        var parts = [], steps = 32, i, x, y;
-        for (i = 0; i <= steps; i++) {
-          x = (W * i) / steps;
-          y = horizonY(x, W, yBase, bulge);
-          parts.push((i === 0 ? "M" : "L") + " " + x + " " + y);
-        }
-        return parts.join(" ");
-      })()
-    }));
+    var amp = Math.min(0.75 * VB_H, yBase - iconR - 4);
+    var padX = Math.max(iconR + 12 * unit, W * 0.06);
 
     var sunP = (rise && noon && set && now) ? dayProgress(now, rise, noon, set) : null;
 
@@ -192,49 +241,36 @@
         (noon ? hmUtc(noon) + " UTC, " : "") + "sunset " + hmUtc(set) + " UTC.");
     }
 
-    var trail, i, pt, liveP, lp;
+    var liveP, lp, color, moonR;
     if (!dark && sunP != null) {
-      trail = svgEl("g", { "class": "sun-trail" });
-      for (i = 0; i <= 10; i++) {
-        pt = arcXY(i / 10, W, padX, yBase, bulge, amp);
-        drawSun(trail, pt.x, pt.y, "sun-station");
-      }
-      svg.appendChild(trail);
       lp = arcXY(sunP, W, padX, yBase, bulge, amp);
-      drawSun(svg, lp.x, lp.y, "sun-now");
+      color = sunColor(sunP);
+      drawSun(svg, lp.x, lp.y, color, unit);
     } else if (dark) {
-      trail = svgEl("g", { "class": "sun-trail moon-trail" });
-      for (i = 0; i <= 10; i++) {
-        pt = arcXY(i / 10, W, padX, yBase, bulge, amp);
-        drawMoon(trail, pt.x, pt.y, fraction, waxing, "moon-station");
-      }
-      svg.appendChild(trail);
       if (moonUp && moonRise && moonTransit && moonSet && now) {
         liveP = dayProgress(now, moonRise, moonTransit, moonSet);
       } else {
         liveP = null;
       }
-      // Below the horizon: rest the current-phase moon on the horizon
-      // at the moonrise end (next event is a rise) or the moonset end.
-      if (liveP == null) {
-        liveP = (moonRise && now && now < moonRise) ? 0 : 1;
-      }
+      // Below the horizon: rest the current-phase moon at the moonrise end.
+      if (liveP == null) liveP = 0; // rest at the moonrise end when down
       lp = arcXY(liveP, W, padX, yBase, bulge, amp);
-      if (liveP === 0 || liveP === 1) lp.y = horizonY(lp.x, W, yBase, bulge);
-      drawMoon(svg, lp.x, lp.y, fraction, waxing, "sun-now moon-now");
+      if (!moonUp) lp.y = horizonY(lp.x, W, yBase, bulge);
+      moonR = 15 * unit; // ~30px, similar presence to the sun
+      drawMoon(svg, lp.x, lp.y, moonR, fraction, waxing, "sun-now moon-now");
     }
 
     var lr = root.querySelector(".sun-label-rise");
     var ls = root.querySelector(".sun-label-set");
     if (lr && ls) {
       if (dark && moonRise && moonSet) {
-        lr.textContent = hmUtc(moonRise) + " UTC";
-        ls.textContent = hmUtc(moonSet) + " UTC";
+        lr.textContent = "Moonrise " + hmUtc(moonRise) + " UTC";
+        ls.textContent = "Moonset " + hmUtc(moonSet) + " UTC";
         lr.hidden = false;
         ls.hidden = false;
       } else if (!dark && rise && set) {
-        lr.textContent = hmUtc(rise) + " UTC";
-        ls.textContent = hmUtc(set) + " UTC";
+        lr.textContent = "Sunrise " + hmUtc(rise) + " UTC";
+        ls.textContent = "Sunset " + hmUtc(set) + " UTC";
         lr.hidden = false;
         ls.hidden = false;
       } else {
@@ -264,7 +300,8 @@
     render: render,
     dayProgress: dayProgress,
     moonLitPath: moonLitPath,
-    SUN_R: SUN_R,
-    MOON_R: MOON_R
+    sunColor: sunColor,
+    SUN_STROKE_PX: SUN_STROKE_PX,
+    SUN_ICON_PX: SUN_ICON_PX
   };
 })();
