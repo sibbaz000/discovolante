@@ -163,9 +163,17 @@ html.theme-dark .cta-band a.btn {
 
 #map { --map-sea: 26, 36, 63; --map-land: 243, 241, 236; }
 
-/* Yellow/lime boxes: text must stay navy, never off-white.
- * html.theme-dark body / .label / a:hover otherwise inherit off-white
- * into the logbook (the site's only solid lime box). */
+/* Yellow/lime boxes: text must stay navy #1A243F, never white or off-white.
+ * html.theme-dark body / .label (and --ink remapped to off-white) would
+ * otherwise win over .block-tangerine .label and wash out the arrival box
+ * and the logbook. */
+html.theme-dark .block-tangerine,
+html.theme-dark .block-tangerine :not(img):not(svg),
+html.theme-dark .block-tangerine .label,
+html.theme-dark .block-tangerine .label .sep,
+html.theme-dark .block-tangerine .num,
+html.theme-dark .block-tangerine .sub,
+html.theme-dark .block-tangerine .sub2,
 html.theme-dark .logbook,
 html.theme-dark .logbook :not(img):not(svg),
 html.theme-dark .logbook a,
