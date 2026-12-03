@@ -477,7 +477,7 @@
         t.textContent = Math.abs(lon) + "°W";
       });
       if (route.length) add("polyline", { points: pts(route), fill: "none", stroke: routeC, "stroke-width": "1.6", "stroke-dasharray": "6 5", "stroke-linejoin": "round", opacity: "0.75" });
-      if (track.length > 1) add("polyline", { points: pts(track), fill: "none", stroke: trackC, "stroke-width": "2.8", "stroke-linejoin": "round" });
+      if (track.length > 1) add("polyline", { id: "svg-track", points: pts(track), fill: "none", stroke: trackC, "stroke-width": "2.8", "stroke-linejoin": "round" });
       const placed = [];
       wps.forEach((wp) => {
         const q = p(wp.lon, wp.lat);
@@ -498,7 +498,7 @@
       if (live.lat != null && live.lon != null) {
         const b = p(live.lon, live.lat);
         const cog = live.cogTrueDeg || 0;
-        const g = add("g", { transform: "rotate(" + cog + " " + b.x + " " + b.y + ")" });
+        const g = add("g", { id: "svg-boat", transform: "rotate(" + cog + " " + b.x + " " + b.y + ")" });
         const poly = document.createElementNS(ns, "polygon");
         const s = 8;
         poly.setAttribute("points", b.x + "," + (b.y - s) + " " + (b.x + s * 0.72) + "," + (b.y + s * 0.7) + " " + b.x + "," + (b.y + s * 0.22) + " " + (b.x - s * 0.72) + "," + (b.y + s * 0.7));
@@ -510,6 +510,104 @@
     }
 
 
+    const REFRESH_MS = 15 * 60 * 1000;
+    let lastFetchAt = 0;
+
+    function updateLiveMap(data) {
+      const live = data.live || {};
+      const trackLatLngs = (data.track || []).map((p) => [p.lat, p.lon]);
+      const boat = live.lat != null && live.lon != null ? [live.lat, live.lon] : (trackLatLngs.length ? trackLatLngs[trackLatLngs.length - 1] : null);
+
+      if (map) {
+        if (trackLatLngs.length > 1) {
+          if (trackLine) trackLine.setLatLngs(trackLatLngs);
+          else {
+            trackLine = L.polyline(trackLatLngs, { color: "#F0375F", weight: 3.5, opacity: 1 }).addTo(map);
+            trackLine.bindPopup("Track so far");
+          }
+        }
+        if (boat) {
+          if (boatMarker) {
+            boatMarker.setLatLng(boat);
+            boatMarker.setPopupContent(live.positionText || "Discovolante");
+          } else {
+            boatMarker = L.marker(boat, {
+              zIndexOffset: 600,
+              icon: L.divIcon({ className: "", iconSize: [20, 20], iconAnchor: [10, 10], html: '<div class="boat-dot"><b></b><i></i></div>' }),
+            }).addTo(map).bindPopup(live.positionText || "Discovolante");
+          }
+          const pad = 0.45;
+          boatBounds = L.latLngBounds([boat[0] - pad, boat[1] - pad], [boat[0] + pad, boat[1] + pad]);
+          if (trackLatLngs.length > 1) boatBounds.extend(L.latLngBounds(trackLatLngs).pad(0.3));
+        }
+        return;
+      }
+
+      const svg = $("svg-map");
+      if (!svg || !document.body.classList.contains("no-leaflet")) return;
+      const bounds = { west: -83, east: -11, south: 16.5, north: 32.5 };
+      const box = { x: 44, y: 22, w: 740, h: 300 };
+      const p = (lon, lat) => project(lon, lat, bounds, box);
+      const pts = (arr) => arr.map(([lon, lat]) => {
+        const q = p(lon, lat);
+        return q.x.toFixed(1) + "," + q.y.toFixed(1);
+      }).join(" ");
+      const track = (data.track || []).map((x) => [x.lon, x.lat]);
+      const trackC = svgVar("--track");
+      const land = svgVar("--paper");
+      const ns = "http://www.w3.org/2000/svg";
+      if (track.length > 1) {
+        let el = $("svg-track");
+        if (!el) {
+          el = document.createElementNS(ns, "polyline");
+          el.setAttribute("id", "svg-track");
+          el.setAttribute("fill", "none");
+          el.setAttribute("stroke", trackC);
+          el.setAttribute("stroke-width", "2.8");
+          el.setAttribute("stroke-linejoin", "round");
+          const boatEl = $("svg-boat");
+          if (boatEl) svg.insertBefore(el, boatEl);
+          else svg.appendChild(el);
+        }
+        el.setAttribute("points", pts(track));
+      }
+      if (live.lat != null && live.lon != null) {
+        const b = p(live.lon, live.lat);
+        const cog = live.cogTrueDeg || 0;
+        let g = $("svg-boat");
+        if (g) g.parentNode.removeChild(g);
+        g = document.createElementNS(ns, "g");
+        g.setAttribute("id", "svg-boat");
+        g.setAttribute("transform", "rotate(" + cog + " " + b.x + " " + b.y + ")");
+        const poly = document.createElementNS(ns, "polygon");
+        const s = 8;
+        poly.setAttribute("points", b.x + "," + (b.y - s) + " " + (b.x + s * 0.72) + "," + (b.y + s * 0.7) + " " + b.x + "," + (b.y + s * 0.22) + " " + (b.x - s * 0.72) + "," + (b.y + s * 0.7));
+        poly.setAttribute("fill", trackC);
+        poly.setAttribute("stroke", land);
+        poly.setAttribute("stroke-width", "1.4");
+        g.appendChild(poly);
+        svg.appendChild(g);
+      }
+    }
+
+    async function refreshLive() {
+      if (document.hidden) return;
+      try {
+        const data = await loadData();
+        lastFetchAt = Date.now();
+        renderText(data);
+        updateLiveMap(data);
+        await renderVisitors();
+      } catch (err) { /* keep last good data */ }
+    }
+
+    function startAutoRefresh() {
+      setInterval(refreshLive, REFRESH_MS);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && lastFetchAt && (Date.now() - lastFetchAt >= REFRESH_MS)) refreshLive();
+      });
+    }
+
     async function main() {
       let data;
       try { data = await loadData(); }
@@ -518,12 +616,14 @@
         $("error").textContent = err.message || "Could not load the latest position.";
         return;
       }
+      lastFetchAt = Date.now();
       const waypoints = await loadWaypoints(data.route);
       renderText(data);
       await renderVisitors();
       if (window.L && typeof L.map === "function") setupLeaflet(data, waypoints);
       else setupSvg(data, waypoints);
       $("btn-route").addEventListener("click", () => { if (!map) setupSvg(data, waypoints); });
+      startAutoRefresh();
     }
     main();
   </script>
