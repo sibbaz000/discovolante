@@ -241,8 +241,9 @@ body.no-leaflet #svg-map { display: block; }
 .bottom { display: grid; grid-template-columns: 7fr 5fr; gap: 24px; align-items: stretch; }
 .logbook {
   background: var(--beige);
-  color: var(--navy); padding: clamp(24px, 3.4vw, 48px); min-height: 360px;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+  color: var(--navy); padding: clamp(24px, 3.4vw, 48px); min-height: 0;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 28px;
+  margin-top: clamp(28px, 4vw, 48px);
 }
 .logbook .label { color: var(--navy); }
 .logbook h2 { font-size: clamp(40px, 5vw, 76px); }
@@ -513,14 +514,12 @@ body.design-build .shot.lead.tall img {
   display: block;
 }
 
-/* ---------- Crew notes (below Sailing conditions; not inside the beige News block) ---------- */
-.crew-log-sec { padding-top: 8px; padding-bottom: 8px; }
-.crew-log-sec > .container { max-width: var(--maxw); }
-.crew-log-sec .label { margin: 0 0 14px; }
+/* ---------- Crew notes (inside the reunited beige logbook, below Sailing conditions) ---------- */
+.crew-log { margin-top: 0; padding-top: 8px; border-top: 1px solid rgba(26, 36, 63, 0.35); }
+.crew-log .label { margin: 0 0 12px; }
 .cl-box {
-  background: var(--beige);
   color: var(--navy);
-  padding: 0 20px;
+  padding: 0;
   /* Tall enough for 3 notes of ~3 lines of text plus a meta line, especially on a 390px phone. */
   --cl-line: 1.45em;
   max-height: calc(3 * (3 * var(--cl-line) + 0.55em + 12px * 1.45 + 28px));
@@ -528,8 +527,10 @@ body.design-build .shot.lead.tall img {
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   font-size: clamp(17px, 1.4vw, 20px);
+  cursor: grab;
 }
-.cl-box.is-empty { max-height: none; }
+.cl-box.is-grabbing, .cl-box.is-grabbing * { cursor: grabbing; user-select: none; }
+.cl-box.is-empty { max-height: none; cursor: default; }
 .cl-note { padding: 14px 0; border-bottom: 1px solid rgba(26, 36, 63, 0.35); }
 .cl-note:last-child { border-bottom: 0; }
 .cl-text { font-family: var(--sans); font-size: inherit; line-height: 1.45; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -548,5 +549,5 @@ body.design-build .shot.lead.tall img {
 .cl-meta .cl-name { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
 .cl-meta .cl-day, .cl-meta .cl-pos { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.04em; }
 .cl-dot { margin: 0 0.55em; color: var(--navy); }
-.cl-empty { font-family: var(--sans); font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; margin: 0; padding: 18px 0; }
+.cl-empty { font-family: var(--sans); font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; margin: 0; padding: 18px 0 0; }
 @media (max-width: 860px) { .logbook { min-height: 0; } }
