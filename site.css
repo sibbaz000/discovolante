@@ -559,7 +559,11 @@ body.design-build .shot.lead.tall img {
 .fact-avg summary {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 16px;
+  grid-template-areas:
+    "dt dd"
+    "daily since";
+  column-gap: 16px;
+  row-gap: 4px;
   align-items: baseline;
   padding: 16px 0;
   cursor: pointer;
@@ -569,23 +573,24 @@ body.design-build .shot.lead.tall img {
 .fact-avg summary::-webkit-details-marker, .fact-avg summary::marker { display: none; content: ""; }
 .fact-avg summary:focus { outline: none; }
 .fact-avg summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
-.avg-lab { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
 .avg-dt {
+  grid-area: dt;
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
 .daily-pill {
+  grid-area: daily;
   display: inline-flex;
   align-items: baseline;
   gap: 5px;
+  justify-self: start;
   background: none;
   border: 0;
   padding: 0;
   color: var(--navy);
   line-height: 1.4;
-  flex-shrink: 0;
 }
 .daily-word {
   font-family: var(--mono);
@@ -610,19 +615,22 @@ body.design-build .shot.lead.tall img {
 }
 .fact-avg details[open] .daily-chev { transform: translateY(-1px) rotate(180deg); }
 .avg-dd {
+  grid-area: dd;
   margin: 0;
   font-family: var(--display);
   font-size: 22px;
   letter-spacing: -0.02em;
   text-align: right;
 }
-.avg-dd small {
-  display: block;
+.avg-since {
+  grid-area: since;
+  justify-self: end;
   font-family: var(--mono);
   font-size: 11px;
   color: var(--muted);
   letter-spacing: .04em;
   text-transform: none;
+  text-align: right;
 }
 .daily-avg-list {
   list-style: none;
