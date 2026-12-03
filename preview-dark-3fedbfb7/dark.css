@@ -163,11 +163,15 @@ html.theme-dark .cta-band a.btn {
 
 #map { --map-sea: 26, 36, 63; --map-land: 243, 241, 236; }
 
-/* Sun path sitting on the top edge of the map (the horizon). */
+/* Sun / moon path sitting on the top edge of the map (the horizon).
+ * A slim navy band under the horizon holds the UTC labels so they
+ * sit below the line without covering map tools. */
 section.map-sec {
   position: relative;
   padding-top: clamp(72px, 12vw, 112px);
 }
+.map-frame { padding-top: 22px; }
+.map-frame .map-tools { top: 38px; }
 .sun-arc {
   position: absolute;
   left: 0;
@@ -184,34 +188,57 @@ section.map-sec {
   height: 100%;
   overflow: visible;
   color: var(--navy);
+}
+.sun-arc .sun-horizon {
+  fill: none;
   stroke: currentColor;
   stroke-width: 1.15;
   stroke-linecap: round;
-  stroke-linejoin: round;
+  opacity: 0.8;
 }
-.sun-arc .sun-horizon { opacity: 0.8; }
-.sun-arc .sun-trail { opacity: 0.28; }
-.sun-arc .sun-now { stroke: var(--navy); stroke-width: 1.35; }
-html.theme-dark .sun-arc svg { color: #F3F1EC; }
-html.theme-dark .sun-arc .sun-now { stroke: var(--yellow); }
+.sun-arc .sun-trail { opacity: 0.34; }
+.sun-arc .sun-disc,
+.sun-arc .sun-rays {
+  fill: #1A243F;
+  stroke: none;
+}
+.sun-arc .sun-now .sun-disc,
+.sun-arc .sun-now .sun-rays {
+  fill: #E8FF00;
+  stroke: #1A243F;
+  stroke-width: 1.1;
+  stroke-linejoin: miter;
+  stroke-linecap: butt;
+  paint-order: stroke fill;
+}
+.sun-arc .moon-lit {
+  fill: #F3F1EC;
+  stroke: none;
+}
+html.theme-dark .sun-arc { color: #F3F1EC; }
 html.theme-dark .sun-arc .sun-horizon { opacity: 0.65; }
-html.theme-dark .sun-arc .sun-trail { opacity: 0.26; }
+html.theme-dark .sun-arc .sun-trail { opacity: 0.28; }
+html.theme-dark .sun-arc .moon-lit { fill: #F3F1EC; }
+html.theme-dark .sun-arc .sun-now .moon-lit { fill: #F3F1EC; }
 .sun-arc .sun-label {
   position: absolute;
-  bottom: 14px;
-  margin: 0;
+  top: 100%;
+  bottom: auto;
+  margin: 6px 0 0;
   font-family: var(--mono);
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.08em;
-  color: var(--navy);
-  opacity: 0.55;
+  color: #F3F1EC;
+  opacity: 0.78;
   line-height: 1;
   white-space: nowrap;
 }
 .sun-arc .sun-label-rise { left: 10px; }
 .sun-arc .sun-label-set { right: 10px; }
-html.theme-dark .sun-arc .sun-label { color: #F3F1EC; opacity: 0.5; }
+html.theme-dark .sun-arc .sun-label { color: #F3F1EC; opacity: 0.72; }
 @media (max-width: 760px) {
-  .sun-arc .sun-label { font-size: 8px; bottom: 12px; }
+  .map-frame { padding-top: 20px; }
+  .map-frame .map-tools { top: 32px; }
+  .sun-arc .sun-label { font-size: 8px; margin-top: 5px; }
 }
