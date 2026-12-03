@@ -192,20 +192,26 @@ section.map-sec {
 .sun-arc .sun-horizon { opacity: 0.8; }
 .sun-arc .sun-trail { opacity: 0.28; }
 .sun-arc .sun-now { stroke: var(--navy); stroke-width: 1.35; }
-.sun-arc .sun-label {
-  fill: currentColor;
-  stroke: none;
-  font-family: var(--mono);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  opacity: 0.55;
-}
 html.theme-dark .sun-arc svg { color: #F3F1EC; }
 html.theme-dark .sun-arc .sun-now { stroke: var(--yellow); }
 html.theme-dark .sun-arc .sun-horizon { opacity: 0.65; }
 html.theme-dark .sun-arc .sun-trail { opacity: 0.26; }
-html.theme-dark .sun-arc .sun-label { opacity: 0.5; }
+.sun-arc .sun-label {
+  position: absolute;
+  bottom: 14px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--navy);
+  opacity: 0.55;
+  line-height: 1;
+  white-space: nowrap;
+}
+.sun-arc .sun-label-rise { left: 10px; }
+.sun-arc .sun-label-set { right: 10px; }
+html.theme-dark .sun-arc .sun-label { color: #F3F1EC; opacity: 0.5; }
 @media (max-width: 760px) {
-  .sun-arc .sun-label { font-size: 8px; }
+  .sun-arc .sun-label { font-size: 8px; bottom: 12px; }
 }

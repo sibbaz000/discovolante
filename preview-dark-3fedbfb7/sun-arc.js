@@ -38,6 +38,14 @@
       svg = svgEl("svg", { xmlns: "http://www.w3.org/2000/svg" });
       root.appendChild(svg);
     }
+    if (!root.querySelector(".sun-label-rise")) {
+      var a = document.createElement("span");
+      a.className = "sun-label sun-label-rise";
+      var b = document.createElement("span");
+      b.className = "sun-label sun-label-set";
+      root.appendChild(a);
+      root.appendChild(b);
+    }
     return root;
   }
 
@@ -187,23 +195,20 @@
       drawSun(svg, lp.x, lcy, live, "sun-now");
     }
 
-    if (day && rise && set) {
-      var labels = svgEl("g", { "class": "sun-labels" });
-      function cap(text, x, y, anchor) {
-        var t = svgEl("text", {
-          x: x, y: y,
-          "text-anchor": anchor,
-          "class": "sun-label"
-        });
-        t.textContent = text;
-        labels.appendChild(t);
+    var lr = root.querySelector(".sun-label-rise");
+    var ls = root.querySelector(".sun-label-set");
+    if (lr && ls) {
+      if (day && rise && set) {
+        lr.textContent = hmUtc(rise) + " UTC";
+        ls.textContent = hmUtc(set) + " UTC";
+        lr.hidden = false;
+        ls.hidden = false;
+      } else {
+        lr.textContent = "";
+        ls.textContent = "";
+        lr.hidden = true;
+        ls.hidden = true;
       }
-      // Sit in the side insets, just above the horizon, so they never cover the map or its tools.
-      var hy0 = horizonY(padX, W, yBase, bulge);
-      var hy1 = horizonY(W - padX, W, yBase, bulge);
-      cap(hmUtc(rise) + " UTC", 8, hy0 - 20, "start");
-      cap(hmUtc(set) + " UTC", W - 8, hy1 - 20, "end");
-      svg.appendChild(labels);
     }
   }
 
