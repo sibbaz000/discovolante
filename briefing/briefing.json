@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "kind": "morning",
+  "title": "Morning briefing.",
+  "header": "☀️ Morning briefing — Friday 4 December 2026",
+  "emoji": "☀️",
+  "context": "underway, day 3 of crossing",
+  "utc": "2026-12-04T05:30:00Z",
+  "utcLabel": "4 Dec 2026 05:30 UTC",
+  "shipLabel": "4 Dec 2026 05:30 ship's time (UTC+0)",
+  "madridLabel": "4 Dec 2026 06:30 CET (Europe/Madrid)",
+  "timeLine": "05:30 UTC = 05:30 ship's time (still UTC+0 until 25.26°W) = 06:30 CET (Europe/Madrid)",
+  "updatedText": "Updated 4 Dec 2026 05:30 UTC · 4 Dec 2026 05:30 ship's time (UTC+0) · 4 Dec 2026 06:30 CET (Europe/Madrid)",
+  "advisory": "Nothing over 25 kn / 33 kn / 3 m on the track in the next 72 h.",
+  "sections": [
+    {
+      "id": "position",
+      "emoji": "📍",
+      "title": "Position",
+      "bullets": [
+        "Position: Signal K 05:22 UTC 24°44.8'N 021°02.4'W, SOG 7.0 kn, COG 243°T, STW 6.5 kn, TWS 10.5 kn from 049°T; inReach 04:56 UTC 24.774N 20.989W 7.7 kn COG 225 agrees. Day's run (inReach) 166 nm in 23.2 h (7.2 kn avg). 294 nm GC from SCLP. To WP4 direct 304 nm, 245°T (ETA WP4 ~6 Dec 00–06 UTC).",
+        "DTG to WP13 via direct WP4 then WP5–WP13: 3,117 nm. ETA at 7.5 kn Mon 21 Dec ~12 UTC; at 6.5 kn Thu 24 Dec ~04 UTC."
+      ]
+    },
+    {
+      "id": "next72",
+      "emoji": "🌬",
+      "title": "Next 72 h",
+      "bullets": [
+        "Models (Open-Meteo back, no 429): GFS 03/18 UTC, ECMWF IFS 03/18 UTC, ARPEGE 04/00 UTC, GFS Wave 18 UTC, WAM 18 UTC, GEFS 18 UTC, ECMWF ENS 18 UTC.",
+        "Next 72 h at 7 kn: E–ENE 7–8 kn now (morning lull), 11–13 kn g14–16 today, easing 7–9 kn early 5 Dec, then NE–ENE filling 13–15 kn g15–19 from 5 Dec PM near WP4, 16–18 kn g17–24 (IFS gusts higher) 6–7 Dec. Seas 1.5–2.4 m, NW swell 0.9–1.5 m 11–13 s. All inside limits."
+      ]
+    },
+    {
+      "id": "beyond",
+      "emoji": "🔭",
+      "title": "Beyond 72 h",
+      "bullets": [
+        "Beyond: WP4→WP5 leg 7–10 Dec 16–18 kn, IFS gusts 24–27, WAM 2.6–2.7 m (GFS Wave 2.3–2.5); close to but under limits. Mid34 IFS g30–32 7–8 Dec but boat long past. Light-air signal 11–12 Dec near WP4/WP5 both models (IFS 4–9 kn, GFS 4–12; ENS p10 3–5 kn) — boat should be ~WP5–WP6 then, WP6 IFS 12–14 kn, GFS 9–11 kn. Yesterday's IFS 12–13 Dec N–NE surge at WP6 has gone (IFS 18 UTC 12–15 kn g18–22).",
+        "Azores high (37N 30W): GFS 1022–1024 from 6 Dec; IFS 1024–1026 to 10 Dec then falls to 1013 on 11 Dec (low passing) — explains the 11–12 Dec slackening. Medium confidence."
+      ]
+    },
+    {
+      "id": "official",
+      "emoji": "📢",
+      "title": "Official forecasts",
+      "bullets": [
+        "Official: AEMET FQXX43 no warnings to 4 Dec 20 UTC (low 1020 32N 35W to Azores; relative high 1024 W of Canaries; NW swell 1–2 m), outlook no warnings to 5 Dec 20 UTC. WONT40 text not parsed this run (header only). NHC: no tropical activity."
+      ]
+    },
+    {
+      "id": "power",
+      "emoji": "🔋",
+      "title": "Power",
+      "bullets": [
+        "Power (VRM 05:17 UTC): SOC 100% (i279/i288/i289), 28.47 V, Bulk, +4.8 A into bank; no shore/gen input, inverting, AC 541 W; no solar (night), yesterday 1.23 kWh (MPPT 100/50), today 0.00 so far. 28.5 V at night with no solar = alternator/engine charging. No alarms/VE.Bus/MPPT errors. MPPT 100/30 silent since ~19 Nov."
+      ]
+    },
+    {
+      "id": "routing",
+      "emoji": "🧭",
+      "title": "Routing",
+      "bullets": [
+        "Hold direct to WP4; reassess latitude after WP4 re WP4–WP5 gusts and the 11–12 Dec light patch."
+      ]
+    }
+  ]
+}
