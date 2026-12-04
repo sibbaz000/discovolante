@@ -84,7 +84,7 @@ html.theme-dark .fuel-card { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.1
   font-size: clamp(28px, 8.2vw, 56px);
   letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums;
-  color: var(--lvl);
+  color: #F3F1EC;
 }
 .fuel-l small {
   font-family: var(--mono);
@@ -92,7 +92,7 @@ html.theme-dark .fuel-card { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.1
   font-weight: 600;
   letter-spacing: 0.04em;
   margin-left: 0.05em;
-  color: var(--lvl);
+  color: #F3F1EC;
 }
 .fuel-foot {
   margin: clamp(8px, 2vw, 14px) 0 0;
@@ -100,13 +100,13 @@ html.theme-dark .fuel-card { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.1
   font-size: clamp(11px, 2.8vw, 13px);
   font-weight: 500;
   letter-spacing: 0.04em;
-  color: rgba(243, 241, 236, 0.8);
+  color: var(--fuel-ok);
   text-align: center;
 }
 .fuel-foot p { margin: 0; }
 .fuel-range {
   margin-top: 4px;
-  color: #F3F1EC;
+  color: var(--fuel-ok);
   font-weight: 500;
 }
 .fuel-note {
