@@ -10,7 +10,12 @@
   padding: clamp(8px, 1.1vw, 13px) clamp(10px, 1.4vw, 17px);
   display: grid; grid-template-columns: auto minmax(0, 1fr);
   column-gap: clamp(10px, 1.3vw, 16px); row-gap: 2px; align-items: center;
+  width: 100%; margin: 0; border: 0; font: inherit; text-align: left; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
 }
+.ms-banner:focus { outline: none; }
+.ms-banner:focus-visible { outline: 2px solid #1A243F; outline-offset: 3px; }
+html.theme-dark .ms-banner:focus-visible { outline-color: #1A243F; }
 .ms-banner + .ms-banner { margin-top: 6px; }
 .ms-banner .ms-title, .ms-banner .ms-sub { color: #1A243F; grid-column: 2; min-width: 0; }
 .ms-banner .ms-title {
@@ -43,6 +48,12 @@ html.theme-dark .ms-row.is-reached .ms-ico-row { border-color: #E8FF00; color: #
 
 /* timeline */
 .ms-sec { padding-top: 0; }
+#milestones, .ms-row { scroll-margin-top: 80px; }
+@media (max-width: 760px) {
+  #milestones, .ms-row { scroll-margin-top: 72px; }
+}
+.ms-row.is-target { box-shadow: inset 3px 0 0 #1A243F; }
+html.theme-dark .ms-row.is-target { box-shadow: inset 3px 0 0 var(--yellow); }
 .ms-list { list-style: none; margin: 0; padding: 0; border-top: 0; }
 .ms-row {
   position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto;

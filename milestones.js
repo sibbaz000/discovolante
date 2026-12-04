@@ -166,14 +166,61 @@
     if (!active.length) { wrap.hidden = true; return; }
     active.forEach(function (it) {
       var c = copy(it);
-      var b = el("div", "ms-banner");
+      var b = el("button", "ms-banner");
+      b.type = "button";
+      b.setAttribute("data-id", it.id);
+      b.setAttribute("aria-label", "Open the milestones list at " + String(c[0] || it.title || "this milestone").replace(/\.$/, ""));
       b.appendChild(iconEl(it, "ms-ico-banner"));
-      b.appendChild(el("h2", "ms-title", c[0]));
-      b.appendChild(el("p", "ms-sub", c[1]));
+      b.appendChild(el("span", "ms-title", c[0]));
+      b.appendChild(el("span", "ms-sub", c[1]));
       wrap.appendChild(b);
     });
     wrap.hidden = false;
+    bindBannerClicks();
     celebrate(active, wrap);
+  }
+
+  function prefersReduce() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function openListAndScroll(id) {
+    var sec = $("milestones");
+    if (!sec) return;
+    sec.hidden = false;
+    setOpen(true);
+    var target = id ? $("ms-item-" + id) : null;
+    if (!target) target = sec;
+    // Two frames: the panel was hidden, so layout must settle before scroll.
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        try {
+          target.scrollIntoView({ behavior: prefersReduce() ? "auto" : "smooth", block: "start" });
+        } catch (e) {
+          target.scrollIntoView(true);
+        }
+        if (!target.classList || !target.classList.contains("ms-row")) return;
+        Array.prototype.forEach.call(document.querySelectorAll(".ms-row.is-target"), function (r) {
+          r.classList.remove("is-target");
+        });
+        target.classList.add("is-target");
+        window.setTimeout(function () { target.classList.remove("is-target"); }, 2200);
+      });
+    });
+  }
+
+  var bannerClicksBound = false;
+  function bindBannerClicks() {
+    var wrap = $("ms-banner");
+    if (!wrap || bannerClicksBound) return;
+    bannerClicksBound = true;
+    // Delegation: banners are rebuilt when the set changes, and render()
+    // runs every 15 minutes. The wrap itself stays.
+    wrap.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest(".ms-banner") : null;
+      if (!b || !wrap.contains(b)) return;
+      openListAndScroll(b.getAttribute("data-id"));
+    });
   }
 
   var listOpen = params.get("open") === "1";
@@ -181,6 +228,7 @@
 
   function buildRow(it) {
     var li = el("li", "ms-row" + (it.reached ? " is-reached" : ""));
+    if (it.id) li.id = "ms-item-" + it.id;
     li.appendChild(iconEl(it, "ms-ico-row"));
     var main = el("div", "ms-main");
     main.appendChild(el("p", "ms-name", it.title));
