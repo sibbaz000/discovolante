@@ -82,6 +82,13 @@ a:hover { color: var(--navy); text-decoration-color: var(--yellow); }
 .cta-band .accent, .fig-panel .accent { color: var(--yellow); }
 
 /* ---------- Top navigation ---------- */
+/* Sticky the header itself: .topbar alone cannot stick once #site-nav
+ * (its parent, only as tall as the bar) has scrolled off the page. */
+#site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
 .topbar {
   position: sticky; top: 0; z-index: 1000;
   background: rgba(243, 241, 236, 0.94);
