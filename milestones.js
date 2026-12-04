@@ -189,22 +189,23 @@
     if (!sec) return;
     sec.hidden = false;
     setOpen(true);
-    var target = id ? $("ms-item-" + id) : null;
-    if (!target) target = sec;
-    // Two frames: the panel was hidden, so layout must settle before scroll.
+    // Scroll so the "Milestones" title sits just below the sticky header,
+    // not as far as the clicked row (that was a little too much).
+    var heading = sec.querySelector(".ms-h") || $("ms-toggle") || sec;
+    var row = id ? $("ms-item-" + id) : null;
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         try {
-          target.scrollIntoView({ behavior: prefersReduce() ? "auto" : "smooth", block: "start" });
+          heading.scrollIntoView({ behavior: prefersReduce() ? "auto" : "smooth", block: "start" });
         } catch (e) {
-          target.scrollIntoView(true);
+          heading.scrollIntoView(true);
         }
-        if (!target.classList || !target.classList.contains("ms-row")) return;
+        if (!row) return;
         Array.prototype.forEach.call(document.querySelectorAll(".ms-row.is-target"), function (r) {
           r.classList.remove("is-target");
         });
-        target.classList.add("is-target");
-        window.setTimeout(function () { target.classList.remove("is-target"); }, 2200);
+        row.classList.add("is-target");
+        window.setTimeout(function () { row.classList.remove("is-target"); }, 2200);
       });
     });
   }
