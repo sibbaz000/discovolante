@@ -43,7 +43,11 @@
     g.appendChild(r);
     c.appendChild(g);
 
-    var f = el("p", "fuel-foot", fmt(t.remaining_l) + " L of " + fmt(t.capacity_l) + " L");
+    var f = el("div", "fuel-foot");
+    f.appendChild(el("p", "fuel-litres", fmt(t.remaining_l) + " L of " + fmt(t.capacity_l) + " L"));
+    if (t.range_nm != null && isFinite(Number(t.range_nm))) {
+      f.appendChild(el("p", "fuel-range", "Range ≈ " + fmt(t.range_nm) + " nm"));
+    }
     c.appendChild(f);
     return c;
   }
@@ -62,8 +66,12 @@
     row.appendChild(card("Reserve fuel", d.reserve, th));
     root.appendChild(row);
     var a = d.assumptions || {};
-    root.appendChild(el("p", "fuel-note", "Estimate: engine hours reported by the captain × " +
-      a.burn_rate_lph + " L/h. Main tank first, then reserve."));
+    var note = "Estimate: engine hours reported by the captain × " +
+      a.burn_rate_lph + " L/h. Main tank first, then reserve.";
+    if (a.motoring_speed_kn) {
+      note += " Range at " + a.motoring_speed_kn + " kn motoring, calm conditions.";
+    }
+    root.appendChild(el("p", "fuel-note", note));
     root.hidden = false;
   }
 
