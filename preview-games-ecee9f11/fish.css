@@ -184,3 +184,59 @@ html.theme-dark .fish-card { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.1
   letter-spacing: 0.03em;
   color: var(--muted);
 }
+
+/* Four trait rows under the name. Lime is the bar fill only; the label and
+ * the 1–10 figure sit on navy (or the faint tile ground) in off-white / lime
+ * text. Nothing written ON a lime fill. Points are not shown. */
+.fish-traits {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 6px;
+  row-gap: 3px;
+  align-items: center;
+  margin: 10px 0 0;
+  width: 100%;
+}
+.fish-trait-k {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(8px, 2.1vw, 9.5px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: rgba(243, 241, 236, 0.72);
+  white-space: nowrap;
+}
+.fish-trait-bar {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 1.5px;
+  height: 6px;
+  min-width: 0;
+}
+.fish-trait-bar i {
+  display: block;
+  height: 100%;
+  background: rgba(243, 241, 236, 0.16);
+}
+.fish-trait-bar i.is-on {
+  background: var(--fish-lime);
+}
+.fish-trait-n {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(9px, 2.4vw, 11px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--fish-lime);
+  min-width: 1.4ch;
+  text-align: right;
+}
+@media (min-width: 820px) {
+  .fish-traits { column-gap: 5px; row-gap: 3px; }
+  .fish-trait-bar { height: 5px; gap: 1px; }
+}

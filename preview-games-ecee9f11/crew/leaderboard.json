@@ -1,19 +1,19 @@
 {
   "version": 1,
   "placeholder_names": true,
-  "generated_utc": "2026-12-04T17:55:30Z",
+  "generated_utc": "2026-12-04T18:55:03Z",
   "departure_utc": "2026-12-02T08:28:00Z",
-  "data_through_utc": "2026-12-04T17:49:27Z",
+  "data_through_utc": "2026-12-04T18:47:55Z",
   "watch_hours": 6,
-  "boat_total_nm": 400.7,
+  "boat_total_nm": 408.6,
   "ranking": [
     {
       "rank": 1,
       "name": "Jolly Jack",
-      "nm": 135.3,
+      "nm": 136.8,
       "behind_leader_nm": 0.0,
       "watches": 3,
-      "hours": 17.8,
+      "hours": 18.0,
       "best_watch_nm": 48.0,
       "best_watch_start": "2026-12-03T12:00:00Z"
     },
@@ -21,7 +21,7 @@
       "rank": 2,
       "name": "Bosun Betty",
       "nm": 130.5,
-      "behind_leader_nm": 4.8,
+      "behind_leader_nm": 6.3,
       "watches": 3,
       "hours": 18.0,
       "best_watch_nm": 48.0,
@@ -31,7 +31,7 @@
       "rank": 3,
       "name": "Mainsail Mike",
       "nm": 128.4,
-      "behind_leader_nm": 6.9,
+      "behind_leader_nm": 8.4,
       "watches": 3,
       "hours": 18.0,
       "best_watch_nm": 45.9,
@@ -40,18 +40,18 @@
     {
       "rank": 4,
       "name": "Rigging Rita",
-      "nm": 125.5,
+      "nm": 126.9,
       "behind_leader_nm": 9.8,
       "watches": 3,
-      "hours": 17.8,
-      "best_watch_nm": 41.2,
-      "best_watch_start": "2026-12-02T18:00:00Z"
+      "hours": 18.0,
+      "best_watch_nm": 47.6,
+      "best_watch_start": "2026-12-04T12:00:00Z"
     },
     {
       "rank": 5,
       "name": "Salty Sue",
       "nm": 109.2,
-      "behind_leader_nm": 26.2,
+      "behind_leader_nm": 27.6,
       "watches": 3,
       "hours": 15.5,
       "best_watch_nm": 45.9,
@@ -60,49 +60,38 @@
     {
       "rank": 6,
       "name": "Barnacle Bill",
-      "nm": 98.8,
-      "behind_leader_nm": 36.5,
-      "watches": 3,
-      "hours": 15.5,
+      "nm": 105.3,
+      "behind_leader_nm": 31.5,
+      "watches": 4,
+      "hours": 16.3,
       "best_watch_nm": 40.9,
       "best_watch_start": "2026-12-04T00:00:00Z"
     },
     {
       "rank": 7,
       "name": "Deckhand Dave",
-      "nm": 73.7,
-      "behind_leader_nm": 61.7,
-      "watches": 2,
-      "hours": 12.0,
+      "nm": 80.1,
+      "behind_leader_nm": 56.6,
+      "watches": 3,
+      "hours": 12.8,
       "best_watch_nm": 38.2,
       "best_watch_start": "2026-12-03T18:00:00Z"
     }
   ],
   "on_watch_now": {
     "crew": [
-      "Jolly Jack",
-      "Rigging Rita"
-    ],
-    "start": "2026-12-04T12:00:00Z",
-    "end": "2026-12-04T18:00:00Z",
-    "nm_so_far": 46.2,
-    "next_crew": [
       "Deckhand Dave",
       "Barnacle Bill"
+    ],
+    "start": "2026-12-04T18:00:00Z",
+    "end": "2026-12-05T00:00:00Z",
+    "nm_so_far": 6.5,
+    "next_crew": [
+      "Salty Sue",
+      "Mainsail Mike"
     ]
   },
   "recent_watches": [
-    {
-      "start": "2026-12-02T18:00:00Z",
-      "end": "2026-12-03T00:00:00Z",
-      "crew": [
-        "Jolly Jack",
-        "Rigging Rita"
-      ],
-      "nm": 41.2,
-      "partial": false,
-      "in_progress": false
-    },
     {
       "start": "2026-12-03T00:00:00Z",
       "end": "2026-12-03T06:00:00Z",
@@ -176,21 +165,32 @@
         "Jolly Jack",
         "Rigging Rita"
       ],
-      "nm": 46.2,
+      "nm": 47.6,
+      "partial": false,
+      "in_progress": false
+    },
+    {
+      "start": "2026-12-04T18:00:00Z",
+      "end": "2026-12-05T00:00:00Z",
+      "crew": [
+        "Deckhand Dave",
+        "Barnacle Bill"
+      ],
+      "nm": 6.5,
       "partial": true,
       "in_progress": true
     }
   ],
   "data": {
     "sources": [
-      "track.csv (+68 new fixes)",
-      "samples.jsonl (+93 new fixes)",
+      "track.csv (+69 new fixes)",
+      "samples.jsonl (+96 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 163,
+    "fixes_used": 167,
     "method": "great-circle chords between consecutive fixes, legs split at watch boundaries in proportion to time",
     "gaps": [],
-    "stale_minutes": 6,
-    "check_sum_of_watches_nm": 400.7
+    "stale_minutes": 7,
+    "check_sum_of_watches_nm": 408.6
   }
 }
