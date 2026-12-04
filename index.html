@@ -107,6 +107,7 @@
   <link rel="stylesheet" href="milestones.css?v=20261204-msclick2">
   <link rel="stylesheet" href="fuel.css?v=20261204-fuel4">
   <link rel="stylesheet" href="fish.css?v=20261204-latin1">
+  <link rel="stylesheet" href="seawatch.css?v=20261204-seawatch-live1">
 </head>
 <body class="tracker">
   <header id="site-nav">
@@ -344,9 +345,24 @@
         <div class="games" aria-label="Games">
           <h2 class="display games-title">Games</h2>
           <div id="noble-protein-counter">
-            <h3 class="fish-title">Noble Protein Counter</h3>
-            <p class="fish-asof">Fish caught on this passage, by kind</p>
+            <div class="games-head">
+              <div class="games-head-text">
+                <h3 class="fish-title">Noble Protein Counter</h3>
+                <p class="fish-asof">Fish caught on this passage, by kind</p>
+              </div>
+              <div class="games-points" id="caught-points" aria-label="Caught points" hidden></div>
+            </div>
             <div class="fish" id="fish-counter" aria-label="Noble Protein Counter" hidden></div>
+          </div>
+          <div id="sea-watch">
+            <div class="games-head">
+              <div class="games-head-text">
+                <h3 class="fish-title">Sea Watch</h3>
+                <p class="fish-asof">Creatures worth seeing on this passage</p>
+              </div>
+              <div class="games-points" id="seen-points" aria-label="Seen points" hidden></div>
+            </div>
+            <div class="fish" id="sea-watch-grid" aria-label="Sea Watch" hidden></div>
           </div>
         </div>
       </div>
@@ -1144,5 +1160,6 @@
   <script src="sun-arc.js?v=20261203-darklive5" defer></script>
   <script src="fuel.js?v=20261204-fuel4" defer></script>
   <script src="fish.js?v=20261204-latin1" defer></script>
+  <script src="seawatch.js?v=20261204-seawatch-live1" defer></script>
 </body>
 </html>
