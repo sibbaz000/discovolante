@@ -544,12 +544,28 @@ body.design-build .shot.lead.tall img {
 }
 .cl-box.is-grabbing, .cl-box.is-grabbing * { cursor: grabbing; user-select: none; }
 .cl-box.is-empty { max-height: none; cursor: default; }
+/* A photo must not be clipped by the 3-note text cap. Grow enough to show
+ * a viewport-contained image plus the note's text and meta; older notes scroll. */
+.cl-box:has(.cl-photos img) {
+  max-height: calc(min(70vh, 720px) + 16em);
+  flex-shrink: 0;
+}
 .cl-note { padding: 14px 0; border-bottom: 1px solid rgba(26, 36, 63, 0.45); }
 .cl-note:last-child { border-bottom: 0; }
 .cl-text { font-family: var(--sans); font-size: inherit; line-height: 1.45; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .cl-photos { display: grid; gap: 12px; margin-top: 12px; }
 .cl-photos:empty { display: none; }
-.cl-photos img { width: 100%; max-width: 100%; height: auto; display: block; }
+/* Always show the whole picture, never crop. Keep original proportions and colours. */
+.cl-photos img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(70vh, 720px);
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+.crew-log:has(.cl-photos img) { flex-shrink: 0; }
 .cl-meta {
   font-family: var(--mono);
   font-size: 12px;
