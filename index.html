@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261203-daily1">
+  <link rel="stylesheet" href="site.css?v=20261204-logtime1">
   <link rel="stylesheet" href="noon.css?v=20261203-noon-live1">
   <link rel="stylesheet" href="briefing.css?v=20261204-brief1">
   <!-- theme-fouc -->
@@ -748,6 +748,24 @@
       // Same rule as refresh_family.py: Day 1 starts at departure, a new day every 24 hours.
       return "Day " + Math.max(1, Math.floor((t - DEPARTURE_MS) / 86400000) + 1);
     }
+    // Compact time from utcLabel / shipLabel: "13:22 UTC", or "13:22 UTC (09:22 ship)" when the zone differs.
+    function hmFrom(label, re) {
+      const m = (label || "").match(re);
+      return m ? m[1] : "";
+    }
+    function logTime(e) {
+      const utcHm = hmFrom(e.utcLabel, /(\d{1,2}:\d{2})\s*UTC/) || (function () {
+        const t = Date.parse(e.utc || "");
+        if (!isFinite(t)) return "";
+        const d = new Date(t);
+        const p = (n) => String(n).padStart(2, "0");
+        return p(d.getUTCHours()) + ":" + p(d.getUTCMinutes());
+      })();
+      if (!utcHm) return "";
+      const shipHm = hmFrom(e.shipLabel, /(\d{1,2}:\d{2})\s*ship/);
+      if (shipHm && shipHm !== utcHm) return utcHm + " UTC (" + shipHm + " ship)";
+      return utcHm + " UTC";
+    }
     function el(tag, cls, text) {
       const n = document.createElement(tag);
       if (cls) n.className = cls;
@@ -786,7 +804,8 @@
         meta.appendChild(el("strong", "cl-name", e.name || "Crew"));
         const day = dayAtSea(e.utc);
         if (day) { meta.appendChild(el("span", "cl-dot", "\u00b7")); meta.appendChild(el("span", "cl-day", day)); }
-        if (e.positionText) { meta.appendChild(el("span", "cl-dot", "\u00b7")); meta.appendChild(el("span", "cl-pos", e.positionText)); }
+        const when = logTime(e);
+        if (when) { meta.appendChild(el("span", "cl-dot", "\u00b7")); meta.appendChild(el("span", "cl-time", when)); }
         art.appendChild(meta);
         list.appendChild(art);
       });

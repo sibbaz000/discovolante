@@ -548,7 +548,7 @@ body.design-build .shot.lead.tall img {
   color: var(--navy);
 }
 .cl-meta .cl-name { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; }
-.cl-meta .cl-day, .cl-meta .cl-pos { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.04em; }
+.cl-meta .cl-day, .cl-meta .cl-pos, .cl-meta .cl-time { font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.04em; }
 .cl-dot { margin: 0 0.55em; color: var(--navy); }
 .cl-empty { font-family: var(--sans); font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; margin: 0; padding: 18px 0 0; }
 @media (max-width: 860px) { .logbook { min-height: 0; } }
