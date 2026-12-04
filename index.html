@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261204-ics1">
+  <link rel="stylesheet" href="site.css?v=20261204-ics2">
   <link rel="stylesheet" href="noon.css?v=20261203-noon-live1">
   <link rel="stylesheet" href="briefing.css?v=20261204-brief1">
   <!-- theme-fouc -->
@@ -23,7 +23,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="dark.css?v=20261203-darklive5">
+  <link rel="stylesheet" href="dark.css?v=20261204-ics2">
   <link rel="stylesheet" href="milestones.css?v=20261203-mslive2">
 </head>
 <body class="tracker">
@@ -44,7 +44,7 @@
     <section class="t-hero">
       <div class="container">
         <div class="ics-line">
-          <svg class="ics-flags" viewBox="0 0 706 92" width="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Discovolante in signal flags" focusable="false" xmlns="http://www.w3.org/2000/svg">
+          <svg class="ics-flags" viewBox="0 0 642 55" width="100%" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Discovolante in signal flags" focusable="false" xmlns="http://www.w3.org/2000/svg">
             <title>Discovolante in signal flags</title>
             <defs>
               <linearGradient id="ics-shade" x1="0" y1="0" x2="1" y2="1">
@@ -53,166 +53,109 @@
                 <stop offset="1" stop-color="#000" stop-opacity=".1"/>
               </linearGradient>
               <style>
-                .ics-letter {
-                  font-family: "IBM Plex Mono", ui-monospace, monospace;
-                  font-weight: 500;
-                  font-size: 15.5px;
-                  fill: currentColor;
-                }
                 .ics-outline {
                   stroke: currentColor;
                   stroke-width: 1;
                   stroke-opacity: .28;
                   vector-effect: non-scaling-stroke;
                 }
-                .ics-rope {
-                  fill: #fff;
-                  stroke: currentColor;
-                  stroke-width: 1;
-                  stroke-opacity: .42;
-                  vector-effect: non-scaling-stroke;
-                }
-                .ics-tabs path {
-                  stroke: currentColor;
-                  stroke-width: .75;
-                  stroke-opacity: .22;
-                  vector-effect: non-scaling-stroke;
-                }
               </style>
-              <clipPath id="ics-clip-5"><rect x="312" y="19.5" width="48" height="48"/></clipPath>
+              <clipPath id="ics-clip-5"><rect x="270" y="3.5" width="48" height="48"/></clipPath>
             </defs>
             <g class="ics-bunting" aria-hidden="true">
               <g class="ics-flag" data-letter="D">
-              <rect x="22" y="19.5" width="48" height="48" fill="#FFD100"/>
-              <rect x="22" y="31.5" width="48" height="24" fill="#012169"/>
-              <path d="M22,19.5h48v48h-48z" fill="url(#ics-shade)"/>
-              <path class="ics-outline" d="M22,19.5h48v48h-48z" fill="none"/>
+              <rect x="0" y="3.5" width="48" height="48" fill="#FFD100"/>
+              <rect x="0" y="15.5" width="48" height="24" fill="#012169"/>
+              <path d="M0,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M0,3.5h48v48h-48z" fill="none"/>
               </g>
               <g class="ics-flag" data-letter="I">
-              <rect x="76" y="19.5" width="48" height="48" fill="#FFD100"/>
-              <circle cx="100" cy="43.5" r="12" fill="#111111"/>
-              <path d="M76,19.5h48v48h-48z" fill="url(#ics-shade)"/>
-              <path class="ics-outline" d="M76,19.5h48v48h-48z" fill="none"/>
+              <rect x="54" y="3.5" width="48" height="48" fill="#FFD100"/>
+              <circle cx="78" cy="27.5" r="12" fill="#111111"/>
+              <path d="M54,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M54,3.5h48v48h-48z" fill="none"/>
               </g>
               <g class="ics-flag" data-letter="S">
-              <rect x="130" y="19.5" width="48" height="48" fill="#FFFFFF"/>
-              <rect x="146" y="35.5" width="16" height="16" fill="#012169"/>
-              <path d="M130,19.5h48v48h-48z" fill="url(#ics-shade)"/>
-              <path class="ics-outline" d="M130,19.5h48v48h-48z" fill="none"/>
+              <rect x="108" y="3.5" width="48" height="48" fill="#FFFFFF"/>
+              <rect x="124" y="19.5" width="16" height="16" fill="#012169"/>
+              <path d="M108,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M108,3.5h48v48h-48z" fill="none"/>
               </g>
               <g class="ics-flag" data-letter="C">
-              <rect x="184" y="19.5" width="48" height="9.6" fill="#012169"/>
-              <rect x="184" y="29.1" width="48" height="9.6" fill="#FFFFFF"/>
-              <rect x="184" y="38.7" width="48" height="9.6" fill="#C8102E"/>
-              <rect x="184" y="48.3" width="48" height="9.6" fill="#FFFFFF"/>
-              <rect x="184" y="57.9" width="48" height="9.6" fill="#012169"/>
-              <path d="M184,19.5h48v48h-48z" fill="url(#ics-shade)"/>
-              <path class="ics-outline" d="M184,19.5h48v48h-48z" fill="none"/>
+              <rect x="162" y="3.5" width="48" height="9.6" fill="#012169"/>
+              <rect x="162" y="13.1" width="48" height="9.6" fill="#FFFFFF"/>
+              <rect x="162" y="22.7" width="48" height="9.6" fill="#C8102E"/>
+              <rect x="162" y="32.3" width="48" height="9.6" fill="#FFFFFF"/>
+              <rect x="162" y="41.9" width="48" height="9.6" fill="#012169"/>
+              <path d="M162,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M162,3.5h48v48h-48z" fill="none"/>
               </g>
               <g class="ics-flag" data-letter="O">
-              <rect x="238" y="19.5" width="48" height="48" fill="#C8102E"/>
-              <path d="M238,19.5v48h48z" fill="#FFD100"/>
-              <path d="M238,19.5h48v48h-48z" fill="url(#ics-shade)"/>
-              <path class="ics-outline" d="M238,19.5h48v48h-48z" fill="none"/>
+              <rect x="216" y="3.5" width="48" height="48" fill="#C8102E"/>
+              <path d="M216,3.5v48h48z" fill="#FFD100"/>
+              <path d="M216,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M216,3.5h48v48h-48z" fill="none"/>
               </g>
               <g class="ics-flag" data-letter="V">
-              <rect x="312" y="19.5" width="48" height="48" fill="#FFFFFF"/>
+              <rect x="270" y="3.5" width="48" height="48" fill="#FFFFFF"/>
               <g clip-path="url(#ics-clip-5)">
-                <path d="M312,19.5L360,67.5M360,19.5L312,67.5" fill="none" stroke="#C8102E" stroke-width="8.4" stroke-linecap="square"/>
+                <path d="M270,3.5L318,51.5M318,3.5L270,51.5" fill="none" stroke="#C8102E" stroke-width="8.4" stroke-linecap="square"/>
               </g>
-              <path d="M312,19.5h48v48h-48z" fill="url(#ics-shade)"/>
-              <path class="ics-outline" d="M312,19.5h48v48h-48z" fill="none"/>
+              <path d="M270,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M270,3.5h48v48h-48z" fill="none"/>
               </g>
               <g class="ics-flag" data-letter="O">
-              <rect x="366" y="19.5" width="48" height="48" fill="#C8102E"/>
-              <path d="M366,19.5v48h48z" fill="#FFD100"/>
-              <path d="M366,19.5h48v48h-48z" fill="url(#ics-shade)"/>
-              <path class="ics-outline" d="M366,19.5h48v48h-48z" fill="none"/>
+              <rect x="324" y="3.5" width="48" height="48" fill="#C8102E"/>
+              <path d="M324,3.5v48h48z" fill="#FFD100"/>
+              <path d="M324,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M324,3.5h48v48h-48z" fill="none"/>
               </g>
               <g class="ics-flag" data-letter="L">
-              <rect x="420" y="19.5" width="24" height="24" fill="#FFD100"/>
-              <rect x="444" y="19.5" width="24" height="24" fill="#111111"/>
-              <rect x="420" y="43.5" width="24" height="24" fill="#111111"/>
-              <rect x="444" y="43.5" width="24" height="24" fill="#FFD100"/>
-              <path d="M420,19.5h48v48h-48z" fill="url(#ics-shade)"/>
-              <path class="ics-outline" d="M420,19.5h48v48h-48z" fill="none"/>
+              <rect x="378" y="3.5" width="24" height="24" fill="#FFD100"/>
+              <rect x="402" y="3.5" width="24" height="24" fill="#111111"/>
+              <rect x="378" y="27.5" width="24" height="24" fill="#111111"/>
+              <rect x="402" y="27.5" width="24" height="24" fill="#FFD100"/>
+              <path d="M378,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M378,3.5h48v48h-48z" fill="none"/>
               </g>
               <g class="ics-flag" data-letter="A">
-              <path d="M474,19.5h48l-12,24l12,24h-48z" fill="#FFFFFF"/>
-              <path d="M498,19.5h24l-12,24l12,24h-24z" fill="#012169"/>
-              <path d="M474,19.5h48l-12,24l12,24h-48z" fill="url(#ics-shade)"/>
-              <path class="ics-outline" d="M474,19.5h48l-12,24l12,24h-48z" fill="none"/>
+              <path d="M432,3.5h48l-12,24l12,24h-48z" fill="#FFFFFF"/>
+              <path d="M456,3.5h24l-12,24l12,24h-24z" fill="#012169"/>
+              <path d="M432,3.5h48l-12,24l12,24h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M432,3.5h48l-12,24l12,24h-48z" fill="none"/>
               </g>
               <g class="ics-flag" data-letter="N">
-              <rect x="528" y="19.5" width="12" height="12" fill="#012169"/>
-              <rect x="540" y="19.5" width="12" height="12" fill="#FFFFFF"/>
-              <rect x="552" y="19.5" width="12" height="12" fill="#012169"/>
-              <rect x="564" y="19.5" width="12" height="12" fill="#FFFFFF"/>
-              <rect x="528" y="31.5" width="12" height="12" fill="#FFFFFF"/>
-              <rect x="540" y="31.5" width="12" height="12" fill="#012169"/>
-              <rect x="552" y="31.5" width="12" height="12" fill="#FFFFFF"/>
-              <rect x="564" y="31.5" width="12" height="12" fill="#012169"/>
-              <rect x="528" y="43.5" width="12" height="12" fill="#012169"/>
-              <rect x="540" y="43.5" width="12" height="12" fill="#FFFFFF"/>
-              <rect x="552" y="43.5" width="12" height="12" fill="#012169"/>
-              <rect x="564" y="43.5" width="12" height="12" fill="#FFFFFF"/>
-              <rect x="528" y="55.5" width="12" height="12" fill="#FFFFFF"/>
-              <rect x="540" y="55.5" width="12" height="12" fill="#012169"/>
-              <rect x="552" y="55.5" width="12" height="12" fill="#FFFFFF"/>
-              <rect x="564" y="55.5" width="12" height="12" fill="#012169"/>
-              <path d="M528,19.5h48v48h-48z" fill="url(#ics-shade)"/>
-              <path class="ics-outline" d="M528,19.5h48v48h-48z" fill="none"/>
+              <rect x="486" y="3.5" width="12" height="12" fill="#012169"/>
+              <rect x="498" y="3.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="510" y="3.5" width="12" height="12" fill="#012169"/>
+              <rect x="522" y="3.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="486" y="15.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="498" y="15.5" width="12" height="12" fill="#012169"/>
+              <rect x="510" y="15.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="522" y="15.5" width="12" height="12" fill="#012169"/>
+              <rect x="486" y="27.5" width="12" height="12" fill="#012169"/>
+              <rect x="498" y="27.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="510" y="27.5" width="12" height="12" fill="#012169"/>
+              <rect x="522" y="27.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="486" y="39.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="498" y="39.5" width="12" height="12" fill="#012169"/>
+              <rect x="510" y="39.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="522" y="39.5" width="12" height="12" fill="#012169"/>
+              <path d="M486,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M486,3.5h48v48h-48z" fill="none"/>
               </g>
               <g class="ics-flag" data-letter="T">
-              <rect x="582" y="19.5" width="16" height="48" fill="#C8102E"/>
-              <rect x="598" y="19.5" width="16" height="48" fill="#FFFFFF"/>
-              <rect x="614" y="19.5" width="16" height="48" fill="#012169"/>
-              <path d="M582,19.5h48v48h-48z" fill="url(#ics-shade)"/>
-              <path class="ics-outline" d="M582,19.5h48v48h-48z" fill="none"/>
+              <rect x="540" y="3.5" width="16" height="48" fill="#C8102E"/>
+              <rect x="556" y="3.5" width="16" height="48" fill="#FFFFFF"/>
+              <rect x="572" y="3.5" width="16" height="48" fill="#012169"/>
+              <path d="M540,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M540,3.5h48v48h-48z" fill="none"/>
               </g>
               <g class="ics-flag" data-letter="E">
-              <rect x="636" y="19.5" width="48" height="24" fill="#012169"/>
-              <rect x="636" y="43.5" width="48" height="24" fill="#C8102E"/>
-              <path d="M636,19.5h48v48h-48z" fill="url(#ics-shade)"/>
-              <path class="ics-outline" d="M636,19.5h48v48h-48z" fill="none"/>
-              </g>
-              <g class="ics-tabs">
-                <path d="M40.8,20.4L39.2,13.4h13.6L51.2,20.4z" fill="#FFFFFF"/>
-                <path d="M94.8,20.4L93.2,13.4h13.6L105.2,20.4z" fill="#FFFFFF"/>
-                <path d="M148.8,20.4L147.2,13.4h13.6L159.2,20.4z" fill="#FFFFFF"/>
-                <path d="M202.8,20.4L201.2,13.4h13.6L213.2,20.4z" fill="#FFFFFF"/>
-                <path d="M256.8,20.4L255.2,13.4h13.6L267.2,20.4z" fill="#FFFFFF"/>
-                <path d="M330.8,20.4L329.2,13.4h13.6L341.2,20.4z" fill="#FFFFFF"/>
-                <path d="M384.8,20.4L383.2,13.4h13.6L395.2,20.4z" fill="#FFFFFF"/>
-                <path d="M438.8,20.4L437.2,13.4h13.6L449.2,20.4z" fill="#FFFFFF"/>
-                <path d="M492.8,20.4L491.2,13.4h13.6L503.2,20.4z" fill="#FFFFFF"/>
-                <path d="M546.8,20.4L545.2,13.4h13.6L557.2,20.4z" fill="#FFFFFF"/>
-                <path d="M600.8,20.4L599.2,13.4h13.6L611.2,20.4z" fill="#FFFFFF"/>
-                <path d="M654.8,20.4L653.2,13.4h13.6L665.2,20.4z" fill="#FFFFFF"/>
-              </g>
-              <g class="ics-rig">
-                <rect class="ics-rope" x="8" y="14.2" width="690" height="3.4" rx="1.7"/>
-                <rect x="9.2" y="14.65" width="687.6" height="0.85" rx="0.42" fill="#fff" opacity=".65"/>
-                <ellipse cx="10.2" cy="15.9" rx="4.1" ry="3.6" fill="#D4D6DA" stroke="#6A7080" stroke-width="1.15" vector-effect="non-scaling-stroke"/>
-                <ellipse cx="10.2" cy="15.9" rx="2.15" ry="1.75" fill="none" stroke="#6A7080" stroke-width="0.7" vector-effect="non-scaling-stroke"/>
-                <ellipse cx="695.8" cy="15.9" rx="4.1" ry="3.6" fill="#D4D6DA" stroke="#6A7080" stroke-width="1.15" vector-effect="non-scaling-stroke"/>
-                <ellipse cx="695.8" cy="15.9" rx="2.15" ry="1.75" fill="none" stroke="#6A7080" stroke-width="0.7" vector-effect="non-scaling-stroke"/>
-                <rect class="ics-toggle" x="294" y="13.2" width="10" height="5.4" rx="2.5" fill="#012169" stroke="#F3F1EC" stroke-width="0.55"/>
-                <rect x="295.8" y="14" width="6.4" height="1.15" rx="0.55" fill="#fff" opacity=".28"/>
-              </g>
-              <g class="ics-letters">
-                <text class="ics-letter" font-size="15.5" x="46" y="83.2" text-anchor="middle">D</text>
-                <text class="ics-letter" font-size="15.5" x="100" y="83.2" text-anchor="middle">I</text>
-                <text class="ics-letter" font-size="15.5" x="154" y="83.2" text-anchor="middle">S</text>
-                <text class="ics-letter" font-size="15.5" x="208" y="83.2" text-anchor="middle">C</text>
-                <text class="ics-letter" font-size="15.5" x="262" y="83.2" text-anchor="middle">O</text>
-                <text class="ics-letter" font-size="15.5" x="336" y="83.2" text-anchor="middle">V</text>
-                <text class="ics-letter" font-size="15.5" x="390" y="83.2" text-anchor="middle">O</text>
-                <text class="ics-letter" font-size="15.5" x="444" y="83.2" text-anchor="middle">L</text>
-                <text class="ics-letter" font-size="15.5" x="498" y="83.2" text-anchor="middle">A</text>
-                <text class="ics-letter" font-size="15.5" x="552" y="83.2" text-anchor="middle">N</text>
-                <text class="ics-letter" font-size="15.5" x="606" y="83.2" text-anchor="middle">T</text>
-                <text class="ics-letter" font-size="15.5" x="660" y="83.2" text-anchor="middle">E</text>
+              <rect x="594" y="3.5" width="48" height="24" fill="#012169"/>
+              <rect x="594" y="27.5" width="48" height="24" fill="#C8102E"/>
+              <path d="M594,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M594,3.5h48v48h-48z" fill="none"/>
               </g>
             </g>
           </svg>

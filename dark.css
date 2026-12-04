@@ -264,3 +264,8 @@ html.theme-dark .sun-arc .sun-label { color: #F3F1EC; opacity: 0.72; }
   #map { height: calc(420px + var(--label-band)); }
   .sun-arc .sun-label { font-size: 8px; }
 }
+
+html.theme-dark .ics-outline {
+  stroke: #F3F1EC;
+  stroke-opacity: 1;
+}

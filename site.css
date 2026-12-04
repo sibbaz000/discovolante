@@ -158,9 +158,9 @@ a:hover { color: var(--navy); text-decoration-color: var(--yellow); }
 .ics-line svg.ics-flags {
   display: block;
   width: 100%;
-  max-width: 56rem;
+  max-width: none;
   height: auto;
-  margin-inline: auto;
+  margin-inline: 0;
   overflow: visible;
 }
 .t-hero .label { color: var(--navy); }
