@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="dark.css?v=20261204-sunmoon1">
   <link rel="stylesheet" href="milestones.css?v=20261204-msclick2">
   <link rel="stylesheet" href="fuel.css?v=20261204-fuel4">
-  <link rel="stylesheet" href="fish.css?v=20261204-protein2">
+  <link rel="stylesheet" href="fish.css?v=20261204-protein3">
 </head>
 <body class="tracker">
   <header id="site-nav">
@@ -261,9 +261,13 @@
         <div class="noon" id="noon-report" aria-label="Noon report" hidden></div>
         <div class="briefing" id="briefing" aria-label="Weather briefing" hidden></div>
         <div class="fuel" id="fuel" aria-label="Fuel gauges" hidden></div>
-        <div class="games" id="noble-protein-counter" aria-label="Noble Protein Counter">
-          <h2 class="display games-title">Noble Protein Counter</h2>
-          <div class="fish" id="fish-counter" aria-label="Noble Protein Counter" hidden></div>
+        <div class="games" aria-label="Games">
+          <h2 class="display games-title">Games</h2>
+          <div id="noble-protein-counter">
+            <h3 class="fish-title">Noble Protein Counter</h3>
+            <p class="fish-asof">Fish caught on this passage, by kind</p>
+            <div class="fish" id="fish-counter" aria-label="Noble Protein Counter" hidden></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1059,6 +1063,6 @@
   <script src="milestones.js?v=20261204-msclick2" defer></script>
   <script src="sun-arc.js?v=20261203-darklive5" defer></script>
   <script src="fuel.js?v=20261204-fuel4" defer></script>
-  <script src="fish.js?v=20261204-protein2" defer></script>
+  <script src="fish.js?v=20261204-protein3" defer></script>
 </body>
 </html>

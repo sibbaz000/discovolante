@@ -6,6 +6,16 @@
 #noble-protein-counter {
   /* Clear the sticky 64px topbar, plus a little air. */
   scroll-margin-top: calc(64px + 1.25rem);
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.fish-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(22px, 3.4vw, 38px);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--ink);
 }
 .games {
   margin-top: clamp(48px, 7vw, 96px);
@@ -38,7 +48,7 @@
   --fish-lime: #E8FF00;
   --fish-navy: #1A243F;
   --fish-ink: #F3F1EC;
-  margin-top: clamp(28px, 4vw, 48px);
+  margin-top: clamp(16px, 2.4vw, 28px);
   color: var(--ink);
 }
 .fish[hidden] { display: none; }

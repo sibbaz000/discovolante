@@ -18,11 +18,6 @@
     if (!d || !d.species || !d.species.length) { root.hidden = true; return; }
     var total = d.species.reduce(function (a, s) { return a + (Number(s.count) || 0); }, 0);
 
-    var head = el("div", "fish-head");
-    head.appendChild(el("p", "label", "Fish counter"));
-    head.appendChild(el("p", "fish-asof", "Fish caught on this passage, by kind"));
-    root.appendChild(head);
-
     var card = el("div", "fish-card");
     var tot = el("div", "fish-total");
     tot.appendChild(el("p", "fish-total-n", String(total)));
