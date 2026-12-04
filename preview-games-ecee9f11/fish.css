@@ -92,7 +92,7 @@ html.theme-dark .fish-card { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.1
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(8px, 1.6vw, 14px);
 }
-@media (min-width: 820px) { .fish-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 820px) { .fish-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .fish-tile {
   position: relative;
   min-width: 0;
@@ -239,4 +239,41 @@ html.theme-dark .fish-card { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.1
 @media (min-width: 820px) {
   .fish-traits { column-gap: 5px; row-gap: 3px; }
   .fish-trait-bar { height: 5px; gap: 1px; }
+}
+
+.fish-chip-release {
+  top: 8px;
+  right: 8px;
+  left: auto;
+  max-width: calc(100% - 16px);
+  white-space: nowrap;
+}
+.fish-totals-line {
+  margin: 8px 0 0;
+  flex: 1 0 100%;
+  font-family: var(--mono);
+  font-size: clamp(11px, 2.8vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  color: var(--fish-lime);
+}
+.fish-fate {
+  margin: 8px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--mono);
+  font-size: clamp(9.5px, 2.4vw, 11px);
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  color: rgba(243, 241, 236, 0.72);
+}
+.fish-trait-bar.is-na i { background: rgba(243, 241, 236, 0.12); }
+.fish-trait-n.is-na {
+  color: rgba(243, 241, 236, 0.45);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  min-width: 2.4ch;
 }

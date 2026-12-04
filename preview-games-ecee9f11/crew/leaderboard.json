@@ -1,11 +1,11 @@
 {
   "version": 1,
   "placeholder_names": true,
-  "generated_utc": "2026-12-04T18:56:27Z",
+  "generated_utc": "2026-12-04T19:21:20Z",
   "departure_utc": "2026-12-02T08:28:00Z",
-  "data_through_utc": "2026-12-04T18:47:55Z",
+  "data_through_utc": "2026-12-04T19:17:40Z",
   "watch_hours": 6,
-  "boat_total_nm": 408.6,
+  "boat_total_nm": 412.4,
   "ranking": [
     {
       "rank": 1,
@@ -60,20 +60,20 @@
     {
       "rank": 6,
       "name": "Barnacle Bill",
-      "nm": 105.3,
-      "behind_leader_nm": 31.5,
+      "nm": 109.0,
+      "behind_leader_nm": 27.8,
       "watches": 4,
-      "hours": 16.3,
+      "hours": 16.8,
       "best_watch_nm": 40.9,
       "best_watch_start": "2026-12-04T00:00:00Z"
     },
     {
       "rank": 7,
       "name": "Deckhand Dave",
-      "nm": 80.1,
-      "behind_leader_nm": 56.6,
+      "nm": 83.9,
+      "behind_leader_nm": 52.9,
       "watches": 3,
-      "hours": 12.8,
+      "hours": 13.3,
       "best_watch_nm": 38.2,
       "best_watch_start": "2026-12-03T18:00:00Z"
     }
@@ -85,7 +85,7 @@
     ],
     "start": "2026-12-04T18:00:00Z",
     "end": "2026-12-05T00:00:00Z",
-    "nm_so_far": 6.5,
+    "nm_so_far": 10.2,
     "next_crew": [
       "Salty Sue",
       "Mainsail Mike"
@@ -176,21 +176,21 @@
         "Deckhand Dave",
         "Barnacle Bill"
       ],
-      "nm": 6.5,
+      "nm": 10.2,
       "partial": true,
       "in_progress": true
     }
   ],
   "data": {
     "sources": [
-      "track.csv (+69 new fixes)",
-      "samples.jsonl (+96 new fixes)",
+      "track.csv (+70 new fixes)",
+      "samples.jsonl (+97 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 167,
+    "fixes_used": 169,
     "method": "great-circle chords between consecutive fixes, legs split at watch boundaries in proportion to time",
     "gaps": [],
-    "stale_minutes": 9,
-    "check_sum_of_watches_nm": 408.6
+    "stale_minutes": 4,
+    "check_sum_of_watches_nm": 412.4
   }
 }

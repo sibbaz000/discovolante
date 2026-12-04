@@ -1,7 +1,7 @@
 {
   "title": "Fish counter",
   "passage": "La Palma to George Town, Dec 2026",
-  "updated_utc": "2026-12-04T17:35:00Z",
+  "updated_utc": "2026-12-04T19:14:40Z",
   "species": [
     {
       "id": "mahi-mahi",
@@ -16,24 +16,28 @@
       "fight": 6,
       "smarts": 4,
       "flavour": 9,
-      "points": 38
+      "points": 38,
+      "released": 0,
+      "eaten": 2,
+      "release_only": false
     },
     {
       "id": "skipjack",
       "name": "Skipjack tuna",
-      "also": "Bonito",
+      "also": "Aku",
       "it": "Tonnetto striato",
       "latin": "Katsuwonus pelamis",
-      "count": 1,
+      "count": 0,
       "last_catch": null,
       "by": null,
-      "provisional": true,
-      "note": "Unidentified tuna (not yellowfin), counted here as the most likely until confirmed",
       "rarity": 2,
       "fight": 5,
       "smarts": 3,
       "flavour": 5,
-      "points": 26
+      "points": 26,
+      "released": 0,
+      "eaten": 0,
+      "release_only": false
     },
     {
       "id": "yellowfin",
@@ -48,7 +52,10 @@
       "fight": 9,
       "smarts": 6,
       "flavour": 10,
-      "points": 125
+      "points": 125,
+      "released": 0,
+      "eaten": 0,
+      "release_only": false
     },
     {
       "id": "wahoo",
@@ -63,7 +70,10 @@
       "fight": 7,
       "smarts": 6,
       "flavour": 9,
-      "points": 110
+      "points": 110,
+      "released": 0,
+      "eaten": 0,
+      "release_only": false
     },
     {
       "id": "blackfin",
@@ -78,7 +88,10 @@
       "fight": 6,
       "smarts": 5,
       "flavour": 8,
-      "points": 95
+      "points": 95,
+      "released": 0,
+      "eaten": 0,
+      "release_only": false
     },
     {
       "id": "little-tunny",
@@ -93,7 +106,10 @@
       "fight": 6,
       "smarts": 4,
       "flavour": 3,
-      "points": 39
+      "points": 39,
+      "released": 0,
+      "eaten": 0,
+      "release_only": false
     },
     {
       "id": "barracuda",
@@ -108,7 +124,10 @@
       "fight": 5,
       "smarts": 7,
       "flavour": 3,
-      "points": 60
+      "points": 60,
+      "released": 0,
+      "eaten": 0,
+      "release_only": false
     },
     {
       "id": "blue-marlin",
@@ -123,7 +142,10 @@
       "fight": 10,
       "smarts": 8,
       "flavour": 2,
-      "points": 180
+      "points": 180,
+      "released": 0,
+      "eaten": 0,
+      "release_only": false
     },
     {
       "id": "sailfish",
@@ -138,7 +160,10 @@
       "fight": 8,
       "smarts": 7,
       "flavour": 2,
-      "points": 136
+      "points": 136,
+      "released": 0,
+      "eaten": 0,
+      "release_only": false
     },
     {
       "id": "king-mackerel",
@@ -153,7 +178,118 @@
       "fight": 6,
       "smarts": 6,
       "flavour": 6,
-      "points": 90
+      "points": 90,
+      "released": 0,
+      "eaten": 0,
+      "release_only": false
+    },
+    {
+      "id": "shortfin-mako",
+      "name": "Shortfin mako",
+      "also": "Mako shark",
+      "it": "Squalo mako",
+      "latin": "Isurus oxyrinchus",
+      "count": 0,
+      "released": 0,
+      "eaten": 0,
+      "last_catch": null,
+      "by": null,
+      "release_only": true,
+      "rarity": 7,
+      "fight": 10,
+      "smarts": 8,
+      "flavour": null,
+      "points": 126
+    },
+    {
+      "id": "blue-shark",
+      "name": "Blue shark",
+      "also": "",
+      "it": "Verdesca",
+      "latin": "Prionace glauca",
+      "count": 0,
+      "released": 0,
+      "eaten": 0,
+      "last_catch": null,
+      "by": null,
+      "release_only": true,
+      "rarity": 5,
+      "fight": 6,
+      "smarts": 6,
+      "flavour": null,
+      "points": 60
+    },
+    {
+      "id": "atlantic-bonito",
+      "name": "Atlantic bonito",
+      "also": "Bonito",
+      "it": "Palamita",
+      "latin": "Sarda sarda",
+      "count": 1,
+      "released": 0,
+      "eaten": 1,
+      "last_catch": null,
+      "by": null,
+      "release_only": false,
+      "rarity": 3,
+      "fight": 5,
+      "smarts": 4,
+      "flavour": 5,
+      "points": 42
+    },
+    {
+      "id": "swordfish",
+      "name": "Swordfish",
+      "also": "",
+      "it": "Pesce spada",
+      "latin": "Xiphias gladius",
+      "count": 0,
+      "released": 0,
+      "eaten": 0,
+      "last_catch": null,
+      "by": null,
+      "release_only": false,
+      "rarity": 10,
+      "fight": 10,
+      "smarts": 8,
+      "flavour": 9,
+      "points": 270
+    },
+    {
+      "id": "longbill-spearfish",
+      "name": "Longbill spearfish",
+      "also": "Spearfish",
+      "it": "Pesce lancia",
+      "latin": "Tetrapturus pfluegeri",
+      "count": 0,
+      "released": 0,
+      "eaten": 0,
+      "last_catch": null,
+      "by": null,
+      "release_only": true,
+      "rarity": 10,
+      "fight": 8,
+      "smarts": 7,
+      "flavour": null,
+      "points": 150
+    },
+    {
+      "id": "opah",
+      "name": "Opah",
+      "also": "Moonfish",
+      "it": "Pesce re",
+      "latin": "Lampris guttatus",
+      "count": 0,
+      "released": 0,
+      "eaten": 0,
+      "last_catch": null,
+      "by": null,
+      "release_only": false,
+      "rarity": 9,
+      "fight": 7,
+      "smarts": 5,
+      "flavour": 9,
+      "points": 189
     }
   ],
   "total": 3,
@@ -171,6 +307,32 @@
       "species": "skipjack",
       "n": 1,
       "note": "reported by Sebi, unidentified non-yellowfin tuna, provisional"
+    },
+    {
+      "ts": "2026-12-04T19:00:00Z",
+      "op": "eat",
+      "species": "mahi-mahi",
+      "n": 2,
+      "note": "Sebi confirmed all current catches were eaten"
+    },
+    {
+      "ts": "2026-12-04T19:00:00Z",
+      "op": "eat",
+      "species": "skipjack",
+      "n": 1,
+      "note": "Sebi confirmed all current catches were eaten"
+    },
+    {
+      "ts": "2026-12-04T19:14:40Z",
+      "op": "move",
+      "from": "skipjack",
+      "to": "atlantic-bonito",
+      "n": 1
+    },
+    {
+      "ts": "2026-12-04T19:14:40Z",
+      "op": "confirm",
+      "species": "atlantic-bonito"
     }
   ],
   "trait_labels": {
@@ -185,5 +347,25 @@
     "smarts",
     "flavour"
   ],
-  "points_scored": 102
+  "points_scored": 118,
+  "released_total": 0,
+  "eaten_total": 3,
+  "display_order": [
+    "mahi-mahi",
+    "swordfish",
+    "skipjack",
+    "blue-marlin",
+    "atlantic-bonito",
+    "sailfish",
+    "yellowfin",
+    "shortfin-mako",
+    "wahoo",
+    "opah",
+    "blackfin",
+    "longbill-spearfish",
+    "king-mackerel",
+    "blue-shark",
+    "little-tunny",
+    "barracuda"
+  ]
 }
