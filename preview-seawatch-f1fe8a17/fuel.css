@@ -1,0 +1,121 @@
+/* Fuel gauges (Main + Reserve), directly below the weather briefing.
+ * Two navy cards always side by side (one row, mobile too). Lime = healthy,
+ * amber <= 35 %, red <= 15 % (thresholds come from fuel.json).
+ * Text is off-white on navy; the only text on a coloured fill is the LOW chip,
+ * which is navy (#1A243F) on amber/red. Same card ground in light and dark. */
+.fuel {
+  --fuel-ok: #E8FF00;
+  --fuel-amber: #FFB020;
+  --fuel-red: #FF6B5E;
+  margin-top: clamp(28px, 4vw, 48px);
+  color: var(--ink);
+}
+.fuel[hidden] { display: none; }
+.fuel-head { margin: 0 0 12px; }
+.fuel-head .label { margin: 0; color: var(--ink); }
+.fuel-asof {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.fuel-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(10px, 2vw, 20px);
+}
+.fuel-card {
+  --lvl: var(--fuel-ok);
+  position: relative;
+  min-width: 0;
+  background: #1A243F;
+  color: #F3F1EC;
+  padding: clamp(12px, 2.4vw, 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+html.theme-dark .fuel-card { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.14); }
+.fuel-card.is-amber { --lvl: var(--fuel-amber); }
+.fuel-card.is-red { --lvl: var(--fuel-red); }
+.fuel-name {
+  align-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(10.5px, 2.9vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #F3F1EC;
+}
+.fuel-chip {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  background: var(--lvl);
+  color: #1A243F;
+}
+.fuel-gauge {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  margin-top: clamp(8px, 2vw, 16px);
+}
+.fuel-gauge svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fuel-gauge .trk { fill: none; stroke: rgba(243, 241, 236, 0.16); stroke-width: 10; stroke-linecap: butt; }
+.fuel-gauge .val { fill: none; stroke: var(--lvl); stroke-width: 10; stroke-linecap: butt; }
+.fuel-gauge .tick { stroke: #1A243F; stroke-width: 1.5; }
+.fuel-read {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  text-align: center;
+  line-height: 1;
+}
+.fuel-l {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(28px, 8.2vw, 56px);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #F3F1EC;
+}
+.fuel-l small {
+  font-family: var(--mono);
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-left: 0.05em;
+  color: #F3F1EC;
+}
+.fuel-foot {
+  margin: clamp(8px, 2vw, 14px) 0 0;
+  font-family: var(--mono);
+  font-size: clamp(11px, 2.8vw, 13px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #F3F1EC;
+  text-align: center;
+}
+.fuel-foot p { margin: 0; }
+.fuel-range {
+  margin-top: 4px;
+  color: #F3F1EC;
+  font-weight: 500;
+}
+.fuel-note {
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.fuel-foot .fuel-hi { color: var(--fuel-ok); }

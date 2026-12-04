@@ -1,0 +1,327 @@
+/* Noble Protein Counter (and, later, other Games section blocks).
+ *
+ * Navy cards (same ground in light and dark, like the fuel gauges and the crew board),
+ * off-white text, lime accents. Anything sitting ON lime (count pill, "ID?" chip)
+ * is navy #1A243F. Lime only ever appears as text/lines on navy or as an underline. */
+#noble-protein-counter {
+  /* Clear the sticky 64px topbar, plus a little air. */
+  scroll-margin-top: calc(64px + 1.25rem);
+  margin-top: clamp(28px, 4vw, 48px);
+}
+.fish-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(22px, 3.4vw, 38px);
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--ink);
+}
+.games {
+  margin-top: clamp(48px, 7vw, 96px);
+  padding-top: clamp(24px, 3.5vw, 40px);
+  border-top: 1px solid var(--hair);
+  color: var(--ink);
+}
+.games[hidden] { display: none; }
+.games-title {
+  font-size: clamp(32px, 7vw, 68px);
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: #E8FF00;
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.12em;
+  display: inline-block;
+  max-width: 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.games-sub {
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.fish {
+  --fish-lime: #E8FF00;
+  --fish-navy: #1A243F;
+  --fish-ink: #F3F1EC;
+  margin-top: clamp(16px, 2.4vw, 28px);
+  color: var(--ink);
+}
+.fish[hidden] { display: none; }
+.fish-head { margin: 0 0 12px; }
+.fish-head .label { margin: 0; color: var(--ink); }
+.fish-asof {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.fish-card {
+  background: var(--fish-navy);
+  color: var(--fish-ink);
+  padding: clamp(14px, 2.6vw, 26px);
+  min-width: 0;
+}
+html.theme-dark .fish-card { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.14); }
+
+.fish-total {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding-bottom: clamp(12px, 2.2vw, 20px);
+  margin-bottom: clamp(12px, 2.2vw, 20px);
+  border-bottom: 1px solid rgba(243, 241, 236, 0.16);
+}
+.fish-total-n {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(56px, 12vw, 104px);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fish-ink);
+}
+.fish-total-k {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(10.5px, 2.9vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fish-lime);
+  line-height: 1.5;
+}
+.fish-total-k small { display: block; font-weight: 500; letter-spacing: 0.04em; text-transform: none; color: rgba(243, 241, 236, 0.7); font-size: 0.92em; }
+
+.fish-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.6vw, 14px);
+}
+@media (min-width: 820px) { .fish-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fish-tile {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(10px, 1.6vw, 14px);
+  background: rgba(243, 241, 236, 0.055);
+  box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.09);
+}
+.fish-tile.has-catch { background: rgba(232, 255, 0, 0.07); box-shadow: inset 0 0 0 1px rgba(232, 255, 0, 0.5); }
+.fish-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0.78;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45));
+  transition: opacity .2s, filter .2s;
+}
+.fish-tile.has-catch .fish-art {
+  opacity: 1;
+  filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.5));
+}
+
+.fish-art-link {
+  display: block;
+  border-radius: 2px;
+  outline: none;
+  transition: box-shadow .2s ease;
+}
+.fish-art-link:hover .fish-art,
+.fish-art-link:focus-visible .fish-art {
+  opacity: 1;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+.fish-art-link:hover {
+  box-shadow: 0 0 0 1px rgba(232, 255, 0, 0.42);
+}
+.fish-art-link:focus-visible {
+  box-shadow: 0 0 0 2px rgba(232, 255, 0, 0.85);
+}
+.fish-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.fish-names { min-width: 0; }
+.fish-name {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(14px, 3.8vw, 17px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--fish-ink);
+}
+.fish-latin {
+  margin: 2px 0 0;
+  font-family: var(--sans);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(9.5px, 2.5vw, 11px);
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: rgba(243, 241, 236, 0.7);
+  overflow-wrap: break-word;
+  hyphens: none;
+}
+.fish-it {
+  margin: 3px 0 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  color: rgba(243, 241, 236, 0.6);
+}
+.fish-count {
+  flex: none;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(26px, 6vw, 34px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(243, 241, 236, 0.45);
+  min-width: 1ch;
+  text-align: right;
+}
+.fish-tile.has-catch .fish-count {
+  background: var(--fish-lime);
+  color: var(--fish-navy);
+  padding: 3px 8px 4px;
+  min-width: 36px;
+  text-align: center;
+}
+.fish-chip {
+  position: absolute;
+  top: 8px; right: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  padding: 3px 5px;
+  background: var(--fish-lime);
+  color: var(--fish-navy);
+}
+.fish-note {
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.fish-credit {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+/* Four trait rows under the name. Lime is the bar fill only; the label and
+ * the 1–10 figure sit on navy (or the faint tile ground) in off-white / lime
+ * text. Nothing written ON a lime fill. Points are not shown. */
+.fish-traits {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 6px;
+  row-gap: 3px;
+  align-items: center;
+  margin: 10px 0 0;
+  width: 100%;
+}
+.fish-trait-k {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(8px, 2.1vw, 9.5px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: rgba(243, 241, 236, 0.72);
+  white-space: nowrap;
+}
+.fish-trait-bar {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 1.5px;
+  height: 6px;
+  min-width: 0;
+}
+.fish-trait-bar i {
+  display: block;
+  height: 100%;
+  background: rgba(243, 241, 236, 0.30);
+}
+.fish-trait-bar i.is-on {
+  background: var(--fish-lime);
+}
+.fish-trait-n {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(9px, 2.4vw, 11px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--fish-lime);
+  min-width: 1.4ch;
+  text-align: right;
+}
+@media (min-width: 820px) {
+  .fish-traits { column-gap: 5px; row-gap: 3px; }
+  .fish-trait-bar { height: 5px; gap: 1px; }
+}
+
+.fish-chip-release {
+  top: 8px;
+  right: 8px;
+  left: auto;
+  max-width: calc(100% - 16px);
+  white-space: nowrap;
+}
+.fish-totals-line {
+  margin: 8px 0 0;
+  flex: 1 0 100%;
+  font-family: var(--mono);
+  font-size: clamp(11px, 2.8vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  color: var(--fish-lime);
+}
+.fish-fate {
+  margin: 8px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--mono);
+  font-size: clamp(9.5px, 2.4vw, 11px);
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  color: rgba(243, 241, 236, 0.72);
+}
+.fish-trait-bar.is-na i { background: rgba(243, 241, 236, 0.12); }
+.fish-trait-n.is-na {
+  color: rgba(243, 241, 236, 0.45);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  min-width: 2.4ch;
+}
