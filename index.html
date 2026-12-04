@@ -2,6 +2,86 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    /* When the URL has a hash, pin scroll to that target after async layout
+       (briefing, fuel, logbook, map, fish cards, images, fonts) has settled.
+       Honour scroll-margin-top. Do nothing on ordinary visits with no hash. */
+    (function () {
+      var hash = location.hash;
+      if (!hash || hash.length < 2) return;
+      try { history.scrollRestoration = "manual"; } catch (err) {}
+
+      var cancelled = false;
+      function onUser(ev) {
+        if (ev.type === "keydown") {
+          var k = ev.key;
+          if (k !== " " && k !== "PageUp" && k !== "PageDown" &&
+              k !== "ArrowUp" && k !== "ArrowDown" && k !== "Home" && k !== "End") return;
+        }
+        cancelled = true;
+        detach();
+      }
+      var types = ["wheel", "touchstart", "pointerdown", "keydown"];
+      var opts = { capture: true, passive: true };
+      function detach() {
+        for (var i = 0; i < types.length; i++) {
+          window.removeEventListener(types[i], onUser, opts);
+        }
+      }
+      for (var i = 0; i < types.length; i++) {
+        window.addEventListener(types[i], onUser, opts);
+      }
+
+      function targetEl() {
+        var id = hash.slice(1);
+        try { id = decodeURIComponent(id); } catch (err) {}
+        if (!id) return null;
+        var el = document.getElementById(id);
+        if (el) return el;
+        try { return document.querySelector(hash); } catch (err) { return null; }
+      }
+
+      function align() {
+        var el = targetEl();
+        if (!el) return false;
+        el.scrollIntoView({ block: "start", behavior: "auto" });
+        return true;
+      }
+
+      var started = 0;
+      var lastH = -1;
+      var lastTop = NaN;
+      var stableAt = 0;
+
+      function tick(now) {
+        if (cancelled) return;
+        var el = targetEl();
+        if (!el) {
+          requestAnimationFrame(tick);
+          return;
+        }
+        if (!started) started = now;
+        var hgt = document.documentElement.scrollHeight;
+        var top = el.getBoundingClientRect().top;
+        var same = (hgt === lastH) && Math.abs(top - lastTop) < 0.5;
+        if (!same) {
+          lastH = hgt;
+          stableAt = 0;
+          align();
+          lastTop = el.getBoundingClientRect().top;
+        } else if (!stableAt) {
+          stableAt = now;
+        }
+        if ((stableAt && (now - stableAt) >= 300) || (now - started) >= 3000) {
+          if (!cancelled) align();
+          detach();
+          return;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F3F1EC">
   <meta name="description" content="Follow the Nauta 70 Discovolante from La Palma to George Town, Exumas. Position, wind, speed and the arrival estimate update whenever you open this page.">
@@ -11,7 +91,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261204-stickynav3">
+  <link rel="stylesheet" href="site.css?v=20261204-hashscroll1">
   <link rel="stylesheet" href="noon.css?v=20261203-noon-live1">
   <link rel="stylesheet" href="briefing.css?v=20261204-brief1">
   <!-- theme-fouc -->
