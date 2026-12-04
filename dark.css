@@ -264,6 +264,12 @@ html.theme-dark .sun-arc .sun-label { color: #F3F1EC; opacity: 0.72; }
   #map { height: calc(420px + var(--label-band)); }
   .sun-arc .sun-label { font-size: 8px; }
 }
+/* Inset rise/set labels from the map sides on phone and tablet.
+ * 12px keeps them off the edge without changing the 1280 desktop layout. */
+@media (max-width: 860px) {
+  .sun-arc .sun-label-rise { right: 12px; }
+  .sun-arc .sun-label-set { left: 12px; }
+}
 
 html.theme-dark .ics-outline {
   stroke: #F3F1EC;
