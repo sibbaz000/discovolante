@@ -1,10 +1,10 @@
 /* Games: points totals (Caught / Seen) + Sea Watch sightings grid.
  * Reads fish.json (Noble Protein Counter) and sightings.json (games/sightings.py).
  * Caught points = fish points_scored (sum of count x hidden per-species points).
- * Seen points = sum of seen x points per sighting. */
+ * Seen points = sum of seen x hidden points per sighting (never shown per card). */
 (function () {
   "use strict";
-  var pointsRoot = document.getElementById("games-points");
+  var pointsRoot = document.getElementById("caught-points") || document.getElementById("seen-points");
   var root = document.getElementById("sea-watch-grid");
   if (!pointsRoot && !root) return;
 
@@ -31,20 +31,21 @@
     return d.species.reduce(function (a, s) { return a + (Number(s.seen) || 0) * (Number(s.points) || 0); }, 0);
   }
 
+  function renderBox(slot, label, val) {
+    if (!slot) return;
+    slot.textContent = "";
+    if (val == null) { slot.hidden = true; return; }
+    var box = el("div", "gp-box");
+    box.appendChild(el("p", "gp-k", label));
+    box.appendChild(el("p", "gp-n", fmt(val)));
+    box.appendChild(el("p", "gp-sub", "points"));
+    box.setAttribute("aria-label", label + ": " + val + " points");
+    slot.appendChild(box);
+    slot.hidden = false;
+  }
   function renderPoints(f, d) {
-    if (!pointsRoot) return;
-    var c = caughtPoints(f), s = seenPoints(d);
-    if (c == null && s == null) { pointsRoot.hidden = true; return; }
-    pointsRoot.textContent = "";
-    [["Caught", c, "points from fish landed"], ["Seen", s, "points from sightings"]].forEach(function (x) {
-      var box = el("div", "gp-box");
-      box.appendChild(el("p", "gp-k", x[0]));
-      box.appendChild(el("p", "gp-n", x[1] == null ? "–" : fmt(x[1])));
-      box.appendChild(el("p", "gp-sub", x[2]));
-      box.setAttribute("aria-label", x[0] + " points: " + (x[1] == null ? "not available" : x[1]));
-      pointsRoot.appendChild(box);
-    });
-    pointsRoot.hidden = false;
+    renderBox(document.getElementById("caught-points"), "Caught", caughtPoints(f));
+    renderBox(document.getElementById("seen-points"), "Seen", seenPoints(d));
   }
 
   function renderGrid(d) {
@@ -56,7 +57,7 @@
     var tot = el("div", "fish-total");
     tot.appendChild(el("p", "fish-total-n", String(total)));
     var k = el("p", "fish-total-k", total === 1 ? "sighting" : "sightings");
-    k.appendChild(el("small", "", total === 0 ? "Eyes on the horizon. Points for every one." : "Since La Palma"));
+    k.appendChild(el("small", "", total === 0 ? "Eyes on the horizon." : "Since La Palma"));
     tot.appendChild(k);
     card.appendChild(tot);
 
@@ -72,12 +73,11 @@
     var grid = el("ul", "fish-grid");
     list.forEach(function (s) {
       var n = Number(s.seen) || 0;
-      var pts = Number(s.points) || 0;
       var li = el("li", "fish-tile sw-tile" + (n > 0 ? " has-catch" : ""));
       li.title = s.name + " · " + s.latin;
       var bits = traitOrder.filter(function (t) { return s[t] != null; }).map(function (t) { return (labels[t] || t) + " " + s[t] + " of 10"; });
-      li.setAttribute("aria-label", s.name + ", " + s.latin + ", " + s.it + ": seen " + n + ". " + pts +
-        (pts === 1 ? " point" : " points") + " per sighting" + (bits.length ? ". " + bits.join(", ") : ""));
+      li.setAttribute("aria-label", s.name + ", " + s.latin + ", " + s.it + ": seen " + n +
+        (bits.length ? ". " + bits.join(", ") : ""));
       var img = el("img", "fish-art");
       img.src = "games/art/" + s.id + ".webp";
       img.alt = ""; img.width = 160; img.height = 80; img.loading = "lazy";
@@ -116,7 +116,6 @@
 
       var fate = el("p", "fish-fate sw-fate");
       fate.appendChild(el("span", "", "Seen " + n));
-      fate.appendChild(el("span", "sw-pts", pts + (pts === 1 ? " pt" : " pts") + " per sighting"));
       li.appendChild(fate);
       grid.appendChild(li);
     });

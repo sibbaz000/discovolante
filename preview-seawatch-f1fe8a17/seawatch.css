@@ -1,18 +1,23 @@
 /* Games: points totals + Sea Watch. Reuses the fish tile styles (fish.css).
  * Navy boxes in light and dark; lime only as text on navy or as the count pill,
  * which carries navy text (#1A243F). */
-.games-points {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(8px, 1.6vw, 14px);
-  margin-top: clamp(16px, 2.4vw, 28px);
+/* Section header: title left, points total in the top-right corner. */
+.games-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 16px;
 }
+.games-head-text { flex: 1 1 10rem; min-width: 0; }
+.games-points { flex: 0 0 auto; margin-left: auto; }
 .games-points[hidden] { display: none; }
 .gp-box {
   background: #1A243F;
   color: #F3F1EC;
-  padding: clamp(12px, 2.2vw, 22px) clamp(14px, 2.6vw, 26px);
-  min-width: 0;
+  padding: 10px 16px 12px;
+  min-width: 7.5rem;
+  text-align: right;
 }
 html.theme-dark .gp-box { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.14); }
 .gp-k {
@@ -28,7 +33,7 @@ html.theme-dark .gp-box { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.14);
   margin: 6px 0 0;
   font-family: var(--display);
   font-weight: 400;
-  font-size: clamp(44px, 10vw, 84px);
+  font-size: clamp(30px, 6vw, 44px);
   line-height: 0.9;
   letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
@@ -45,4 +50,6 @@ html.theme-dark .gp-box { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.14);
   scroll-margin-top: calc(64px + 1.25rem);
   margin-top: clamp(36px, 5vw, 64px);
 }
-.sw-fate .sw-pts { color: #E8FF00; }
+@media (max-width: 480px) {
+  .gp-box { min-width: 6rem; padding: 8px 12px 10px; }
+}
