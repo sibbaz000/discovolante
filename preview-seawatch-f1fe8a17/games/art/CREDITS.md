@@ -26,3 +26,24 @@ Unprocessed source files are in `../art-src/`. The earlier flat SVGs (our own ar
 | Opah (moonfish) | opah.webp | [File:A history of the fishes of the British Islands (Pl. XCIII) (7929459614).jpg](https://commons.wikimedia.org/wiki/File:A_history_of_the_fishes_of_the_British_Islands_(Pl._XCIII)_(7929459614).jpg) | Jonathan Couch; A. F. Lydon. *A History of the Fishes of the British Islands*, plate XCIII (1877 scan via Biodiversity Heritage Library) | Commons: **Public domain**, Copyrighted: False. Color plate, source faces left; flipped to face right. Source copy: `art-src/opah-couch-lydon.jpg`. No Duane Raver / USFWS painting of an opah was found. A Cuvier plate photograph on Commons (File:Cuvier-61-Lampris guttatus.jpg) is CC BY-SA 3.0 and was not used. |
 
 None of these are Diane Rome Peebles works, or any other licensed commercial art. A copyrighted style-reference image was used only for visual comparison and was not copied onto the site.
+
+# Sea Watch illustrations (PREVIEW)
+
+Twelve sightings cards. Public domain only (no CC BY / BY-SA, no copyrighted NOAA contractor art). Cut out with `../cut_sightings.py` (rembg), flipped to face right where needed. Unprocessed sources in `../sight-art-src/` (`commons-meta.json` keeps the Commons licence metadata as downloaded on 4 Dec 2026).
+
+On-page credit: “Illustrations: public domain. Dolphins, pilot whale, sperm whale, orca and loggerhead: NOAA Fisheries; humpback: NOAA/NMFS, 1987; flying fish: Gervais & Boulart, 1877; man o' war: J. Burkhardt, 1858; Cory's shearwater: L.A. Fuertes; tropicbird: J.J. Audubon”.
+
+| Creature | File | Source | Artist | Licence check |
+|---|---|---|---|---|
+| Common dolphin | common-dolphin.webp | NOAA Fisheries species page, https://www.fisheries.noaa.gov/species/short-beaked-common-dolphin (side-profile illustration) | NOAA Fisheries (signed “NOAA Fisheries”) | US federal government work, **public domain**. Signature removed in the cut-out. Flipped to face right. |
+| Atlantic spotted dolphin | spotted-dolphin.webp | https://www.fisheries.noaa.gov/species/atlantic-spotted-dolphin | NOAA Fisheries (signed) | Same as above. |
+| Bottlenose dolphin | bottlenose-dolphin.webp | https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin | NOAA Fisheries (signed) | Same as above. |
+| Pilot whale | pilot-whale.webp | https://www.fisheries.noaa.gov/species/long-finned-pilot-whale | NOAA Fisheries (signed) | Same as above. The short-finned pilot whale illustration on NOAA's site is signed “© Dawn Witherington” (copyrighted) — **not used**. |
+| Sperm whale | sperm-whale.webp | https://www.fisheries.noaa.gov/species/sperm-whale | NOAA Fisheries (signed) | Same as above. |
+| Orca | orca.webp | https://www.fisheries.noaa.gov/species/killer-whale (also on Commons as File:Orca graphic.png, PD-USGov-NOAA) | NOAA Fisheries (signed) | Same as above. |
+| Sea turtle (loggerhead) | loggerhead.webp | https://www.fisheries.noaa.gov/species/loggerhead-turtle | NOAA Fisheries (signed) | Same as above. |
+| Humpback whale | humpback.webp | [File:Megaptera novaeangliae NOAA.jpg](https://commons.wikimedia.org/wiki/File:Megaptera_novaeangliae_NOAA.jpg) | United States National Marine Fisheries Service, 1987 | Commons: **Public domain** (PD-USGov-NOAA). The colour humpback on NOAA's current species page is signed “© Dawn Witherington” — **not used**. |
+| Flying fish | flying-fish.webp | [File:Exocoetus volitans.jpg](https://commons.wikimedia.org/wiki/File:Exocoetus_volitans.jpg) | Gervais & Boulart, *Les poissons*, 1877 (via BHL) | Commons: **Public domain** (author died >70 years ago; published 1877). Already faces right. |
+| Portuguese man o' war | man-o-war.webp | [File:Physalia (1858).jpg](https://commons.wikimedia.org/wiki/File:Physalia_(1858).jpg) | Jacques Burkhardt, 1858 | Commons: **Public domain**. Cropped to the main colony, flipped. |
+| Cory's shearwater | corys-shearwater.webp | [Fuertes, Panel 9 (Leach's Petrel, Wilson's Petrel, Sooty Shearwater, Cory's Shearwater, Fulmar), DPLA](https://commons.wikimedia.org/wiki/File:Panel_9-_Leach%27s_Petrel,_Wilson%27s_Petrel,_Sooty_Shearwater,_Cory%27s_Shearwater,_Fulmar_-_DPLA_-_64c36aedf1f1259cf0521230808fe047.jpg) | Louis Agassiz Fuertes (1874–1927) | Commons: **Public domain** (artist died 1927). Cropped to the Cory's shearwater (white belly, yellow bill), flipped. |
+| White-tailed tropicbird | tropicbird.webp | [File:262 Tropic Bird.jpg](https://commons.wikimedia.org/wiki/File:262_Tropic_Bird.jpg) | John James Audubon, *Birds of America*, plate 262 (1827–1838) | Commons: **Public domain**. Cropped to the flying adult, flipped. |
