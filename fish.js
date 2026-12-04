@@ -77,7 +77,19 @@
       img.src = "games/art/" + s.id + ".webp";
       img.alt = "";
       img.width = 160; img.height = 80;
-      li.appendChild(img);
+      var info = String(s.info_url || "");
+      if (/^https:\/\/(www\.)?fishbase\.(se|org)\//i.test(info)) {
+        var link = document.createElement("a");
+        link.className = "fish-art-link";
+        link.href = info;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.setAttribute("aria-label", "About the " + s.name + " on FishBase");
+        link.appendChild(img);
+        li.appendChild(link);
+      } else {
+        li.appendChild(img);
+      }
       var row = el("div", "fish-row");
       var names = el("div", "fish-names");
       names.appendChild(el("p", "fish-name", s.name));

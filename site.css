@@ -561,6 +561,17 @@ body.design-build .shot.lead.tall img {
 .cl-note { padding: 14px 0; border-bottom: 1px solid rgba(26, 36, 63, 0.45); }
 .cl-note:last-child { border-bottom: 0; }
 .cl-text { font-family: var(--sans); font-size: inherit; line-height: 1.45; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.cl-text a.cl-inpage {
+  color: var(--navy);
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+}
+.cl-text a.cl-inpage:hover,
+.cl-text a.cl-inpage:focus-visible {
+  color: var(--navy);
+  text-decoration-thickness: 0.14em;
+}
 .cl-photos { display: grid; gap: 12px; margin-top: 12px; }
 .cl-photos:empty { display: none; }
 /* Always show the whole picture, never crop. Keep original proportions and colours. */

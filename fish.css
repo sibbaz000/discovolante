@@ -126,6 +126,24 @@ html.theme-dark .fish-card { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.1
   opacity: 1;
   filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.5));
 }
+
+.fish-art-link {
+  display: block;
+  border-radius: 2px;
+  outline: none;
+  transition: box-shadow .2s ease;
+}
+.fish-art-link:hover .fish-art,
+.fish-art-link:focus-visible .fish-art {
+  opacity: 1;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+.fish-art-link:hover {
+  box-shadow: 0 0 0 1px rgba(232, 255, 0, 0.42);
+}
+.fish-art-link:focus-visible {
+  box-shadow: 0 0 0 2px rgba(232, 255, 0, 0.85);
+}
 .fish-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 10px; }
 .fish-names { min-width: 0; }
 .fish-name {
