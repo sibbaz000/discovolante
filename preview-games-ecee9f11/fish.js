@@ -42,7 +42,7 @@
       li.title = tip;
       li.setAttribute("aria-label", s.name + ", " + s.it + ": " + n + (s.provisional ? " (species to be confirmed)" : ""));
       var img = el("img", "fish-art");
-      img.src = "games/art/" + s.id + ".svg";
+      img.src = "games/art/" + s.id + ".webp";
       img.alt = "";
       img.width = 160; img.height = 80;
       li.appendChild(img);
@@ -59,6 +59,7 @@
     card.appendChild(grid);
     root.appendChild(card);
     if (anyProv) root.appendChild(el("p", "fish-note", "ID? = species still to be confirmed. Counted under the most likely kind for now."));
+    root.appendChild(el("p", "fish-credit", "Illustrations: public domain, USFWS/Duane Raver"));
     root.hidden = false;
   }
 

@@ -103,8 +103,21 @@ html.theme-dark .fish-card { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.1
   box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.09);
 }
 .fish-tile.has-catch { background: rgba(232, 255, 0, 0.07); box-shadow: inset 0 0 0 1px rgba(232, 255, 0, 0.5); }
-.fish-art { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; opacity: 0.62; filter: saturate(0.7); transition: opacity .2s, filter .2s; }
-.fish-tile.has-catch .fish-art { opacity: 1; filter: none; }
+.fish-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0.78;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45));
+  transition: opacity .2s, filter .2s;
+}
+.fish-tile.has-catch .fish-art {
+  opacity: 1;
+  filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.5));
+}
 .fish-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: 10px; }
 .fish-names { min-width: 0; }
 .fish-name {
@@ -159,6 +172,15 @@ html.theme-dark .fish-card { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.1
   font-family: var(--mono);
   font-size: 11px;
   line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+.fish-credit {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.45;
   letter-spacing: 0.03em;
   color: var(--muted);
 }
