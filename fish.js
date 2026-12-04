@@ -63,7 +63,7 @@
           traitBits.push(lab + " " + s[k] + " of 10");
         }
       });
-      li.setAttribute("aria-label", s.name + ", " + s.it + ": " + n +
+      li.setAttribute("aria-label", s.name + (s.latin ? ", " + s.latin : "") + ", " + s.it + ": " + n +
         (s.provisional ? " (species to be confirmed)" : "") +
         (isReleaseOnly ? ", release only" : "") +
         (traitBits.length ? ". " + traitBits.join(", ") : "") +
@@ -88,6 +88,7 @@
       var row = el("div", "fish-row");
       var names = el("div", "fish-names");
       names.appendChild(el("p", "fish-name", s.name));
+      if (s.latin) names.appendChild(el("p", "fish-latin", s.latin));
       names.appendChild(el("p", "fish-it", s.it));
       row.appendChild(names);
       row.appendChild(el("span", "fish-count", String(n)));
