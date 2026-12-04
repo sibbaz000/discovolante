@@ -121,7 +121,7 @@
     });
     card.appendChild(grid);
     root.appendChild(card);
-    root.appendChild(el("p", "fish-credit", "Illustrations: public domain. Dolphins, pilot whale, sperm whale, orca and loggerhead: NOAA Fisheries; humpback: NOAA/NMFS, 1987; flying fish: Gervais & Boulart, 1877; man o' war: J. Burkhardt, 1858; Cory's shearwater: L.A. Fuertes; tropicbird: J.J. Audubon"));
+    root.appendChild(el("p", "fish-credit", "Illustrations: public domain. Dolphins, whales and humpback: Schreber, Die Säugthiere (1774–1846); orca: R. Hamilton, 1843; loggerhead: J.E. Holbrook, 1842; spotted dolphin: NOAA Fisheries; flying fish: Gervais & Boulart, 1877; man o' war: J. Burkhardt, 1858; Cory's shearwater: L.A. Fuertes; tropicbird: J.J. Audubon"));
     root.hidden = false;
   }
 
