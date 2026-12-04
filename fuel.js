@@ -44,9 +44,14 @@
     c.appendChild(g);
 
     var f = el("div", "fuel-foot");
-    f.appendChild(el("p", "fuel-litres", fmt(t.remaining_l) + " L of " + fmt(t.capacity_l) + " L"));
+    var pl = el("p", "fuel-litres");
+    pl.appendChild(el("span", "fuel-hi", fmt(t.remaining_l) + " L"));
+    pl.appendChild(document.createTextNode(" of " + fmt(t.capacity_l) + " L"));
+    f.appendChild(pl);
     if (t.range_nm != null && isFinite(Number(t.range_nm))) {
-      f.appendChild(el("p", "fuel-range", "Range ≈ " + fmt(t.range_nm) + " nm"));
+      var pr = el("p", "fuel-range", "Range ≈ ");
+      pr.appendChild(el("span", "fuel-hi", fmt(t.range_nm) + " nm"));
+      f.appendChild(pr);
     }
     c.appendChild(f);
     return c;
