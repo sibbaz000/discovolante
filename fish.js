@@ -4,14 +4,15 @@
   var root = document.getElementById("fish-counter");
   if (!root) return;
 
-  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var T = function (k, v) { return DV.t(k, v); };
+  var IT_MODE = DV.lang !== "en";
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
     if (text != null) n.textContent = text;
     return n;
   }
-  function day(iso) { var d = new Date(iso); return d.getUTCDate() + " " + MON[d.getUTCMonth()]; }
+  function day(iso) { var d = new Date(iso); return d.getUTCDate() + " " + DV.mon(d.getUTCMonth()); }
 
   function render(d) {
     root.textContent = "";
@@ -21,12 +22,12 @@
     var card = el("div", "fish-card");
     var tot = el("div", "fish-total");
     tot.appendChild(el("p", "fish-total-n", String(total)));
-    var k = el("p", "fish-total-k", "fish caught");
-    k.appendChild(el("small", "", total === 0 ? "Lines are out. First one is on the way." : "Since La Palma"));
+    var k = el("p", "fish-total-k", T("fish caught"));
+    k.appendChild(el("small", "", total === 0 ? T("Lines are out. First one is on the way.") : T("Since La Palma")));
     tot.appendChild(k);
     var eatenT = d.eaten_total != null ? Number(d.eaten_total) : d.species.reduce(function (a, x) { return a + (Number(x.eaten) || 0); }, 0);
     var relT = d.released_total != null ? Number(d.released_total) : d.species.reduce(function (a, x) { return a + (Number(x.released) || 0); }, 0);
-    tot.appendChild(el("p", "fish-totals-line", "Eaten " + eatenT + "/" + total + " · Released " + relT + "/" + total));
+    tot.appendChild(el("p", "fish-totals-line", T("Eaten {e}/{n} · Released {r}/{n}", { e: eatenT, r: relT, n: total })));
     card.appendChild(tot);
 
     var grid = el("ul", "fish-grid");
@@ -45,9 +46,9 @@
     species.forEach(function (s) {
       var n = Number(s.count) || 0;
       var li = el("li", "fish-tile" + (n > 0 ? " has-catch" : ""));
-      var tip = s.name + (s.also ? " (" + s.also + ")" : "") + " · " + s.latin;
-      if (s.note) tip += " · " + s.note;
-      if (s.last_catch) tip += " · last catch " + day(s.last_catch);
+      var tip = IT_MODE ? (s.it || s.name) + " · " + s.latin : s.name + (s.also ? " (" + s.also + ")" : "") + " · " + s.latin;
+      if (s.note && !IT_MODE) tip += " · " + s.note;
+      if (s.last_catch) tip += " · " + T("last catch {d}", { d: day(s.last_catch) });
       li.title = tip;
       var traitOrder = (d.trait_order && d.trait_order.length) ? d.trait_order : ["rarity", "fight", "smarts", "flavour"];
       var labels = d.trait_labels || {};
@@ -56,18 +57,18 @@
       var eatenN = isReleaseOnly ? 0 : (Number(s.eaten) || 0);
       var traitBits = [];
       traitOrder.forEach(function (k) {
-        var lab = labels[k] || k;
+        var lab = T(labels[k] || k);
         if (k === "flavour" && (s[k] == null || isReleaseOnly)) {
-          traitBits.push(lab + " not applicable");
+          traitBits.push(T("{lab} not applicable", { lab: lab }));
         } else if (s[k] != null) {
-          traitBits.push(lab + " " + s[k] + " of 10");
+          traitBits.push(T("{lab} {v} of 10", { lab: lab, v: s[k] }));
         }
       });
-      li.setAttribute("aria-label", s.name + (s.latin ? ", " + s.latin : "") + ", " + s.it + ": " + n +
-        (s.provisional ? " (species to be confirmed)" : "") +
-        (isReleaseOnly ? ", release only" : "") +
+      li.setAttribute("aria-label", (IT_MODE ? s.it : s.name) + (s.latin ? ", " + s.latin : "") + ", " + (IT_MODE ? s.name : s.it) + ": " + n +
+        (s.provisional ? " (" + T("species to be confirmed") + ")" : "") +
+        (isReleaseOnly ? ", " + T("release only") : "") +
         (traitBits.length ? ". " + traitBits.join(", ") : "") +
-        ". Eaten " + eatenN + "/" + n + ", released " + relN + "/" + n);
+        ". " + T("Eaten {e}/{n}, released {r}/{n}", { e: eatenN, r: relN, n: n }));
       var img = el("img", "fish-art");
       img.src = "games/art/" + s.id + ".webp";
       img.alt = "";
@@ -79,7 +80,7 @@
         link.href = info;
         link.target = "_blank";
         link.rel = "noopener";
-        link.setAttribute("aria-label", "About the " + s.name + " on FishBase");
+        link.setAttribute("aria-label", T("About the {name} on FishBase", { name: IT_MODE ? s.it : s.name }));
         link.appendChild(img);
         li.appendChild(link);
       } else {
@@ -87,18 +88,18 @@
       }
       var row = el("div", "fish-row");
       var names = el("div", "fish-names");
-      names.appendChild(el("p", "fish-name", s.name));
+      names.appendChild(el("p", "fish-name", IT_MODE ? s.it : s.name));
       if (s.latin) names.appendChild(el("p", "fish-latin", s.latin));
-      names.appendChild(el("p", "fish-it", s.it));
+      names.appendChild(el("p", "fish-it", IT_MODE ? s.name : s.it));
       row.appendChild(names);
       row.appendChild(el("span", "fish-count", String(n)));
       li.appendChild(row);
-      if (s.provisional && n > 0) { li.appendChild(el("span", "fish-chip", "ID?")); anyProv = true; }
-      if (isReleaseOnly) li.appendChild(el("span", "fish-chip fish-chip-release", "Release only"));
+      if (s.provisional && n > 0) { li.appendChild(el("span", "fish-chip", T("ID?"))); anyProv = true; }
+      if (isReleaseOnly) li.appendChild(el("span", "fish-chip fish-chip-release", T("Release only")));
       if (traitBits.length) {
         var traits = el("dl", "fish-traits");
         traitOrder.forEach(function (k) {
-          var lab = labels[k] || k;
+          var lab = T(labels[k] || k);
           var na = (k === "flavour" && (s[k] == null || isReleaseOnly));
           traits.appendChild(el("dt", "fish-trait-k", lab));
           if (na) {
@@ -106,7 +107,7 @@
             bar.setAttribute("aria-hidden", "true");
             for (var i = 1; i <= 10; i++) bar.appendChild(el("i", ""));
             traits.appendChild(bar);
-            traits.appendChild(el("dd", "fish-trait-n is-na", "n/a"));
+            traits.appendChild(el("dd", "fish-trait-n is-na", T("n/a")));
             return;
           }
           if (s[k] == null) return;
@@ -122,15 +123,15 @@
         li.appendChild(traits);
       }
       var fate = el("p", "fish-fate");
-      fate.appendChild(el("span", "", "Eaten " + eatenN + "/" + n));
-      fate.appendChild(el("span", "", "Released " + relN + "/" + n));
+      fate.appendChild(el("span", "", T("Eaten {e}/{n}", { e: eatenN, n: n })));
+      fate.appendChild(el("span", "", T("Released {r}/{n}", { r: relN, n: n })));
       li.appendChild(fate);
       grid.appendChild(li);
     });
     card.appendChild(grid);
     root.appendChild(card);
-    if (anyProv) root.appendChild(el("p", "fish-note", "ID? = species still to be confirmed. Counted under the most likely kind for now."));
-    root.appendChild(el("p", "fish-credit", "Illustrations: public domain, USFWS/Duane Raver; blue shark: Gervais & Boulart, Les poissons; Atlantic bonito: S.F. Denton, 1901; opah: Couch & Lydon, 1877"));
+    if (anyProv) root.appendChild(el("p", "fish-note", T("ID? = species still to be confirmed. Counted under the most likely kind for now.")));
+    root.appendChild(el("p", "fish-credit", T("Illustrations: public domain, USFWS/Duane Raver; blue shark: Gervais & Boulart, Les poissons; Atlantic bonito: S.F. Denton, 1901; opah: Couch & Lydon, 1877")));
     root.hidden = false;
   }
 

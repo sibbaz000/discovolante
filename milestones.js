@@ -26,6 +26,7 @@
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var doc = null, ringLayer = null, lastBannerKey = "";
 
+  var T = function (k, v) { return DV.t(k, v); };
   function $(id) { return document.getElementById(id); }
   function pad(n) { return String(n).padStart(2, "0"); }
   function nowDate() {
@@ -35,12 +36,22 @@
     } catch (e) {}
     return new Date();
   }
-  function fmtDate(d) { return d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
+  function fmtDate(d) { return d.getUTCDate() + " " + DV.mon(d.getUTCMonth()) + " " + d.getUTCFullYear(); }
   function fmtHM(d) { return pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes()); }
   function fmtUtc(d) { return fmtDate(d) + " " + fmtHM(d) + " UTC"; }
   function zoneLabel(off) { return off === 0 ? "UTC+0" : "UTC" + (off > 0 ? "+" : "") + off; }
   function shipHM(d, off) { return fmtHM(new Date(d.getTime() + (off || 0) * 3600000)); }
-  function nm(n) { return Number(n).toLocaleString("en-GB"); }
+  function nm(n) { return DV.num(n); }
+  // Milestone title in the page language (titles come from milestones.py in English).
+  function title(it) {
+    var s = it.title || "";
+    if (DV.lang === "en") return s;
+    var m = /^New time zone · (UTC[+-]?\d+) \(([\d.]+)°W\)$/.exec(s);
+    if (m) return T("New time zone · {z} ({w}°W)", { z: m[1], w: DV.dec(m[2]) });
+    m = /^Top speed ([\d.]+) kn$/.exec(s);
+    if (m) return T("Top speed {v} kn", { v: DV.dec(m[1]) });
+    return T(s);
+  }
   function iconEl(it, cls) {
     var set = window.__dvMsIcons || {};
     var key = it.kind === "speed" ? "speed10" : it.id;
@@ -136,20 +147,20 @@
   function sinceText(it) {
     if (it.demo) return "";
     var st = it.streakStartUtc ? new Date(it.streakStartUtc) : (it.when ? new Date(it.when.getTime() - it.thresholdHours * 3600000) : null);
-    return st ? "Engine off since " + fmtUtc(st) + "." : "";
+    return st ? T("Engine off since {t}.", { t: fmtUtc(st) }) : "";
   }
 
   // Banner descriptions are shown in CAPS on ONE line (white-space: nowrap), so keep them short.
   function copy(it) {
-    if (it.kind === "run") return ["1,000 nm sailed.", "1,000 nm since La Palma"];
-    if (it.kind === "halfway") return ["Halfway.", "About " + nm(it.dtgNm) + " nm to go"];
-    if (it.kind === "dtg") return ["1,000 nm to go.", "1,000 nm to George Town"];
-    if (it.id === "sail24") return ["24 hours under sail.", "One full day, no engine"];
-    if (it.id === "sail72") return ["72 hours under sail.", "Three days, no engine"];
-    if (it.id === "sail7d") return ["A week under sail.", "Seven days, no engine"];
-    if (it.id === "sail14d") return ["Two weeks under sail.", "Fourteen days, no engine"];
-    if (it.kind === "speed") return [fmtKn(it.thresholdKn) + " knots.", "Top speed so far: " + Number(it.sogKn || it.thresholdKn).toFixed(1) + " kn"];
-    return ["New time zone.", "Ship\u2019s time now " + (it.zoneLabel || zoneLabel(it.zoneOffset))];
+    if (it.kind === "run") return [T("1,000 nm sailed."), T("1,000 nm since La Palma")];
+    if (it.kind === "halfway") return [T("Halfway."), T("About {n} nm to go", { n: nm(it.dtgNm) })];
+    if (it.kind === "dtg") return [T("1,000 nm to go."), T("1,000 nm to George Town")];
+    if (it.id === "sail24") return [T("24 hours under sail."), T("One full day, no engine")];
+    if (it.id === "sail72") return [T("72 hours under sail."), T("Three days, no engine")];
+    if (it.id === "sail7d") return [T("A week under sail."), T("Seven days, no engine")];
+    if (it.id === "sail14d") return [T("Two weeks under sail."), T("Fourteen days, no engine")];
+    if (it.kind === "speed") return [T("{n} knots.", { n: DV.dec(fmtKn(it.thresholdKn)) }), T("Top speed so far: {v} kn", { v: DV.dec(Number(it.sogKn || it.thresholdKn).toFixed(1)) })];
+    return [T("New time zone."), T("Ship\u2019s time now {z}", { z: it.zoneLabel || zoneLabel(it.zoneOffset) })];
   }
 
   function renderBanner(state) {
@@ -169,7 +180,7 @@
       var b = el("button", "ms-banner");
       b.type = "button";
       b.setAttribute("data-id", it.id);
-      b.setAttribute("aria-label", "Open the milestones list at " + String(c[0] || it.title || "this milestone").replace(/\.$/, ""));
+      b.setAttribute("aria-label", T("Open the milestones list at {x}", { x: String(c[0] || title(it) || T("this milestone")).replace(/\.$/, "") }));
       b.appendChild(iconEl(it, "ms-ico-banner"));
       b.appendChild(el("span", "ms-title", c[0]));
       b.appendChild(el("span", "ms-sub", c[1]));
@@ -232,49 +243,49 @@
     if (it.id) li.id = "ms-item-" + it.id;
     li.appendChild(iconEl(it, "ms-ico-row"));
     var main = el("div", "ms-main");
-    main.appendChild(el("p", "ms-name", it.title));
+    main.appendChild(el("p", "ms-name", title(it)));
     var meta = [];
     var when = el("div", "ms-when");
     var bar = null;
     if (it.reached) {
       var day = dayNumber(it.when);
-      meta = [it.kind === "speed" && it.sogKn != null ? Number(it.sogKn).toFixed(1) + " kn over ground" : null,
-        day ? "Day " + day : null, it.dtgNm != null ? nm(it.dtgNm) + " nm to go" : null];
-      when.appendChild(el("span", "ms-chip", "Reached"));
+      meta = [it.kind === "speed" && it.sogKn != null ? T("{v} kn over ground", { v: DV.dec(Number(it.sogKn).toFixed(1)) }) : null,
+        day ? T("Day {n}", { n: day }) : null, it.dtgNm != null ? T("{n} nm to go", { n: nm(it.dtgNm) }) : null];
+      when.appendChild(el("span", "ms-chip", T("Reached")));
       when.appendChild(el("span", "", fmtUtc(it.when)));
-      when.appendChild(el("span", "ms-when-sub", shipHM(it.when, it.shipOffsetHours) + " ship\u2019s time (" + zoneLabel(it.shipOffsetHours || 0) + ")"));
+      when.appendChild(el("span", "ms-when-sub", T("{t} ship\u2019s time ({z})", { t: shipHM(it.when, it.shipOffsetHours), z: zoneLabel(it.shipOffsetHours || 0) })));
     } else if (it.kind === "streak") {
       var running = it.engineState === "running", unknown = it.engineState === "unknown";
       var thr = it.thresholdHours, off = it.offHours;
       if (running) {
-        meta = ["Engine running \u00b7 clock not started"];
-        when.appendChild(el("span", "", "Clock not started"));
-        when.appendChild(el("span", "ms-when-sub", "needs " + fmtHours(thr) + " with the engine off"));
+        meta = [T("Engine running") + " \u00b7 " + T("clock not started")];
+        when.appendChild(el("span", "", T("Clock not started")));
+        when.appendChild(el("span", "ms-when-sub", T("needs {h} with the engine off", { h: fmtHours(thr) })));
       } else if (unknown || off == null) {
-        meta = ["Engine data unavailable \u00b7 clock not started"];
-        when.appendChild(el("span", "ms-when-sub", "no engine signal right now"));
+        meta = [T("Engine data unavailable") + " \u00b7 " + T("clock not started")];
+        when.appendChild(el("span", "ms-when-sub", T("no engine signal right now")));
       } else {
-        meta = ["Engine off for " + fmtHours(off) + " of " + fmtHours(thr) + (it.offSinceUtc ? " \u00b7 since " + fmtUtc(new Date(it.offSinceUtc)) : "")];
-        when.appendChild(el("span", "", "Projected " + fmtDate(it.when)));
-        when.appendChild(el("span", "ms-when-sub", "about " + fmtHM(it.when) + " UTC, if the engine stays off"));
+        meta = [T("Engine off for {a} of {b}", { a: fmtHours(off), b: fmtHours(thr) }) + (it.offSinceUtc ? " \u00b7 " + T("since {t}", { t: fmtUtc(new Date(it.offSinceUtc)) }) : "")];
+        when.appendChild(el("span", "", T("Projected {d}", { d: fmtDate(it.when) })));
+        when.appendChild(el("span", "ms-when-sub", T("about {t} UTC, if the engine stays off", { t: fmtHM(it.when) })));
         bar = el("span", "ms-streak");
         var fill = el("i"); fill.style.width = Math.max(1, Math.min(100, off / thr * 100)) + "%";
         bar.appendChild(fill);
         bar.setAttribute("role", "img");
-        bar.setAttribute("aria-label", "Engine off for " + fmtHours(off) + " of " + fmtHours(thr));
+        bar.setAttribute("aria-label", T("Engine off for {a} of {b}", { a: fmtHours(off), b: fmtHours(thr) }));
       }
     } else if (it.kind === "speed") {
-      meta = ["Next top-speed target" + (it.bestKn ? " \u00b7 best fix so far " + Number(it.bestKn).toFixed(1) + " kn" : "")];
-      when.appendChild(el("span", "", "No ETA"));
-      when.appendChild(el("span", "ms-when-sub", "first recorded " + fmtKn(it.thresholdKn) + " kn fix counts"));
+      meta = [T("Next top-speed target") + (it.bestKn ? " \u00b7 " + T("best fix so far {v} kn", { v: DV.dec(Number(it.bestKn).toFixed(1)) }) : "")];
+      when.appendChild(el("span", "", T("No ETA")));
+      when.appendChild(el("span", "ms-when-sub", T("first recorded {n} kn fix counts", { n: DV.dec(fmtKn(it.thresholdKn)) })));
     } else {
-      meta = [it.toGoNm != null ? nm(it.toGoNm) + " nm to go" : null];
+      meta = [it.toGoNm != null ? T("{n} nm to go", { n: nm(it.toGoNm) }) : null];
       if (it.when) {
         var r = new Date(Math.round(it.when.getTime() / 3600000) * 3600000);
-        when.appendChild(el("span", "", "ETA about " + fmtDate(r)));
-        when.appendChild(el("span", "ms-when-sub", "around " + fmtHM(r) + " UTC"));
+        when.appendChild(el("span", "", T("ETA about {d}", { d: fmtDate(r) })));
+        when.appendChild(el("span", "ms-when-sub", T("around {t} UTC", { t: fmtHM(r) })));
       } else {
-        when.appendChild(el("span", "ms-when-sub", "ETA not available yet"));
+        when.appendChild(el("span", "ms-when-sub", T("ETA not available yet")));
       }
     }
     main.appendChild(el("p", "ms-meta", meta.filter(Boolean).join(" \u00b7 ")));
@@ -310,13 +321,13 @@
     // the speed ladder is open-ended: count the fixed milestones plus the speed awards reached (not the next target)
     var total = items.filter(function (i) { return !(i.kind === "speed" && !i.reached); }).length;
     var btn = $("ms-toggle");
-    if (btn) btn.setAttribute("aria-label", "Milestones, " + reached.length + " of " + total + " reached");
+    if (btn) btn.setAttribute("aria-label", T("Milestones, {a} of {b} reached", { a: reached.length, b: total }));
     var note = $("ms-note");
     if (note) {
-      note.textContent = (state.items.some(function (i) { return i.demo; }) ? "Preview: milestones marked reached are a test override, positions are on the planned route. " : "") +
-        "ETAs use her recent average speed and will move. Time zones follow ship\u2019s time, one hour per 15\u00b0 of longitude west. " +
-        "Pure-sailing streaks count from the last time the engine was seen running (read from the house battery voltage: the alternator shows up as a charge above 27 V) and start again whenever it runs. " +
-        "Top speed is the first recorded fix at each target, then the target rises (10, 11, 11.5, 12 kn ...).";
+      note.textContent = (state.items.some(function (i) { return i.demo; }) ? T("Preview: milestones marked reached are a test override, positions are on the planned route. ") : "") +
+        T("ETAs use her recent average speed and will move. Time zones follow ship\u2019s time, one hour per 15\u00b0 of longitude west. ") +
+        T("Pure-sailing streaks count from the last time the engine was seen running (read from the house battery voltage: the alternator shows up as a charge above 27 V) and start again whenever it runs. ") +
+        T("Top speed is the first recorded fix at each target, then the target rises (10, 11, 11.5, 12 kn ...).");
     }
     sec.hidden = false;
   }
@@ -330,7 +341,7 @@
       if (!TICK_IDS[it.id] || it.progressPct == null) return;
       var t = el("span", "ms-tick" + (it.reached ? " is-reached" : ""));
       t.style.left = it.progressPct + "%";
-      t.title = it.title + (it.reached ? " \u00b7 reached " + fmtUtc(it.when) : "");
+      t.title = title(it) + (it.reached ? " \u00b7 " + T("reached {t}", { t: fmtUtc(it.when) }) : "");
       track.appendChild(t);
     });
   }
@@ -350,7 +361,7 @@
       var icon = L.divIcon({ className: "", iconSize: [18, 18], iconAnchor: [9, 9],
         html: '<div class="ms-ring' + (fresh ? " is-new" : "") + '"><b></b><i></i></div>' });
       L.marker([it.lat, it.lon], { icon: icon, zIndexOffset: 300, keyboard: false })
-        .bindPopup(it.title + " \u00b7 " + fmtUtc(it.when)).addTo(ringLayer);
+        .bindPopup(title(it) + " \u00b7 " + fmtUtc(it.when)).addTo(ringLayer);
     });
   }
 

@@ -7,6 +7,7 @@
 (function () {
   "use strict";
 
+  var T = function (k, v) { return window.DV ? DV.t(k, v) : k; };
   function fileName() {
     var parts = (window.location.pathname || "").split("/");
     var name = parts[parts.length - 1] || "";
@@ -33,22 +34,23 @@
       '<div class="topbar">' +
         '<div class="container topbar-inner">' +
           '<a class="wordmark" href="index.html">Discovolante</a>' +
-          '<nav class="navlinks" aria-label="Site">' +
-            '<a href="index.html"' + cur("index.html", page) + ">Tracker</a>" +
+          (window.DV ? DV.langSwitch() : "") +
+          '<nav class="navlinks" aria-label="' + T("Site") + '">' +
+            '<a href="index.html"' + cur("index.html", page) + ">" + T("Tracker") + "</a>" +
             '<details class="nav-drop' + (onHistory ? " is-active" : "") + '">' +
-              "<summary" + (onHistory ? ' aria-current="page"' : "") + ">History</summary>" +
+              "<summary" + (onHistory ? ' aria-current="page"' : "") + ">" + T("History") + "</summary>" +
               "<ul>" +
-                '<li><a href="history.html"' + cur("history.html", page) + '><span class="n">—</span><span>All articles</span></a></li>' +
+                '<li><a href="history.html"' + cur("history.html", page) + '><span class="n">—</span><span>' + T("All articles") + '</span></a></li>' +
                 items +
               "</ul>" +
             "</details>" +
           "</nav>" +
-          '<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span></button>' +
+          '<button class="burger" type="button" aria-label="' + T("Menu") + '" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span></button>' +
         "</div>" +
         '<div class="menu-panel" id="menu-panel" hidden>' +
           '<div class="container">' +
-            '<a href="index.html"' + cur("index.html", page) + '><span class="n">001</span>Tracker</a>' +
-            '<a href="history.html"' + cur("history.html", page) + '><span class="n">—</span>History · all articles</a>' +
+            '<a href="index.html"' + cur("index.html", page) + '><span class="n">001</span>' + T("Tracker") + '</a>' +
+            '<a href="history.html"' + cur("history.html", page) + '><span class="n">—</span>' + T("History · all articles") + '</a>' +
             panelItems +
           "</div>" +
         "</div>" +
@@ -65,7 +67,7 @@
           '<div class="desc">' +
             (a.summary ? "<p>" + esc(a.summary) + "</p>" : "") +
             (a.source ? '<p class="src">' + esc(a.source) + "</p>" : "") +
-            '<p class="go">Read →</p>' +
+            '<p class="go">' + T("Read →") + '</p>' +
           "</div>" +
         "</a>"
       );
@@ -77,7 +79,7 @@
     for (var i = 0; i < nodes.length; i++) {
       var id = nodes[i].getAttribute("data-chapter-of");
       for (var j = 0; j < articles.length; j++) {
-        if (articles[j].id === id) { nodes[i].textContent = "Chapter " + pad(j + 1); break; }
+        if (articles[j].id === id) { nodes[i].textContent = T("Chapter") + " " + pad(j + 1); break; }
       }
     }
   }
@@ -110,7 +112,7 @@
     var mount = document.getElementById("site-nav");
     if (mount) { mount.innerHTML = renderNav(page, articles); bind(mount); }
     var index = document.getElementById("article-index");
-    if (index) index.innerHTML = renderIndex(articles) || "<p>No articles yet.</p>";
+    if (index) index.innerHTML = renderIndex(articles) || "<p>" + T("No articles yet.") + "</p>";
     fillChapters(articles);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

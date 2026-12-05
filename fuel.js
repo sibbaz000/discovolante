@@ -16,17 +16,18 @@
     for (var k in attrs) n.setAttribute(k, attrs[k]);
     return n;
   }
-  function fmt(n) { return Math.round(n).toLocaleString("en-GB"); }
+  var T = function (k, v) { return DV.t(k, v); };
+  function fmt(n) { return DV.num(Math.round(n), 0); }
 
   function card(name, t, th) {
     var pct = Math.max(0, Math.min(100, Number(t.pct)));
     var lvl = pct <= th.red_pct ? "red" : pct <= th.amber_pct ? "amber" : "ok";
     var c = el("div", "fuel-card" + (lvl === "ok" ? "" : " is-" + lvl));
     c.setAttribute("role", "img");
-    c.setAttribute("aria-label", name + ": " + fmt(t.remaining_l) + " litres, " + Math.round(pct) +
-      " percent of " + fmt(t.capacity_l) + " litres");
+    c.setAttribute("aria-label", T("{name}: {l} litres, {p} percent of {c} litres", {
+      name: name, l: fmt(t.remaining_l), p: Math.round(pct), c: fmt(t.capacity_l) }));
     var h = el("p", "fuel-name", name);
-    if (lvl !== "ok") h.appendChild(el("span", "fuel-chip", lvl === "red" ? "Very low" : "Low"));
+    if (lvl !== "ok") h.appendChild(el("span", "fuel-chip", lvl === "red" ? T("Very low") : T("Low")));
     c.appendChild(h);
 
     var g = el("div", "fuel-gauge");
@@ -46,11 +47,11 @@
     var f = el("div", "fuel-foot");
     var pl = el("p", "fuel-litres");
     pl.appendChild(el("span", "fuel-hi", fmt(t.remaining_l) + " L"));
-    pl.appendChild(document.createTextNode(" of " + fmt(t.capacity_l) + " L"));
+    pl.appendChild(document.createTextNode(" " + T("of") + " " + fmt(t.capacity_l) + " L"));
     f.appendChild(pl);
     if (t.range_nm != null && isFinite(Number(t.range_nm))) {
-      var pr = el("p", "fuel-range", "Range ≈ ");
-      pr.appendChild(el("span", "fuel-hi", fmt(t.range_nm) + " nm"));
+      var pr = el("p", "fuel-range", T("Range") + " ≈ ");
+      pr.appendChild(el("span", "fuel-hi", fmt(t.range_nm) + " " + T("nm")));
       f.appendChild(pr);
     }
     c.appendChild(f);
@@ -62,19 +63,18 @@
     if (!d || !d.main || !d.reserve || !d.basis) { root.hidden = true; return; }
     var th = d.thresholds || { amber_pct: 35, red_pct: 15 };
     var head = el("div", "fuel-head");
-    head.appendChild(el("p", "label", "Fuel"));
-    head.appendChild(el("p", "fuel-asof", "As of " + d.basis.report_label +
-      " · captain's report, " + Number(d.basis.engine_hours).toLocaleString("en-GB") + " h"));
+    head.appendChild(el("p", "label", T("Fuel")));
+    head.appendChild(el("p", "fuel-asof", T("As of {when} · captain's report, {h} h", {
+      when: DV.label(d.basis.report_label), h: DV.num(Number(d.basis.engine_hours)) })));
     root.appendChild(head);
     var row = el("div", "fuel-row");
-    row.appendChild(card("Main fuel", d.main, th));
-    row.appendChild(card("Reserve fuel", d.reserve, th));
+    row.appendChild(card(T("Main fuel"), d.main, th));
+    row.appendChild(card(T("Reserve fuel"), d.reserve, th));
     root.appendChild(row);
     var a = d.assumptions || {};
-    var note = "Estimate: engine hours reported by the captain × " +
-      a.burn_rate_lph + " L/h. Main tank first, then reserve.";
+    var note = T("Estimate: engine hours reported by the captain × {r} L/h. Main tank first, then reserve.", { r: DV.dec(a.burn_rate_lph) });
     if (a.motoring_speed_kn) {
-      note += " Range at " + a.motoring_speed_kn + " kn motoring, calm conditions.";
+      note += " " + T("Range at {v} kn motoring, calm conditions.", { v: DV.dec(a.motoring_speed_kn) });
     }
     root.appendChild(el("p", "fuel-note", note));
     root.hidden = false;

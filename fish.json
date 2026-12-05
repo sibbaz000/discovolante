@@ -1,7 +1,7 @@
 {
   "title": "Fish counter",
   "passage": "La Palma to George Town, Dec 2026",
-  "updated_utc": "2026-12-04T19:40:06Z",
+  "updated_utc": "2026-12-05T09:03:29Z",
   "species": [
     {
       "id": "mahi-mahi",
@@ -9,7 +9,7 @@
       "also": "Dorado",
       "it": "Lampuga",
       "latin": "Coryphaena hippurus",
-      "count": 2,
+      "count": 3,
       "last_catch": null,
       "by": null,
       "rarity": 2,
@@ -237,7 +237,7 @@
       "also": "Bonito",
       "it": "Palamita",
       "latin": "Sarda sarda",
-      "count": 1,
+      "count": 2,
       "released": 0,
       "eaten": 1,
       "last_catch": null,
@@ -308,7 +308,7 @@
       "info_url": "https://www.fishbase.se/summary/Lampris-guttatus.html"
     }
   ],
-  "total": 3,
+  "total": 5,
   "log": [
     {
       "ts": "2026-12-04T17:35:00Z",
@@ -349,6 +349,18 @@
       "ts": "2026-12-04T19:14:40Z",
       "op": "confirm",
       "species": "atlantic-bonito"
+    },
+    {
+      "ts": "2026-12-05T09:03:29Z",
+      "op": "add",
+      "species": "atlantic-bonito",
+      "n": 1
+    },
+    {
+      "ts": "2026-12-05T09:03:29Z",
+      "op": "add",
+      "species": "mahi-mahi",
+      "n": 1
     }
   ],
   "trait_labels": {
@@ -363,7 +375,7 @@
     "smarts",
     "flavour"
   ],
-  "points_scored": 118,
+  "points_scored": 198,
   "released_total": 0,
   "eaten_total": 3,
   "display_order": [

@@ -262,7 +262,7 @@
     return null;
   }
   function eventLabel(name, d) {
-    return d ? (name + " " + hmUtc(d) + " UTC") : "";
+    return d ? ((window.DV ? DV.t(name) : name) + " " + hmUtc(d) + " UTC") : "";
   }
 
   function render() {
@@ -304,8 +304,8 @@
     var labMoonRise = nextMoonEvent("rise", now, s.lat, s.lon);
     var labMoonSet = nextMoonEvent("set", now, s.lat, s.lon);
     var bits = [];
-    if (sunUp) bits.push("Sun at the boat");
-    if (showMoon) bits.push("Moon up");
+    if (sunUp) bits.push(window.DV ? DV.t("Sun at the boat") : "Sun at the boat");
+    if (showMoon) bits.push(window.DV ? DV.t("Moon up") : "Moon up");
     if (labRise) bits.push(eventLabel("Sunrise", labRise));
     if (labSet) bits.push(eventLabel("Sunset", labSet));
     if (labMoonRise) bits.push(eventLabel("Moonrise", labMoonRise));

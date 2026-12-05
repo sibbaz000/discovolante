@@ -8,6 +8,8 @@
   var root = document.getElementById("sea-watch-grid");
   if (!pointsRoot && !root) return;
 
+  var T = function (k, v) { return DV.t(k, v); };
+  var IT_MODE = DV.lang !== "en";
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -19,7 +21,7 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .catch(function () { return null; });
   }
-  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, IT_MODE ? "." : ","); }
 
   function caughtPoints(f) {
     if (!f || !f.species) return null;
@@ -38,14 +40,14 @@
     var box = el("div", "gp-box");
     box.appendChild(el("p", "gp-k", label));
     box.appendChild(el("p", "gp-n", fmt(val)));
-    box.appendChild(el("p", "gp-sub", "points"));
-    box.setAttribute("aria-label", label + ": " + val + " points");
+    box.appendChild(el("p", "gp-sub", T("points")));
+    box.setAttribute("aria-label", T("{label}: {n} points", { label: label, n: fmt(val) }));
     slot.appendChild(box);
     slot.hidden = false;
   }
   function renderPoints(f, d) {
-    renderBox(document.getElementById("caught-points"), "Caught", caughtPoints(f));
-    renderBox(document.getElementById("seen-points"), "Seen", seenPoints(d));
+    renderBox(document.getElementById("caught-points"), T("Caught"), caughtPoints(f));
+    renderBox(document.getElementById("seen-points"), T("Seen"), seenPoints(d));
   }
 
   function renderGrid(d) {
@@ -56,8 +58,8 @@
     var card = el("div", "fish-card sw-card");
     var tot = el("div", "fish-total");
     tot.appendChild(el("p", "fish-total-n", String(total)));
-    var k = el("p", "fish-total-k", total === 1 ? "sighting" : "sightings");
-    k.appendChild(el("small", "", total === 0 ? "Eyes on the horizon." : "Since La Palma"));
+    var k = el("p", "fish-total-k", T("sighting|sightings", { n: total }));
+    k.appendChild(el("small", "", total === 0 ? T("Eyes on the horizon.") : T("Since La Palma")));
     tot.appendChild(k);
     card.appendChild(tot);
 
@@ -74,9 +76,9 @@
     list.forEach(function (s) {
       var n = Number(s.seen) || 0;
       var li = el("li", "fish-tile sw-tile" + (n > 0 ? " has-catch" : ""));
-      li.title = s.name + " · " + s.latin;
-      var bits = traitOrder.filter(function (t) { return s[t] != null; }).map(function (t) { return (labels[t] || t) + " " + s[t] + " of 10"; });
-      li.setAttribute("aria-label", s.name + ", " + s.latin + ", " + s.it + ": seen " + n +
+      li.title = (IT_MODE ? s.it : s.name) + " · " + s.latin;
+      var bits = traitOrder.filter(function (t) { return s[t] != null; }).map(function (t) { return T("{lab} {v} of 10", { lab: T(labels[t] || t), v: s[t] }); });
+      li.setAttribute("aria-label", (IT_MODE ? s.it : s.name) + ", " + s.latin + ", " + (IT_MODE ? s.name : s.it) + ": " + T("seen {n}", { n: n }) +
         (bits.length ? ". " + bits.join(", ") : ""));
       var img = el("img", "fish-art");
       img.src = "games/art/" + s.id + ".webp";
@@ -86,7 +88,7 @@
         var a = document.createElement("a");
         a.className = "fish-art-link";
         a.href = info; a.target = "_blank"; a.rel = "noopener";
-        a.setAttribute("aria-label", "About the " + s.name + (/fishbase/i.test(info) ? " on FishBase" : " on Wikipedia"));
+        a.setAttribute("aria-label", T(/fishbase/i.test(info) ? "About the {name} on FishBase" : "About the {name} on Wikipedia", { name: IT_MODE ? s.it : s.name }));
         a.appendChild(img);
         li.appendChild(a);
       } else {
@@ -94,9 +96,9 @@
       }
       var row = el("div", "fish-row");
       var names = el("div", "fish-names");
-      names.appendChild(el("p", "fish-name", s.name));
+      names.appendChild(el("p", "fish-name", IT_MODE ? (s.it || s.name) : s.name));
       if (s.latin) names.appendChild(el("p", "fish-latin", s.latin));
-      if (s.it) names.appendChild(el("p", "fish-it", s.it));
+      if (s.it) names.appendChild(el("p", "fish-it", IT_MODE ? s.name : s.it));
       row.appendChild(names);
       row.appendChild(el("span", "fish-count", String(n)));
       li.appendChild(row);
@@ -105,7 +107,7 @@
       traitOrder.forEach(function (t) {
         if (s[t] == null) return;
         var v = Math.max(0, Math.min(10, Math.round(Number(s[t]))));
-        traits.appendChild(el("dt", "fish-trait-k", labels[t] || t));
+        traits.appendChild(el("dt", "fish-trait-k", T(labels[t] || t)));
         var bar = el("dd", "fish-trait-bar");
         bar.setAttribute("aria-hidden", "true");
         for (var i = 1; i <= 10; i++) bar.appendChild(el("i", i <= v ? "is-on" : ""));
@@ -115,13 +117,13 @@
       li.appendChild(traits);
 
       var fate = el("p", "fish-fate sw-fate");
-      fate.appendChild(el("span", "", "Seen " + n));
+      fate.appendChild(el("span", "", T("Seen {n}", { n: n })));
       li.appendChild(fate);
       grid.appendChild(li);
     });
     card.appendChild(grid);
     root.appendChild(card);
-    root.appendChild(el("p", "fish-credit", "Illustrations: public domain. Dolphins, whales and humpback: Schreber, Die Säugthiere (1774–1846); orca: R. Hamilton, 1843; loggerhead: J.E. Holbrook, 1842; spotted dolphin: NOAA Fisheries; flying fish: Gervais & Boulart, 1877; man o' war: J. Burkhardt, 1858; Cory's shearwater: L.A. Fuertes; tropicbird: J.J. Audubon"));
+    root.appendChild(el("p", "fish-credit", T("Illustrations: public domain. Dolphins, whales and humpback: Schreber, Die Säugthiere (1774–1846); orca: R. Hamilton, 1843; loggerhead: J.E. Holbrook, 1842; spotted dolphin: NOAA Fisheries; flying fish: Gervais & Boulart, 1877; man o' war: J. Burkhardt, 1858; Cory's shearwater: L.A. Fuertes; tropicbird: J.J. Audubon")));
     root.hidden = false;
   }
 

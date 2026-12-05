@@ -8,6 +8,7 @@
   if (!root) return;
   var REFRESH_MS = 15 * 60 * 1000;
   var last = 0;
+  var T = function (k, v) { return DV.t(k, v); };
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -21,14 +22,13 @@
     d.appendChild(el("dd", "", value));
     return d;
   }
-  function nm(v) { return Number(v).toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " nm"; }
-  function nm0(v) { return Number(v).toLocaleString("en-GB", { maximumFractionDigits: 0 }) + " nm"; }
-  function kn(v) { return Number(v).toLocaleString("en-GB", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " kn"; }
-  function kn0(v) { return String(Math.round(Number(v))) + " kn"; }
+  function nm(v) { return DV.num(v, 1) + " " + T("nm"); }
+  function nm0(v) { return DV.num(Math.round(Number(v)), 0) + " " + T("nm"); }
+  function kn(v) { return DV.num(v, 1) + " " + T("kn"); }
+  function kn0(v) { return String(Math.round(Number(v))) + " " + T("kn"); }
   function hrs(h) { return (Math.abs(h - Math.round(h)) < 0.05 ? String(Math.round(h)) : Number(h).toFixed(1)) + " h"; }
   function rose(deg) {
-    var pts = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"];
-    return pts[Math.round((((deg % 360) + 360) % 360) / 22.5) % 16];
+    return DV.compass(deg);
   }
   function windText(w) {
     if (!w) return null;
@@ -38,23 +38,23 @@
 
   function card(r) {
     var li = el("li", "noon-card");
-    var when = "Day " + r.day + " · " + r.dateLabel;
-    if (r.partial) when += " · Partial";
+    var when = T("Day {n}", { n: r.day }) + " · " + DV.label(r.dateLabel);
+    if (r.partial) when += " · " + T("Partial");
     li.appendChild(el("p", "noon-when", when));
     if (r.bestKn != null) {
       var top = el("p", "noon-top");
-      top.appendChild(el("span", "lab", "Top Speed"));
+      top.appendChild(el("span", "lab", T("Top Speed")));
       top.appendChild(document.createTextNode(kn(r.bestKn)));
       li.appendChild(top);
     }
     var dl = el("dl", "noon-facts");
-    var runLabel = r.partial ? "Run" : "Run, " + hrs(r.periodHours);
+    var runLabel = r.partial ? T("Run") : T("Run, {h}", { h: hrs(r.periodHours) });
     var runVal = r.partial ? nm(r.runNm) + " · " + hrs(r.periodHours) : nm(r.runNm);
     dl.appendChild(fact(runLabel, runVal));
-    if (r.avgKn != null) dl.appendChild(fact("AVG Speed", kn(r.avgKn)));
+    if (r.avgKn != null) dl.appendChild(fact(T("AVG Speed"), kn(r.avgKn)));
     var w = windText(r.wind);
-    if (w) dl.appendChild(fact("Wind", w));
-    if (r.dtgNm != null) dl.appendChild(fact("To go", nm0(r.dtgNm)));
+    if (w) dl.appendChild(fact(T("Wind"), w));
+    if (r.dtgNm != null) dl.appendChild(fact(T("To go"), nm0(r.dtgNm)));
     li.appendChild(dl);
     return li;
   }
@@ -111,8 +111,8 @@
     root.hidden = false;
     root.textContent = "";
     var zone = data.shipZoneLabel || (reports[0] && reports[0].shipZoneLabel) || "";
-    root.appendChild(el("p", "label", "Ship's noon · 12:00" + (zone ? " " + zone : "")));
-    var title = el("h2", "display", "Noon report.");
+    root.appendChild(el("p", "label", T("Ship's noon") + " · 12:00" + (zone ? " " + zone : "")));
+    var title = el("h2", "display", T("Noon report."));
     root.appendChild(title);
     var box = el("div", "noon-box");
     box.id = "noon-box";
