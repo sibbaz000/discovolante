@@ -1,7 +1,7 @@
 {
   "version": 2,
   "placeholder_names": false,
-  "generated_utc": "2026-12-05T09:27:51Z",
+  "generated_utc": "2026-12-05T09:29:39Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 ship's time (UTC+0) \u00b7 08:28 UTC",
   "data_through_utc": "2026-12-05T09:17:21Z",
@@ -252,7 +252,7 @@
     "fixes_used": 225,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 11,
+    "stale_minutes": 12,
     "check_sum_of_people_nm": 1011.9,
     "check_twice_boat_nm": 1011.9,
     "ship_offset_note": "No evidence of a ship's-clock change since departure. Assumed UTC+0 throughout. See leaderboard.py docstring."

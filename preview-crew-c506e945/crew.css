@@ -167,8 +167,8 @@ html.theme-dark .crew-card { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.1
 }
 @media (min-width: 760px) {
   .crew-row {
-    grid-template-columns: 34px minmax(190px, 1fr) minmax(0, 2fr) 112px;
-    grid-template-areas: "rk name bar nm" "rk sub bar nm";
+    grid-template-columns: 34px minmax(160px, 0.9fr) minmax(0, 2fr) 112px;
+    grid-template-areas: "rk name bar nm" "rk sub sub nm";
     column-gap: 18px;
     row-gap: 2px;
   }
