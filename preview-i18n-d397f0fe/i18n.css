@@ -1,0 +1,60 @@
+/* Language switch (flags in the top bar) + small notices for untranslated content. */
+.lang-switch { display: inline-flex; align-items: center; gap: 10px; margin-left: 4px; flex: 0 0 auto; }
+.lang-btn {
+  appearance: none; -webkit-appearance: none; background: transparent; border: 0; padding: 4px; margin: 0;
+  border-radius: 4px; cursor: pointer; line-height: 0; display: inline-flex; align-items: center; justify-content: center;
+  opacity: .5; transition: opacity .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.lang-btn svg {
+  display: block; width: 30px; height: 20px; border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(26, 36, 63, 0.35);
+}
+.lang-btn:hover { opacity: .85; }
+.lang-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; opacity: 1; }
+.lang-btn.is-active, .lang-btn[aria-pressed="true"] {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--ink);
+  background: transparent;
+}
+html.theme-dark .lang-btn svg { box-shadow: 0 0 0 1px rgba(243, 241, 236, 0.45); }
+html.theme-dark .lang-btn.is-active, html.theme-dark .lang-btn[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
+@media (max-width: 760px) {
+  .lang-switch { gap: 6px; margin-left: 0; }
+  .lang-btn { padding: 3px; }
+  .lang-btn svg { width: 24px; height: 16px; }
+}
+@media (max-width: 380px) {
+  .lang-switch { gap: 4px; }
+  .lang-btn svg { width: 22px; height: 15px; }
+}
+
+.cl-lang-note, .briefing-lang-note {
+  margin: 6px 0 0; font-family: var(--mono); font-size: 11px; letter-spacing: .02em; color: var(--muted);
+}
+.briefing-lang-note { margin: 0 0 8px; }
+/* the logbook panel is yellow/lime in both modes: navy text only */
+.cl-lang-note, html .cl-lang-note, body.theme-dark .cl-lang-note { color: #1A243F; }
+
+/* History pages: in Italian the Domus feature is shown as printed, in Italian only. */
+.it-only { display: none; }
+html[lang="it"] .it-only { display: block; }
+html[lang="it"] .pair .en,
+html[lang="it"] .pair p.en,
+html[lang="it"] .shot figcaption p[lang="en"],
+html[lang="it"] .lang-heads { display: none; }
+html[lang="it"] .pair { grid-template-columns: minmax(0, 70ch); }
+html[lang="it"] .shot figcaption { grid-template-columns: minmax(0, 1fr); }
+
+/* Longer unit words ("miglia", "nodi"): let the unit drop under the number instead of widening the grid. */
+html:not([lang="en"]) .stat { min-width: 0; }
+html:not([lang="en"]) .stat > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
+html:not([lang="en"]) .stat .unit { margin-left: 0; }
+@media (max-width: 860px) {
+  html:not([lang="en"]) .stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 340px) {
+  .lang-switch { gap: 2px; }
+  .lang-btn { padding: 2px; }
+  .lang-btn svg { width: 19px; height: 13px; }
+}
