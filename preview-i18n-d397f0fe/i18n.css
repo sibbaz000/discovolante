@@ -1,50 +1,69 @@
 /* Language switch (flags immediately left of Tracker).
-   Selected language: a yellow underline, no frame. Square flags, no borders. */
+   Flags are the visitor-list size (20×15). The button uses the same
+   padding, 2px border-bottom and colour as .navlinks > a, so the
+   yellow underline lines up with Tracker / History. The flag sits
+   on the text-bottom of that same line box. */
 .lang-switch {
-  display: inline-flex;
-  align-items: flex-end;
+  display: flex;
+  align-items: center;
   gap: 8px;
   flex: 0 0 auto;
   margin: 0 -8px 0 0;
 }
+/* Same box as .navlinks > a: 20/18 padding, 2px border, 1lh content (the
+   nav links' line-height). Flex-end + a 2px lift sits the 20×15 flag on
+   the same bottom edge as the Tracker / History label. */
 .lang-btn {
   appearance: none; -webkit-appearance: none;
   background: transparent; border: 0; border-radius: 0;
-  padding: 0 0 4px; margin: 0;
-  cursor: pointer; line-height: 0;
-  display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-end;
-  box-shadow: none; opacity: 1;
+  margin: 0;
+  padding: 20px 0 18px;
+  border-bottom: 2px solid transparent;
+  box-sizing: content-box;
+  line-height: 1.55;
+  height: 1.55em;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: none;
   -webkit-tap-highlight-color: transparent;
-  border-bottom: 3px solid transparent;
 }
 .lang-btn svg {
-  display: block; width: 24px; height: 16px;
-  border-radius: 0; box-shadow: none; outline: none;
+  display: block;
+  width: 20px;
+  height: 15px;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  margin-bottom: 2px;
 }
 .lang-btn.is-active, .lang-btn[aria-pressed="true"] {
-  border-bottom-color: var(--yellow, #E8FF00);
+  border-bottom-color: var(--tangerine);
   box-shadow: none;
   opacity: 1;
 }
-.lang-btn:hover { opacity: 1; }
+.lang-btn:hover { border-bottom-color: var(--pink); color: var(--navy); }
 .lang-btn:focus { outline: none; box-shadow: none; }
 .lang-btn:focus-visible {
   outline: 1px solid var(--yellow, #E8FF00);
   outline-offset: 3px;
-  border-bottom-color: var(--yellow, #E8FF00);
+  border-bottom-color: var(--tangerine);
 }
 .navlinks > a, .nav-drop > summary { white-space: nowrap; }
 @media (max-width: 760px) {
   .lang-switch { gap: 6px; margin-right: 0; }
-  .lang-btn { padding-bottom: 3px; }
-  .lang-btn svg { width: 22px; height: 14px; }
+  .lang-btn { padding: 16px 0 14px; font-size: 14px; }
 }
 @media (max-width: 380px) {
   .topbar-inner { gap: 8px; }
   .navlinks { gap: 10px; }
   .lang-switch { gap: 5px; }
-  .lang-btn svg { width: 20px; height: 13px; }
-  .navlinks > a, .nav-drop > summary { font-size: 13px; }
+  .navlinks > a, .nav-drop > summary, .lang-btn { font-size: 13px; }
 }
 @media (max-width: 340px) {
   .topbar-inner { gap: 6px; }
