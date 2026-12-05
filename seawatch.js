@@ -57,9 +57,9 @@
     openPanels[panel.id] = false;
     var lab = btn.getAttribute("data-label") || "";
     var n = btn.getAttribute("data-n") || "";
-    btn.setAttribute("aria-label", T("{label}: {n} points. Show points by species.", { label: lab, n: n }));
+    btn.setAttribute("aria-label", T("{label}: {n} points. Show points legend.", { label: lab, n: n }));
     var hint = btn.querySelector(".gp-hint");
-    if (hint) hint.textContent = T("Show points by species");
+    if (hint) hint.textContent = T("Show points legend");
     document.body.classList.remove("pts-open");
     try { btn.focus(); } catch (e) {}
   }
@@ -79,9 +79,9 @@
     openPanels[panel.id] = true;
     var lab = btn.getAttribute("data-label") || "";
     var n = btn.getAttribute("data-n") || "";
-    btn.setAttribute("aria-label", T("{label}: {n} points. Hide points by species.", { label: lab, n: n }));
+    btn.setAttribute("aria-label", T("{label}: {n} points. Hide points legend.", { label: lab, n: n }));
     var hint = btn.querySelector(".gp-hint");
-    if (hint) hint.textContent = T("Hide points by species");
+    if (hint) hint.textContent = T("Hide points legend");
     document.body.classList.add("pts-open");
     var card = panel.querySelector(".pts-card");
     if (card) try { card.focus(); } catch (e) {}
@@ -119,8 +119,8 @@
     box.appendChild(el("p", "gp-k", label));
     box.appendChild(el("p", "gp-n", fmt(val)));
     box.appendChild(el("p", "gp-sub", T("points")));
-    box.appendChild(el("p", "gp-hint", T("Show points by species")));
-    box.setAttribute("aria-label", T("{label}: {n} points. Show points by species.", { label: label, n: fmt(val) }));
+    box.appendChild(el("p", "gp-hint", T("Show points legend")));
+    box.setAttribute("aria-label", T("{label}: {n} points. Show points legend.", { label: label, n: fmt(val) }));
     slot.appendChild(box);
     slot.hidden = false;
     return { btn: box, wasOpen: wasOpen, panelId: panelId };
