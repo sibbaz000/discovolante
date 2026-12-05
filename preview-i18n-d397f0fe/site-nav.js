@@ -34,6 +34,7 @@
       '<div class="topbar">' +
         '<div class="container topbar-inner">' +
           '<a class="wordmark" href="index.html">Discovolante</a>' +
+          (window.DV ? DV.langSwitch() : "") +
           '<nav class="navlinks" aria-label="' + T("Site") + '">' +
             '<a href="index.html"' + cur("index.html", page) + ">" + T("Tracker") + "</a>" +
             '<details class="nav-drop' + (onHistory ? " is-active" : "") + '">' +
@@ -44,7 +45,6 @@
               "</ul>" +
             "</details>" +
           "</nav>" +
-          (window.DV ? DV.langSwitch() : "") +
           '<button class="burger" type="button" aria-label="' + T("Menu") + '" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span></button>' +
         "</div>" +
         '<div class="menu-panel" id="menu-panel" hidden>' +
