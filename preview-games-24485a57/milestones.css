@@ -1,0 +1,143 @@
+/* Distance milestones: banner, timeline, map rings, progress ticks.
+ * Light mode: lime banners, navy text. Dark mode: off-white #F3F1EC banners, navy text.
+ * Banner icons stay navy tile / lime glyph / lime border in both modes. */
+.ms-banner-wrap { margin-top: 12px; margin-bottom: 0; }
+.ms-banner-wrap[hidden], .ms-sec[hidden] { display: none; }
+/* compact banner: icon + name + description only */
+.ms-banner {
+  position: relative; overflow: hidden;
+  background: var(--yellow); color: #1A243F;
+  padding: clamp(8px, 1.1vw, 13px) clamp(10px, 1.4vw, 17px);
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(10px, 1.3vw, 16px); row-gap: 2px; align-items: center;
+  width: 100%; margin: 0; border: 0; font: inherit; text-align: left; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+}
+.ms-banner:focus { outline: none; }
+.ms-banner:focus-visible { outline: 2px solid #1A243F; outline-offset: 3px; }
+html.theme-dark .ms-banner:focus-visible { outline-color: #1A243F; }
+.ms-banner + .ms-banner { margin-top: 6px; }
+.ms-banner .ms-title, .ms-banner .ms-sub { color: #1A243F; grid-column: 2; min-width: 0; }
+.ms-banner .ms-title {
+  font-family: var(--display); font-weight: 500; letter-spacing: -0.02em;
+  font-size: clamp(16.5px, 1.8vw, 22px); line-height: 1.05; margin: 0;
+}
+.ms-banner .ms-sub {
+  font-family: var(--mono); font-size: clamp(12px, 0.8vw, 14px); line-height: 1.4; margin: 0; max-width: 46em;
+  text-transform: uppercase; white-space: nowrap;
+}
+.ms-banner::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
+  background: #1A243F; transform-origin: left center; transform: scaleX(0);
+  animation: ms-sweep 1.4s cubic-bezier(.2,.7,.2,1) .15s forwards;
+}
+@keyframes ms-sweep { to { transform: scaleX(1); } }
+.ms-banner { animation: ms-in .5s ease-out both; }
+@keyframes ms-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* pictograms: set C stencil (make_iconsets.py).
+ * list: achieved = lime glyph on a navy tile; not yet = navy (light) / off-white (dark).
+ * banners: navy tile, thin lime border, lime glyph, in both themes. */
+.ms-ico { display: block; flex: none; aspect-ratio: 1; box-sizing: border-box; line-height: 0; }
+.ms-ico svg { display: block; width: 100%; height: 100%; }
+.ms-ico-banner, html.theme-dark .ms-ico-banner { grid-column: 1; grid-row: 1 / span 2; width: clamp(38px, 4vw, 52px); padding: 8%; background: #1A243F; color: #E8FF00; border: 1.5px solid #E8FF00; }
+.ms-ico-row { --ico: 52px; width: var(--ico); padding: 7px; border: 1.5px solid var(--hair); color: #1A243F; position: relative; z-index: 1; background: var(--page, var(--offwhite)); }
+html.theme-dark .ms-ico-row { color: #F3F1EC; }
+.ms-row.is-reached .ms-ico-row { background: #1A243F; border-color: #1A243F; color: #E8FF00; }
+html.theme-dark .ms-row.is-reached .ms-ico-row { border-color: #E8FF00; color: #E8FF00; }
+
+/* timeline */
+.ms-sec { padding-top: 0; }
+#milestones, .ms-h { scroll-margin-top: 80px; }
+@media (max-width: 760px) {
+  #milestones, .ms-h { scroll-margin-top: 72px; }
+}
+.ms-row.is-target { box-shadow: inset 3px 0 0 #1A243F; }
+html.theme-dark .ms-row.is-target { box-shadow: inset 3px 0 0 var(--yellow); }
+.ms-list { list-style: none; margin: 0; padding: 0; border-top: 0; }
+.ms-row {
+  position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto;
+  column-gap: clamp(14px, 2vw, 28px); padding: 20px 0; border-bottom: 1px solid var(--hair);
+}
+.ms-row::before { /* connecting line */
+  content: ""; position: absolute; left: 26px; top: 72px; bottom: -20px; width: 1px; background: var(--hair);
+}
+.ms-row:last-child::before { display: none; }
+.ms-dot { width: 21px; height: 21px; border-radius: 50%; border: 1.5px solid var(--ink); margin-top: 3px; position: relative; z-index: 1; background: var(--page, var(--offwhite)); }
+.ms-row.is-reached .ms-dot { background: var(--yellow); border-color: #1A243F; }
+html.theme-dark .ms-row.is-reached .ms-dot { border-color: var(--yellow); }
+.ms-row.is-reached .ms-dot::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: #1A243F; }
+.ms-name { font-family: var(--display); font-weight: 500; font-size: clamp(20px, 2vw, 28px); letter-spacing: -0.01em; line-height: 1.15; margin: 0; color: var(--ink); }
+.ms-meta { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--muted); margin: 6px 0 0; line-height: 1.5; }
+.ms-when { display: flex; flex-direction: column; align-items: flex-end; text-align: right; font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; line-height: 1.5; color: var(--ink); }
+.ms-when .ms-when-sub { color: var(--muted); }
+.ms-chip { display: inline-block; background: var(--yellow); color: #1A243F; font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; margin-bottom: 6px; }
+html.theme-dark .ms-chip { color: #1A243F; }
+.ms-row:not(.is-reached) .ms-name { color: var(--ink); opacity: .86; }
+.ms-note { font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em; color: var(--muted); margin: 16px 0 0; }
+@media (max-width: 640px) {
+  .ms-row { grid-template-columns: 42px minmax(0, 1fr); }
+  .ms-ico-row { --ico: 42px; padding: 5px; }
+  .ms-ico-banner, html.theme-dark .ms-ico-banner { width: 34px; padding: 7%; }
+  .ms-when { grid-column: 2; text-align: left; align-items: flex-start; margin-top: 8px; }
+  .ms-row::before { left: 21px; top: 62px; }
+}
+
+/* the single "Milestones" toggle — typography, underline and triangle match .daily-word / .daily-chev / .daily-pill */
+.ms-h { margin: 0; font-weight: 400; }
+.ms-toggle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  background: none;
+  border: 0;
+  padding: 16px 0;
+  color: var(--navy);
+  line-height: 1.4;
+  cursor: pointer;
+  font: inherit;
+}
+/* Size matches the "Sailing conditions" .label (12px), not Daily's 11px. Underline, weight and triangle stay Daily's. */
+.ms-toggle .daily-word { font-size: 12px; }
+.ms-toggle:hover { background: none; }
+.ms-toggle:focus { outline: none; }
+.ms-toggle:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+html.theme-dark .ms-toggle { color: var(--ink); }
+html.theme-dark .ms-toggle:focus-visible { outline-color: var(--yellow); }
+.ms-toggle[aria-expanded="true"] .daily-chev { transform: translateY(-1px) rotate(180deg); }
+#ms-panel[hidden] { display: none; }
+
+/* engine-off streak bar in the timeline */
+.ms-streak { display: block; height: 4px; margin-top: 10px; max-width: 360px; background: var(--hair); }
+.ms-streak i { display: block; height: 100%; background: var(--ink); }
+html.theme-dark .ms-streak i { background: var(--yellow); }
+
+/* map rings */
+.ms-ring { width: 18px; height: 18px; position: relative; }
+.ms-ring i { position: absolute; inset: 3px; border-radius: 50%; background: var(--yellow); border: 2px solid #1A243F; box-shadow: 0 0 0 1.5px #F3F1EC; }
+.ms-ring b { position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid var(--yellow); opacity: 0; }
+.ms-ring.is-new b { animation: ms-pulse 2.6s ease-out 3; }
+@keyframes ms-pulse { 0% { transform: scale(.6); opacity: .95; } 100% { transform: scale(2.1); opacity: 0; } }
+
+/* dark mode: off-white banners (same #F3F1EC as the light-mode page), navy text.
+ * Icons keep the navy tile, thin lime border and lime glyph. */
+html.theme-dark .ms-banner { background: #F3F1EC; color: #1A243F; }
+html.theme-dark .ms-banner .ms-title,
+html.theme-dark .ms-banner .ms-sub,
+html.theme-dark .ms-chip { color: #1A243F; }
+
+/* progress ticks */
+.progress .track .ms-tick {
+  position: absolute; top: -5px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%;
+  border: 1.5px solid var(--ink); background: var(--page, var(--offwhite)); z-index: 1;
+}
+.progress .track .ms-tick.is-reached { background: var(--yellow); border-color: #1A243F; }
+html.theme-dark .progress .track .ms-tick.is-reached { border-color: var(--yellow); }
+
+#ms-confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 60; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-banner, .ms-banner::after, .ms-ring.is-new b { animation: none; }
+  .ms-banner::after { transform: scaleX(1); }
+  #ms-confetti { display: none; }
+}
