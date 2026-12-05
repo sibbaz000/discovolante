@@ -1,7 +1,7 @@
 {
   "title": "Fish counter",
   "passage": "La Palma to George Town, Dec 2026",
-  "updated_utc": "2026-12-05T17:16:08Z",
+  "updated_utc": "2026-12-05T17:21:20Z",
   "species": [
     {
       "id": "mahi-mahi",
@@ -18,7 +18,7 @@
       "flavour": 9,
       "points": 38,
       "released": 0,
-      "eaten": 3,
+      "eaten": 5,
       "release_only": false,
       "info_url": "https://www.fishbase.se/summary/Coryphaena-hippurus.html"
     },
@@ -391,6 +391,12 @@
       "date": "2026-12-05T17:15:00Z",
       "at": "2026-12-05T17:15:00Z",
       "by": "Chris"
+    },
+    {
+      "ts": "2026-12-05T17:21:20Z",
+      "op": "eat",
+      "species": "mahi-mahi",
+      "n": 2
     }
   ],
   "trait_labels": {
@@ -407,7 +413,7 @@
   ],
   "points_scored": 274,
   "released_total": 0,
-  "eaten_total": 5,
+  "eaten_total": 7,
   "display_order": [
     "yellowfin",
     "skipjack",
