@@ -28,9 +28,12 @@
     if (f.points_scored != null) return Number(f.points_scored);
     return f.species.reduce(function (a, s) { return a + (Number(s.count) || 0) * (Number(s.points) || 0); }, 0);
   }
+  /* Flying fish are always in view for everybody: the card is always lit and shows TILT instead of a
+   * number. They are uncountable, so they never add to the sightings total or to the Seen points. */
+  function always(s) { return !!(s && (s.always || s.id === "flying-fish")); }
   function seenPoints(d) {
     if (!d || !d.species) return null;
-    return d.species.reduce(function (a, s) { return a + (Number(s.seen) || 0) * (Number(s.points) || 0); }, 0);
+    return d.species.reduce(function (a, s) { return always(s) ? a : a + (Number(s.seen) || 0) * (Number(s.points) || 0); }, 0);
   }
 
   function renderBox(slot, label, val) {
@@ -54,7 +57,7 @@
     if (!root) return;
     root.textContent = "";
     if (!d || !d.species || !d.species.length) { root.hidden = true; return; }
-    var total = d.species.reduce(function (a, s) { return a + (Number(s.seen) || 0); }, 0);
+    var total = d.species.reduce(function (a, s) { return always(s) ? a : a + (Number(s.seen) || 0); }, 0);
     var card = el("div", "fish-card sw-card");
     var tot = el("div", "fish-total");
     tot.appendChild(el("p", "fish-total-n", String(total)));
@@ -75,10 +78,12 @@
     var grid = el("ul", "fish-grid");
     list.forEach(function (s) {
       var n = Number(s.seen) || 0;
-      var li = el("li", "fish-tile sw-tile" + (n > 0 ? " has-catch" : ""));
+      var tilt = always(s);
+      var shown = tilt ? "TILT" : String(n); /* TILT is not translated */
+      var li = el("li", "fish-tile sw-tile" + (n > 0 || tilt ? " has-catch" : "") + (tilt ? " is-tilt" : ""));
       li.title = (IT_MODE ? DV.sp(s) : s.name) + " · " + s.latin;
       var bits = traitOrder.filter(function (t) { return s[t] != null; }).map(function (t) { return T("{lab} {v} of 10", { lab: T(labels[t] || t), v: s[t] }); });
-      li.setAttribute("aria-label", (IT_MODE ? DV.sp(s) : s.name) + ", " + s.latin + ", " + (IT_MODE ? s.name : s.it) + ": " + T("seen {n}", { n: n }) +
+      li.setAttribute("aria-label", (IT_MODE ? DV.sp(s) : s.name) + ", " + s.latin + ", " + (IT_MODE ? s.name : s.it) + ": " + T("seen {n}", { n: shown }) +
         (bits.length ? ". " + bits.join(", ") : ""));
       var img = el("img", "fish-art");
       img.src = "games/art/" + s.id + ".webp";
@@ -100,7 +105,7 @@
       if (s.latin) names.appendChild(el("p", "fish-latin", s.latin));
       if (s.it) names.appendChild(el("p", "fish-it", IT_MODE ? s.name : s.it));
       row.appendChild(names);
-      row.appendChild(el("span", "fish-count", String(n)));
+      row.appendChild(el("span", "fish-count", shown));
       li.appendChild(row);
 
       var traits = el("dl", "fish-traits");
@@ -117,7 +122,7 @@
       li.appendChild(traits);
 
       var fate = el("p", "fish-fate sw-fate");
-      fate.appendChild(el("span", "", T("Seen {n}", { n: n })));
+      fate.appendChild(el("span", "", T("Seen {n}", { n: shown })));
       li.appendChild(fate);
       grid.appendChild(li);
     });

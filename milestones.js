@@ -46,8 +46,10 @@
   function title(it) {
     var s = it.title || "";
     if (DV.lang === "en") return s;
-    var m = /^New time zone · (UTC[+-]?\d+) \(([\d.]+)°W\)$/.exec(s);
-    if (m) return T("New time zone · {z} ({w}°W)", { z: m[1], w: DV.dec(m[2]) });
+    var m = /^Entered nautical zone (UTC[+-]?\d+) \(([\d.]+)°W, ship stays on UTC\)$/.exec(s);
+    if (m) return T("Entered nautical zone {z} ({w}°W, ship stays on UTC)", { z: m[1], w: DV.dec(m[2]) });
+    m = /^New time zone · (UTC[+-]?\d+) \(([\d.]+)°W\)$/.exec(s);
+    if (m) return T("Entered nautical zone {z} ({w}°W, ship stays on UTC)", { z: m[1], w: DV.dec(m[2]) });
     m = /^Top speed ([\d.]+) kn$/.exec(s);
     if (m) return T("Top speed {v} kn", { v: DV.dec(m[1]) });
     return T(s);
@@ -161,7 +163,7 @@
     if (it.id === "sail14d") return [T("Two weeks under sail."), T("Fourteen days, no engine")];
     if (it.kind === "tropic") return [T("Tropic of Cancer."), T("Now in the tropics")];
     if (it.kind === "speed") return [T("{n} knots.", { n: DV.dec(fmtKn(it.thresholdKn)) }), T("Top speed so far: {v} kn", { v: DV.dec(Number(it.sogKn || it.thresholdKn).toFixed(1)) })];
-    return [T("New time zone."), T("Ship\u2019s time now {z}", { z: it.zoneLabel || zoneLabel(it.zoneOffset) })];
+    return [T("Nautical time zone {z}.", { z: it.zoneLabel || zoneLabel(it.zoneOffset) }), T("Ship\u2019s clock stays on UTC")];
   }
 
   function renderBanner(state) {
@@ -326,8 +328,8 @@
     var note = $("ms-note");
     if (note) {
       note.textContent = (state.items.some(function (i) { return i.demo; }) ? T("Preview: milestones marked reached are a test override, positions are on the planned route. ") : "") +
-        T("ETAs use her recent average speed and will move. Time zones follow ship\u2019s time, one hour per 15\u00b0 of longitude west. ") +
-        T("Pure-sailing streaks count from the last time the engine was seen running (read from the house battery voltage: the alternator shows up as a charge above 27 V) and start again whenever it runs. ") +
+        T("ETAs use her recent average speed and will move. The ship\u2019s clock stays on UTC for the crossing. Nautical time-zone meridians (one hour per 15\u00b0 of longitude west) are marked, but the clocks on board do not change. ") +
+        T("Pure-sailing streaks need a continuous engine-off period from the engine logger (Signal K and Victron), cross-checked against the captain\u2019s engine-hour reports. After a full charge, alternator float can look like the engine is off, so a streak is only awarded when both the logger and the hour counter agree. The clock starts again whenever the engine runs. ") +
         T("Top speed is the first recorded fix at each target, then the target rises (10, 11, 11.5, 12 kn ...).");
     }
     sec.hidden = false;

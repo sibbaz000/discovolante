@@ -165,7 +165,8 @@ DV.register("it", {
   "2 weeks of pure sailing (no engine)": "2 settimane di sola vela (motore spento)",
   "Halfway (50% of the route)": "Metà strada (50% della rotta)",
   "1,000 nm to go": "Mancano 1.000 miglia",
-  "New time zone · {z} ({w}°W)": "Nuovo fuso orario · {z} ({w}°O)",
+  "New time zone · {z} ({w}°W)": "Ingresso nel fuso nautico {z} ({w}°O, l’ora di bordo resta UTC)",
+  "Entered nautical zone {z} ({w}°W, ship stays on UTC)": "Ingresso nel fuso nautico {z} ({w}°O, l’ora di bordo resta UTC)",
   "Top speed {v} kn": "Velocità massima {v} nodi",
   "1,000 nm sailed.": "1.000 miglia percorse.",
   "1,000 nm since La Palma": "1.000 miglia da La Palma",
@@ -186,8 +187,10 @@ DV.register("it", {
   "Tropic of Cancer.": "Tropico del Cancro.",
   "Now in the tropics": "Ora ai tropici",
   "Top speed so far: {v} kn": "Velocità massima finora: {v} nodi",
-  "New time zone.": "Nuovo fuso orario.",
-  "Ship\u2019s time now {z}": "Ora di bordo: {z}",
+  "New time zone.": "Fuso nautico.",
+  "Nautical time zone {z}.": "Fuso nautico {z}.",
+  "Ship\u2019s time now {z}": "L’orologio di bordo resta su UTC",
+  "Ship\u2019s clock stays on UTC": "L’orologio di bordo resta su UTC",
   "Open the milestones list at {x}": "Apri l’elenco dei traguardi a «{x}»",
   "this milestone": "questo traguardo",
   "{v} kn over ground": "{v} nodi sul fondo",
@@ -216,9 +219,13 @@ DV.register("it", {
   "Engine off since {t}.": "Motore spento dal {t}.",
   "Preview: milestones marked reached are a test override, positions are on the planned route. ": "Anteprima: i traguardi segnati come raggiunti sono una prova, le posizioni sono sulla rotta prevista. ",
   "ETAs use her recent average speed and will move. Time zones follow ship\u2019s time, one hour per 15\u00b0 of longitude west. ":
-    "Le stime di arrivo (ETA) usano la sua velocità media recente e cambieranno. I fusi orari seguono l’ora di bordo: un’ora ogni 15° di longitudine ovest. ",
+    "Le stime di arrivo (ETA) usano la sua velocità media recente e cambieranno. L’orologio di bordo resta su UTC per tutta la traversata. I meridiani dei fusi nautici (un’ora ogni 15° di longitudine ovest) sono segnalati, ma gli orologi a bordo non vengono cambiati. ",
+  "ETAs use her recent average speed and will move. The ship\u2019s clock stays on UTC for the crossing. Nautical time-zone meridians (one hour per 15\u00b0 of longitude west) are marked, but the clocks on board do not change. ":
+    "Le stime di arrivo (ETA) usano la sua velocità media recente e cambieranno. L’orologio di bordo resta su UTC per tutta la traversata. I meridiani dei fusi nautici (un’ora ogni 15° di longitudine ovest) sono segnalati, ma gli orologi a bordo non vengono cambiati. ",
   "Pure-sailing streaks count from the last time the engine was seen running (read from the house battery voltage: the alternator shows up as a charge above 27 V) and start again whenever it runs. ":
-    "Le serie di sola vela contano dall’ultima volta in cui il motore è stato visto acceso (lo si legge dalla tensione della batteria dei servizi: l’alternatore si riconosce da una carica sopra i 27 V) e ripartono ogni volta che il motore gira. ",
+    "Le serie di sola vela richiedono un periodo continuo a motore spento dal registro del motore (Signal K e Victron), controllato con i report delle ore motore del capitano. Dopo una carica completa, il float dell’alternatore può sembrare motore spento, quindi il traguardo si assegna solo quando registro e contatore ore sono d’accordo. Il conteggio riparte ogni volta che il motore gira. ",
+  "Pure-sailing streaks need a continuous engine-off period from the engine logger (Signal K and Victron), cross-checked against the captain\u2019s engine-hour reports. After a full charge, alternator float can look like the engine is off, so a streak is only awarded when both the logger and the hour counter agree. The clock starts again whenever the engine runs. ":
+    "Le serie di sola vela richiedono un periodo continuo a motore spento dal registro del motore (Signal K e Victron), controllato con i report delle ore motore del capitano. Dopo una carica completa, il float dell’alternatore può sembrare motore spento, quindi il traguardo si assegna solo quando registro e contatore ore sono d’accordo. Il conteggio riparte ogni volta che il motore gira. ",
   "Top speed is the first recorded fix at each target, then the target rises (10, 11, 11.5, 12 kn ...).":
     "La velocità massima vale il primo punto nave registrato a ciascun obiettivo; poi l’obiettivo sale (10, 11, 11,5, 12 nodi ...).",
 

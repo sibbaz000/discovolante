@@ -312,10 +312,9 @@
       }
       if (live.shipOffsetHours != null && isFinite(Number(live.shipOffsetHours))) {
         state.shipOffsetHours = Number(live.shipOffsetHours);
-      } else if (isFinite(state.lon)) {
-        // Same rule as refresh_family.ship_offset_hours: UTC+0 at ~17.8°W, −1 h per 15° further west.
-        var west = -state.lon;
-        state.shipOffsetHours = Math.max(-5, Math.min(0, -Math.floor((west - 17.76 + 7.5) / 15)));
+      } else {
+        // Ship's clock stays on UTC+0 for the whole crossing (Martino, 5 Dec 2026).
+        state.shipOffsetHours = 0;
       }
       if (live.shipZoneLabel) state.shipZoneLabel = live.shipZoneLabel;
       else if (state.shipOffsetHours === 0) state.shipZoneLabel = "UTC+0";
