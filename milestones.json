@@ -10,7 +10,7 @@
   "runNm": 589.8,
   "dtgNm": 2854,
   "progressPct": 15.85,
-  "speedKn": 7.3,
+  "speedKn": 7.4,
   "zoneRule": "Ship's clock stays on UTC+0 for the whole crossing. Nautical zone meridians (UTC-1 at 25.26°W, then one hour per 15° further west) are geographic markers only; the clocks on board do not change."
  },
  "engine": {
@@ -40,6 +40,14 @@
    "lon": -24.066455,
    "runNm": 488.3,
    "utc": "2026-12-05T06:19:30Z",
+   "breaks": [
+    {
+     "utc": "2026-12-05T06:19:30Z",
+     "lat": 23.4358,
+     "lon": -24.066455
+    }
+   ],
+   "breakCount": 1,
    "positionText": "23°26.15'N 24°03.99'W",
    "shipOffsetHours": 0
   },
@@ -59,6 +67,14 @@
    "lon": -25.265,
    "runNm": 585.2,
    "utc": "2026-12-05T19:55:45Z",
+   "breaks": [
+    {
+     "utc": "2026-12-05T19:55:45Z",
+     "lat": 22.28505,
+     "lon": -25.265
+    }
+   ],
+   "breakCount": 1,
    "positionText": "22°17.10'N 25°15.90'W",
    "shipOffsetHours": 0
   },
@@ -70,7 +86,7 @@
    "thresholdNm": 1000.0,
    "progressPct": 29.48,
    "reached": false,
-   "etaUtc": "2026-12-08T04:24:49Z",
+   "etaUtc": "2026-12-08T04:14:45Z",
    "toGoNm": 410,
    "plannedPositionText": "21°44.94'N 33°30.59'W"
   },
@@ -108,7 +124,7 @@
    "thresholdNm": 1696.0,
    "progressPct": 50.0,
    "reached": false,
-   "etaUtc": "2026-12-12T10:21:06Z",
+   "etaUtc": "2026-12-12T09:52:39Z",
    "toGoNm": 1158,
    "plannedPositionText": "21°00.20'N 45°56.05'W"
   },
@@ -122,7 +138,7 @@
    "west": 55.26,
    "progressPct": 65.4,
    "reached": false,
-   "etaUtc": "2026-12-15T09:32:43Z",
+   "etaUtc": "2026-12-15T08:51:26Z",
    "toGoNm": 1681,
    "plannedPositionText": "21°27.78'N 55°15.60'W"
   },
@@ -134,7 +150,7 @@
    "thresholdNm": 1000.0,
    "progressPct": 70.52,
    "reached": false,
-   "etaUtc": "2026-12-16T09:10:54Z",
+   "etaUtc": "2026-12-16T08:25:21Z",
    "toGoNm": 1854,
    "plannedPositionText": "21°47.63'N 58°21.03'W"
   },
@@ -183,6 +199,51 @@
    "runNm": 192.3,
    "sogKn": 10.58,
    "utc": "2026-12-03T13:22:21Z",
+   "breaks": [
+    {
+     "utc": "2026-12-03T13:22:21Z",
+     "lat": 26.042185,
+     "lon": -19.617455,
+     "sogKn": 10.58,
+     "peak": "single-fix",
+     "prevSogKn": 7.94,
+     "nextSogKn": 7.4
+    },
+    {
+     "utc": "2026-12-04T12:16:55Z",
+     "lat": 24.377865,
+     "lon": -21.913568,
+     "sogKn": 10.0,
+     "prevSogKn": 8.4,
+     "nextSogKn": 9.4,
+     "peak": "single-fix",
+     "runNm": 357.1,
+     "dtgNm": 3064
+    },
+    {
+     "utc": "2026-12-04T12:50:05Z",
+     "lat": 24.341923,
+     "lon": -21.995495,
+     "sogKn": 10.8,
+     "prevSogKn": 9.4,
+     "nextSogKn": 8.0,
+     "peak": "single-fix",
+     "runNm": 362.0,
+     "dtgNm": 3059
+    },
+    {
+     "utc": "2026-12-04T13:18:40Z",
+     "lat": 24.31342,
+     "lon": -22.06194,
+     "sogKn": 10.0,
+     "prevSogKn": 8.0,
+     "nextSogKn": 8.53,
+     "peak": "single-fix",
+     "runNm": 366.0,
+     "dtgNm": 3055
+    }
+   ],
+   "breakCount": 4,
    "positionText": "26°02.53'N 19°37.05'W",
    "shipOffsetHours": 0
   },

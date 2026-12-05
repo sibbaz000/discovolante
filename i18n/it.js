@@ -196,6 +196,7 @@ DV.register("it", {
   "{v} kn over ground": "{v} nodi sul fondo",
   "{n} nm to go": "mancano {n} miglia",
   "Reached": "Raggiunto",
+  "Reached {n} times": "Raggiunto {n} volte",
   "{t} ship\u2019s time ({z})": "{t} ora di bordo ({z})",
   "Engine running": "Motore acceso",
   "clock not started": "conteggio non avviato",

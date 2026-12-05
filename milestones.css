@@ -45,6 +45,22 @@ html.theme-dark .ms-banner:focus-visible { outline-color: #1A243F; }
 html.theme-dark .ms-ico-row { color: #F3F1EC; }
 .ms-row.is-reached .ms-ico-row { background: #1A243F; border-color: #1A243F; color: #E8FF00; }
 html.theme-dark .ms-row.is-reached .ms-ico-row { border-color: #E8FF00; color: #E8FF00; }
+/* tally dots under the badge: one per extra time the milestone was broken */
+.ms-ico-cell {
+  display: flex; flex-direction: column; align-items: center;
+  position: relative; z-index: 1;
+  background: var(--page, var(--offwhite));
+  padding-bottom: 2px;
+}
+.ms-breaks {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 3px; margin-top: 5px; max-width: var(--ico, 52px);
+}
+.ms-break-dot {
+  width: 5px; height: 5px; border-radius: 50%; box-sizing: border-box;
+  background: #E8FF00; border: 1px solid #1A243F;
+}
+html.theme-dark .ms-break-dot { box-shadow: 0 0 0 1px #1A243F; }
 
 /* timeline */
 .ms-sec { padding-top: 0; }
@@ -59,8 +75,9 @@ html.theme-dark .ms-row.is-target { box-shadow: inset 3px 0 0 var(--yellow); }
   position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto;
   column-gap: clamp(14px, 2vw, 28px); padding: 20px 0; border-bottom: 1px solid var(--hair);
 }
-.ms-row::before { /* connecting line */
-  content: ""; position: absolute; left: 26px; top: 72px; bottom: -20px; width: 1px; background: var(--hair);
+.ms-row::before { /* connecting line; masked by .ms-ico-cell so extra tally dots don't break it */
+  content: ""; position: absolute; left: 26px; top: 20px; bottom: -20px; width: 1px; background: var(--hair);
+  z-index: 0;
 }
 .ms-row:last-child::before { display: none; }
 .ms-dot { width: 21px; height: 21px; border-radius: 50%; border: 1.5px solid var(--ink); margin-top: 3px; position: relative; z-index: 1; background: var(--page, var(--offwhite)); }
@@ -80,7 +97,8 @@ html.theme-dark .ms-chip { color: #1A243F; }
   .ms-ico-row { --ico: 42px; padding: 5px; }
   .ms-ico-banner, html.theme-dark .ms-ico-banner { width: 34px; padding: 7%; }
   .ms-when { grid-column: 2; text-align: left; align-items: flex-start; margin-top: 8px; }
-  .ms-row::before { left: 21px; top: 62px; }
+  .ms-row::before { left: 21px; top: 20px; }
+  .ms-breaks { max-width: var(--ico, 42px); }
 }
 
 /* the single "Milestones" toggle — typography, underline and triangle match .daily-word / .daily-chev / .daily-pill */

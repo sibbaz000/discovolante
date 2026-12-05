@@ -244,7 +244,19 @@
   function buildRow(it) {
     var li = el("li", "ms-row" + (it.reached ? " is-reached" : ""));
     if (it.id) li.id = "ms-item-" + it.id;
-    li.appendChild(iconEl(it, "ms-ico-row"));
+    var icoCell = el("div", "ms-ico-cell");
+    icoCell.appendChild(iconEl(it, "ms-ico-row"));
+    var breakCount = it.reached && it.breakCount > 1 ? it.breakCount : 0;
+    if (breakCount) {
+      var dots = el("span", "ms-breaks");
+      var label = T("Reached {n} times", { n: breakCount });
+      dots.setAttribute("aria-label", label);
+      dots.title = label;
+      // one dot per extra break; the badge itself is the first time
+      for (var d = 0; d < breakCount - 1; d++) dots.appendChild(el("span", "ms-break-dot"));
+      icoCell.appendChild(dots);
+    }
+    li.appendChild(icoCell);
     var main = el("div", "ms-main");
     main.appendChild(el("p", "ms-name", title(it)));
     var meta = [];

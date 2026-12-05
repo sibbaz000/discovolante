@@ -175,6 +175,7 @@ DV.register("es", {
  "{v} kn over ground": "{v} nudos sobre el fondo",
  "{n} nm to go": "faltan {n} millas",
  "Reached": "Alcanzado",
+ "Reached {n} times": "Alcanzado {n} veces",
  "{t} ship’s time ({z})": "{t} hora de a bordo ({z})",
  "Engine running": "Motor en marcha",
  "clock not started": "contador sin iniciar",
