@@ -26,5 +26,6 @@ DV.register("es", {
  "Fish pts": "Pts peces",
  "Seen pts": "Pts avist.",
  "Sightings logged from {t} onward count ×{f} ({tilt}).": "Los avistamientos registrados desde el {t} en adelante cuentan ×{f} ({tilt}).",
- "{tilt} multiplier ×{f}": "Multiplicador {tilt} ×{f}"
+ "{tilt} multiplier ×{f}": "Multiplicador {tilt} ×{f}",
+ "Games.": "Juegos."
 });
