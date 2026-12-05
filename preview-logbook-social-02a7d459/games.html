@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="i18n.js?v=20261206-i18n2"></script>
+  <script>if (window.DV && DV.lang !== "en") document.write('<script src="i18n/' + DV.lang + '-games.js?v=20261205-games8"><\/script>');</script>
+  <script>
+    /* When the URL has a hash, pin scroll to that target after async layout
+       (briefing, fuel, logbook, map, fish cards, images, fonts) has settled.
+       Honour scroll-margin-top. Do nothing on ordinary visits with no hash. */
+    (function () {
+      var hash = location.hash;
+      if (!hash || hash.length < 2) return;
+      try { history.scrollRestoration = "manual"; } catch (err) {}
+
+      var cancelled = false;
+      function onUser(ev) {
+        if (ev.type === "keydown") {
+          var k = ev.key;
+          if (k !== " " && k !== "PageUp" && k !== "PageDown" &&
+              k !== "ArrowUp" && k !== "ArrowDown" && k !== "Home" && k !== "End") return;
+        }
+        cancelled = true;
+        detach();
+      }
+      var types = ["wheel", "touchstart", "pointerdown", "keydown"];
+      var opts = { capture: true, passive: true };
+      function detach() {
+        for (var i = 0; i < types.length; i++) {
+          window.removeEventListener(types[i], onUser, opts);
+        }
+      }
+      for (var i = 0; i < types.length; i++) {
+        window.addEventListener(types[i], onUser, opts);
+      }
+
+      function targetEl() {
+        var id = hash.slice(1);
+        try { id = decodeURIComponent(id); } catch (err) {}
+        if (!id) return null;
+        var el = document.getElementById(id);
+        if (el) return el;
+        try { return document.querySelector(hash); } catch (err) { return null; }
+      }
+
+      function align() {
+        var el = targetEl();
+        if (!el) return false;
+        el.scrollIntoView({ block: "start", behavior: "auto" });
+        return true;
+      }
+
+      var started = 0;
+      var lastH = -1;
+      var lastTop = NaN;
+      var stableAt = 0;
+
+      function tick(now) {
+        if (cancelled) return;
+        var el = targetEl();
+        if (!el) {
+          requestAnimationFrame(tick);
+          return;
+        }
+        if (!started) started = now;
+        var hgt = document.documentElement.scrollHeight;
+        var top = el.getBoundingClientRect().top;
+        var same = (hgt === lastH) && Math.abs(top - lastTop) < 0.5;
+        if (!same) {
+          lastH = hgt;
+          stableAt = 0;
+          align();
+          lastTop = el.getBoundingClientRect().top;
+        } else if (!stableAt) {
+          stableAt = now;
+        }
+        if ((stableAt && (now - stableAt) >= 300) || (now - started) >= 3000) {
+          if (!cancelled) align();
+          detach();
+          return;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F3F1EC">
+  <meta name="description" data-i18n-attr="content" content="Games on the Atlantic crossing: the Noble Protein Counter, Sea Watch and the crew leaderboard.">
+  <title data-i18n>Games — Discovolante</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23E8FF00'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="site.css?v=20261204-hashscroll1">
+  <!-- theme-fouc -->
+  <script>
+    (function () {
+      try {
+        localStorage.removeItem("dv-theme");
+        localStorage.removeItem("dv-theme-effective");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="i18n.css?v=20261206-i18n5-games">
+  <link rel="stylesheet" href="dark.css?v=20261204-sunmoon1">
+  <link rel="stylesheet" href="fish.css?v=20261204-latin1">
+  <link rel="stylesheet" href="seawatch.css?v=20261205-pts3">
+  <link rel="stylesheet" href="crew.css?v=20261205-games9">
+  <link rel="stylesheet" href="games-page.css?v=20261205-games6">
+</head>
+<body class="games-page">
+  <header id="site-nav">
+    <div class="topbar"><div class="container topbar-inner">
+      <a class="wordmark" href="index.html">Discovolante</a>
+      <nav class="navlinks" aria-label="Site" data-i18n-attr="aria-label">
+        <a href="index.html">Tracker</a>
+        <details class="nav-drop"><summary>History</summary>
+          <ul><li><a href="history.html"><span class="n">—</span><span>All articles</span></a></li><li><a href="history-nauta70-story.html"><span class="n">01</span><span>The Nauta 70 Story (1988–1992)</span></a></li><li><a href="history-design-build.html"><span class="n">02</span><span>Design &amp; Build (1991)</span></a></li><li><a href="history-drug-bust.html"><span class="n">03</span><span>Drug Bust (2015)</span></a></li><li><a href="history-orca-attack.html"><span class="n">04</span><span>The Orca Attack (2024)</span></a></li></ul>
+        </details>
+        <a href="games.html" aria-current="page">Games</a>
+      </nav>
+      <button class="burger" type="button" aria-label="Menu" data-i18n-attr="aria-label" aria-expanded="false"><span></span><span></span></button>
+    </div></div>
+  </header>
+  <main>
+    <section class="a-hero games-hero">
+      <div class="container grid12">
+        <p class="label" data-i18n-html>The crew<span class="sep">/</span>The games</p>
+        <h1 class="display h-huge title" data-i18n>Games.</h1>
+        <div class="subtitle"><p class="label games-lead" data-i18n>Fish, whales and watches: the crew score points all the way to the Bahamas.</p></div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="games" aria-label="Games" data-i18n-attr="aria-label">
+          <div id="noble-protein-counter">
+            <div class="games-head">
+              <div class="games-head-text">
+                <h2 class="fish-title" data-i18n>Noble Protein Counter</h2>
+                <p class="fish-asof" data-i18n>Fish caught on this passage, by kind</p>
+              </div>
+              <div class="games-points" id="caught-points" aria-label="Caught points" data-i18n-attr="aria-label" hidden></div>
+            </div>
+            <div class="fish" id="fish-counter" aria-label="Noble Protein Counter" data-i18n-attr="aria-label" hidden></div>
+          </div>
+          <div id="sea-watch">
+            <div class="games-head">
+              <div class="games-head-text">
+                <h2 class="fish-title" data-i18n>Sea Watch</h2>
+                <p class="fish-asof" data-i18n>Creatures worth seeing on this passage</p>
+              </div>
+              <div class="games-points" id="seen-points" aria-label="Seen points" data-i18n-attr="aria-label" hidden></div>
+            </div>
+            <div class="fish" id="sea-watch-grid" aria-label="Sea Watch" data-i18n-attr="aria-label" hidden></div>
+          </div>
+          <div id="crew-leaderboard">
+            <div class="games-head">
+              <div class="games-head-text">
+                <h2 class="fish-title" data-i18n>Crew leaderboard</h2>
+                <p class="fish-asof" data-i18n>Total points: miles on watch + fish caught + creatures seen</p>
+              </div>
+            </div>
+            <div class="crew" id="crew-board" aria-label="Crew leaderboard" data-i18n-attr="aria-label" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  <footer class="site-footer">
+    <div class="container grid12">
+      <div>
+        <p class="wm">Discovolante</p>
+        <p data-i18n-html>These pages are for family and friends. They are not for navigation.</p>
+      </div>
+      <div class="links">
+        <a href="index.html" data-i18n-html>Tracker</a><a href="history.html" data-i18n-html>History</a><a href="games.html" data-i18n-html>Games</a>
+      </div>
+    </div>
+  </footer>
+  <script src="articles.js"></script>
+  <script src="site-nav.js"></script>
+  <script src="theme.js?v=20261203-darklive5" defer></script>
+  <script src="sun-arc.js?v=20261203-darklive5" defer></script>
+  <script src="fish.js?v=20261206-es1" defer></script>
+  <script src="seawatch.js?v=20261205-pts4" defer></script>
+  <script src="crew.js?v=20261205-games9" defer></script>
+</body>
+</html>
+

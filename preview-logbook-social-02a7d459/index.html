@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="i18n.js?v=20261206-i18n2"></script>
+  <script src="logbook-social.js?v=20261205-social1"></script>
+  <script>
+    /* The Games moved to games.html: old links to them from the Tracker land there. */
+    (function () {
+      var map = { "#noble-protein-counter": 1, "#sea-watch": 1, "#games": 1 };
+      function go() {
+        if (!map[location.hash]) return false;
+        location.replace("games.html" + location.search + location.hash);
+        return true;
+      }
+      if (!go()) window.addEventListener("hashchange", go);
+    })();
+  </script>
+  <script>
+    /* When the URL has a hash, pin scroll to that target after async layout
+       (briefing, fuel, logbook, map, fish cards, images, fonts) has settled.
+       Honour scroll-margin-top. Do nothing on ordinary visits with no hash. */
+    (function () {
+      var hash = location.hash;
+      if (!hash || hash.length < 2) return;
+      try { history.scrollRestoration = "manual"; } catch (err) {}
+
+      var cancelled = false;
+      function onUser(ev) {
+        if (ev.type === "keydown") {
+          var k = ev.key;
+          if (k !== " " && k !== "PageUp" && k !== "PageDown" &&
+              k !== "ArrowUp" && k !== "ArrowDown" && k !== "Home" && k !== "End") return;
+        }
+        cancelled = true;
+        detach();
+      }
+      var types = ["wheel", "touchstart", "pointerdown", "keydown"];
+      var opts = { capture: true, passive: true };
+      function detach() {
+        for (var i = 0; i < types.length; i++) {
+          window.removeEventListener(types[i], onUser, opts);
+        }
+      }
+      for (var i = 0; i < types.length; i++) {
+        window.addEventListener(types[i], onUser, opts);
+      }
+
+      function targetEl() {
+        var id = hash.slice(1);
+        try { id = decodeURIComponent(id); } catch (err) {}
+        if (!id) return null;
+        var el = document.getElementById(id);
+        if (el) return el;
+        try { return document.querySelector(hash); } catch (err) { return null; }
+      }
+
+      function align() {
+        var el = targetEl();
+        if (!el) return false;
+        el.scrollIntoView({ block: "start", behavior: "auto" });
+        return true;
+      }
+
+      var started = 0;
+      var lastH = -1;
+      var lastTop = NaN;
+      var stableAt = 0;
+
+      function tick(now) {
+        if (cancelled) return;
+        var el = targetEl();
+        if (!el) {
+          requestAnimationFrame(tick);
+          return;
+        }
+        if (!started) started = now;
+        var hgt = document.documentElement.scrollHeight;
+        var top = el.getBoundingClientRect().top;
+        var same = (hgt === lastH) && Math.abs(top - lastTop) < 0.5;
+        if (!same) {
+          lastH = hgt;
+          stableAt = 0;
+          align();
+          lastTop = el.getBoundingClientRect().top;
+        } else if (!stableAt) {
+          stableAt = now;
+        }
+        if ((stableAt && (now - stableAt) >= 300) || (now - started) >= 3000) {
+          if (!cancelled) align();
+          detach();
+          return;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F3F1EC">
+  <meta name="description" data-i18n-attr="content" content="Follow the Nauta 70 Discovolante from La Palma to George Town, Exumas. Position, wind, speed and the arrival estimate update whenever you open this page.">
+  <title data-i18n>Atlantic Crossing</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23E8FF00'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="site.css?v=20261204-hashscroll1">
+  <link rel="stylesheet" href="noon.css?v=20261203-noon-live1">
+  <link rel="stylesheet" href="briefing.css?v=20261205-wx9">
+  <!-- theme-fouc -->
+  <script>
+    (function () {
+      try {
+        localStorage.removeItem("dv-theme");
+        localStorage.removeItem("dv-theme-effective");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="dark.css?v=20261204-sunmoon1">
+  <link rel="stylesheet" href="milestones.css?v=20261204-msclick2">
+  <link rel="stylesheet" href="fuel.css?v=20261204-fuel4">
+  <link rel="stylesheet" href="i18n.css?v=20261206-i18n5-games">
+  <link rel="stylesheet" href="logbook-social.css?v=20261205-social1">
+</head>
+<body class="tracker">
+  <header id="site-nav">
+    <div class="topbar"><div class="container topbar-inner">
+      <a class="wordmark" href="index.html">Discovolante</a>
+      <nav class="navlinks" aria-label="Site" data-i18n-attr="aria-label">
+        <a href="index.html" aria-current="page">Tracker</a>
+        <details class="nav-drop"><summary>History</summary>
+          <ul><li><a href="history.html"><span class="n">—</span><span>All articles</span></a></li><li><a href="history-nauta70-story.html"><span class="n">01</span><span>The Nauta 70 Story (1988–1992)</span></a></li><li><a href="history-design-build.html"><span class="n">02</span><span>Design &amp; Build (1991)</span></a></li><li><a href="history-drug-bust.html"><span class="n">03</span><span>Drug Bust (2015)</span></a></li><li><a href="history-orca-attack.html"><span class="n">04</span><span>The Orca Attack (2024)</span></a></li></ul>
+        </details>
+        <a href="games.html">Games</a>
+      </nav>
+      <button class="burger" type="button" aria-label="Menu" data-i18n-attr="aria-label" aria-expanded="false"><span></span><span></span></button>
+    </div></div>
+  </header>
+  <main>
+    <section class="container ms-banner-wrap" id="ms-banner" aria-label="Milestone" data-i18n-attr="aria-label" aria-live="polite" hidden></section>
+    <section class="t-hero">
+      <div class="container">
+        <div class="ics-line">
+          <svg class="ics-flags" viewBox="0 0 642 55" width="100%" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Discovolante in signal flags" data-i18n-attr="aria-label" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <title data-i18n>Discovolante in signal flags</title>
+            <defs>
+              <linearGradient id="ics-shade" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
+                <stop offset=".4" stop-color="#fff" stop-opacity="0"/>
+                <stop offset="1" stop-color="#000" stop-opacity=".1"/>
+              </linearGradient>
+              <style>
+                .ics-outline {
+                  stroke: currentColor;
+                  stroke-width: 1;
+                  stroke-opacity: .28;
+                  vector-effect: non-scaling-stroke;
+                }
+              </style>
+              <clipPath id="ics-clip-5"><rect x="270" y="3.5" width="48" height="48"/></clipPath>
+            </defs>
+            <g class="ics-bunting" aria-hidden="true">
+              <g class="ics-flag" data-letter="D">
+              <rect x="0" y="3.5" width="48" height="48" fill="#FFD100"/>
+              <rect x="0" y="15.5" width="48" height="24" fill="#012169"/>
+              <path d="M0,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M0,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="I">
+              <rect x="54" y="3.5" width="48" height="48" fill="#FFD100"/>
+              <circle cx="78" cy="27.5" r="12" fill="#111111"/>
+              <path d="M54,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M54,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="S">
+              <rect x="108" y="3.5" width="48" height="48" fill="#FFFFFF"/>
+              <rect x="124" y="19.5" width="16" height="16" fill="#012169"/>
+              <path d="M108,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M108,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="C">
+              <rect x="162" y="3.5" width="48" height="9.6" fill="#012169"/>
+              <rect x="162" y="13.1" width="48" height="9.6" fill="#FFFFFF"/>
+              <rect x="162" y="22.7" width="48" height="9.6" fill="#C8102E"/>
+              <rect x="162" y="32.3" width="48" height="9.6" fill="#FFFFFF"/>
+              <rect x="162" y="41.9" width="48" height="9.6" fill="#012169"/>
+              <path d="M162,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M162,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="O">
+              <rect x="216" y="3.5" width="48" height="48" fill="#C8102E"/>
+              <path d="M216,3.5v48h48z" fill="#FFD100"/>
+              <path d="M216,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M216,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="V">
+              <rect x="270" y="3.5" width="48" height="48" fill="#FFFFFF"/>
+              <g clip-path="url(#ics-clip-5)">
+                <path d="M270,3.5L318,51.5M318,3.5L270,51.5" fill="none" stroke="#C8102E" stroke-width="8.4" stroke-linecap="square"/>
+              </g>
+              <path d="M270,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M270,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="O">
+              <rect x="324" y="3.5" width="48" height="48" fill="#C8102E"/>
+              <path d="M324,3.5v48h48z" fill="#FFD100"/>
+              <path d="M324,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M324,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="L">
+              <rect x="378" y="3.5" width="24" height="24" fill="#FFD100"/>
+              <rect x="402" y="3.5" width="24" height="24" fill="#111111"/>
+              <rect x="378" y="27.5" width="24" height="24" fill="#111111"/>
+              <rect x="402" y="27.5" width="24" height="24" fill="#FFD100"/>
+              <path d="M378,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M378,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="A">
+              <path d="M432,3.5h48l-12,24l12,24h-48z" fill="#FFFFFF"/>
+              <path d="M456,3.5h24l-12,24l12,24h-24z" fill="#012169"/>
+              <path d="M432,3.5h48l-12,24l12,24h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M432,3.5h48l-12,24l12,24h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="N">
+              <rect x="486" y="3.5" width="12" height="12" fill="#012169"/>
+              <rect x="498" y="3.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="510" y="3.5" width="12" height="12" fill="#012169"/>
+              <rect x="522" y="3.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="486" y="15.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="498" y="15.5" width="12" height="12" fill="#012169"/>
+              <rect x="510" y="15.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="522" y="15.5" width="12" height="12" fill="#012169"/>
+              <rect x="486" y="27.5" width="12" height="12" fill="#012169"/>
+              <rect x="498" y="27.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="510" y="27.5" width="12" height="12" fill="#012169"/>
+              <rect x="522" y="27.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="486" y="39.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="498" y="39.5" width="12" height="12" fill="#012169"/>
+              <rect x="510" y="39.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="522" y="39.5" width="12" height="12" fill="#012169"/>
+              <path d="M486,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M486,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="T">
+              <rect x="540" y="3.5" width="16" height="48" fill="#C8102E"/>
+              <rect x="556" y="3.5" width="16" height="48" fill="#FFFFFF"/>
+              <rect x="572" y="3.5" width="16" height="48" fill="#012169"/>
+              <path d="M540,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M540,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="E">
+              <rect x="594" y="3.5" width="48" height="24" fill="#012169"/>
+              <rect x="594" y="27.5" width="48" height="24" fill="#C8102E"/>
+              <path d="M594,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M594,3.5h48v48h-48z" fill="none"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="container grid12">
+        <p class="label">001<span class="sep">/</span><span data-i18n>The Atlantic crossing</span></p>
+        <h1 class="display h-huge" data-i18n-html>Atlantic<br>Crossing.</h1>
+        <div class="route-meta">
+          <p class="label"><span data-i18n>La Palma</span> <span class="arrow">→</span> <span data-i18n>Exumas</span></p>
+          <p class="label" id="date-range" style="color:var(--muted)"></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="error hidden" id="error"></div>
+
+    <section class="container" aria-label="Time at sea and arrival" data-i18n-attr="aria-label">
+      <div class="blocks">
+        <div class="block block-ocean">
+          <p class="label" data-i18n>Time at sea</p>
+          <div>
+            <div class="num" id="day-big">—</div>
+            <p class="sub" id="departed"></p>
+          </div>
+        </div>
+        <div class="block block-tangerine">
+          <p class="label" data-i18n>Estimated arrival</p>
+          <div>
+            <div class="num" id="eta-big">—</div>
+            <p class="sub" data-i18n>George Town, Bahamas</p>
+            <p class="sub2" id="eta-basis"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container map-sec" aria-label="Map" data-i18n-attr="aria-label" style="margin-top:24px">
+      <div class="map-frame">
+        <div class="map-tools">
+          <button type="button" id="btn-route" data-i18n>Whole route</button>
+          <button type="button" id="btn-boat" data-i18n>Zoom to the boat</button>
+        </div>
+        <div id="map" role="img" aria-label="Map of Discovolante's Atlantic crossing" data-i18n-attr="aria-label"></div>
+        <svg id="svg-map" viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of Discovolante's Atlantic crossing" data-i18n-attr="aria-label"></svg>
+      </div>
+      <div class="map-strip">
+        <span id="strip-pos">—</span>
+        <span class="live" id="strip-live" data-i18n>Live position</span>
+      </div>
+      <p class="map-caption" id="map-caption" data-i18n>Planned route (dashed), waypoints WP0–WP13 and track so far. Not for navigation.</p>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="numbers-head">
+          <p class="label" data-i18n>The journey in numbers</p>
+          <p class="label" id="as-of-short" style="color:var(--muted)"></p>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="progress" id="progress">
+          <div class="track"><div class="fill" id="p-fill"></div><div class="dot" id="p-dot"></div></div>
+          <div class="ends"><span class="label" data-i18n>La Palma</span><span class="label pct" id="p-pct"></span><span class="label" data-i18n>George Town</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ms-sec" id="milestones" aria-label="Milestones" data-i18n-attr="aria-label" hidden>
+      <div class="container">
+        <h2 class="ms-h"><button type="button" class="ms-toggle" id="ms-toggle" aria-expanded="false" aria-controls="ms-panel">
+          <span class="daily-word" data-i18n>Milestones</span><span class="daily-chev" aria-hidden="true"></span>
+        </button></h2>
+        <div id="ms-panel" hidden>
+          <ol class="ms-list" id="ms-list"></ol>
+          <p class="ms-note" id="ms-note"></p>
+        </div>
+      </div>
+    </section>
+    <hr class="rule">
+
+    <section class="section">
+      <div class="container">
+        <div class="conditions">
+          <p class="label" data-i18n>Sailing conditions</p>
+          <dl id="facts"></dl>
+          <p class="asof" id="as-of"></p>
+          <p class="eta" id="eta"></p>
+        </div>
+        <div class="logbook" id="logbook">
+          <p class="label" data-i18n>Logbook</p>
+          <div>
+            <h2 class="display" data-i18n-html>News from<br>the boat.</h2>
+          </div>
+          <div class="crew-log hidden" id="crew-log" aria-label="Crew notes" data-i18n-attr="aria-label">
+            <p class="label" id="cl-count" data-i18n>Crew notes</p>
+            <div class="cl-box" id="cl-box">
+              <div class="cl-list" id="cl-list"></div>
+            </div>
+          </div>
+        </div>
+        <div class="noon" id="noon-report" aria-label="Noon report" data-i18n-attr="aria-label" hidden></div>
+        <div class="briefing" id="briefing" aria-label="Weather briefing" data-i18n-attr="aria-label" hidden></div>
+        <div class="fuel" id="fuel" aria-label="Fuel gauges" data-i18n-attr="aria-label" hidden></div>
+      </div>
+    </section>
+
+    <section class="visitors-sec" aria-label="Visitors" data-i18n-attr="aria-label">
+      <div class="container">
+      <div class="visitors-head">
+        <p class="label" data-i18n>Visitors</p>
+        <p class="label" id="visitor-total" style="color:var(--muted)"></p>
+      </div>
+      <ul class="visitor-list" id="visitor-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    function svgVar(name) {
+      return getComputedStyle($("svg-map")).getPropertyValue(name).trim();
+    }
+    const _t = (k, v) => DV.t(k, v);
+    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const pad2 = (n) => (n < 10 ? "0" : "") + n;
+    const fmtNum = (n, d) => DV.num(n, d);
+    function compass16(deg) {
+      return DV.compass(deg);
+    }
+    // "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC" -> {d:2, m:"Dec", y:2026, hm:"08:30"}
+    function parseDeparture(t) {
+      const m = /(\d{1,2}) (\w{3}) (\d{4}), (\d{2}:\d{2}) UTC/.exec(t || "");
+      return m ? { d: +m[1], m: DV.monEn(m[2]), y: +m[3], hm: m[4] } : null;
+    }
+    // "24 Dec 2026 10:54 UTC" -> {d, m, y, hm}
+    function parseLabel(t) {
+      const m = /(\d{1,2}) (\w{3}) (\d{4}) (\d{2}:\d{2})/.exec(t || "");
+      return m ? { d: +m[1], m: DV.monEn(m[2]), y: +m[3], hm: m[4] } : null;
+    }
+
+    async function fetchFirst(urls) {
+      let lastErr;
+      for (const url of urls) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (res.ok) return await res.json();
+          lastErr = new Error("HTTP " + res.status);
+        } catch (err) { lastErr = err; }
+      }
+      throw lastErr || new Error("Could not load");
+    }
+    async function loadData() {
+      try {
+        return await fetchFirst(["../data.json?t=" + Date.now()]);
+      } catch (err) {
+        throw new Error(_t("Could not load the latest position. Try refreshing the page."));
+      }
+    }
+    async function loadWaypoints(fallbackRoute) {
+      try {
+        const data = await fetchFirst(["waypoints.json"]);
+        const list = data.waypoints || data;
+        if (Array.isArray(list) && list.length) return list;
+      } catch (err) { /* fall back to the data.json route */ }
+      return (fallbackRoute || []).map((p) => ({ id: p.name || p.id, lat: p.lat, lon: p.lon, desc: p.label || p.desc || "", label: p.name || p.label || "" }));
+    }
+    function flagImg(code) {
+      const cc = String(code || "").toLowerCase();
+      return "https://flagcdn.com/w40/" + cc + ".png";
+    }
+    let regionNames = null;
+    function countryName(r) {
+      if (DV.lang !== "en" && r.code) {
+        try {
+          regionNames = regionNames || new Intl.DisplayNames([DV.lang], { type: "region" });
+          const n = regionNames.of(String(r.code).toUpperCase());
+          if (n) return n;
+        } catch (err) { /* fall through to the English name */ }
+      }
+      return r.name || r.code || "";
+    }
+    async function renderVisitors() {
+      const ul = $("visitor-list");
+      if (!ul) return;
+      let data;
+      try { data = await fetchFirst(["../visitors.json?t=" + Date.now()]); }
+      catch (err) { return; }
+      const rows = (data.countries || []).slice().sort((a, b) => (b.count - a.count) || String(a.name).localeCompare(b.name));
+      if (!rows.length) return;
+      ul.innerHTML = rows.map(() => '<li><img alt=""><span class="v-name"></span><span class="v-count"></span></li>').join("");
+      Array.from(ul.children).forEach((li, i) => {
+        const r = rows[i];
+        const img = li.querySelector("img");
+        img.src = flagImg(r.code);
+        img.alt = "";
+        img.width = 20;
+        img.height = 15;
+        li.querySelector(".v-name").textContent = countryName(r);
+        li.querySelector(".v-count").textContent = String(r.count);
+      });
+      const total = data.total != null ? data.total : rows.reduce((n, r) => n + (Number(r.count) || 0), 0);
+      const tot = $("visitor-total");
+      if (tot) tot.textContent = total + " " + _t("visit|visits", { n: total });
+    }
+    function setText(id, txt) {
+      const el = $(id);
+      if (!el) return;
+      if (txt) { el.textContent = txt; el.classList.remove("hidden"); }
+      else { el.textContent = ""; el.classList.add("hidden"); }
+    }
+
+    let dailyAvgOpen = false;
+
+    // ETA speed basis (refresh_family.py wording) in the page language.
+    function etaKind(kind, short) {
+      if (DV.lang === "en") return kind;
+      if (/^a typical crossing speed of/.test(kind)) return short ? _t("typical crossing speed") : _t("a typical crossing speed");
+      return _t(kind);
+    }
+    // "ETA {utc} · {ship} · {cet}. Estimate based on her {kind} of {n} kn, not a schedule." (refresh_family.py)
+    function etaSentence(L_) {
+      if (DV.lang === "en" || !L_.etaText) return L_.etaText || "";
+      const m = /^ETA (.+?) · (.+?) · (.+?)\. Estimate based on her /.exec(L_.etaText);
+      if (!m || L_.etaSpeedKn == null) return DV.label(L_.etaText);
+      return _t("ETA {utc} · {ship} · {cet}. Estimate based on {kind}, not a schedule.", {
+        utc: DV.label(m[1]), ship: DV.label(m[2]), cet: DV.label(m[3]),
+        kind: /^a typical crossing speed of/.test(L_.etaSpeedKind || "")
+          ? _t("a typical crossing speed of {n} kn", { n: DV.num(L_.etaSpeedKn, 1) })
+          : _t("her {kind} of {n} kn", { kind: etaKind(L_.etaSpeedKind), n: DV.num(L_.etaSpeedKn, 1) })
+      });
+    }
+    function renderText(data) {
+      const L_ = data.live || {};
+      const dep = parseDeparture(L_.departureText);
+      const eta = parseLabel(L_.etaUtcLabel);
+
+      // Hero date range
+      if (dep) {
+        const end = eta ? pad2(eta.d) + " " + eta.m + " " + eta.y : "";
+        setText("date-range", pad2(dep.d) + " " + dep.m + (end ? " — " + end + " " + _t("(ETA)") : " " + dep.y));
+      } else setText("date-range", "");
+
+      // Colour blocks
+      if (L_.dayCount != null) $("day-big").innerHTML = "<small>" + _t("Day") + "</small>" + pad2(L_.dayCount);
+      else $("day-big").textContent = L_.dayText ? DV.units(L_.dayText.replace(/^Day (\d+)$/, (m, n) => _t("Day {n}", { n }))) : "—";
+      setText("departed", dep ? _t("Departed {when}", { when: pad2(dep.d) + " " + dep.m + ", " + dep.hm + " UTC" }) : "");
+      $("eta-big").textContent = L_.etaShortText ? DV.label(L_.etaShortText) : "—";
+      setText("eta-basis", L_.etaSpeedKn != null ? (DV.lang === "en" ? _t("Estimate") + " · " + fmtNum(L_.etaSpeedKn, 1) + " " + _t("kn") + " " + etaKind(L_.etaSpeedKind || "average", true) : _t("Estimate") + " · " + etaKind(L_.etaSpeedKind || "average", true) + ": " + fmtNum(L_.etaSpeedKn, 1) + " " + _t("kn")) : "");
+
+      // Map strip
+      setText("strip-pos", DV.coords(L_.positionText || ""));
+      const live = parseLabel(L_.dataUtcLabel);
+      setText("strip-live", live ? _t("Live position") + " — " + live.d + " " + live.m + " " + live.y + ", " + live.hm + " UTC" : "");
+
+      // Stats
+      const stats = [];
+      if (L_.sogKn != null) stats.push({ v: fmtNum(L_.sogKn, 1), u: _t("kn"), c: _t("Current speed"), c2: _t("Speed over ground") });
+      if (L_.dtgNm != null) stats.push({ v: fmtNum(L_.dtgNm, 0), u: _t("nm"), c: _t("Distance to go"), c2: _t("Along the planned route") });
+      if (L_.runNm != null) stats.push({ v: fmtNum(L_.runNm, 1), u: _t("nm"), c: _t("Distance run"), c2: _t("Since leaving La Palma") });
+      if (L_.cogTrueDeg != null) stats.push({ v: pad2(Math.round(L_.cogTrueDeg)).padStart(3, "0") + "°", u: compass16(L_.cogTrueDeg), c: _t("Course"), c2: _t("True, over ground") });
+      $("stats").innerHTML = stats.map(() => '<div class="stat"><div><span class="num"></span><span class="unit"></span></div><p class="label cap"></p><p class="cap2"></p></div>').join("");
+      Array.from($("stats").children).forEach((el, i) => {
+        el.querySelector(".num").textContent = stats[i].v;
+        el.querySelector(".unit").textContent = stats[i].u;
+        el.querySelector(".cap").textContent = stats[i].c;
+        el.querySelector(".cap2").textContent = stats[i].c2;
+      });
+      const short = parseLabel(L_.fetchedUtcLabel || L_.dataUtcLabel);
+      setText("as-of-short", short ? _t("As of {when}", { when: short.d + " " + short.m + ", " + short.hm + " UTC" }) : "");
+
+      // Progress
+      if (L_.progressPct != null) {
+        const pct = Math.max(0, Math.min(100, Number(L_.progressPct)));
+        $("p-fill").style.width = pct + "%";
+        $("p-dot").style.left = pct + "%";
+        $("p-pct").textContent = _t("{n}% complete", { n: fmtNum(pct, 2) });
+        $("progress").classList.remove("hidden");
+      } else $("progress").classList.add("hidden");
+
+      // Conditions
+      function windFrom(L) {
+        const en = L.twsText.replace(/^[\d.]+ kn\s*/, "");
+        if (DV.lang === "en" || L.twdTrueDeg == null) return DV.lang === "en" ? en : DV.label(en);
+        return _t("from {dir} ({deg}°)", { dir: DV.compass(L.twdTrueDeg), deg: String(Math.round(L.twdTrueDeg) % 360).padStart(3, "0") });
+      }
+      const facts = [
+        ["True wind", L_.twsKn != null ? fmtNum(L_.twsKn, 1) + " " + _t("kn") : "", L_.twsText ? windFrom(L_) : ""],
+        ["Average speed", DV.units(L_.avgText || ""), "Since departure", L_.dailyAvgSpeeds],
+        ["Day at sea", L_.dayText ? DV.units(L_.dayText.replace(/^Day (\d+)$/, (m, n) => _t("Day {n}", { n }))) : "", ""],
+        ["Position", DV.coords(L_.positionText || ""), ""],
+      ].filter((f) => f[1]);
+      $("facts").textContent = "";
+      facts.forEach((f) => {
+        const row = document.createElement("div");
+        const days = Array.isArray(f[3]) ? f[3].filter((d) => d && d.day != null && d.kn != null) : [];
+        if (f[0] === "Average speed" && days.length) {
+          row.className = "fact-avg";
+          const det = document.createElement("details");
+          det.id = "avg-details";
+          det.open = dailyAvgOpen;
+          const sum = document.createElement("summary");
+          const dt = document.createElement("span");
+          dt.className = "avg-dt";
+          dt.textContent = _t(f[0]);
+          const dd = document.createElement("span");
+          dd.className = "avg-dd";
+          dd.textContent = f[1];
+          const pill = document.createElement("span");
+          pill.className = "daily-pill";
+          const word = document.createElement("span");
+          word.className = "daily-word";
+          word.textContent = _t("Daily");
+          pill.appendChild(word);
+          const chev = document.createElement("i");
+          chev.className = "daily-chev";
+          chev.setAttribute("aria-hidden", "true");
+          pill.appendChild(chev);
+          sum.appendChild(dt);
+          sum.appendChild(dd);
+          sum.appendChild(pill);
+          if (f[2]) {
+            const since = document.createElement("small");
+            since.className = "avg-since";
+            since.textContent = _t(f[2]);
+            sum.appendChild(since);
+          }
+          det.appendChild(sum);
+          const list = document.createElement("ol");
+          list.className = "daily-avg-list";
+          list.id = "daily-avg-list";
+          days.forEach((d) => {
+            const li = document.createElement("li");
+            const day = document.createElement("span");
+            day.className = "d-day";
+            day.textContent = DV.lang !== "en" && d.date ? (+d.date.slice(8, 10)) + " " + DV.mon(+d.date.slice(5, 7) - 1) : (d.dateLabel || _t("Day {n}", { n: d.day }));
+            const kn = document.createElement("span");
+            kn.className = "d-kn";
+            kn.textContent = DV.lang !== "en" ? fmtNum(d.kn, 1) + " " + _t("kn") + (d.partial ? " " + _t("so far") : "") : (d.text || (fmtNum(d.kn, 1) + " kn" + (d.partial ? " so far" : "")));
+            li.appendChild(day);
+            li.appendChild(kn);
+            list.appendChild(li);
+          });
+          det.appendChild(list);
+          det.addEventListener("toggle", () => { dailyAvgOpen = det.open; });
+          row.appendChild(det);
+        } else {
+          const dt = document.createElement("dt");
+          dt.textContent = _t(f[0]);
+          const dd = document.createElement("dd");
+          dd.textContent = f[1];
+          if (f[2]) { const s = document.createElement("small"); s.textContent = f[2]; dd.appendChild(s); }
+          row.appendChild(dt);
+          row.appendChild(dd);
+        }
+        $("facts").appendChild(row);
+      });
+      setText("as-of", L_.updatedText ? _t("Figures as of {when}.", { when: DV.label(L_.updatedText) }) : "");
+      setText("eta", etaSentence(L_));
+    }
+
+    let map, routeLine, trackLine, boatMarker, routeBounds, boatBounds;
+
+    function isDest(wp) { return !!wp.destination || wp.id === "GEORGETOWN" || wp.label === "George Town"; }
+
+    function addWaypointLayer(map, waypoints) {
+      const items = [];
+      (waypoints || []).forEach((wp) => {
+        if (wp.lat == null || wp.lon == null) return;
+        const label = wp.label || wp.id || wp.name || "";
+        const dest = isDest(wp);
+        const start = wp.id === "WP0";
+        const marker = L.circleMarker([wp.lat, wp.lon], {
+          radius: dest || start ? 4.5 : 3, color: "#F3F1EC", weight: 1.4,
+          fillColor: dest ? "#E8FF00" : "#1A243F", fillOpacity: 1, opacity: 0.95,
+        }).addTo(map);
+        const title = [label, wp.desc ? _t(wp.desc) : ""].filter(Boolean).join(" · ");
+        if (title) marker.bindPopup(title);
+        marker.bindTooltip(dest ? label.toUpperCase() : label, {
+          permanent: true, direction: dest ? "bottom" : (start ? "left" : "right"),
+          offset: dest ? [0, 4] : (start ? [-6, 0] : [6, 0]), className: "wp-label", opacity: 1,
+        });
+        items.push({ marker, force: dest || start });
+      });
+      function refreshLabels() {
+        const placed = [];
+        items.slice().sort((a, b) => b.force - a.force).forEach((item) => {
+          const pt = map.latLngToLayerPoint(item.marker.getLatLng());
+          const clash = placed.some((q) => Math.hypot(pt.x - q.x, pt.y - q.y) < 34);
+          if (item.force || !clash) { item.marker.openTooltip(); placed.push(pt); }
+          else item.marker.closeTooltip();
+        });
+      }
+      map.on("zoomend moveend", refreshLabels);
+      map.whenReady(refreshLabels);
+      setTimeout(refreshLabels, 0);
+    }
+
+    function placeLabel(map, latlng, text, cls, anchor) {
+      return L.marker(latlng, {
+        interactive: false, keyboard: false,
+        icon: L.divIcon({ className: "", iconSize: [0, 0], html: '<div class="place-label ' + (cls || "") + '" style="transform:translate(' + (anchor || "-50%,-50%") + ')">' + text + "</div>" }),
+      }).addTo(map);
+    }
+
+
+      function mapSeaLand() {
+        const el = document.getElementById("map") || document.documentElement;
+        const cs = getComputedStyle(el);
+        const parse = (prop, fallback) => (cs.getPropertyValue(prop) || fallback).split(",").map((s) => parseInt(s.trim(), 10));
+        return { SEA: parse("--map-sea", "26, 36, 63"), LAND: parse("--map-land", "243, 241, 236") };
+      }
+    // Base map: Esri World Ocean Base (no labels), recoloured per tile into the
+    // boat palette: sea -> Navy #1A243F, land -> Off White #F3F1EC.
+    function duotoneLayer() {
+      const URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}";
+      const Layer = L.GridLayer.extend({
+        createTile(coords, done) {
+          const tile = document.createElement("canvas");
+          tile.width = tile.height = 256;
+          const ctx = tile.getContext("2d", { willReadFrequently: true });
+          const { SEA, LAND } = mapSeaLand();
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => {
+            ctx.drawImage(img, 0, 0, 256, 256);
+            try {
+              const d = ctx.getImageData(0, 0, 256, 256), px = d.data;
+              for (let i = 0; i < px.length; i += 4) {
+                // sea is blue (B well above R); land is grey/green
+                const t = Math.max(0, Math.min(1, (42 - (px[i + 2] - px[i])) / 24));
+                px[i] = SEA[0] + t * (LAND[0] - SEA[0]);
+                px[i + 1] = SEA[1] + t * (LAND[1] - SEA[1]);
+                px[i + 2] = SEA[2] + t * (LAND[2] - SEA[2]);
+                px[i + 3] = 255;
+              }
+              ctx.putImageData(d, 0, 0);
+            } catch (e) { /* tainted canvas: leave the original grey tile */ }
+            done(null, tile);
+          };
+          img.onerror = () => { const c = mapSeaLand().SEA; ctx.fillStyle = "rgb("+c[0]+","+c[1]+","+c[2]+")"; ctx.fillRect(0, 0, 256, 256); done(null, tile); };
+          img.src = L.Util.template(URL, coords);
+          return tile;
+        },
+      });
+      const layer = new Layer({
+        maxZoom: 16, maxNativeZoom: 13,
+        attribution: 'Tiles &copy; Esri &mdash; Sources: GEBCO, NOAA, CHS, OSU, UNH, CSUMB, National Geographic, DeLorme, NAVTEQ, and Esri',
+      });
+      window.__dvOceanLayer = layer;
+      // theme.js fires "discovolante-theme" on every 2-minute check, not only when
+      // the theme flips. Recolour the tiles only on a real flip, and never touch
+      // the view or the map size here.
+      let lastEff = (window.__dvTheme && window.__dvTheme.effective) || null;
+      document.addEventListener("discovolante-theme", function (ev) {
+        const eff = (ev && ev.detail && ev.detail.effective) || (window.__dvTheme && window.__dvTheme.effective) || null;
+        if (eff === lastEff) return;
+        lastEff = eff;
+        try { layer.redraw(); } catch (e) {}
+        try { if (window.__dvMapSync) window.__dvMapSync("theme"); } catch (e) {}
+      });
+      return layer;
+    }
+
+    function setupLeaflet(data, waypoints) {
+      const wps = (waypoints && waypoints.length) ? waypoints : (data.route || []);
+      const route = wps.map((p) => [p.lat, p.lon]);
+      const track = (data.track || []).map((p) => [p.lat, p.lon]);
+      const live = data.live || {};
+      const boat = live.lat != null && live.lon != null ? [live.lat, live.lon] : (track.length ? track[track.length - 1] : null);
+
+      if (L.Control && L.Control.Zoom) {
+        L.Control.Zoom.prototype.options.zoomInTitle = _t("Zoom in");
+        L.Control.Zoom.prototype.options.zoomOutTitle = _t("Zoom out");
+      }
+      map = L.map("map", { scrollWheelZoom: false, worldCopyJump: false, zoomSnap: 0.25 });
+      duotoneLayer().addTo(map);
+
+      if (route.length) {
+        routeLine = L.polyline(route, { color: "#E2C79C", weight: 1.6, dashArray: "5 7", opacity: 0.9 }).addTo(map);
+        routeLine.bindPopup(_t("Planned route · La Palma to George Town"));
+      }
+      if (track.length > 1) {
+        trackLine = L.polyline(track, { color: "#E8FF00", weight: 3.5, opacity: 1 }).addTo(map);
+        trackLine.bindPopup(_t("Track so far"));
+      }
+      addWaypointLayer(map, wps);
+      placeLabel(map, [29.6, -46], _t("Atlantic Ocean"), "ocean");
+      placeLabel(map, [29.35, -17.9], _t("La Palma"), "", "-50%,-100%");
+      placeLabel(map, [26.2, -76.4], _t("Exumas"), "", "-50%,-100%");
+      if (boat) {
+        boatMarker = L.marker(boat, {
+          zIndexOffset: 600,
+          icon: L.divIcon({ className: "", iconSize: [20, 20], iconAnchor: [10, 10], html: '<div class="boat-dot"><b></b><i></i></div>' }),
+        }).addTo(map).bindPopup(DV.coords(live.positionText || "") || "Discovolante");
+      }
+
+      routeBounds = route.length ? L.latLngBounds(route).pad(0.06) : (boat ? L.latLngBounds([boat, boat]).pad(0.4) : null);
+      if (boat) {
+        const pad = 0.45;
+        boatBounds = L.latLngBounds([boat[0] - pad, boat[1] - pad], [boat[0] + pad, boat[1] + pad]);
+        if (track.length > 1) boatBounds.extend(L.latLngBounds(track).pad(0.3));
+      }
+      if (routeBounds) map.fitBounds(routeBounds, { animate: false });
+      else if (boat) map.setView(boat, 7, { animate: false });
+
+      // ---- View stability --------------------------------------------------
+      // The map only changes view (a) on the first fit above, (b) when the visitor
+      // moves it, (c) via the two buttons. Nothing else may call setView/fitBounds.
+      // If the container size really changes (resize, rotation, layout shift) the
+      // current view is kept and every layer is re-projected, so the tiles, track,
+      // boat marker, waypoints and labels cannot drift apart.
+      let userMoved = false;
+      const mapEl = map.getContainer();
+      ["pointerdown", "wheel", "touchstart", "keydown"].forEach((t) =>
+        mapEl.addEventListener(t, () => { userMoved = true; }, { passive: true }));
+      ["btn-route", "btn-boat"].forEach((id) => $(id).addEventListener("click", () => { userMoved = true; }));
+
+      function reprojectOverlays() {
+        [routeLine, trackLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+      }
+      let syncQueued = false;
+      function syncMap(reason) {
+        if (syncQueued) return;
+        syncQueued = true;
+        requestAnimationFrame(() => {
+          syncQueued = false;
+          const w = mapEl.clientWidth, hgt = mapEl.clientHeight;
+          if (!w || !hgt) return;            // hidden: nothing to measure
+          const sz = map.getSize();
+          if (sz.x !== w || sz.y !== hgt) {
+            const center = map.getCenter(), zoom = map.getZoom();
+            map.invalidateSize({ animate: false, pan: false });
+            if (!userMoved && routeBounds) map.fitBounds(routeBounds, { animate: false });
+            else map.setView(center, zoom, { animate: false, reset: true });
+          }
+          reprojectOverlays();
+        });
+      }
+      window.__dvMapSync = syncMap;
+      if (window.ResizeObserver) new ResizeObserver(() => syncMap("resize")).observe(mapEl);
+      window.addEventListener("load", () => syncMap("load"));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncMap("fonts"));
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) syncMap("visible"); });
+      map.on("zoomend moveend", reprojectOverlays);
+
+      $("btn-route").addEventListener("click", () => { if (routeBounds) map.fitBounds(routeBounds); });
+      $("btn-boat").addEventListener("click", () => {
+        if (boatBounds) map.fitBounds(boatBounds);
+        else if (boat) map.setView(boat, 9);
+        if (boatMarker) boatMarker.openPopup();
+      });
+      map.on("click", () => map.scrollWheelZoom.enable());
+    }
+
+    function mercatorY(lat) {
+      const r = (Math.max(-85, Math.min(85, lat)) * Math.PI) / 180;
+      return Math.log(Math.tan(Math.PI / 4 + r / 2));
+    }
+    function project(lon, lat, bounds, box) {
+      const x = box.x + ((lon - bounds.west) / (bounds.east - bounds.west)) * box.w;
+      const y0 = mercatorY(bounds.north);
+      const y1 = mercatorY(bounds.south);
+      const y = box.y + ((mercatorY(lat) - y0) / (y1 - y0)) * box.h;
+      return { x, y };
+    }
+
+    function setupSvg(data, waypoints) {
+      document.body.classList.add("no-leaflet");
+      const svg = $("svg-map");
+      const ink = svgVar("--ink");
+      const muted = svgVar("--muted");
+      const line = svgVar("--line");
+      const water = svgVar("--bg");
+      const land = svgVar("--paper");
+      const routeC = svgVar("--route");
+      const trackC = svgVar("--track");
+      const bounds = { west: -83, east: -11, south: 16.5, north: 32.5 };
+      const box = { x: 44, y: 22, w: 740, h: 300 };
+      const p = (lon, lat) => project(lon, lat, bounds, box);
+      const pts = (arr) => arr.map(([lon, lat]) => {
+        const q = p(lon, lat);
+        return q.x.toFixed(1) + "," + q.y.toFixed(1);
+      }).join(" ");
+
+      const landRings = [
+        [[-11,32.5],[-9.5,32.5],[-9.5,31],[-10.1,29.5],[-11.8,28.3],[-13.4,27.4],[-14.6,26.1],[-15.6,24.4],[-16.3,22.8],[-16.9,21],[-17.1,19.5],[-16.6,17.4],[-16.3,16.5],[-11,16.5]],
+        [[-83,32.5],[-81.4,32.5],[-81.4,30.4],[-81.4,28.6],[-80.4,25.6],[-80.15,25.15],[-81.4,24.55],[-82.2,25.3],[-82.8,27.6],[-83,29.8],[-83,32.5]],
+        [[-84.3,21.95],[-82.4,23.15],[-80.9,23.12],[-78.8,22.45],[-77.2,21.55],[-74.2,20.22],[-74.5,19.9],[-76.6,19.85],[-78.6,20.7],[-81.2,21.8],[-84.1,21.85]],
+        [[-74.45,19.9],[-72.2,19.95],[-69.9,19.65],[-68.35,18.7],[-68.65,18],[-71.15,17.5],[-72.5,18],[-74.3,18.35]],
+      ];
+
+      const wps = (waypoints && waypoints.length) ? waypoints : (data.route || []);
+      const route = wps.map((x) => [x.lon, x.lat]);
+      const track = (data.track || []).map((x) => [x.lon, x.lat]);
+      const live = data.live || {};
+      const ns = "http://www.w3.org/2000/svg";
+      const add = (tag, attrs) => {
+        const el = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+        svg.appendChild(el);
+        return el;
+      };
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      add("rect", { x: box.x, y: box.y, width: box.w, height: box.h, fill: water, stroke: line });
+      landRings.forEach((ring) => add("polygon", { points: pts(ring), fill: land, stroke: line, "stroke-width": "0.8" }));
+      [20, 25, 30].forEach((lat) => {
+        const a = p(bounds.west, lat), b = p(bounds.east, lat);
+        add("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: line, "stroke-width": "1" });
+        const t = add("text", { x: box.x - 6, y: a.y + 4, "text-anchor": "end", fill: muted, "font-size": "11", "font-family": "IBM Plex Mono, monospace" });
+        t.textContent = lat + "°N";
+      });
+      [-80, -70, -60, -50, -40, -30, -20].forEach((lon) => {
+        const a = p(lon, bounds.south);
+        add("line", { x1: a.x, y1: box.y, x2: a.x, y2: box.y + box.h, stroke: line, "stroke-width": "1" });
+        const t = add("text", { x: a.x, y: box.y + box.h + 14, "text-anchor": "middle", fill: muted, "font-size": "11", "font-family": "IBM Plex Mono, monospace" });
+        t.textContent = Math.abs(lon) + "°" + _t("W");
+      });
+      if (route.length) add("polyline", { points: pts(route), fill: "none", stroke: routeC, "stroke-width": "1.6", "stroke-dasharray": "6 5", "stroke-linejoin": "round", opacity: "0.75" });
+      if (track.length > 1) add("polyline", { id: "svg-track", points: pts(track), fill: "none", stroke: trackC, "stroke-width": "2.8", "stroke-linejoin": "round" });
+      const placed = [];
+      wps.forEach((wp) => {
+        const q = p(wp.lon, wp.lat);
+        const dest = !!wp.destination || wp.id === "GEORGETOWN" || wp.label === "George Town";
+        const start = wp.id === "WP0";
+        add("circle", { cx: q.x, cy: q.y, r: dest || start ? "3.2" : "2.4", fill: land, stroke: routeC, "stroke-width": "1.2" });
+        const label = wp.label || wp.id || "";
+        const force = dest || start;
+        const clash = placed.some((s) => Math.hypot(q.x - s.x, q.y - s.y) < 22);
+        if (!label || (clash && !force)) return;
+        const anchor = dest || start ? "end" : "start";
+        const tx = dest || start ? q.x - 6 : q.x + 6;
+        const ty = q.y - 5;
+        const text = add("text", { x: tx, y: ty, "text-anchor": anchor, fill: ink, "font-size": "11", "font-family": "IBM Plex Mono, monospace", "font-weight": "650" });
+        text.textContent = label;
+        placed.push(q);
+      });
+      if (live.lat != null && live.lon != null) {
+        const b = p(live.lon, live.lat);
+        const cog = live.cogTrueDeg || 0;
+        const g = add("g", { id: "svg-boat", transform: "rotate(" + cog + " " + b.x + " " + b.y + ")" });
+        const poly = document.createElementNS(ns, "polygon");
+        const s = 8;
+        poly.setAttribute("points", b.x + "," + (b.y - s) + " " + (b.x + s * 0.72) + "," + (b.y + s * 0.7) + " " + b.x + "," + (b.y + s * 0.22) + " " + (b.x - s * 0.72) + "," + (b.y + s * 0.7));
+        poly.setAttribute("fill", trackC);
+        poly.setAttribute("stroke", land);
+        poly.setAttribute("stroke-width", "1.4");
+        g.appendChild(poly);
+      }
+    }
+
+
+    const REFRESH_MS = 15 * 60 * 1000;
+    let lastFetchAt = 0;
+
+    function updateLiveMap(data) {
+      const live = data.live || {};
+      const trackLatLngs = (data.track || []).map((p) => [p.lat, p.lon]);
+      const boat = live.lat != null && live.lon != null ? [live.lat, live.lon] : (trackLatLngs.length ? trackLatLngs[trackLatLngs.length - 1] : null);
+
+      if (map) {
+        if (trackLatLngs.length > 1) {
+          if (trackLine) trackLine.setLatLngs(trackLatLngs);
+          else {
+            trackLine = L.polyline(trackLatLngs, { color: "#E8FF00", weight: 3.5, opacity: 1 }).addTo(map);
+            trackLine.bindPopup(_t("Track so far"));
+          }
+        }
+        if (boat) {
+          if (boatMarker) {
+            boatMarker.setLatLng(boat);
+            boatMarker.setPopupContent(DV.coords(live.positionText || "") || "Discovolante");
+          } else {
+            boatMarker = L.marker(boat, {
+              zIndexOffset: 600,
+              icon: L.divIcon({ className: "", iconSize: [20, 20], iconAnchor: [10, 10], html: '<div class="boat-dot"><b></b><i></i></div>' }),
+            }).addTo(map).bindPopup(DV.coords(live.positionText || "") || "Discovolante");
+          }
+          const pad = 0.45;
+          boatBounds = L.latLngBounds([boat[0] - pad, boat[1] - pad], [boat[0] + pad, boat[1] + pad]);
+          if (trackLatLngs.length > 1) boatBounds.extend(L.latLngBounds(trackLatLngs).pad(0.3));
+        }
+        // Keep the visitor's view; just re-project overlays so they match the tiles.
+        try { if (trackLine) trackLine.redraw(); } catch (e) {}
+        if (window.__dvMapSync) window.__dvMapSync("data");
+        return;
+      }
+
+      const svg = $("svg-map");
+      if (!svg || !document.body.classList.contains("no-leaflet")) return;
+      const bounds = { west: -83, east: -11, south: 16.5, north: 32.5 };
+      const box = { x: 44, y: 22, w: 740, h: 300 };
+      const p = (lon, lat) => project(lon, lat, bounds, box);
+      const pts = (arr) => arr.map(([lon, lat]) => {
+        const q = p(lon, lat);
+        return q.x.toFixed(1) + "," + q.y.toFixed(1);
+      }).join(" ");
+      const track = (data.track || []).map((x) => [x.lon, x.lat]);
+      const trackC = svgVar("--track");
+      const land = svgVar("--paper");
+      const ns = "http://www.w3.org/2000/svg";
+      if (track.length > 1) {
+        let el = $("svg-track");
+        if (!el) {
+          el = document.createElementNS(ns, "polyline");
+          el.setAttribute("id", "svg-track");
+          el.setAttribute("fill", "none");
+          el.setAttribute("stroke", trackC);
+          el.setAttribute("stroke-width", "2.8");
+          el.setAttribute("stroke-linejoin", "round");
+          const boatEl = $("svg-boat");
+          if (boatEl) svg.insertBefore(el, boatEl);
+          else svg.appendChild(el);
+        }
+        el.setAttribute("points", pts(track));
+      }
+      if (live.lat != null && live.lon != null) {
+        const b = p(live.lon, live.lat);
+        const cog = live.cogTrueDeg || 0;
+        let g = $("svg-boat");
+        if (g) g.parentNode.removeChild(g);
+        g = document.createElementNS(ns, "g");
+        g.setAttribute("id", "svg-boat");
+        g.setAttribute("transform", "rotate(" + cog + " " + b.x + " " + b.y + ")");
+        const poly = document.createElementNS(ns, "polygon");
+        const s = 8;
+        poly.setAttribute("points", b.x + "," + (b.y - s) + " " + (b.x + s * 0.72) + "," + (b.y + s * 0.7) + " " + b.x + "," + (b.y + s * 0.22) + " " + (b.x - s * 0.72) + "," + (b.y + s * 0.7));
+        poly.setAttribute("fill", trackC);
+        poly.setAttribute("stroke", land);
+        poly.setAttribute("stroke-width", "1.4");
+        g.appendChild(poly);
+        svg.appendChild(g);
+      }
+    }
+
+    // ---- Crew logbook (Google Form -> logbook/logbook.json, built by fetch_logbook.py) ----
+    // Photos on (unveiled 4 Dec 2026): processed JPEGs in logbook/photos/.
+    const LOGBOOK_PHOTOS = true;
+    const DEPARTURE_MS = Date.parse("2026-12-02T08:30:00Z");
+    let logEntries = [];
+    let logLoaded = false;
+
+    function dayAtSea(utc) {
+      const t = Date.parse(utc || "");
+      if (!isFinite(t)) return "";
+      // Same rule as refresh_family.py: Day 1 starts at departure, a new day every 24 hours.
+      return _t("Day {n}", { n: Math.max(1, Math.floor((t - DEPARTURE_MS) / 86400000) + 1) });
+    }
+    // Compact time from utcLabel / shipLabel: "13:22 UTC", or "13:22 UTC (09:22 ship)" when the zone differs.
+    function hmFrom(label, re) {
+      const m = (label || "").match(re);
+      return m ? m[1] : "";
+    }
+    function logTime(e) {
+      const utcHm = hmFrom(e.utcLabel, /(\d{1,2}:\d{2})\s*UTC/) || (function () {
+        const t = Date.parse(e.utc || "");
+        if (!isFinite(t)) return "";
+        const d = new Date(t);
+        const p = (n) => String(n).padStart(2, "0");
+        return p(d.getUTCHours()) + ":" + p(d.getUTCMinutes());
+      })();
+      if (!utcHm) return "";
+      const shipHm = hmFrom(e.shipLabel, /(\d{1,2}:\d{2})\s*ship/);
+      if (shipHm && shipHm !== utcHm) return _t("{u} UTC ({s} ship)", { u: utcHm, s: shipHm });
+      return utcHm + " UTC";
+    }
+    function el(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    function renderLogText(text) {
+      const p = el("p", "cl-text");
+      const src = text || "";
+      // Allow a same-page hash link only; everything else stays plain text.
+      const re = /<a href="#([A-Za-z][\w:-]*)">([^<]*)<\/a>/g;
+      let last = 0, m;
+      while ((m = re.exec(src))) {
+        if (m.index > last) p.appendChild(document.createTextNode(src.slice(last, m.index)));
+        const a = document.createElement("a");
+        a.href = "#" + m[1];
+        a.textContent = m[2];
+        a.className = "cl-inpage";
+        p.appendChild(a);
+        last = re.lastIndex;
+      }
+      if (last < src.length) p.appendChild(document.createTextNode(src.slice(last)));
+      return p;
+    }
+    function renderLogbook() {
+      const wrap = $("crew-log");
+      const list = $("cl-list");
+      if (!logLoaded) { wrap.classList.add("hidden"); return; }
+      wrap.classList.remove("hidden");
+      list.textContent = "";
+      const n = logEntries.length;
+      $("cl-count").textContent = _t("Crew notes") + " \u00b7 " + n;
+      $("cl-box").classList.toggle("is-empty", n === 0);
+      logEntries.forEach((e) => {
+        const art = el("article", "cl-note");
+        art.appendChild(renderLogText(e.text || ""));
+        if (e._untranslated) art.appendChild(el("p", "cl-lang-note", _t("Original text in English; the Italian translation is on its way.")));
+        if (LOGBOOK_PHOTOS && Array.isArray(e.photos)) {
+          const ph = el("div", "cl-photos");
+          e.photos.forEach((p) => {
+            if (!p || !/^photos\/[\w.-]+\.jpg$/.test(p.src || "")) return;
+            const a = document.createElement("a");
+            a.href = "../logbook/" + p.src; a.target = "_blank"; a.rel = "noopener";
+            const img = document.createElement("img");
+            img.src = "../logbook/" + p.src;
+            img.alt = _t("Photo from {who}", { who: e.name ? (DV.has(e.name) ? _t(e.name) : e.name) : _t("the crew") });
+            img.loading = "lazy";
+            if (p.w && p.h) { img.width = p.w; img.height = p.h; }
+            a.appendChild(img); ph.appendChild(a);
+          });
+          if (ph.childNodes.length) art.appendChild(ph);
+        }
+        const meta = el("p", "cl-meta");
+        meta.appendChild(el("strong", "cl-name", e.name ? (DV.has(e.name) ? _t(e.name) : e.name) : _t("Crew")));
+        const day = dayAtSea(e.utc);
+        if (day) { meta.appendChild(el("span", "cl-dot", "\u00b7")); meta.appendChild(el("span", "cl-day", day)); }
+        const when = logTime(e);
+        if (when) { meta.appendChild(el("span", "cl-dot", "\u00b7")); meta.appendChild(el("span", "cl-time", when)); }
+        const foot = el("div", "cl-foot");
+        foot.appendChild(meta);
+        art.appendChild(foot);
+        if (e.id && window.DVSocial) window.DVSocial.mount(art, String(e.id), foot);
+        list.appendChild(art);
+      });
+    }
+    // Italian (or other) text for each note comes from logbook/logbook.<lang>.json:
+    // { "entries": { "<id>": { "fp": "<fingerprint of the English text>", "text": "..." } } }.
+    // A translation is used only while its fingerprint matches the English note it
+    // belongs to; otherwise the note shows in English (with a small notice).
+    async function translateEntries(entries) {
+      if (DV.lang === "en") return entries;
+      let side = null;
+      try {
+        const r = await fetch("../logbook/logbook." + DV.lang + ".json?t=" + Date.now(), { cache: "no-store" });
+        if (r.ok) side = await r.json();
+      } catch (err) { /* no sidecar yet */ }
+      const map = (side && side.entries) || {};
+      return entries.map((e) => {
+        const s = map[e.id];
+        if (s && typeof s.text === "string" && s.fp === DV.fp([e.text])) return Object.assign({}, e, { text: s.text });
+        return Object.assign({}, e, { _untranslated: true });
+      });
+    }
+    async function loadLogbook() {
+      try {
+        const res = await fetch("../logbook/logbook.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const doc = await res.json();
+        logEntries = Array.isArray(doc.entries) ? doc.entries.filter((e) => e && typeof e.text === "string") : [];
+        logEntries = await translateEntries(logEntries);
+        logLoaded = true;
+        renderLogbook();
+        setupLogDrag();
+      } catch (err) { /* keep whatever is showing; stay hidden if never loaded */ }
+    }
+    // Desktop: click-and-drag scrolls the list (phones already scroll by touch).
+    // Ignore fine pointer movement so a short click can still select text.
+    function setupLogDrag() {
+      const box = $("cl-box");
+      if (!box || box.dataset.dragReady) return;
+      box.dataset.dragReady = "1";
+      let dragging = false, startY = 0, startScroll = 0, moved = false;
+      const THRESH = 6;
+      box.addEventListener("pointerdown", (ev) => {
+        if (ev.pointerType !== "mouse" || ev.button !== 0) return;
+        if (ev.target && ev.target.closest && ev.target.closest("a, button, input, textarea, select, label, .cl-social, .cl-shaka")) return;
+        dragging = true; moved = false;
+        startY = ev.clientY; startScroll = box.scrollTop;
+        box.classList.add("is-grabbing");
+      });
+      window.addEventListener("pointermove", (ev) => {
+        if (!dragging) return;
+        const dy = ev.clientY - startY;
+        if (!moved && Math.abs(dy) < THRESH) return;
+        if (!moved) {
+          moved = true;
+          try { box.setPointerCapture(ev.pointerId); } catch (err) {}
+        }
+        ev.preventDefault();
+        box.scrollTop = startScroll - dy;
+      }, { passive: false });
+      const stop = (ev) => {
+        if (!dragging) return;
+        dragging = false;
+        box.classList.remove("is-grabbing");
+        try { if (ev && ev.pointerId != null) box.releasePointerCapture(ev.pointerId); } catch (err) {}
+      };
+      window.addEventListener("pointerup", stop);
+      window.addEventListener("pointercancel", stop);
+    }
+
+    async function refreshLive() {
+      if (document.hidden) return;
+      try {
+        const data = await loadData();
+        lastFetchAt = Date.now();
+        renderText(data);
+        updateLiveMap(data);
+        await renderVisitors();
+        await loadLogbook();
+      } catch (err) { /* keep last good data */ }
+    }
+
+    function startAutoRefresh() {
+      setInterval(refreshLive, REFRESH_MS);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && lastFetchAt && (Date.now() - lastFetchAt >= REFRESH_MS)) refreshLive();
+      });
+    }
+
+    async function main() {
+      let data;
+      try { data = await loadData(); }
+      catch (err) {
+        $("error").classList.remove("hidden");
+        $("error").textContent = err.message || _t("Could not load the latest position.");
+        return;
+      }
+      lastFetchAt = Date.now();
+      const waypoints = await loadWaypoints(data.route);
+      renderText(data);
+      await renderVisitors();
+      loadLogbook();
+      if (window.L && typeof L.map === "function") setupLeaflet(data, waypoints);
+      else setupSvg(data, waypoints);
+      $("btn-route").addEventListener("click", () => { if (!map) setupSvg(data, waypoints); });
+      startAutoRefresh();
+    }
+    main();
+  </script>
+  <footer class="site-footer">
+    <div class="container grid12">
+      <div>
+        <p class="wm">Discovolante</p>
+        <p data-i18n>Position and conditions come from the boat. Arrival times are estimates, not a schedule. This page is for family and friends and is not for navigation.</p>
+      </div>
+      <div class="links">
+        <a href="index.html" data-i18n>Tracker</a><a href="history.html" data-i18n>History</a><a href="games.html" data-i18n>Games</a>
+      </div>
+    </div>
+  </footer>
+  <script src="articles.js"></script>
+  <script src="site-nav.js"></script>
+  <script src="noon.js?v=20261203-noon-live1" defer></script>
+  <script src="briefing.js?v=20261206-wx6" defer></script>
+  <script src="theme.js?v=20261203-darklive5" defer></script>
+  <script src="milestones-icons.js?v=20261206-tropic1" defer></script>
+  <script src="milestones.js?v=20261206-tropic1" defer></script>
+  <script src="sun-arc.js?v=20261203-darklive5" defer></script>
+  <script src="fuel.js?v=20261204-fuel4" defer></script>
+</body>
+</html>
