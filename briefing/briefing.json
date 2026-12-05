@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "kind": "morning",
-  "title": "Morning briefing.",
-  "header": "☀️ Morning briefing — Saturday 5 December 2026",
-  "emoji": "☀️",
+  "kind": "evening",
+  "title": "Evening briefing.",
+  "header": "🌙 Evening briefing — Saturday 5 December 2026",
+  "emoji": "🌙",
   "context": "underway, day 4 of crossing",
-  "utc": "2026-12-05T06:35:00Z",
-  "utcLabel": "5 Dec 2026 06:35 UTC",
-  "shipLabel": "5 Dec 2026 06:35 ship's time (UTC+0)",
-  "madridLabel": "5 Dec 2026 07:35 CET (Europe/Madrid)",
-  "timeLine": "06:35 UTC = 06:35 ship's time (UTC+0) = 07:35 CET (Europe/Madrid)",
-  "updatedText": "Updated 5 Dec 2026 06:35 UTC · 5 Dec 2026 06:35 ship's time (UTC+0) · 5 Dec 2026 07:35 CET (Europe/Madrid)",
+  "utc": "2026-12-05T19:40:00Z",
+  "utcLabel": "5 Dec 2026 19:40 UTC",
+  "shipLabel": "5 Dec 2026 19:40 ship's time (UTC+0)",
+  "madridLabel": "5 Dec 2026 20:40 CET (Europe/Madrid)",
+  "timeLine": "19:40 UTC = 19:40 ship's time (UTC+0) = 20:40 CET (Europe/Madrid)",
+  "updatedText": "Updated 5 Dec 2026 19:40 UTC · 5 Dec 2026 19:40 ship's time (UTC+0) · 5 Dec 2026 20:40 CET (Europe/Madrid)",
   "advisory": "Nothing over 25 kn / 33 kn / 3 m on the track in the next 72 h.",
   "sections": [
     {
@@ -18,8 +18,8 @@
       "emoji": "📍",
       "title": "Position",
       "bullets": [
-        "Position: Signal K 06:29 UTC 23°25.6'N 024°05.1'W, SOG 6.6 kn, COG 243°T, STW 5.8 kn, TWS 10.3 kn from 043°T (inReach 06:09 UTC agrees: 23°26.6'N 024°02.9'W, 7.1 kn). Day's run 171 nm in the last 23.2 h on the inReach track (7.4 kn avg); ~76 nm since last evening's 19:26 UTC fix (6.9 kn). 464 nm great-circle from Santa Cruz de La Palma. To WP4 (22°30'N 026°W) 120 nm, 243°T, ETA ~Sat 5 Dec 23:30 UTC at 7 kn.",
-        "DTG to George Town (WP13 off Conch Cay Cut) via WP4–WP13: 2,932 nm. ETA at 7.5 kn Mon 21 Dec ~13 UTC; at 6.5 kn Thu 24 Dec ~01 UTC (aim to time the last night for a 09:30–13:30 EST daylight arrival)."
+        "Position: Signal K 19:28 UTC 22°20.2'N 025°13.8'W, SOG 7.9 kn, COG 227°T, STW 6.3 kn, TWS 13.6 kn from 031°T (inReach 19:09 UTC agrees: 22°22.1'N 025°12.2'W, 8.3 kn). Run since this morning's 06:09 UTC inReach fix: 93 nm in 13.3 h (7.0 kn avg); 123 nm in the last 17.5 h on the inReach track (7.0 kn avg). 555 nm great-circle from Santa Cruz de La Palma. To WP4 (22°30'N 026°W) 44 nm, 283°T, ETA ~Sun 6 Dec 02:00 UTC at 7 kn.",
+        "DTG to George Town (WP13 off Conch Cay Cut) via WP4–WP13: 2,856 nm (76 nm less than this morning). ETA at 7.5 kn Mon 21 Dec ~16 UTC; at 6.5 kn Thu 24 Dec ~02 UTC (aim to time the last night for a 09:30–13:30 EST daylight arrival)."
       ]
     },
     {
@@ -27,8 +27,8 @@
       "emoji": "🌬",
       "title": "Next 72 h",
       "bullets": [
-        "Models (Open-Meteo, all fetched fine this morning): GFS 00 UTC 5 Dec, ECMWF IFS 18 UTC 4 Dec, ARPEGE 00 UTC 5 Dec (first ~36 h); waves GFS Wave 00 UTC 5 Dec, ECMWF WAM 18 UTC 4 Dec; ensembles GEFS 00 UTC 5 Dec, ECMWF ENS 18 UTC 4 Dec.",
-        "Next 72 h along the track at 7 kn: today Sat 5 Dec E–ENE 10–15 kn, filling through the afternoon; gusts GFS 13, IFS 17–19, ARPEGE 19. Overnight past WP4 and Sun 6 Dec ENE 14–16 kn, gusts GFS 16, IFS/ARPEGE 19–20; Sun evening IFS 18 kn g23. Mon 7 Dec ENE 16–19 kn, gusts GFS 17–18, IFS 22–24. Tue 8 Dec morning E 14–17 kn, IFS gusts 18–22. Seas 1.5 m now (NW swell 0.9 m, 10 s, GFS Wave) building to 2.0 m on Sunday and 2.1–2.2 m (GFS Wave) / 2.4–2.5 m (WAM) Mon–Tue as the NE–E wind-sea adds to the NW swell. Ensembles at WP4 6–7 Dec: GEFS median 15–18 kn (p90 21), ENS 15–19 (p90 20). Models agree well on direction and strength; IFS gusts run 5–6 kn higher than GFS. Confidence medium-high. All inside limits (track max 19 kn sustained, IFS gust 24 kn, seas 2.5 m)."
+        "Models (Open-Meteo): GFS 12 UTC 5 Dec, ARPEGE 12 UTC 5 Dec (first ~30 h), waves GFS Wave 12 UTC 5 Dec, ensemble GEFS 12 UTC 5 Dec. ECMWF's 12 UTC run was not yet on Open-Meteo at 19:30 UTC, so ECMWF IFS, WAM and ENS are from the 06 UTC 5 Dec run.",
+        "Next 72 h along the track at 7 kn: tonight Sat 5 Dec to WP4 ENE–E 14–16 kn, gusts GFS 16, ARPEGE 19, IFS 20. Sun 6 Dec ENE 14–16 kn by day, freshening to 16–18 kn in the evening; gusts GFS 16–18, ARPEGE 18–22, IFS 21–24. Mon 7 Dec ENE–E 17–19 kn (the peak), gusts GFS 18, ARPEGE 24 early, IFS 25–27. Tue 8 Dec E 14–16 kn (IFS 12–15 kn), gusts 16–20. Seas 1.9–2.0 m now (NW swell 1.1 m, 12 s, under the E wind-sea, GFS Wave), building to 2.1–2.2 m (GFS Wave) / 2.5–2.6 m (WAM) Sun night and Mon, 2.2–2.5 m Tue. Ensembles at WP4 6–7 Dec: GEFS median 17 kn (p90 18), ENS median 18 kn (p90 19); at WP5 9–10 Dec GEFS median 16 kn (p90 19), ENS median 13–14 kn (p90 16). Models agree well on direction and mean strength; IFS gusts run 7–8 kn above GFS. Confidence medium-high. Changed since this morning: IFS Monday gusts up from 22–24 to 25–27 kn, WAM seas up from 2.5 to 2.6 m. All inside limits (track max 20 kn sustained, IFS gust 27 kn around 08 UTC Mon 7 Dec, seas 2.6 m)."
       ]
     },
     {
@@ -36,8 +36,8 @@
       "emoji": "🔭",
       "title": "Beyond 72 h",
       "bullets": [
-        "Beyond 72 h (WP5 ~Wed 9 Dec, WP6 ~Sat 12 Dec, WP7 ~Tue 15 Dec at 7 kn): WP4→WP5 8–9 Dec E 14–20 kn (GFS) / 12–16 kn (IFS, gusts to 25), ENS WP5 median 15 kn (p10 12, p90 18), seas 2.4–2.5 m — comfortable. WP5→WP6 10–12 Dec trades ease: IFS 10–14 kn at WP5 on 11–12 Dec, GFS 15–20; ENS WP6 median 13–14 kn (p10 10–11) — slower but sailable, no real calm on your track. The light patch (IFS 6–9 kn, ENS p10 4–6 on 11–13 Dec) sits back at WP4, behind you. GFS still shows a freshening to 18–23 kn, gusts 24, along 21–22°N on 12 Dec; IFS milder. Watch: 14–15 Dec around WP6–WP7, both deterministic runs freshen the trade — GFS WP7 19–25 kn, gusts 27; IFS WP6 20–24 kn, gusts 30–32, WP7 gusts 31; GFS Wave 3.1–3.2 m WP6–WP8, WAM 2.8–3.0 m. That is at or just over your 25 kn / 3 m limits and close to 33 kn gusts, but it is day 9–10 and the ensembles are much milder (WP6 median 16 kn, p90 19–20; WP7 median 16–18, p90 20–22). Low confidence; watch it in the coming runs.",
-        "Azores high: AEMET analysis (12 UTC 4 Dec) has the high NW of the Azores at 1028 hPa, a low SW of the Azores at 1015 hPa, and a 1040 hPa high over central Europe ridging to N Africa and the subtropical Atlantic. At 37°N 30°W, GFS builds 1021 → 1029 hPa by 9 Dec and holds 1026–1028 hPa to 12 Dec; IFS 1022–1025 hPa to 10 Dec, a dip to 1021–1022 on 11–13 Dec, then a strong rebuild to 1032–1033 hPa on 14–15 Dec, which fits the freshening trades then. The models agree better than yesterday (IFS no longer drops the high to ~1007 hPa). ITCZ not assessed this run (well south of the 21–22°N line)."
+        "Beyond 72 h (WP5 ~Wed 9 Dec, WP6 ~Sat 12 Dec, WP7 ~Tue 15 Dec at 7 kn): WP4→WP5 8–9 Dec E 15–20 kn (GFS) / 10–15 kn (IFS, gusts to 25 on 9 Dec), seas 2.4–2.7 m — comfortable. WP5→WP6 10–12 Dec: GFS 14–20 kn, IFS 10–14 kn; ENS at WP5 median 11–13 kn with p10 5–6 kn on 10–11 Dec, so a slower patch is possible, while GEFS holds 16 kn. Watch 14–15 Dec around WP6–WP7: GFS 12 UTC still freshens WP6 to 18–22 kn, gusts 24, on 14 Dec and 20–24 kn, gusts 26, on 15 Dec, and WP7 to 20–22 kn, gusts 24, on 14 Dec; GFS Wave 3.3 m at WP6 on 14–15 Dec and 3.1 m at WP7 on 14 Dec, over your 3 m limit in that model. IFS 06 UTC has backed right off (WP6 14–17 kn, gusts 23; WP7 16–18 kn, gusts 25; WAM 1.8–2.3 m), and the ensembles are moderate (GEFS WP6 14 Dec median 19 kn, p90 22; WP7 median 18 kn, p90 21; ENS WP6 median 16 kn, p90 18). Day 9–10, low confidence; the main risk is the GFS seas. Light air: IFS/ENS show 2–8 kn around WP7 on 6–7 Dec and at WP4 from 11 Dec, both well clear of when you will be there.",
+        "Azores high: AEMET analysis (12 UTC 5 Dec) has a 1012 hPa low north of the Azores moving north and a 1036 hPa high west of the British Isles over Spain, extending to North Africa and strengthening to 1040 hPa. At 37°N 30°W, GFS builds 1022 → 1029 hPa by 9 Dec and holds about 1027 hPa to 13 Dec; IFS 1024–1027 hPa to 11 Dec, a dip to 1019–1020 hPa on 12–13 Dec, and only 1024 hPa by 15 Dec. This morning's IFS rebuild to 1032–1033 hPa on 14–15 Dec has gone, which is why IFS is now milder for the 14–15 Dec freshening. ITCZ not assessed this run (well south of the 21–22°N line)."
       ]
     },
     {
@@ -45,7 +45,7 @@
       "emoji": "📢",
       "title": "Official forecasts",
       "bullets": [
-        "Official: AEMET WONT40 (Atlantic north of 30°N, issued 20 UTC 4 Dec): only warning S force 8 in the eastern half of zone Altair, 5 Dec 06–18 UTC — far north near the Azores, not on your route. AEMET FQXX43 Canarias: no warnings (the boat is now outside the zone). NOAA/NHC high seas (04:30 UTC 5 Dec, W of 35°W): no warnings; E 20–25 kn, seas under 2.5 m north of Hispaniola (19–22°N 70–75°W) easing within 36 h; NW–N swell 2.5–3.0 m at 28–31°N 35–55°W, north of your route. NHC: outside hurricane season, no tropical systems. Météo-France METAREA II high-seas text not checked this run."
+        "Official: AEMET WONT40 (Atlantic north of 30°N, issued 08 UTC 5 Dec): only warning S force 8 in the eastern half of the zone, 08–18 UTC 5 Dec — far north near the Azores, now expired and off your route. AEMET FQXX43 Canarias (20 UTC 5 Dec): no warnings (the boat is outside the zone). NOAA/NHC high seas (16:30 UTC 5 Dec, W of 35°W): no warnings; at 48 h N swell 2.5 m at 13–21°N 35–39°W, just south of WP5 (you are due there ~9 Dec); E 20–25 kn north of Hispaniola easing within 24 h; NW–N swell 2.5–3.5 m at 27–31°N 35–60°W, north of your route. NHC: outside hurricane season. Météo-France METAREA II high-seas text not checked this run."
       ]
     },
     {
@@ -53,7 +53,7 @@
       "emoji": "🔋",
       "title": "Power",
       "bullets": [
-        "Power (VRM 06:25 UTC): SOC 99.5% (i279) / 99.4% (i289), 26.5 V, net 0 to −0.4 A at the monitors (Multi drawing ~4.5 A DC); no shore or generator (input disconnected), inverting, AC load 77 W. SOC is up from 97.5% last evening with no solar or shore, so the bank was charged overnight (likely engine/alternator). Solar 0 W (before sunrise); yesterday 1.63 kWh (MPPT 100/50), today 0.00 so far. No alarms, no VE.Bus or MPPT errors. MPPT 100/30 still silent since ~19 Nov."
+        "Power (VRM 19:25 UTC): SOC 99.0% (i279) / 98.6% (i289), 26.0 V, net −1.8 to −2.1 A at the monitors (Multi drawing ~4.1 A DC); no shore or generator (input disconnected), inverting, AC load 77 W. Solar today 1.60 kWh (MPPT 100/50; yesterday 1.63 kWh), 0 W now after sunset. No alarms, no VE.Bus or MPPT errors. At this 2–4 A draw the bank stays far above 40% overnight. MPPT 100/30 still silent since ~19 Nov."
       ]
     },
     {
@@ -61,7 +61,7 @@
       "emoji": "🧭",
       "title": "Routing",
       "bullets": [
-        "Hold direct to WP4 (open water, ~29 nm south of the WP3–WP4 rhumb line, no issue); after WP4 keep the planned 21.5–22°N line to WP5 — no latitude change suggested this morning. Reassess the 14–15 Dec freshening around WP6–WP7 with the next runs; if it firms up, there is room to adjust speed or shift WP6–WP7 by up to 1° to stay under your limits."
+        "You are already ~9 nm south of WP4's latitude on a 227°T gybe, so there's no need to touch WP4 itself: heading for WP5 (21°30'N 036°W, ~265°T, 602 nm) from here is equivalent (saves ~2 nm). Gybe for best VMG toward that line and settle on 21.5–22°N; no latitude change suggested tonight. The 14–15 Dec GFS freshening around WP6–WP7 remains the thing to watch; if both models firm it up, easing speed a little or shifting WP6–WP7 by up to 1° is the option to stay under your limits."
       ]
     }
   ]
