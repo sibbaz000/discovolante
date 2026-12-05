@@ -104,16 +104,16 @@ html.theme-dark .briefing-advisory p {
   color: #1A243F;
 }
 
-/* Light: wind and waves forest green #1A5C32. Dark: both use the site yellow
+/* Light: wind and waves neon green #2CFF05 (navy #1A243F on the lime advisory). Dark: both use the site yellow
    accent (--yellow / #E8FF00). Near-limit figures go orange (no box).
    Over-limit = #FF2226 box, white bold type, no border, all themes. */
 .briefing .wx-wind {
-  color: #1A5C32;
+  color: #2CFF05;
   font-weight: 650;
   white-space: nowrap;
 }
 .briefing .wx-wave {
-  color: #1A5C32;
+  color: #2CFF05;
   font-weight: 650;
   white-space: nowrap;
 }
@@ -144,9 +144,9 @@ html.theme-dark .briefing .wx-over {
    colours (not yellow type on yellow). Over-limit boxes are the same
    red + white bold as everywhere else (no navy/lime inversion). */
 .briefing-advisory .wx-wind,
-html.theme-dark .briefing-advisory .wx-wind { color: #1A5C32; }
+html.theme-dark .briefing-advisory .wx-wind { color: #1A243F; }
 .briefing-advisory .wx-wave,
-html.theme-dark .briefing-advisory .wx-wave { color: #1A5C32; }
+html.theme-dark .briefing-advisory .wx-wave { color: #1A243F; }
 .briefing-advisory .wx-near,
 html.theme-dark .briefing-advisory .wx-near { color: #B34700; }
 .briefing-advisory .wx-over,
