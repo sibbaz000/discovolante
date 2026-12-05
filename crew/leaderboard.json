@@ -1,18 +1,18 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-05T14:51:37Z",
+  "generated_utc": "2026-12-05T15:11:29Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 ship's time (UTC+0) \u00b7 08:28 UTC",
-  "data_through_utc": "2026-12-05T14:51:10Z",
-  "data_through_label": "5 Dec 14:51 ship's time (UTC+0) \u00b7 14:51 UTC",
+  "data_through_utc": "2026-12-05T15:10:58Z",
+  "data_through_label": "5 Dec 15:10 ship's time (UTC+0) \u00b7 15:10 UTC",
   "ship_zone_label": "UTC+0",
   "watch_hours": 3.0,
   "role_labels": {
     "captain": "Watch captain",
     "watchman": "Watchman"
   },
-  "boat_total_nm": 546.9,
+  "boat_total_nm": 549.5,
   "scoring": {
     "formula": "miles on watch + fish points + sighting points (sighting points include the flying-fish TILT award; sightings logged from the TILT start count x the TILT factor)",
     "miles_per_point": 1,
@@ -124,16 +124,16 @@
       "rank": 5,
       "name": "Chris",
       "role": "watchman",
-      "total": 222.0,
-      "nm": 192.0,
+      "total": 224.6,
+      "nm": 194.6,
       "fish_points": 0,
       "sight_points": 30,
       "tilt_points": 30,
       "fish": [],
       "sightings": [],
-      "behind_leader": 65.5,
+      "behind_leader": 62.9,
       "watches": 9,
-      "hours": 26.4,
+      "hours": 26.7,
       "best_watch_nm": 25.5,
       "best_watch_start": "2026-12-04T09:30:00Z",
       "best_watch_label": "09:30\u201312:30 ship's time \u00b7 09:30\u201312:30 UTC"
@@ -142,16 +142,16 @@
       "rank": 6,
       "name": "Olli",
       "role": "captain",
-      "total": 208.8,
-      "nm": 178.8,
+      "total": 211.4,
+      "nm": 181.4,
       "fish_points": 0,
       "sight_points": 30,
       "tilt_points": 30,
       "fish": [],
       "sightings": [],
-      "behind_leader": 78.7,
+      "behind_leader": 76.1,
       "watches": 9,
-      "hours": 24.9,
+      "hours": 25.2,
       "best_watch_nm": 25.8,
       "best_watch_start": "2026-12-04T11:00:00Z",
       "best_watch_label": "11:00\u201314:00 ship's time \u00b7 11:00\u201314:00 UTC"
@@ -175,7 +175,7 @@
         "start_ship": "14:00",
         "end_ship": "17:00",
         "label": "14:00\u201317:00 ship's time \u00b7 14:00\u201317:00 UTC",
-        "nm_so_far": 6.6
+        "nm_so_far": 9.2
       },
       {
         "name": "Chris",
@@ -185,7 +185,7 @@
         "start_ship": "12:30",
         "end_ship": "15:30",
         "label": "12:30\u201315:30 ship's time \u00b7 12:30\u201315:30 UTC",
-        "nm_so_far": 17.8
+        "nm_so_far": 20.4
       }
     ],
     "next": {
@@ -305,8 +305,8 @@
     },
     {
       "start": "2026-12-05T14:00:00Z",
-      "end": "2026-12-05T14:51:10Z",
-      "label": "14:00\u201314:51 ship's time \u00b7 14:00\u201314:51 UTC",
+      "end": "2026-12-05T15:10:58Z",
+      "label": "14:00\u201315:10 ship's time \u00b7 14:00\u201315:10 UTC",
       "crew": [
         "Olli",
         "Chris"
@@ -315,22 +315,22 @@
         "captain",
         "watchman"
       ],
-      "nm": 6.6,
+      "nm": 9.2,
       "in_progress": false
     }
   ],
   "note": "Watches are 3 h on / 6 h off, two groups staggered by 90 min: watch captains change on the hour, watchmen on the half hour. Always one captain and one watchman. Each person gets the miles the boat sailed while they were on. Times are ship's time (UTC+0).",
   "data": {
     "sources": [
-      "track.csv (+92 new fixes)",
+      "track.csv (+93 new fixes)",
       "samples.jsonl (+154 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 248,
+    "fixes_used": 249,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 0,
-    "check_sum_of_people_nm": 1093.9,
+    "stale_minutes": 1,
+    "check_sum_of_people_nm": 1099.1,
     "check_points": {
       "fish_assigned": 198,
       "fish_unassigned": 0,
@@ -338,6 +338,6 @@
       "tilt_award_each": 30,
       "sightings_unassigned": 0
     },
-    "check_twice_boat_nm": 1093.9
+    "check_twice_boat_nm": 1099.1
   }
 }
