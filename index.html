@@ -4,6 +4,18 @@
   <meta charset="utf-8">
   <script src="i18n.js?v=20261206-i18n2"></script>
   <script>
+    /* The Games moved to games.html: old links to them from the Tracker land there. */
+    (function () {
+      var map = { "#noble-protein-counter": 1, "#sea-watch": 1, "#games": 1 };
+      function go() {
+        if (!map[location.hash]) return false;
+        location.replace("games.html" + location.search + location.hash);
+        return true;
+      }
+      if (!go()) window.addEventListener("hashchange", go);
+    })();
+  </script>
+  <script>
     /* When the URL has a hash, pin scroll to that target after async layout
        (briefing, fuel, logbook, map, fish cards, images, fonts) has settled.
        Honour scroll-margin-top. Do nothing on ordinary visits with no hash. */
@@ -107,9 +119,7 @@
   <link rel="stylesheet" href="dark.css?v=20261204-sunmoon1">
   <link rel="stylesheet" href="milestones.css?v=20261204-msclick2">
   <link rel="stylesheet" href="fuel.css?v=20261204-fuel4">
-  <link rel="stylesheet" href="i18n.css?v=20261206-i18n5">
-  <link rel="stylesheet" href="fish.css?v=20261204-latin1">
-  <link rel="stylesheet" href="seawatch.css?v=20261204-seawatch-live1">
+  <link rel="stylesheet" href="i18n.css?v=20261206-i18n5-games">
 </head>
 <body class="tracker">
   <header id="site-nav">
@@ -120,6 +130,7 @@
         <details class="nav-drop"><summary>History</summary>
           <ul><li><a href="history.html"><span class="n">—</span><span>All articles</span></a></li><li><a href="history-nauta70-story.html"><span class="n">01</span><span>The Nauta 70 Story (1988–1992)</span></a></li><li><a href="history-design-build.html"><span class="n">02</span><span>Design &amp; Build (1991)</span></a></li><li><a href="history-drug-bust.html"><span class="n">03</span><span>Drug Bust (2015)</span></a></li><li><a href="history-orca-attack.html"><span class="n">04</span><span>The Orca Attack (2024)</span></a></li></ul>
         </details>
+        <a href="games.html">Games</a>
       </nav>
       <button class="burger" type="button" aria-label="Menu" data-i18n-attr="aria-label" aria-expanded="false"><span></span><span></span></button>
     </div></div>
@@ -344,29 +355,6 @@
         <div class="noon" id="noon-report" aria-label="Noon report" data-i18n-attr="aria-label" hidden></div>
         <div class="briefing" id="briefing" aria-label="Weather briefing" data-i18n-attr="aria-label" hidden></div>
         <div class="fuel" id="fuel" aria-label="Fuel gauges" data-i18n-attr="aria-label" hidden></div>
-        <div class="games" aria-label="Games" data-i18n-attr="aria-label">
-          <h2 class="display games-title" data-i18n>Games</h2>
-          <div id="noble-protein-counter">
-            <div class="games-head">
-              <div class="games-head-text">
-                <h3 class="fish-title" data-i18n>Noble Protein Counter</h3>
-                <p class="fish-asof" data-i18n>Fish caught on this passage, by kind</p>
-              </div>
-              <div class="games-points" id="caught-points" aria-label="Caught points" data-i18n-attr="aria-label" hidden></div>
-            </div>
-            <div class="fish" id="fish-counter" aria-label="Noble Protein Counter" data-i18n-attr="aria-label" hidden></div>
-          </div>
-          <div id="sea-watch">
-            <div class="games-head">
-              <div class="games-head-text">
-                <h3 class="fish-title" data-i18n>Sea Watch</h3>
-                <p class="fish-asof" data-i18n>Creatures worth seeing on this passage</p>
-              </div>
-              <div class="games-points" id="seen-points" aria-label="Seen points" data-i18n-attr="aria-label" hidden></div>
-            </div>
-            <div class="fish" id="sea-watch-grid" aria-label="Sea Watch" data-i18n-attr="aria-label" hidden></div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -1206,7 +1194,7 @@
         <p data-i18n>Position and conditions come from the boat. Arrival times are estimates, not a schedule. This page is for family and friends and is not for navigation.</p>
       </div>
       <div class="links">
-        <a href="index.html" data-i18n>Tracker</a><a href="history.html" data-i18n>History</a>
+        <a href="index.html" data-i18n>Tracker</a><a href="history.html" data-i18n>History</a><a href="games.html" data-i18n>Games</a>
       </div>
     </div>
   </footer>
@@ -1219,7 +1207,5 @@
   <script src="milestones.js?v=20261206-tropic1" defer></script>
   <script src="sun-arc.js?v=20261203-darklive5" defer></script>
   <script src="fuel.js?v=20261204-fuel4" defer></script>
-  <script src="fish.js?v=20261206-es1" defer></script>
-  <script src="seawatch.js?v=20261206-es1-tilt2" defer></script>
 </body>
 </html>

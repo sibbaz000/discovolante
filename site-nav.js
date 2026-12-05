@@ -44,6 +44,7 @@
                 items +
               "</ul>" +
             "</details>" +
+            '<a href="games.html"' + cur("games.html", page) + ">" + T("Games") + "</a>" +
           "</nav>" +
           '<button class="burger" type="button" aria-label="' + T("Menu") + '" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span></button>' +
         "</div>" +
@@ -52,6 +53,7 @@
             '<a href="index.html"' + cur("index.html", page) + '><span class="n">001</span>' + T("Tracker") + '</a>' +
             '<a href="history.html"' + cur("history.html", page) + '><span class="n">—</span>' + T("History · all articles") + '</a>' +
             panelItems +
+            '<a href="games.html"' + cur("games.html", page) + '><span class="n">—</span>' + T("Games") + '</a>' +
           "</div>" +
         "</div>" +
       "</div>"
