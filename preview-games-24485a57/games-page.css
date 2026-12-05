@@ -1,9 +1,0 @@
-/* Games page: the hero and the three game blocks sit directly under the page title,
- * so the tracker's divider above ".games" is not wanted here. */
-.games-page .games { margin-top: 0; padding-top: 0; border-top: 0; }
-.games-page #noble-protein-counter { margin-top: 0; }
-.games-page .games-lead {
-  text-transform: none; letter-spacing: 0; font-family: var(--sans);
-  font-size: 17px; font-weight: 400; max-width: 40em; color: var(--ink);
-}
-.games-page .a-hero .label .sep { color: var(--yellow); }
