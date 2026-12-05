@@ -111,7 +111,7 @@
     head.setAttribute("aria-hidden", "true");
     var sc = d.scoring || {};
     var tilt = Number(sc.tilt_multiplier) > 1
-      ? T("{tilt} multiplier \u00d7{f}", { tilt: "TILT", f: DV.num(Number(sc.tilt_multiplier), 1) }) : "";
+      ? "TILT \u00d7" + DV.num(Number(sc.tilt_multiplier), 1) : "";   /* TILT is not translated; number follows the page language */
     ["#", "Crew", "Miles", "Fish pts", "Seen pts", "Total"].forEach(function (h, i) {
       var c = el("span", "crew-hd-" + i, h === "#" ? "#" : T(h));
       if (i === 4 && tilt) c.appendChild(el("small", "crew-tilt", tilt));

@@ -190,15 +190,19 @@ html.theme-dark .crew-card { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.1
   .crew-un { padding-left: 48px; }
 }
 
-/* count (or TILT) under each catch / sighting / flying-fish icon. Off-white on navy. */
+/* count (or TILT) under each catch / sighting / flying-fish icon. Fluo yellow #E8FF00 on navy, with a navy halo so it stays sharp in both themes. */
 .crew-badge { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
 .crew-badge-n {
   font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.04em;
-  line-height: 1; color: var(--crew-ink); white-space: nowrap;
+  line-height: 1; color: var(--crew-lime); white-space: nowrap;
+  /* navy halo so the fluo yellow stays sharp on the navy card in both themes */
+  text-shadow:
+    -1px 0 0 var(--crew-navy), 1px 0 0 var(--crew-navy),
+    0 -1px 0 var(--crew-navy), 0 1px 0 var(--crew-navy);
 }
 .crew-icons { align-items: flex-start; }
 
-/* TILT multiplier label: lime text on navy (Seen pts column / header) */
+/* TILT ×1.5 label: lime text on navy (Seen pts column / header) */
 .crew-tilt { font-style: normal; font-family: var(--mono); font-size: 8.5px; font-weight: 600; letter-spacing: 0.04em; color: var(--crew-lime); line-height: 1.2; }
 .crew-hd small.crew-tilt { display: block; margin-top: 2px; max-width: 86px; white-space: normal; text-align: right; }
 .crew-stat em.crew-tilt { margin-top: 1px; white-space: normal; text-align: left; max-width: 11ch; }
