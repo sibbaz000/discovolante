@@ -27,5 +27,7 @@ DV.register("es", {
  "Seen pts": "Pts avist.",
  "Sightings logged from {t} onward count ×{f} ({tilt}).": "Los avistamientos registrados desde el {t} en adelante cuentan ×{f} ({tilt}).",
  "{tilt} multiplier ×{f}": "Multiplicador {tilt} ×{f}",
- "Games.": "Juegos."
+ "Games.": "Juegos.",
+ "{tilt} award +{n}": "Premio {tilt} +{n}",
+ "Everyone is awarded {n} {tilt} points (flying fish × {f}). The Sea Watch total is unchanged.": "Todos reciben {n} puntos {tilt} (pez volador × {f}). El total del Vigía no cambia."
 });
