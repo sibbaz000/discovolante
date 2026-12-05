@@ -4,6 +4,8 @@
  * Limits: sustained 25 kn, gusts 33 kn, seas 3 m (over when the upper end
  * is strictly above the limit). Near: sustained 22–25 kn, gusts 29–33 kn,
  * seas 2.5–3.0 m. Beaufort has no orange tier (force 5 stays plain; force 6+ boxed).
+ * Citations of the comfort limits themselves (the 25 kn / 33 kn / 3 m triple,
+ * or "your … limits") use the same over-limit box, as a legend.
  */
 (function (root) {
   "use strict";
@@ -197,6 +199,65 @@
     });
   }
 
+
+  /* Mark quoted comfort-limit citations with the over-limit box, so the
+     advisory (and the same wording in the body) can serve as a legend.
+     Only the distinctive 25 kn / 33 kn / 3 m triple, or "your 25 kn / 3 m
+     limits" (and a standalone 33 kn in that sentence). Forecast figures
+     that happen to be 25 kn (e.g. "19–25 kn", "gusts to 25") stay near/plain. */
+  function isRangeSpan(s) {
+    var body = s.text.replace(/^[gG]/, "").replace(/\s*(?:kn|kts|kt|knots|m)\s*$/i, "");
+    return /[–—−\-]/.test(body);
+  }
+  function isExactLimitSpan(s) {
+    if (isRangeSpan(s) || s.role === "beaufort") return false;
+    if (s.kind === "wave") return s.value === WAVE_LIMIT;
+    if (s.role === "gust") return s.value === GUST_LIMIT;
+    return s.value === SUSTAINED_LIMIT;
+  }
+  function markLegend(s) {
+    s.over = true;
+    s.near = false;
+    s.legend = true;
+  }
+  function sentenceBounds(text, index) {
+    var start = 0, end = text.length, i;
+    for (i = index; i >= 0; i--) {
+      if (/[.!?;]/.test(text.charAt(i))) { start = i + 1; break; }
+    }
+    for (i = index; i < text.length; i++) {
+      if (/[.!?;]/.test(text.charAt(i))) { end = i; break; }
+    }
+    return { start: start, end: end };
+  }
+  function applyLimitLegend(text, spans) {
+    var kn = "(?:kn|kts|kt|knots)";
+    var sN = String(SUSTAINED_LIMIT);
+    var gN = String(GUST_LIMIT);
+    var wN = String(WAVE_LIMIT) + "(?:\\.0)?";
+    function markInside(from, to) {
+      for (var i = 0; i < spans.length; i++) {
+        var s = spans[i];
+        if (s.start >= from && s.end <= to && isExactLimitSpan(s)) markLegend(s);
+      }
+    }
+    eachRe(new RegExp("(?:your\\s+)?" + sN + "\\s*" + kn + "\\s*\\/\\s*" + gN + "\\s*" + kn + "\\s*\\/\\s*" + wN + "\\s*m\\b", "gi"), text, function (m) {
+      markInside(m.index, m.index + m[0].length);
+    });
+    eachRe(new RegExp("(?:your\\s+)?" + sN + "\\s*" + kn + "\\s*\\/\\s*" + wN + "\\s*m\\s+limits?\\b", "gi"), text, function (m) {
+      markInside(m.index, m.index + m[0].length);
+      var sen = sentenceBounds(text, m.index);
+      for (var i = 0; i < spans.length; i++) {
+        var s = spans[i];
+        if (s.start >= sen.start && s.end <= sen.end && !isRangeSpan(s) &&
+            s.kind === "wind" && s.value === GUST_LIMIT) {
+          s.role = "gust";
+          markLegend(s);
+        }
+      }
+    });
+  }
+
   function addBareWind(text, spans, start, end, role) {
     if (start < 0 || end <= start) return;
     if (isAlreadyCovered(spans, start, end)) return;
@@ -284,6 +345,7 @@
       addBareWind(text, spans, a, b, "sustained");
     });
 
+    applyLimitLegend(text, spans);
     return resolveOverlaps(spans);
   }
 
