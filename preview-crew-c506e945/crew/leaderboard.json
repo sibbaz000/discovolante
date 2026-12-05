@@ -1,7 +1,7 @@
 {
   "version": 2,
   "placeholder_names": false,
-  "generated_utc": "2026-12-05T09:29:39Z",
+  "generated_utc": "2026-12-05T09:30:37Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 ship's time (UTC+0) \u00b7 08:28 UTC",
   "data_through_utc": "2026-12-05T09:17:21Z",
@@ -101,23 +101,23 @@
         "nm_so_far": 6.8
       },
       {
-        "name": "Marcin",
+        "name": "Ali",
         "role": "watchman",
-        "start": "2026-12-05T06:30:00Z",
-        "end": "2026-12-05T09:30:00Z",
-        "start_ship": "06:30",
-        "end_ship": "09:30",
-        "label": "06:30\u201309:30 ship's time \u00b7 06:30\u201309:30 UTC",
-        "nm_so_far": 16.5
+        "start": "2026-12-05T09:30:00Z",
+        "end": "2026-12-05T12:30:00Z",
+        "start_ship": "09:30",
+        "end_ship": "12:30",
+        "label": "09:30\u201312:30 ship's time \u00b7 09:30\u201312:30 UTC",
+        "nm_so_far": 0.0
       }
     ],
     "next": {
-      "name": "Ali",
-      "role": "watchman",
-      "relieves": "Marcin",
-      "at": "2026-12-05T09:30:00Z",
-      "at_ship": "09:30",
-      "label": "09:30 ship's time \u00b7 09:30 UTC"
+      "name": "Andrea",
+      "role": "captain",
+      "relieves": "Martino",
+      "at": "2026-12-05T11:00:00Z",
+      "at_ship": "11:00",
+      "label": "11:00 ship's time \u00b7 11:00 UTC"
     }
   },
   "recent_slices": [
@@ -252,7 +252,7 @@
     "fixes_used": 225,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 12,
+    "stale_minutes": 13,
     "check_sum_of_people_nm": 1011.9,
     "check_twice_boat_nm": 1011.9,
     "ship_offset_note": "No evidence of a ship's-clock change since departure. Assumed UTC+0 throughout. See leaderboard.py docstring."
