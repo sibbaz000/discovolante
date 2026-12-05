@@ -157,12 +157,6 @@
       stats.appendChild(stat("crew-s-fish", T("Fish pts"), pts(r.fish_points), !r.fish_points));
       var seenStat = stat("crew-s-seen", T("Seen pts"), pts(r.sight_points), !r.sight_points);
       if (tilt) seenStat.appendChild(el("em", "crew-tilt", tilt));
-      if (r.tilt_points) {
-        var aw = el("em", "crew-tiltaward", T("{tilt} +{n}", { tilt: "TILT", n: pts(r.tilt_points) }));
-        aw.title = T("{tilt} award +{n}", { tilt: "TILT", n: pts(r.tilt_points) });
-        seenStat.appendChild(aw);
-        seenStat.title = aw.title;
-      }
       stats.appendChild(seenStat);
       li.appendChild(stats);
       var tot = el("span", "crew-total");
@@ -195,10 +189,6 @@
     root.appendChild(card);
 
     root.appendChild(el("p", "crew-note", T("Points = miles on watch + fish caught + creatures seen. One mile is one point; rarer fish and sightings are worth more. Both people on a watch get its miles.")));
-    if (sc.tilt_award_points) {
-      root.appendChild(el("p", "crew-note", T("Everyone is awarded {n} {tilt} points (flying fish × {f}). The Sea Watch total is unchanged.", {
-        n: pts(sc.tilt_award_points), tilt: "TILT", f: DV.num(Number(sc.tilt_multiplier) || 1, 1) })));
-    }
     if (tilt && sc.tilt_multiplier_from_label) {
       root.appendChild(el("p", "crew-note", T("Sightings logged from {t} onward count ×{f} ({tilt}).", {
         t: DV.label(sc.tilt_multiplier_from_label), f: DV.num(Number(sc.tilt_multiplier), 1), tilt: "TILT" })));

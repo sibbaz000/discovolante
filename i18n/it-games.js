@@ -29,5 +29,17 @@ DV.register("it", {
  "{tilt} multiplier ×{f}": "Moltiplicatore {tilt} ×{f}",
  "Games.": "Giochi.",
  "{tilt} award +{n}": "Premio {tilt} +{n}",
- "Everyone is awarded {n} {tilt} points (flying fish × {f}). The Sea Watch total is unchanged.": "Tutti ricevono {n} punti {tilt} (pesce volante × {f}). Il totale della Vedetta non cambia."
+ "Everyone is awarded {n} {tilt} points (flying fish × {f}). The Sea Watch total is unchanged.": "Tutti ricevono {n} punti {tilt} (pesce volante × {f}). Il totale della Vedetta non cambia.",
+ "Show points by species": "Mostra i punti per specie",
+ "Hide points by species": "Nascondi i punti per specie",
+ "{label}: {n} points. Show points by species.": "{label}: {n} punti. Mostra i punti per specie.",
+ "{label}: {n} points. Hide points by species.": "{label}: {n} punti. Nascondi i punti per specie.",
+ "Points by species": "Punti per specie",
+ "Points = (fight + smarts + flavour) × rarity": "Punti = (grinta + astuzia + sapore) × rarità",
+ "TILT equals {k} flying-fish sightings.": "TILT equivale a {k} avvistamenti di pesce volante.",
+ "= {k} sightings": "= {k} avvistamenti",
+ "Species": "Specie",
+ "Illustration": "Illustrazione",
+ "Close": "Chiudi",
+ "Points": "Punti"
 });

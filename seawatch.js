@@ -1,7 +1,8 @@
 /* Games: points totals (Caught / Seen) + Sea Watch sightings grid.
  * Reads fish.json (Noble Protein Counter) and sightings.json (games/sightings.py).
- * Caught points = fish points_scored (sum of count x hidden per-species points).
- * Seen points = sum of seen x hidden points per sighting (never shown per card). */
+ * Caught points = fish points_scored (sum of count x per-species points).
+ * Seen points = sum of seen x per-species points (TILT flying fish use tilt_equivalent).
+ * Clicking a points box toggles a per-species points table. */
 (function () {
   "use strict";
   var pointsRoot = document.getElementById("caught-points") || document.getElementById("seen-points");
@@ -38,21 +39,261 @@
     return d.species.reduce(function (a, s) { return a + seenCount(s) * (Number(s.points) || 0); }, 0);
   }
 
-  function renderBox(slot, label, val) {
+  function fishPoints(s) {
+    if (s && s.fight != null && s.smarts != null && s.flavour != null && s.rarity != null) {
+      return (Number(s.fight) + Number(s.smarts) + Number(s.flavour)) * Number(s.rarity);
+    }
+    return Number(s && s.points) || 0;
+  }
+
+  var openPanels = {};
+  var escBound = false;
+
+  function closePanel(btn, panel) {
+    if (!btn || !panel) return;
+    btn.setAttribute("aria-expanded", "false");
+    btn.classList.remove("is-open");
+    panel.hidden = true;
+    openPanels[panel.id] = false;
+    var lab = btn.getAttribute("data-label") || "";
+    var n = btn.getAttribute("data-n") || "";
+    btn.setAttribute("aria-label", T("{label}: {n} points. Show points by species.", { label: lab, n: n }));
+    var hint = btn.querySelector(".gp-hint");
+    if (hint) hint.textContent = T("Show points by species");
+    document.body.classList.remove("pts-open");
+    try { btn.focus(); } catch (e) {}
+  }
+  function openPanel(btn, panel) {
+    if (!btn || !panel) return;
+    /* one table open at a time */
+    Object.keys(openPanels).forEach(function (id) {
+      if (id !== panel.id && openPanels[id]) {
+        var other = document.getElementById(id);
+        var ob = document.querySelector("[aria-controls=\"" + id + "\"]");
+        closePanel(ob, other);
+      }
+    });
+    btn.setAttribute("aria-expanded", "true");
+    btn.classList.add("is-open");
+    panel.hidden = false;
+    openPanels[panel.id] = true;
+    var lab = btn.getAttribute("data-label") || "";
+    var n = btn.getAttribute("data-n") || "";
+    btn.setAttribute("aria-label", T("{label}: {n} points. Hide points by species.", { label: lab, n: n }));
+    var hint = btn.querySelector(".gp-hint");
+    if (hint) hint.textContent = T("Hide points by species");
+    document.body.classList.add("pts-open");
+    var card = panel.querySelector(".pts-card");
+    if (card) try { card.focus(); } catch (e) {}
+  }
+  function togglePanel(btn, panel) {
+    if (btn.getAttribute("aria-expanded") === "true") closePanel(btn, panel);
+    else openPanel(btn, panel);
+  }
+  function bindEsc() {
+    if (escBound) return;
+    escBound = true;
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      var any = false;
+      Object.keys(openPanels).forEach(function (id) {
+        if (!openPanels[id]) return;
+        closePanel(document.querySelector("[aria-controls=\"" + id + "\"]"), document.getElementById(id));
+        any = true;
+      });
+      if (any) e.preventDefault();
+    });
+  }
+
+  function renderBox(slot, label, val, panelId) {
     if (!slot) return;
+    var wasOpen = !!(openPanels[panelId]);
     slot.textContent = "";
     if (val == null) { slot.hidden = true; return; }
-    var box = el("div", "gp-box");
+    var box = el("button", "gp-box");
+    box.type = "button";
+    box.setAttribute("aria-expanded", "false");
+    box.setAttribute("aria-controls", panelId);
+    box.setAttribute("data-label", label);
+    box.setAttribute("data-n", fmt(val));
     box.appendChild(el("p", "gp-k", label));
     box.appendChild(el("p", "gp-n", fmt(val)));
     box.appendChild(el("p", "gp-sub", T("points")));
-    box.setAttribute("aria-label", T("{label}: {n} points", { label: label, n: fmt(val) }));
+    box.appendChild(el("p", "gp-hint", T("Show points by species")));
+    box.setAttribute("aria-label", T("{label}: {n} points. Show points by species.", { label: label, n: fmt(val) }));
     slot.appendChild(box);
     slot.hidden = false;
+    return { btn: box, wasOpen: wasOpen, panelId: panelId };
   }
+
+  function speciesName(s) { return IT_MODE ? DV.sp(s) : s.name; }
+
+  function ico(s) {
+    var img = el("img", "pts-ico");
+    img.src = "games/art/" + s.id + ".webp";
+    img.alt = "";
+    img.width = 48; img.height = 24;
+    img.loading = "lazy";
+    return img;
+  }
+
+  function buildTable(kind, species, panelId) {
+    var overlay = el("div", "pts-overlay");
+    overlay.id = panelId;
+    overlay.hidden = true;
+    var backdrop = el("div", "pts-backdrop");
+    backdrop.addEventListener("click", function () {
+      closePanel(document.querySelector("[aria-controls=\"" + panelId + "\"]"), overlay);
+    });
+    var card = el("div", "pts-card");
+    card.setAttribute("role", "dialog");
+    card.setAttribute("aria-modal", "true");
+    card.setAttribute("tabindex", "-1");
+    var titleId = panelId + "-title";
+    card.setAttribute("aria-labelledby", titleId);
+
+    var bar = el("div", "pts-bar");
+    var title = el("h3", "pts-title", T("Points by species"));
+    title.id = titleId;
+    bar.appendChild(title);
+    var closer = el("button", "pts-close", T("Close"));
+    closer.type = "button";
+    closer.addEventListener("click", function () {
+      closePanel(document.querySelector("[aria-controls=\"" + panelId + "\"]"), overlay);
+    });
+    bar.appendChild(closer);
+    card.appendChild(bar);
+
+    var intro = el("div", "pts-intro");
+    if (kind === "fish") {
+      intro.appendChild(el("p", "pts-formula", T("Points = (fight + smarts + flavour) × rarity")));
+    } else {
+      var tiltS = (species || []).filter(always)[0];
+      var k = tiltS ? seenCount(tiltS) : 10;
+      intro.appendChild(el("p", "pts-formula", T("TILT equals {k} flying-fish sightings.", { k: k })));
+      intro.appendChild(el("p", "pts-formula", T("Sightings logged from {t} onward count ×{f} ({tilt}).", {
+        t: DV.label("5 Dec 10:22 UTC"), f: DV.num(1.5, 1), tilt: "TILT" })));
+    }
+    card.appendChild(intro);
+    var panel = card; /* formulas and table are built onto the card; overlay wraps it at the end */
+
+    var table = el("table", "pts-table");
+    var thead = el("thead");
+    var hr = el("tr");
+    var heads = kind === "fish"
+      ? ["", "Species", "Fight", "Smarts", "Flavour", "Rarity", "Points", "Caught"]
+      : ["", "Species", "Rarity", "Points", "Seen"];
+    heads.forEach(function (h, i) {
+      var th = el("th", i === 0 ? "pts-th-art" : (i === 1 ? "pts-th-name" : "pts-th-num"));
+      if (i === 0) { th.innerHTML = "<span class=\"visually-hidden\">" + T("Illustration") + "</span>"; }
+      else th.textContent = T(h);
+      if (i >= 2) th.setAttribute("scope", "col");
+      hr.appendChild(th);
+    });
+    thead.appendChild(hr);
+    table.appendChild(thead);
+
+    var rows = (species || []).slice().sort(function (a, b) {
+      var pa = kind === "fish" ? fishPoints(a) : (Number(a.points) || 0);
+      var pb = kind === "fish" ? fishPoints(b) : (Number(b.points) || 0);
+      if (pb !== pa) return pb - pa;
+      return speciesName(a).localeCompare(speciesName(b));
+    });
+    var body = el("tbody");
+    rows.forEach(function (s) {
+      var tr = el("tr", always(s) ? "is-tilt" : "");
+      var tdI = el("td", "pts-td-art");
+      tdI.appendChild(ico(s));
+      tr.appendChild(tdI);
+      var tdN = el("td", "pts-td-name");
+      tdN.appendChild(el("span", "pts-name", speciesName(s)));
+      if (s.latin) tdN.appendChild(el("span", "pts-latin", s.latin));
+      tr.appendChild(tdN);
+      if (kind === "fish") {
+        ["fight", "smarts", "flavour", "rarity"].forEach(function (k) {
+          var td = el("td", "pts-td-num");
+          var lab = { fight: "Fight", smarts: "Smarts", flavour: "Flavour", rarity: "Rarity" }[k];
+          td.setAttribute("data-lab", T(lab));
+          td.textContent = s[k] != null ? String(s[k]) : "—";
+          tr.appendChild(td);
+        });
+        var tdP = el("td", "pts-td-pts");
+        tdP.setAttribute("data-lab", T("Points"));
+        tdP.textContent = fmt(fishPoints(s));
+        tr.appendChild(tdP);
+        var tdC = el("td", "pts-td-count");
+        tdC.setAttribute("data-lab", T("Caught"));
+        tdC.textContent = String(Number(s.count) || 0);
+        tr.appendChild(tdC);
+        var metaBits = ["fight", "smarts", "flavour", "rarity"].map(function (k) {
+          var lab = { fight: "Fight", smarts: "Smarts", flavour: "Flavour", rarity: "Rarity" }[k];
+          var v = s[k] != null ? String(s[k]) : "—";
+          return T(lab) + " " + v;
+        });
+        metaBits.push(T("Caught") + " " + (Number(s.count) || 0));
+        tr.appendChild(el("td", "pts-td-meta", metaBits.join(" · ")));
+      } else {
+        var tdR = el("td", "pts-td-num");
+        tdR.setAttribute("data-lab", T("Rarity"));
+        tdR.textContent = s.rarity != null ? String(s.rarity) : "—";
+        tr.appendChild(tdR);
+        var tdP = el("td", "pts-td-pts");
+        tdP.setAttribute("data-lab", T("Points"));
+        tdP.textContent = fmt(Number(s.points) || 0);
+        tr.appendChild(tdP);
+        var tdS = el("td", "pts-td-count");
+        tdS.setAttribute("data-lab", T("Seen"));
+        if (always(s)) {
+          tdS.appendChild(el("span", "pts-tilt", "TILT")); /* not translated */
+          var eq = el("span", "pts-tilt-eq", T("= {k} sightings", { k: seenCount(s) }));
+          tdS.appendChild(eq);
+        } else {
+          tdS.textContent = String(Number(s.seen) || 0);
+        }
+        tr.appendChild(tdS);
+        var meta = el("td", "pts-td-meta");
+        meta.appendChild(document.createTextNode(T("Rarity") + " " + (s.rarity != null ? s.rarity : "—") + " · "));
+        if (always(s)) {
+          meta.appendChild(el("span", "pts-tilt", "TILT"));
+          meta.appendChild(document.createTextNode(" " + T("= {k} sightings", { k: seenCount(s) })));
+        } else {
+          meta.appendChild(document.createTextNode(T("Seen") + " " + (Number(s.seen) || 0)));
+        }
+        tr.appendChild(meta);
+      }
+      body.appendChild(tr);
+    });
+    table.appendChild(body);
+    var scroller = el("div", "pts-scroll");
+    scroller.appendChild(table);
+    card.appendChild(scroller);
+    overlay.appendChild(backdrop);
+    overlay.appendChild(card);
+    return overlay;
+  }
+
+  function placePanel(slot, panel) {
+    var old = document.getElementById(panel.id);
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    document.body.appendChild(panel);
+  }
+
   function renderPoints(f, d) {
-    renderBox(document.getElementById("caught-points"), T("Caught"), caughtPoints(f));
-    renderBox(document.getElementById("seen-points"), T("Seen"), seenPoints(d));
+    var caught = renderBox(document.getElementById("caught-points"), T("Caught"), caughtPoints(f), "caught-points-table");
+    var seen = renderBox(document.getElementById("seen-points"), T("Seen"), seenPoints(d), "seen-points-table");
+    if (f && f.species && caught) {
+      var fp = buildTable("fish", f.species, caught.panelId);
+      placePanel(document.getElementById("caught-points"), fp);
+      caught.btn.addEventListener("click", function () { togglePanel(caught.btn, fp); });
+      if (caught.wasOpen) openPanel(caught.btn, fp);
+    }
+    if (d && d.species && seen) {
+      var sp = buildTable("sight", d.species, seen.panelId);
+      placePanel(document.getElementById("seen-points"), sp);
+      seen.btn.addEventListener("click", function () { togglePanel(seen.btn, sp); });
+      if (seen.wasOpen) openPanel(seen.btn, sp);
+    }
+    bindEsc();
   }
 
   function renderGrid(d) {
