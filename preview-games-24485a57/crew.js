@@ -33,26 +33,28 @@
     });
     return m;
   }
+  /* One icon per species, with the person's count (or "TILT") under it. */
+  function iconCell(id, s, caption) {
+    var cell = el("span", "crew-badge");
+    var img = el("img", "crew-ico");
+    img.src = "games/art/" + id + ".webp";
+    var nm = DV.sp(s);
+    img.alt = nm; img.title = nm;
+    img.width = 36; img.height = 18; img.loading = "lazy";
+    cell.appendChild(img);
+    cell.appendChild(el("span", "crew-badge-n", caption));
+    return cell;
+  }
   function iconRow(list, m, cls) {
     var row = el("span", "crew-icons" + (cls ? " " + cls : ""));
-    var shown = 0, total = 0, MAX = 10;
-    (list || []).forEach(function (it) { total += it.n; });
+    var shown = 0, MAX = 10;
     (list || []).forEach(function (it) {
+      if (shown >= MAX) return;
       var s = m[it.id] || { id: it.id, name: it.id };
-      var nm = DV.sp(s);
-      for (var i = 0; i < it.n; i++) {
-        if (shown >= MAX) return;
-        var img = el("img", "crew-ico");
-        img.src = "games/art/" + it.id + ".webp";
-        img.alt = nm;
-        img.title = nm;
-        img.width = 36; img.height = 18;
-        img.loading = "lazy";
-        row.appendChild(img);
-        shown++;
-      }
+      row.appendChild(iconCell(it.id, s, String(it.n)));
+      shown++;
     });
-    if (total > shown) row.appendChild(el("span", "crew-more", "+" + (total - shown)));
+    if ((list || []).length > shown) row.appendChild(el("span", "crew-more", "+" + ((list || []).length - shown)));
     return row;
   }
 
@@ -108,7 +110,8 @@
     var head = el("div", "crew-hd");
     head.setAttribute("aria-hidden", "true");
     var sc = d.scoring || {};
-    var tilt = Number(sc.tilt_multiplier) > 1 ? "TILT \u00d7" + DV.num(Number(sc.tilt_multiplier), 1) : "";   /* TILT is not translated */
+    var tilt = Number(sc.tilt_multiplier) > 1
+      ? T("{tilt} multiplier \u00d7{f}", { tilt: "TILT", f: DV.num(Number(sc.tilt_multiplier), 1) }) : "";
     ["#", "Crew", "Miles", "Fish pts", "Seen pts", "Total"].forEach(function (h, i) {
       var c = el("span", "crew-hd-" + i, h === "#" ? "#" : T(h));
       if (i === 4 && tilt) c.appendChild(el("small", "crew-tilt", tilt));
@@ -134,14 +137,10 @@
 
       var ic = el("div", "crew-ic");
       var hasFish = r.fish && r.fish.length, hasSight = r.sightings && r.sightings.length;
-      /* badge for everyone: flying fish are always in view (TILT). No points. */
-      var fb = el("span", "crew-icons is-sight crew-badge");
-      var fi = el("img", "crew-ico"); fi.src = "games/art/flying-fish.webp"; fi.alt = ""; fi.width = 40; fi.height = 20; fi.loading = "lazy";
-      fi.title = DV.sp ? DV.sp({ id: "flying-fish", name: "Flying fish", it: "Pesce volante" }) : "Flying fish";
-      fb.appendChild(fi);
-      if (Number(sc.tilt_multiplier) > 1) {   /* label follows the configured multiplier (crew_config.json) */
-        fb.appendChild(el("b", "crew-tiltlabel", T("{tilt} multiplier ×{f}", { tilt: "TILT", f: DV.num(Number(sc.tilt_multiplier), 1) })));
-      }
+      /* badge for everyone: flying fish are always in view. Caption is TILT only (not translated); no points. */
+      var fb = el("span", "crew-icons is-sight");
+      var fly = m["flying-fish"] || { id: "flying-fish", name: "Flying fish", it: "Pesce volante" };
+      fb.appendChild(iconCell("flying-fish", fly, "TILT"));
       if (hasFish) ic.appendChild(iconRow(r.fish, m, "is-fish"));
       if (hasSight) ic.appendChild(iconRow(r.sightings, m, "is-sight"));
       ic.appendChild(fb);
@@ -157,6 +156,7 @@
       stats.appendChild(stat("crew-s-miles", T("Miles"), dec1(r.nm), false));
       stats.appendChild(stat("crew-s-fish", T("Fish pts"), pts(r.fish_points), !r.fish_points));
       var seenStat = stat("crew-s-seen", T("Seen pts"), pts(r.sight_points), !r.sight_points);
+      if (tilt) seenStat.appendChild(el("em", "crew-tilt", tilt));
       stats.appendChild(seenStat);
       li.appendChild(stats);
       var tot = el("span", "crew-total");
