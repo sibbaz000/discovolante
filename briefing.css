@@ -106,7 +106,7 @@ html.theme-dark .briefing-advisory p {
 
 /* Light: wind royal blue, waves teal. Dark: both use the site yellow
    accent (--yellow / #E8FF00). Near-limit figures go orange (no box).
-   Over-limit = lime box, navy type (never white on yellow/lime). */
+   Over-limit = #FF2226 box, white bold type, no border, all themes. */
 .briefing .wx-wind {
   color: #1A4A9E;
   font-weight: 650;
@@ -119,10 +119,13 @@ html.theme-dark .briefing-advisory p {
 }
 .briefing .wx-near { color: #B34700; }
 .briefing .wx-over {
-  background: #E8FF00;
-  color: #1A243F;
+  background: #FF2226;
+  color: #fff;
+  font-weight: 700;
   padding: 0.07em 0.28em;
   margin: 0 0.04em;
+  border: 0;
+  box-shadow: none;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
@@ -130,14 +133,16 @@ html.theme-dark .briefing .wx-wind,
 html.theme-dark .briefing .wx-wave { color: var(--yellow); }
 html.theme-dark .briefing .wx-near { color: #FF8A1A; }
 html.theme-dark .briefing .wx-over {
-  background: #E8FF00;
-  color: #1A243F;
-  /* Hairline so the box stays a box next to plain yellow figures. */
-  box-shadow: 0 0 0 1px rgba(243, 241, 236, 0.7);
+  background: #FF2226;
+  color: #fff;
+  font-weight: 700;
+  border: 0;
+  box-shadow: none;
 }
 
-/* Advisory stays lime, so keep the darker figure colours (not yellow
-   type on yellow) and invert the over-limit box to navy + lime type. */
+/* Advisory stays lime for body type; in-limit figures keep the darker
+   colours (not yellow type on yellow). Over-limit boxes are the same
+   red + white bold as everywhere else (no navy/lime inversion). */
 .briefing-advisory .wx-wind,
 html.theme-dark .briefing-advisory .wx-wind { color: #1A4A9E; }
 .briefing-advisory .wx-wave,
@@ -146,7 +151,9 @@ html.theme-dark .briefing-advisory .wx-wave { color: #0B6A62; }
 html.theme-dark .briefing-advisory .wx-near { color: #B34700; }
 .briefing-advisory .wx-over,
 html.theme-dark .briefing-advisory .wx-over {
-  background: #1A243F;
-  color: #E8FF00;
+  background: #FF2226;
+  color: #fff;
+  font-weight: 700;
+  border: 0;
   box-shadow: none;
 }
