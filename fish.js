@@ -5,7 +5,7 @@
   if (!root) return;
 
   var T = function (k, v) { return DV.t(k, v); };
-  var IT_MODE = DV.lang !== "en";
+  var IT_MODE = DV.lang !== "en"; /* any language other than English: local species names (DV.sp), "." thousands */
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -46,7 +46,7 @@
     species.forEach(function (s) {
       var n = Number(s.count) || 0;
       var li = el("li", "fish-tile" + (n > 0 ? " has-catch" : ""));
-      var tip = IT_MODE ? (s.it || s.name) + " · " + s.latin : s.name + (s.also ? " (" + s.also + ")" : "") + " · " + s.latin;
+      var tip = IT_MODE ? DV.sp(s) + " · " + s.latin : s.name + (s.also ? " (" + s.also + ")" : "") + " · " + s.latin;
       if (s.note && !IT_MODE) tip += " · " + s.note;
       if (s.last_catch) tip += " · " + T("last catch {d}", { d: day(s.last_catch) });
       li.title = tip;
@@ -64,7 +64,7 @@
           traitBits.push(T("{lab} {v} of 10", { lab: lab, v: s[k] }));
         }
       });
-      li.setAttribute("aria-label", (IT_MODE ? s.it : s.name) + (s.latin ? ", " + s.latin : "") + ", " + (IT_MODE ? s.name : s.it) + ": " + n +
+      li.setAttribute("aria-label", (IT_MODE ? DV.sp(s) : s.name) + (s.latin ? ", " + s.latin : "") + ", " + (IT_MODE ? s.name : s.it) + ": " + n +
         (s.provisional ? " (" + T("species to be confirmed") + ")" : "") +
         (isReleaseOnly ? ", " + T("release only") : "") +
         (traitBits.length ? ". " + traitBits.join(", ") : "") +
@@ -80,7 +80,7 @@
         link.href = info;
         link.target = "_blank";
         link.rel = "noopener";
-        link.setAttribute("aria-label", T("About the {name} on FishBase", { name: IT_MODE ? s.it : s.name }));
+        link.setAttribute("aria-label", T("About the {name} on FishBase", { name: IT_MODE ? DV.sp(s) : s.name }));
         link.appendChild(img);
         li.appendChild(link);
       } else {
@@ -88,7 +88,7 @@
       }
       var row = el("div", "fish-row");
       var names = el("div", "fish-names");
-      names.appendChild(el("p", "fish-name", IT_MODE ? s.it : s.name));
+      names.appendChild(el("p", "fish-name", IT_MODE ? DV.sp(s) : s.name));
       if (s.latin) names.appendChild(el("p", "fish-latin", s.latin));
       names.appendChild(el("p", "fish-it", IT_MODE ? s.name : s.it));
       row.appendChild(names);

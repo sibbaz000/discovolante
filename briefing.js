@@ -11,6 +11,9 @@
  * mare, onda, moto ondoso, Hs, forza N, ...) and decimal commas ("14,5 nodi").
  * Italian text is normalised to decimal points for matching only; spans keep the
  * original characters. English matching is unchanged.
+ * Spanish: the same, with viento, rachas, nudos, mar / olas / oleaje / mar de fondo, altura
+ * significativa, fuerza N (decimal commas too). Spanish "mar" is also Tuesday ("mar 8 dic");
+ * the Spanish text writes "martes" in full so that it never reads as the sea.
  * The briefing text itself comes from briefing/briefing.json (English) and, for
  * other languages, from briefing/briefing.<lang>.json, which is used only while its
  * fingerprint equals that of the English briefing it translates.
@@ -29,23 +32,27 @@
      force 6 and above are over the 25 kn sustained limit. */
   var BEAUFORT_UPPER = [0.9, 3, 6, 10, 16, 21, 27, 33, 40, 47, 55, 63, 80];
 
-  var KN = "(?:kn|kts|kt|knots|nodi|nodo)";
+  var KN = "(?:kn|kts|kt|knots|nodi|nodo|nudos|nudo)";
   var CUR_LANG = "en";
   var RANGE_SRC = "\\d+(?:\\.\\d+)?(?:\\s*[–—−\\-]\\s*\\d+(?:\\.\\d+)?)?";
   var RANGE_RE = new RegExp("^" + RANGE_SRC + "$");
   var MODEL_SRC = "(?:GFS|IFS|ARPEGE|GEFS|ECMWF|ENS|UKMO|ICON)(?:\\s*/\\s*(?:GFS|IFS|ARPEGE|GEFS|ECMWF|ENS|UKMO|ICON))*";
   var COMPASS_SRC = "(?:NNE|ENE|ESE|SSE|SSW|WSW|WNW|NNW|NNO|ONO|OSO|SSO|NE|SE|SW|NW|NO|SO|N|E|S|W|O)";
-  var MONTH_SRC = "(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?|gen(?:naio)?|feb(?:braio)?|mar(?:zo)?|apr(?:ile)?|mag(?:gio)?|giu(?:gno)?|lug(?:lio)?|ago(?:sto)?|set(?:tembre)?|ott(?:obre)?|nov(?:embre)?|dic(?:embre)?)";
-  var DIFF_RIGHT = /^\s*(higher|lower|less|more|lighter|stronger|faster|slower|più|meno|superior[ei]|inferior[ei]|maggior[ei]|minor[ei])(?![a-zà-ù])/i;
-  var BOAT_PREFIX = /\b(SOG|STW|BSP|SMG|SPD|VSF|RSF|VP)\)?\s*$/i;
+  var MONTH_SRC = "(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?|gen(?:naio)?|feb(?:braio)?|mar(?:zo)?|apr(?:ile)?|mag(?:gio)?|giu(?:gno)?|lug(?:lio)?|ago(?:sto)?|set(?:tembre)?|ott(?:obre)?|nov(?:embre)?|dic(?:embre)?|ene(?:ro)?|abr(?:il)?|may(?:o)?|ago(?:sto)?|sep(?:t(?:iembre)?)?|set(?:iembre)?|oct(?:ubre)?|nov(?:iembre)?|dic(?:iembre)?)";
+  var DIFF_RIGHT = /^\s*(higher|lower|less|more|lighter|stronger|faster|slower|più|meno|superior[ei]|inferior[ei]|maggior[ei]|minor[ei]|más|menos|superior(?:es)?|inferior(?:es)?|mayor(?:es)?|menor(?:es)?)(?![a-zà-úñ])/i;
+  var BOAT_PREFIX = /\b(SOG|STW|BSP|SMG|SPD|VSF|RSF|VP|VPR)\)?\s*$/i;
   var SPEED_WORDS = /\b(speed\s+over\s+ground|speed\s+through\s+water)\s*$/i;
   var SPEED_WORDS_IT = /velocit[àa]\s+(?:sul\s+fondo|al\s+fondo|propria|in\s+acqua|della\s+barca|barca|media|di\s+crociera|di\s+avanzamento|massima)(?:\s*\([^)]*\))?[:\s]*$/i;
-  var WIND_BEFORE_AT = /\b(winds?|gusts?|breeze|trades?|TWS|AWS|sustained|vento|venti|raffica|raffiche|brezza|alisei|sostenut[oi])\b/i;
+  var SPEED_WORDS_ES = /velocidad\s+(?:sobre\s+el\s+fondo|al\s+fondo|propia|del\s+barco|a\s+través\s+del\s+agua|en\s+el\s+agua|media|de\s+crucero|de\s+avance|máxima)(?:\s*\([^)]*\))?[:\s]*$/i;
+  var WIND_BEFORE_AT = /\b(winds?|gusts?|breeze|trades?|TWS|AWS|sustained|vento|venti|raffica|raffiche|brezza|alisei|sostenut[oi]|viento|vientos|racha|rachas|brisa|alisios|sostenid[oa]s?)\b/i;
   var COORD_THEN_COMMA = /[°º].{0,24}[NS]\s+\d+[°º].{0,28}[EWO]\s*,\s*$/i;
   var FIX_OPEN = /\bfix\s*[\(]\s*$/i;
+  var FIX_OPEN_ES = /(?:posici[oó]n|situaci[oó]n|\bfix)\b[^.;()]{0,60}\(\s*$/i;
   var FIX_OPEN_IT = /(?:punto\s+nave|\bfix)\b[^.;()]{0,60}\(\s*$/i;
   var WAVE_LEFT = /\b(seas?|swells?|waves?|wind-sea|wind sea|\bHs\b|WAM|GFS\s+Wave|significant\s+wave|mare|mari|onda|onde|moto\s+ondoso|mare\s+vivo|mare\s+lungo|onda\s+lunga|ondulazione|stato\s+del\s+mare|altezza\s+(?:significativa\s+)?d['’]onda)\b/i;
-  var DEPTH_LEFT = /\b(depth|sounding|keel|draught|draft|fondale|scandaglio|chiglia|pescaggio|profondit)/i;
+  /* Spanish only ("mar" is also Tuesday in Italian and March in English) */
+  var WAVE_LEFT_ES = /\b(?:mar|mares|marejada|ola|olas|oleaje|mar\s+de\s+(?:viento|fondo|leva)|estado\s+de\s+la\s+mar|altura\s+(?:significativa\s+)?de\s+(?:las?\s+)?olas?|altura\s+significativa)\b/i;
+  var DEPTH_LEFT = /\b(depth|sounding|keel|draught|draft|fondale|scandaglio|chiglia|pescaggio|profondit|profundidad|sonda|quilla|calado)/i;
 
   function parseRange(s) {
     var parts = String(s).split(/\s*[–—−\-]\s*/);
@@ -91,8 +98,8 @@
     if (!raw) return;
     var rngSrc = raw;
     if (kind === "wind" && /^[gG]\d/.test(raw)) rngSrc = raw.slice(1);
-    else if (/^(?:force|forza)\s*\d/i.test(raw) || /^F\s*\d/i.test(raw)) rngSrc = raw.replace(/^(?:force|forza)\s*/i, "").replace(/^F\s*/i, "");
-    else rngSrc = raw.replace(/\s*(?:kn|kts|kt|knots|nodi|nodo|m)\s*$/i, "");
+    else if (/^(?:force|forza|fuerza)\s*\d/i.test(raw) || /^F\s*\d/i.test(raw)) rngSrc = raw.replace(/^(?:force|forza|fuerza)\s*/i, "").replace(/^F\s*/i, "");
+    else rngSrc = raw.replace(/\s*(?:kn|kts|kt|knots|nodi|nodo|nudos|nudo|m)\s*$/i, "");
     var rng = parseRange(rngSrc);
     var value = rng ? rng.hi : NaN;
     if (role === "beaufort") {
@@ -158,18 +165,18 @@
 
     if (DIFF_RIGHT.test(right)) return null;
     if (BOAT_PREFIX.test(leftImm.replace(/[:\s]+$/, ""))) return null;
-    if (SPEED_WORDS.test(left) || SPEED_WORDS_IT.test(left)) return null;
-    if (/^\s*(avg|average|in\s+media|di\s+media)(?![a-zà-ù])/i.test(right)) return null;
+    if (SPEED_WORDS.test(left) || SPEED_WORDS_IT.test(left) || SPEED_WORDS_ES.test(left)) return null;
+    if (/^\s*(avg|average|in\s+media|di\s+media|de\s+media|en\s+promedio|de\s+promedio)(?![a-zà-úñ])/i.test(right)) return null;
     if (COORD_THEN_COMMA.test(left)) return null;
-    if (FIX_OPEN.test(left) || FIX_OPEN_IT.test(left)) return null;
-    if ((CUR_LANG === "it" ? /\b(?:at|a)\s*$/i : /\bat\s*$/i).test(leftImm) && !WIND_BEFORE_AT.test(sliceLeft(text, start, 50))) return null;
+    if (FIX_OPEN.test(left) || FIX_OPEN_IT.test(left) || FIX_OPEN_ES.test(left)) return null;
+    if ((CUR_LANG !== "en" ? /\b(?:at|a)\s*$/i : /\bat\s*$/i).test(leftImm) && !WIND_BEFORE_AT.test(sliceLeft(text, start, 50))) return null;
 
     var role = "sustained";
     /* Only the current phrase: "gust 24 kn", "gusts to 25 kn", "33 kn gusts".
        A previous clause ("gusts 22–24. Tue … 14–17 kn") or a following
        ", gusts 30–32" must not retag a sustained figure. */
-    if (/\b(?:gusts?|raffic(?:a|he))\b:?\s+(?:(?:to|fino\s+a|a|di)\s+)?(?:(?:GFS|IFS|ARPEGE|GEFS|ECMWF|ENS|UKMO|ICON)(?:\s*\/\s*(?:GFS|IFS|ARPEGE|GEFS|ECMWF|ENS|UKMO|ICON))*\s+)?$/i.test(left) ||
-        /^\s*(?:di\s+)?(?:gusts?|raffic(?:a|he))\b/i.test(right) && !/^\s*,/.test(right)) {
+    if (/\b(?:gusts?|raffic(?:a|he)|rachas?)\b:?\s+(?:(?:GFS|IFS|ARPEGE|GEFS|ECMWF|ENS|UKMO|ICON)(?:\s*\/\s*(?:GFS|IFS|ARPEGE|GEFS|ECMWF|ENS|UKMO|ICON))*\s+)?(?:(?:to|fino\s+a|a|di|hasta|de)\s+)?(?:(?:GFS|IFS|ARPEGE|GEFS|ECMWF|ENS|UKMO|ICON)(?:\s*\/\s*(?:GFS|IFS|ARPEGE|GEFS|ECMWF|ENS|UKMO|ICON))*\s+)?$/i.test(left) ||
+        /^\s*(?:di\s+|de\s+)?(?:gusts?|raffic(?:a|he)|rachas?)\b/i.test(right) && !/^\s*,/.test(right)) {
       role = "gust";
     }
     return role;
@@ -179,14 +186,14 @@
     var left = sliceLeft(text, start, 80);
     var right = sliceRight(text, end, 24);
     if (DEPTH_LEFT.test(left)) return null;
-    if (/^\s*(wind|winds|gust|gusts|breeze|trades?|vento|venti|raffica|raffiche|brezza|alisei)\b/i.test(right)) return null;
-    if (WAVE_LEFT.test(left)) return "wave";
+    if (/^\s*(wind|winds|gust|gusts|breeze|trades?|vento|venti|raffica|raffiche|brezza|alisei|viento|vientos|racha|rachas|brisa|alisios)\b/i.test(right)) return null;
+    if (WAVE_LEFT.test(left) || (CUR_LANG === "es" && WAVE_LEFT_ES.test(left))) return "wave";
     if (/\bHs\s*$/i.test(left)) return "wave";
-    if (/\/\s*$/.test(left) && /\b(?:kn|nodi)\b/i.test(left)) return "wave";
-    if (/\b(?:kn|nodi)\b[^.!]{0,40},\s*$/i.test(left)) return "wave";
+    if (/\/\s*$/.test(left) && /\b(?:kn|nodi|nudos)\b/i.test(left)) return "wave";
+    if (/\b(?:kn|nodi|nudos)\b[^.!]{0,40},\s*$/i.test(left)) return "wave";
     if (/\bbuilding\s+to\s*$/i.test(left)) return "wave";
-    if (/(?:in\s+(?:aumento|crescita)\s+(?:fino\s+)?a|(?:sale|salgono|cresce|crescono)\s+(?:fino\s+)?a|crescendo\s+fino\s+a)\s*$/i.test(left)) return "wave";
-    if (/^\s*(?:locally|localmente)\b/i.test(right)) return "wave";
+    if (/(?:in\s+(?:aumento|crescita)\s+(?:fino\s+)?a|(?:sale|salgono|cresce|crescono)\s+(?:fino\s+)?a|crescendo\s+fino\s+a|en\s+aumento\s+hasta|subiendo\s+hasta|creciendo\s+hasta|(?:sube|suben|crece|crecen|aumenta|aumentan)\s+(?:hasta|a))\s*$/i.test(left)) return "wave";
+    if (/^\s*(?:locally|localmente|en\s+algunos\s+puntos)\b/i.test(right)) return "wave";
     return null;
   }
 
@@ -201,7 +208,7 @@
       for (var i = 0; i < spans.length; i++) {
         var s = spans[i];
         if (s.kind !== "wind") continue;
-        var body = s.text.replace(/\s*(?:kn|kts|kt|knots|nodi|nodo)\s*$/i, "");
+        var body = s.text.replace(/\s*(?:kn|kts|kt|knots|nodi|nodo|nudos|nudo)\s*$/i, "");
         if (body === midVal && s.start >= m.index && s.end <= m.index + m[0].length) {
           s.role = "gust";
           var fl = flagsFor(s.kind, s.role, s.value);
@@ -219,7 +226,7 @@
      limits" (and a standalone 33 kn in that sentence). Forecast figures
      that happen to be 25 kn (e.g. "19–25 kn", "gusts to 25") stay near/plain. */
   function isRangeSpan(s) {
-    var body = s.text.replace(/^[gG]/, "").replace(/\s*(?:kn|kts|kt|knots|nodi|nodo|m)\s*$/i, "");
+    var body = s.text.replace(/^[gG]/, "").replace(/\s*(?:kn|kts|kt|knots|nodi|nodo|nudos|nudo|m)\s*$/i, "");
     return /[–—−\-]/.test(body);
   }
   function isExactLimitSpan(s) {
@@ -245,7 +252,7 @@
   }
   function applyLimitLegend(text, spans) {
     var kn = KN;
-    var YOUR = "(?:your\\s+|i\\s+(?:vostri|tuoi|nostri)\\s+)?";
+    var YOUR = "(?:your\\s+|i\\s+(?:vostri|tuoi|nostri)\\s+|(?:vuestros|tus|nuestros|sus)\\s+)?";
     var sN = String(SUSTAINED_LIMIT);
     var gN = String(GUST_LIMIT);
     var wN = String(WAVE_LIMIT) + "(?:\\.0)?";
@@ -258,7 +265,7 @@
     eachRe(new RegExp(YOUR + sN + "\\s*" + kn + "\\s*\\/\\s*" + gN + "\\s*" + kn + "\\s*\\/\\s*" + wN + "\\s*m\\b", "gi"), text, function (m) {
       markInside(m.index, m.index + m[0].length);
     });
-    eachRe(new RegExp("(?:" + YOUR + sN + "\\s*" + kn + "\\s*\\/\\s*" + wN + "\\s*m\\s+limits?\\b)|(?:\\blimit[ie]\\s*(?:di\\s+|\\(\\s*)?" + sN + "\\s*" + kn + "\\s*\\/\\s*" + wN + "\\s*m\\b)", "gi"), text, function (m) {
+    eachRe(new RegExp("(?:" + YOUR + sN + "\\s*" + kn + "\\s*\\/\\s*" + wN + "\\s*m\\s+limits?\\b)|(?:\\b(?:limit[ie]|l[ií]mites?)\\s*(?:di\\s+|de\\s+|\\(\\s*)?" + sN + "\\s*" + kn + "\\s*\\/\\s*" + wN + "\\s*m\\b)", "gi"), text, function (m) {
       markInside(m.index, m.index + m[0].length);
       var sen = sentenceBounds(text, m.index);
       for (var i = 0; i < spans.length; i++) {
@@ -278,7 +285,7 @@
     var right = sliceRight(text, end, 24);
     if (followsRunTime(right) || followsMonth(right) || followsCoordUnit(right) || followsWeatherOther(right)) return;
     if (DIFF_RIGHT.test(right)) return;
-    if (/^\s*(?:kn|kts|kt|knots|nodi|nodo)\s+(higher|lower|less|more|più|meno)(?![a-zà-ù])/i.test(right)) return;
+    if (/^\s*(?:kn|kts|kt|knots|nodi|nodo|nudos|nudo)\s+(higher|lower|less|more|più|meno)(?![a-zà-ù])/i.test(right)) return;
     pushSpan(spans, start, end, "wind", role || "sustained", text);
   }
 
@@ -290,14 +297,14 @@
     var text = CUR_LANG === "en" ? orig : orig.replace(/(\d),(\d)/g, "$1.$2");
 
     /* Beaufort: "force 8", "F8". */
-    eachRe(/\b(?:force|forza)\s*([0-9]|1[0-2])\b/gi, text, function (m) {
+    eachRe(/\b(?:force|forza|fuerza)\s*([0-9]|1[0-2])\b/gi, text, function (m) {
       pushSpan(spans, m.index, m.index + m[0].length, "wind", "beaufort", text);
     });
     eachRe(/\bF\s*([1-9]|1[0-2])\b/g, text, function (m) {
       if (isAlreadyCovered(spans, m.index, m.index + m[0].length)) return;
       /* Avoid random F+digit like flight numbers; only if wind words sit nearby. */
       var around = text.slice(Math.max(0, m.index - 40), m.index + m[0].length + 16);
-      if (!/\b(force|forza|wind|winds|vento|venti|gusts?|raffica|raffiche|gale|burrasca|warning|avviso|allerta|Beaufort)\b/i.test(around) &&
+      if (!/\b(force|forza|fuerza|wind|winds|vento|venti|viento|vientos|gusts?|raffica|raffiche|racha|rachas|gale|burrasca|temporal|warning|avviso|aviso|allerta|alerta|Beaufort)\b/i.test(around) &&
           !new RegExp("\\b" + COMPASS_SRC + "\\s+$", "i").test(text.slice(Math.max(0, m.index - 8), m.index))) {
         return;
       }
@@ -326,7 +333,7 @@
 
     /* Gust lists without units: "gusts GFS 13, IFS 17–19, ARPEGE 19". */
     var gustList = new RegExp(
-      "\\b(?:gusts?|raffic(?:a|he))\\b:?\\s+(?!run\\b)(?:(?:to|fino\\s+a)\\s+)?(?:(?:" + MODEL_SRC + "\\s+)?)(" + RANGE_SRC + ")((?:\\s*,\\s*(?:" + MODEL_SRC + "\\s+)?(?:" + RANGE_SRC + "))*)",
+      "\\b(?:gusts?|raffic(?:a|he)|rachas?)\\b:?\\s+(?!run\\b)(?:(?:to|fino\\s+a|hasta|de)\\s+)?(?:(?:" + MODEL_SRC + "\\s+)?)(" + RANGE_SRC + ")((?:\\s*,\\s*(?:" + MODEL_SRC + "\\s+)?(?:" + RANGE_SRC + "))*)",
       "gi"
     );
     eachRe(gustList, text, function (m) {

@@ -68,6 +68,8 @@
 @media (max-width: 340px) {
   .topbar-inner { gap: 6px; }
   .navlinks { gap: 8px; }
+  .wordmark { font-size: 16px; }
+  .navlinks > a, .nav-drop > summary, .lang-btn { font-size: 12px; }
 }
 
 .cl-lang-note, .briefing-lang-note {
@@ -93,4 +95,9 @@ html:not([lang="en"]) .stat > div:first-child { display: flex; flex-wrap: wrap; 
 html:not([lang="en"]) .stat .unit { margin-left: 0; }
 @media (max-width: 860px) {
   html:not([lang="en"]) .stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* Spanish: long words (e.g. "construcción.") in the huge page titles must fit narrow phones */
+@media (max-width: 520px) {
+  html[lang="es"] .h-huge { font-size: clamp(38px, 10.5vw, 56px); }
 }

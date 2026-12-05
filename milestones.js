@@ -159,6 +159,7 @@
     if (it.id === "sail72") return [T("72 hours under sail."), T("Three days, no engine")];
     if (it.id === "sail7d") return [T("A week under sail."), T("Seven days, no engine")];
     if (it.id === "sail14d") return [T("Two weeks under sail."), T("Fourteen days, no engine")];
+    if (it.kind === "tropic") return [T("Tropic of Cancer."), T("Now in the tropics")];
     if (it.kind === "speed") return [T("{n} knots.", { n: DV.dec(fmtKn(it.thresholdKn)) }), T("Top speed so far: {v} kn", { v: DV.dec(Number(it.sogKn || it.thresholdKn).toFixed(1)) })];
     return [T("New time zone."), T("Ship\u2019s time now {z}", { z: it.zoneLabel || zoneLabel(it.zoneOffset) })];
   }
@@ -336,7 +337,7 @@
     var track = document.querySelector("#progress .track");
     if (!track) return;
     Array.prototype.forEach.call(track.querySelectorAll(".ms-tick"), function (t) { t.remove(); });
-    var TICK_IDS = { "zone-1": 1, "zone-3": 1, "run1000": 1, halfway: 1, dtg1000: 1 };
+    var TICK_IDS = { "tropic-cancer": 1, "zone-1": 1, "zone-3": 1, "run1000": 1, halfway: 1, dtg1000: 1 };
     state.items.forEach(function (it) {
       if (!TICK_IDS[it.id] || it.progressPct == null) return;
       var t = el("span", "ms-tick" + (it.reached ? " is-reached" : ""));

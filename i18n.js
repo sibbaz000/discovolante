@@ -3,13 +3,14 @@
  * English text, and every other language is a dictionary keyed by that English text
  * (gettext style), loaded from i18n/<lang>.js, which calls DV.register("<lang>", {...}).
  *
- * To add a language (e.g. Spanish):
- *   1. add it to LANGS below (code, endonym, locale, number locale, flag key);
+ * Languages now: English (source), Italian, Spanish. To add another one:
+ *   1. add it to LANGS below (code, endonym, locale, number locale, flag key) and to MON / COMPASS;
  *   2. add a flag in FLAGS (inline SVG, 3:2);
- *   3. write i18n/es.js (copy it.js, translate the values) and, for dynamic content,
- *      the sidecars briefing/briefing.es.json, logbook/logbook.es.json,
- *      i18n/es-history.json (see i18n_tool.py);
- * nothing else in the site needs to change.
+ *   3. write i18n/<lang>.js and i18n/<lang>-history.js (see i18n-content/es_main.py, history_es.py;
+ *      DV.species = {id: name} gives the local names of the fish and sea creatures) and, for
+ *      dynamic content, the sidecars briefing/briefing.<lang>.json and logbook/logbook.<lang>.json
+ *      (family/i18n_sync.py builds them from the translation memory in family/i18n-memory/);
+ *   4. the briefing colouring in briefing.js needs the language's wind / sea / gust words.
  *
  * Language choice: ?lang=xx in the URL > localStorage "dv-lang" > browser language
  * (only if it is one of LANGS) > English.
@@ -22,7 +23,8 @@
   "use strict";
   var LANGS = {
     en: { endonym: "English", locale: "en-GB", numLocale: "en-GB", flag: "gb", label: "Language" },
-    it: { endonym: "Italiano", locale: "it-IT", numLocale: "de-DE", flag: "it", label: "Lingua" }
+    it: { endonym: "Italiano", locale: "it-IT", numLocale: "de-DE", flag: "it", label: "Lingua" },
+    es: { endonym: "Español", locale: "es-ES", numLocale: "de-DE", flag: "es", label: "Idioma" }
   };
   var DEFAULT = "en";
   var KEY = "dv-lang";
@@ -37,7 +39,9 @@
       '<path d="M30,0v40M0,20h60" stroke="#C8102E" stroke-width="8"/></svg>',
     it: '<svg viewBox="0 0 60 40" width="30" height="20" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' +
       '<rect width="20" height="40" fill="#009246"/><rect x="20" width="20" height="40" fill="#FFFFFF"/>' +
-      '<rect x="40" width="20" height="40" fill="#CE2B37"/></svg>'
+      '<rect x="40" width="20" height="40" fill="#CE2B37"/></svg>',
+    es: '<svg viewBox="0 0 60 40" width="30" height="20" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/></svg>'
   };
 
   function readParam() {
@@ -103,14 +107,22 @@
   DV.dec = function (s) { return lang === "en" ? String(s) : String(s).replace(/(\d)\.(\d)/g, "$1,$2"); };
 
 
+  /* Local name of a fish / sea creature (items of fish.json and sightings.json carry the
+     English name and the Italian one; other languages bring their own map in DV.species). */
+  DV.sp = function (s) {
+    if (lang === "it") return s.it || s.name;
+    if (DV.species && DV.species[s.id]) return DV.species[s.id];
+    return s.name;
+  };
+
   /* Figures written the English way ("2,924 nm", "6.8 kn") in the page language:
-     thousands "." and decimal "," and the unit words (nm -> miglia, kn -> nodi). */
+     thousands "." and decimal "," and the unit words (nm -> miglia, kn -> nodi / nudos). */
   DV.units = function (s) {
     if (lang === DEFAULT || s == null) return s;
     return String(s).replace(/(\d),(\d{3})(?!\d)/g, "$1\u0001$2").replace(/(\d)\.(\d)/g, "$1,$2")
       .replace(/\u0001/g, ".").replace(/(\d) kn\b/g, "$1 " + DV.t("kn")).replace(/(\d) nm\b/g, "$1 " + DV.t("nm"));
   };
-  /* Position text "23°22.33'N 24°12.59'W": decimal comma, and West is O (Ovest) in Italian. */
+  /* Position text "23°22.33'N 24°12.59'W": decimal comma, and West is O (Ovest / Oeste). */
   DV.coords = function (s) {
     if (lang === DEFAULT || s == null) return s;
     return String(s).replace(/(\d)\.(\d)/g, "$1,$2").replace(/([\u00b0'\u2032])W\b/g, "$1" + DV.t("W"));
@@ -119,7 +131,8 @@
   var MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   var MON = {
     en: MON_EN,
-    it: ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
+    it: ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"],
+    es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
   };
   /* index 0-11 -> abbreviation in the page language */
   DV.mon = function (i) { return (MON[lang] || MON_EN)[i]; };
@@ -131,7 +144,8 @@
 
   var COMPASS = {
     en: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"],
-    it: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"]
+    it: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
+    es: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"]
   };
   DV.compass = function (deg) {
     var pts = COMPASS[lang] || COMPASS.en;
@@ -227,6 +241,6 @@
   /* Load the dictionary before anything else runs (parser-blocking on purpose). */
   if (lang !== DEFAULT) {
     var base = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/[^\/]*$/, "") : "";
-    document.write('<script src="' + base + "i18n/" + lang + '.js?v=20261205-i18n1"><\/script>');
+    document.write('<script src="' + base + "i18n/" + lang + '.js?v=20261206-i18n2"><\/script>');
   }
 })(window);
