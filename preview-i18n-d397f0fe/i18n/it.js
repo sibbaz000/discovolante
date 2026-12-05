@@ -221,7 +221,7 @@ DV.register("it", {
 
   /* ---- games ---- */
   "Games": "Giochi",
-  "Noble Protein Counter": "Contatore delle Nobili Proteine",
+  "Noble Protein Counter": "Contatore delle Proteine Nobili",
   "Fish caught on this passage, by kind": "Pesci pescati in questa traversata, per specie",
   "Sea Watch": "Vedetta",
   "Creatures worth seeing on this passage": "Creature che vale la pena avvistare in questa traversata",
