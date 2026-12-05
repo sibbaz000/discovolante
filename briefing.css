@@ -104,8 +104,9 @@ html.theme-dark .briefing-advisory p {
   color: #1A243F;
 }
 
-/* Wind = royal blue; waves = teal. Over-limit = lime box, navy type
-   (never white on yellow/lime), same in both themes. */
+/* Light: wind royal blue, waves teal. Dark: both use the site yellow
+   accent (--yellow / #E8FF00). Near-limit figures go orange (no box).
+   Over-limit = lime box, navy type (never white on yellow/lime). */
 .briefing .wx-wind {
   color: #1A4A9E;
   font-weight: 650;
@@ -116,6 +117,7 @@ html.theme-dark .briefing-advisory p {
   font-weight: 650;
   white-space: nowrap;
 }
+.briefing .wx-near { color: #B34700; }
 .briefing .wx-over {
   background: #E8FF00;
   color: #1A243F;
@@ -124,19 +126,27 @@ html.theme-dark .briefing-advisory p {
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
-html.theme-dark .briefing .wx-wind { color: #8AB4FF; }
-html.theme-dark .briefing .wx-wave { color: #5EE0C8; }
+html.theme-dark .briefing .wx-wind,
+html.theme-dark .briefing .wx-wave { color: var(--yellow); }
+html.theme-dark .briefing .wx-near { color: #FF8A1A; }
 html.theme-dark .briefing .wx-over {
   background: #E8FF00;
   color: #1A243F;
+  /* Hairline so the box stays a box next to plain yellow figures. */
+  box-shadow: 0 0 0 1px rgba(243, 241, 236, 0.7);
 }
 
-/* Advisory stays lime, so keep the darker figure colours and invert
-   the over-limit box to navy + lime type so it still reads as a box. */
+/* Advisory stays lime, so keep the darker figure colours (not yellow
+   type on yellow) and invert the over-limit box to navy + lime type. */
 .briefing-advisory .wx-wind { color: #1A4A9E; }
 .briefing-advisory .wx-wave { color: #0B6A62; }
+.briefing-advisory .wx-near,
+html.theme-dark .briefing-advisory .wx-near { color: #B34700; }
+html.theme-dark .briefing-advisory .wx-wind { color: #1A4A9E; }
+html.theme-dark .briefing-advisory .wx-wave { color: #0B6A62; }
 .briefing-advisory .wx-over,
 html.theme-dark .briefing-advisory .wx-over {
   background: #1A243F;
   color: #E8FF00;
+  box-shadow: none;
 }

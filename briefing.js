@@ -1,7 +1,9 @@
 /* Current weather briefing. Reads briefing/briefing.json into #briefing.
- * Wind and wave figures are coloured in the renderer; over-limit values
- * also get a background box. Limits: sustained 25 kn, gusts 33 kn, seas 3 m
- * (a figure is over when its upper end is strictly above the limit).
+ * Wind and wave figures are coloured in the renderer. Near-limit values
+ * go orange (no box); over-limit values also get a background box.
+ * Limits: sustained 25 kn, gusts 33 kn, seas 3 m (over when the upper end
+ * is strictly above the limit). Near: sustained 22–25 kn, gusts 29–33 kn,
+ * seas 2.5–3.0 m. Beaufort has no orange tier (force 5 stays plain; force 6+ boxed).
  */
 (function (root) {
   "use strict";
@@ -9,6 +11,9 @@
   var SUSTAINED_LIMIT = 25;
   var GUST_LIMIT = 33;
   var WAVE_LIMIT = 3;
+  var SUSTAINED_NEAR = 22;
+  var GUST_NEAR = 29;
+  var WAVE_NEAR = 2.5;
 
   /* Beaufort upper ends in kn (international scale). F6 tops out at 27, so
      force 6 and above are over the 25 kn sustained limit. */
@@ -47,6 +52,25 @@
     return !(a.end <= b.start || a.start >= b.end);
   }
 
+  function flagsFor(kind, role, value) {
+    var over = false;
+    var near = false;
+    if (kind === "wave") {
+      over = value > WAVE_LIMIT;
+      near = !over && value >= WAVE_NEAR && value <= WAVE_LIMIT;
+    } else if (role === "gust") {
+      over = value > GUST_LIMIT;
+      near = !over && value >= GUST_NEAR && value <= GUST_LIMIT;
+    } else if (role === "beaufort") {
+      /* Force 6+ is already over (upper 27). Force 5 upper is 21 kn, left plain. */
+      over = value > SUSTAINED_LIMIT;
+    } else {
+      over = value > SUSTAINED_LIMIT;
+      near = !over && value >= SUSTAINED_NEAR && value <= SUSTAINED_LIMIT;
+    }
+    return { over: over, near: near };
+  }
+
   function pushSpan(spans, start, end, kind, role, text) {
     if (start < 0 || end <= start) return;
     var raw = text.slice(start, end);
@@ -57,18 +81,13 @@
     else rngSrc = raw.replace(/\s*(?:kn|kts|kt|knots|m)\s*$/i, "");
     var rng = parseRange(rngSrc);
     var value = rng ? rng.hi : NaN;
-    var over = false;
-    if (kind === "wave") over = value > WAVE_LIMIT;
-    else if (role === "gust") over = value > GUST_LIMIT;
-    else if (role === "beaufort") {
+    if (role === "beaufort") {
       var f = parseInt(rngSrc, 10);
       var upper = (f >= 0 && f < BEAUFORT_UPPER.length) ? BEAUFORT_UPPER[f] : NaN;
-      over = upper > SUSTAINED_LIMIT;
       value = upper;
-    } else {
-      over = value > SUSTAINED_LIMIT;
     }
-    spans.push({ start: start, end: end, kind: kind, role: role, over: over, value: value, text: raw });
+    var fl = flagsFor(kind, role, value);
+    spans.push({ start: start, end: end, kind: kind, role: role, over: fl.over, near: fl.near, value: value, text: raw });
   }
 
   function resolveOverlaps(spans) {
@@ -170,7 +189,9 @@
         var body = s.text.replace(/\s*(?:kn|kts|kt|knots)\s*$/i, "");
         if (body === midVal && s.start >= m.index && s.end <= m.index + m[0].length) {
           s.role = "gust";
-          s.over = s.value > GUST_LIMIT;
+          var fl = flagsFor(s.kind, s.role, s.value);
+          s.over = fl.over;
+          s.near = fl.near;
         }
       }
     });
@@ -277,7 +298,7 @@
       var s = spans[i];
       if (s.start > pos) el.appendChild(document.createTextNode(text.slice(pos, s.start)));
       var mark = document.createElement("span");
-      mark.className = "wx " + (s.kind === "wave" ? "wx-wave" : "wx-wind") + (s.over ? " wx-over" : "");
+      mark.className = "wx " + (s.kind === "wave" ? "wx-wave" : "wx-wind") + (s.over ? " wx-over" : (s.near ? " wx-near" : ""));
       if (s.role) mark.setAttribute("data-wx", s.role);
       mark.textContent = s.text;
       el.appendChild(mark);
@@ -353,7 +374,8 @@
   }
 
   var api = { findWxSpans: findWxSpans, appendHighlighted: appendHighlighted, render: render, limits: {
-    sustained: SUSTAINED_LIMIT, gust: GUST_LIMIT, wave: WAVE_LIMIT
+    sustained: SUSTAINED_LIMIT, gust: GUST_LIMIT, wave: WAVE_LIMIT,
+    sustainedNear: SUSTAINED_NEAR, gustNear: GUST_NEAR, waveNear: WAVE_NEAR
   } };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.DiscovolanteBriefing = api;
