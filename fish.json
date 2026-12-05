@@ -1,7 +1,7 @@
 {
   "title": "Fish counter",
   "passage": "La Palma to George Town, Dec 2026",
-  "updated_utc": "2026-12-05T09:03:29Z",
+  "updated_utc": "2026-12-05T09:24:55Z",
   "species": [
     {
       "id": "mahi-mahi",
@@ -18,7 +18,7 @@
       "flavour": 9,
       "points": 38,
       "released": 0,
-      "eaten": 2,
+      "eaten": 3,
       "release_only": false,
       "info_url": "https://www.fishbase.se/summary/Coryphaena-hippurus.html"
     },
@@ -239,7 +239,7 @@
       "latin": "Sarda sarda",
       "count": 2,
       "released": 0,
-      "eaten": 1,
+      "eaten": 2,
       "last_catch": null,
       "by": null,
       "release_only": false,
@@ -361,6 +361,18 @@
       "op": "add",
       "species": "mahi-mahi",
       "n": 1
+    },
+    {
+      "ts": "2026-12-05T09:24:55Z",
+      "op": "eat",
+      "species": "mahi-mahi",
+      "n": 1
+    },
+    {
+      "ts": "2026-12-05T09:24:55Z",
+      "op": "eat",
+      "species": "atlantic-bonito",
+      "n": 1
     }
   ],
   "trait_labels": {
@@ -377,7 +389,7 @@
   ],
   "points_scored": 198,
   "released_total": 0,
-  "eaten_total": 3,
+  "eaten_total": 5,
   "display_order": [
     "yellowfin",
     "skipjack",
