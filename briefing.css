@@ -1,7 +1,10 @@
 /* Current morning or evening weather briefing, below the noon report.
  * Same header typography as .noon (eyebrow .label + .display title).
  * Lives on the page background so light and dark both stay readable.
- * Navy text on any lime. */
+ * Navy text on any lime. Wind figures and wave figures are coloured;
+ * a lime box (navy type) marks a value over 25 kn sustained, 33 kn gusts
+ * or 3 m seas.
+ */
 .briefing {
   margin-top: clamp(28px, 4vw, 48px);
   color: var(--ink);
@@ -99,4 +102,41 @@ html.theme-dark .briefing-advisory,
 html.theme-dark .briefing-advisory .briefing-sec-title,
 html.theme-dark .briefing-advisory p {
   color: #1A243F;
+}
+
+/* Wind = royal blue; waves = teal. Over-limit = lime box, navy type
+   (never white on yellow/lime), same in both themes. */
+.briefing .wx-wind {
+  color: #1A4A9E;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.briefing .wx-wave {
+  color: #0B6A62;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.briefing .wx-over {
+  background: #E8FF00;
+  color: #1A243F;
+  padding: 0.07em 0.28em;
+  margin: 0 0.04em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+html.theme-dark .briefing .wx-wind { color: #8AB4FF; }
+html.theme-dark .briefing .wx-wave { color: #5EE0C8; }
+html.theme-dark .briefing .wx-over {
+  background: #E8FF00;
+  color: #1A243F;
+}
+
+/* Advisory stays lime, so keep the darker figure colours and invert
+   the over-limit box to navy + lime type so it still reads as a box. */
+.briefing-advisory .wx-wind { color: #1A4A9E; }
+.briefing-advisory .wx-wave { color: #0B6A62; }
+.briefing-advisory .wx-over,
+html.theme-dark .briefing-advisory .wx-over {
+  background: #1A243F;
+  color: #E8FF00;
 }
