@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-05T15:55:57Z",
+  "generated_utc": "2026-12-05T16:09:35Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 ship's time (UTC+0) \u00b7 08:28 UTC",
   "data_through_utc": "2026-12-05T15:54:54Z",
@@ -12,7 +12,7 @@
     "captain": "Watch captain",
     "watchman": "Watchman"
   },
-  "boat_total_nm": 554.8,
+  "boat_total_nm": 554.9,
   "scoring": {
     "formula": "miles on watch + fish points + sighting points (sighting points include the flying-fish TILT award; sightings logged from the TILT start count x the TILT factor)",
     "miles_per_point": 1,
@@ -323,13 +323,13 @@
   "data": {
     "sources": [
       "track.csv (+94 new fixes)",
-      "samples.jsonl (+156 new fixes)",
+      "samples.jsonl (+157 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 252,
+    "fixes_used": 253,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 1,
+    "stale_minutes": 15,
     "check_sum_of_people_nm": 1109.7,
     "check_points": {
       "fish_assigned": 198,
