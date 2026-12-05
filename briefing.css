@@ -138,12 +138,12 @@ html.theme-dark .briefing .wx-over {
 
 /* Advisory stays lime, so keep the darker figure colours (not yellow
    type on yellow) and invert the over-limit box to navy + lime type. */
-.briefing-advisory .wx-wind { color: #1A4A9E; }
-.briefing-advisory .wx-wave { color: #0B6A62; }
+.briefing-advisory .wx-wind,
+html.theme-dark .briefing-advisory .wx-wind { color: #1A4A9E; }
+.briefing-advisory .wx-wave,
+html.theme-dark .briefing-advisory .wx-wave { color: #0B6A62; }
 .briefing-advisory .wx-near,
 html.theme-dark .briefing-advisory .wx-near { color: #B34700; }
-html.theme-dark .briefing-advisory .wx-wind { color: #1A4A9E; }
-html.theme-dark .briefing-advisory .wx-wave { color: #0B6A62; }
 .briefing-advisory .wx-over,
 html.theme-dark .briefing-advisory .wx-over {
   background: #1A243F;
