@@ -123,8 +123,9 @@
     names.forEach(function (n) { onSet[n] = 1; });
     var list = el("ol", "crew-list");
     d.ranking.forEach(function (r) {
+      var rk = r.rank_label || String(r.rank);
       var li = el("li", "crew-row" + (r.rank === 1 ? " is-lead" : ""));
-      li.appendChild(el("span", "crew-rk", String(r.rank)));
+      li.appendChild(el("span", "crew-rk", rk));
 
       var who = el("div", "crew-who");
       var nm = el("span", "crew-name", r.name);
@@ -165,7 +166,7 @@
       li.appendChild(tot);
 
       li.setAttribute("aria-label", T("{name}: rank {rank}, {total} points ({miles} miles, {fish} fish, {seen} seen)", {
-        name: r.name, rank: r.rank, total: dec1(r.total), miles: dec1(r.nm), fish: pts(r.fish_points), seen: pts(r.sight_points) })
+        name: r.name, rank: rk, total: dec1(r.total), miles: dec1(r.nm), fish: pts(r.fish_points), seen: pts(r.sight_points) })
         + (r.tilt_points ? ", " + T("{tilt} award +{n}", { tilt: "TILT", n: pts(r.tilt_points) }) : ""));
       list.appendChild(li);
     });
