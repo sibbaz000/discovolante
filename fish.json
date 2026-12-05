@@ -1,7 +1,7 @@
 {
   "title": "Fish counter",
   "passage": "La Palma to George Town, Dec 2026",
-  "updated_utc": "2026-12-05T09:24:55Z",
+  "updated_utc": "2026-12-05T17:16:08Z",
   "species": [
     {
       "id": "mahi-mahi",
@@ -9,9 +9,9 @@
       "also": "Dorado",
       "it": "Lampuga",
       "latin": "Coryphaena hippurus",
-      "count": 3,
-      "last_catch": null,
-      "by": null,
+      "count": 5,
+      "last_catch": "2026-12-05T17:15:00Z",
+      "by": "Chris",
       "rarity": 2,
       "fight": 6,
       "smarts": 4,
@@ -308,7 +308,7 @@
       "info_url": "https://www.fishbase.se/summary/Lampris-guttatus.html"
     }
   ],
-  "total": 5,
+  "total": 7,
   "log": [
     {
       "ts": "2026-12-04T17:35:00Z",
@@ -373,6 +373,24 @@
       "op": "eat",
       "species": "atlantic-bonito",
       "n": 1
+    },
+    {
+      "ts": "2026-12-05T17:16:08Z",
+      "op": "add",
+      "species": "mahi-mahi",
+      "n": 1,
+      "date": "2026-12-05T17:15:00Z",
+      "at": "2026-12-05T17:15:00Z",
+      "by": "Olli"
+    },
+    {
+      "ts": "2026-12-05T17:16:08Z",
+      "op": "add",
+      "species": "mahi-mahi",
+      "n": 1,
+      "date": "2026-12-05T17:15:00Z",
+      "at": "2026-12-05T17:15:00Z",
+      "by": "Chris"
     }
   ],
   "trait_labels": {
@@ -387,7 +405,7 @@
     "smarts",
     "flavour"
   ],
-  "points_scored": 198,
+  "points_scored": 274,
   "released_total": 0,
   "eaten_total": 5,
   "display_order": [
