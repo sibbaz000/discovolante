@@ -108,11 +108,11 @@ body.pts-open { overflow: hidden; }
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  border: 2px solid #E8FF00;
-  box-shadow: 0 12px 36px rgba(26, 36, 63, 0.45), 0 0 0 1px rgba(26, 36, 63, 0.25);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 16px 44px rgba(26, 36, 63, 0.55), 0 0 0 1px rgba(26, 36, 63, 0.35);
 }
 html.theme-dark .pts-card {
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 24px rgba(232, 255, 0, 0.12);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.4);
 }
 .pts-bar {
   display: flex;

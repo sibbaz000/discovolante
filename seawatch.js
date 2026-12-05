@@ -153,7 +153,7 @@
     card.setAttribute("aria-labelledby", titleId);
 
     var bar = el("div", "pts-bar");
-    var title = el("h3", "pts-title", T("Points by species"));
+    var title = el("h3", "pts-title", T("Points legend"));
     title.id = titleId;
     bar.appendChild(title);
     var closer = el("button", "pts-close", T("Close"));

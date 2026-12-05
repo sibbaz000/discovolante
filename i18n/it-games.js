@@ -34,6 +34,7 @@ DV.register("it", {
  "Hide points by species": "Nascondi i punti per specie",
  "{label}: {n} points. Show points by species.": "{label}: {n} punti. Mostra i punti per specie.",
  "{label}: {n} points. Hide points by species.": "{label}: {n} punti. Nascondi i punti per specie.",
+ "Points legend": "Legenda punti",
  "Points by species": "Punti per specie",
  "Points = (fight + smarts + flavour) × rarity": "Punti = (grinta + astuzia + sapore) × rarità",
  "TILT equals {k} flying-fish sightings.": "TILT equivale a {k} avvistamenti di pesce volante.",
