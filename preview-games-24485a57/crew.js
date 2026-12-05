@@ -134,16 +134,14 @@
 
       var ic = el("div", "crew-ic");
       var hasFish = r.fish && r.fish.length, hasSight = r.sightings && r.sightings.length;
+      /* badge for everyone: flying fish are always in view (TILT). No points. */
+      var fb = el("span", "crew-icons is-sight crew-badge");
+      var fi = el("img", "crew-ico"); fi.src = "games/art/flying-fish.webp"; fi.alt = ""; fi.width = 40; fi.height = 20; fi.loading = "lazy";
+      fi.title = DV.sp ? DV.sp({ id: "flying-fish", name: "Flying fish", it: "Pesce volante" }) : "Flying fish";
+      fb.appendChild(fi);
       if (hasFish) ic.appendChild(iconRow(r.fish, m, "is-fish"));
       if (hasSight) ic.appendChild(iconRow(r.sightings, m, "is-sight"));
-      if (r.tilt_points) {   /* TILT award: flying fish, always in view, for everyone */
-        var tc = el("span", "crew-tiltchip");
-        var ti = el("img", "crew-ico"); ti.src = "games/art/flying-fish.webp"; ti.alt = ""; ti.width = 40; ti.height = 20; ti.loading = "lazy";
-        tc.appendChild(ti);
-        tc.appendChild(el("b", "", "TILT +" + pts(r.tilt_points)));
-        ic.appendChild(tc);
-      }
-      if (!hasFish && !hasSight && !r.tilt_points) ic.classList.add("is-empty");
+      ic.appendChild(fb);
       li.appendChild(ic);
 
       function stat(cls, label, val, zero) {
@@ -188,12 +186,9 @@
     root.appendChild(card);
 
     root.appendChild(el("p", "crew-note", T("Points = miles on watch + fish caught + creatures seen. One mile is one point; rarer fish and sightings are worth more. Both people on a watch get its miles.")));
-    if (sc.tilt_sightings_equivalent) {
-      var tn = T("{tilt}: flying fish are always in view, so everyone gets the points of {k} flying-fish sightings.", { tilt: "TILT", k: sc.tilt_sightings_equivalent });
-      if (tilt && sc.tilt_multiplier_from_label) {
-        tn += " " + T("Sightings logged from {t} onward count ×{f}.", { t: DV.label(sc.tilt_multiplier_from_label), f: DV.num(Number(sc.tilt_multiplier), 1) });
-      }
-      root.appendChild(el("p", "crew-note", tn));
+    if (tilt && sc.tilt_multiplier_from_label) {
+      root.appendChild(el("p", "crew-note", T("Sightings logged from {t} onward count ×{f} ({tilt}).", {
+        t: DV.label(sc.tilt_multiplier_from_label), f: DV.num(Number(sc.tilt_multiplier), 1), tilt: "TILT" })));
     }
     root.hidden = false;
   }

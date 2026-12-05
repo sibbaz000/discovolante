@@ -25,6 +25,5 @@ DV.register("es", {
  "Points = miles on watch + fish caught + creatures seen. One mile is one point; rarer fish and sightings are worth more. Both people on a watch get its miles.": "Puntos = millas de guardia + peces capturados + criaturas avistadas. Una milla vale un punto; los peces y avistamientos más raros valen más. Las millas de una guardia van a las dos personas de guardia.",
  "Fish pts": "Pts peces",
  "Seen pts": "Pts avist.",
- "{tilt}: flying fish are always in view, so everyone gets the points of {k} flying-fish sightings.": "{tilt}: los peces voladores siempre están a la vista, así que todos reciben los puntos de {k} avistamientos de pez volador.",
- "Sightings logged from {t} onward count ×{f}.": "Los avistamientos registrados desde el {t} en adelante cuentan ×{f}."
+ "Sightings logged from {t} onward count ×{f} ({tilt}).": "Los avistamientos registrados desde el {t} en adelante cuentan ×{f} ({tilt})."
 });

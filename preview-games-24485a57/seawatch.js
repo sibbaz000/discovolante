@@ -29,11 +29,13 @@
     return f.species.reduce(function (a, s) { return a + (Number(s.count) || 0) * (Number(s.points) || 0); }, 0);
   }
   /* Flying fish are always in view for everybody: the card is always lit and shows TILT instead of a
-   * number. They are uncountable, so they never add to the sightings total or to the Seen points. */
+   * number. They are uncountable per person, but TILT adds tilt_equivalent sightings to the crew-wide total. */
   function always(s) { return !!(s && (s.always || s.id === "flying-fish")); }
+  /* TILT counts as tilt_equivalent sightings (10) in the crew-wide Seen total and points; nobody is credited. */
+  function seenCount(s) { return always(s) ? (Number(s.tilt_equivalent) || 0) : (Number(s.seen) || 0); }
   function seenPoints(d) {
     if (!d || !d.species) return null;
-    return d.species.reduce(function (a, s) { return always(s) ? a : a + (Number(s.seen) || 0) * (Number(s.points) || 0); }, 0);
+    return d.species.reduce(function (a, s) { return a + seenCount(s) * (Number(s.points) || 0); }, 0);
   }
 
   function renderBox(slot, label, val) {
@@ -57,7 +59,7 @@
     if (!root) return;
     root.textContent = "";
     if (!d || !d.species || !d.species.length) { root.hidden = true; return; }
-    var total = d.species.reduce(function (a, s) { return always(s) ? a : a + (Number(s.seen) || 0); }, 0);
+    var total = d.species.reduce(function (a, s) { return a + seenCount(s); }, 0);
     var card = el("div", "fish-card sw-card");
     var tot = el("div", "fish-total");
     tot.appendChild(el("p", "fish-total-n", String(total)));
