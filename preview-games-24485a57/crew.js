@@ -139,6 +139,9 @@
       var fi = el("img", "crew-ico"); fi.src = "games/art/flying-fish.webp"; fi.alt = ""; fi.width = 40; fi.height = 20; fi.loading = "lazy";
       fi.title = DV.sp ? DV.sp({ id: "flying-fish", name: "Flying fish", it: "Pesce volante" }) : "Flying fish";
       fb.appendChild(fi);
+      if (Number(sc.tilt_multiplier) > 1) {   /* label follows the configured multiplier (crew_config.json) */
+        fb.appendChild(el("b", "crew-tiltlabel", T("{tilt} multiplier ×{f}", { tilt: "TILT", f: DV.num(Number(sc.tilt_multiplier), 1) })));
+      }
       if (hasFish) ic.appendChild(iconRow(r.fish, m, "is-fish"));
       if (hasSight) ic.appendChild(iconRow(r.sightings, m, "is-sight"));
       ic.appendChild(fb);
@@ -154,7 +157,6 @@
       stats.appendChild(stat("crew-s-miles", T("Miles"), dec1(r.nm), false));
       stats.appendChild(stat("crew-s-fish", T("Fish pts"), pts(r.fish_points), !r.fish_points));
       var seenStat = stat("crew-s-seen", T("Seen pts"), pts(r.sight_points), !r.sight_points);
-      if (tilt) seenStat.appendChild(el("em", "crew-tilt", tilt));
       stats.appendChild(seenStat);
       li.appendChild(stats);
       var tot = el("span", "crew-total");
