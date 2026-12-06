@@ -105,7 +105,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261206-freya2">
+  <link rel="stylesheet" href="site.css?v=20261206-freya3">
   <link rel="stylesheet" href="noon.css?v=20261203-noon-live1">
   <link rel="stylesheet" href="briefing.css?v=20261205-wx9">
   <!-- theme-fouc -->
@@ -696,7 +696,7 @@
     // Positions are real AIS fixes received by Discovolante (data.rival). The track starts at our
     // first AIS contact; nothing is interpolated. Out of AIS range: last fix stays, track stops.
     const RIVAL_COLOR = "#FF2D95";
-    let rivalHalo, rivalLine, rivalMarker;
+    let rivalHalo, rivalLine, rivalMarker, rivalLive = false;
     function rivalTrackPts(r) { return (r.track || []).map((p) => [p[1], p[2]]); }
     function rivalPopup(r) {
       const when = DV.when(r.utc, "full");
@@ -732,6 +732,7 @@
     function updateRivalLayers(data) {
       renderRivalLine(data);
       const r = data.rival;
+      rivalLive = !!(r && r.lat != null && r.status === "live");
       if (!map || !r || r.lat == null) return;
       const pts = rivalTrackPts(r);
       if (pts.length > 1) {
@@ -943,8 +944,15 @@
 
       $("btn-route").addEventListener("click", () => { if (routeBounds) map.fitBounds(routeBounds); });
       $("btn-boat").addEventListener("click", () => {
-        if (boatBounds) map.fitBounds(boatBounds);
-        else if (boat) map.setView(boat, 9);
+        // Tight frame on Discovolante and, while she has a recent AIS fix, FREYA too.
+        const here = boatMarker ? boatMarker.getLatLng() : (boat ? L.latLng(boat) : null);
+        if (here && rivalMarker && rivalLive) {
+          map.fitBounds(L.latLngBounds([here, rivalMarker.getLatLng()]), { padding: [56, 56], maxZoom: 10, animate: true });
+        } else if (here) {
+          map.setView(here, 10, { animate: true });
+        } else if (boatBounds) {
+          map.fitBounds(boatBounds);
+        }
         if (boatMarker) boatMarker.openPopup();
       });
       map.on("click", () => map.scrollWheelZoom.enable());
