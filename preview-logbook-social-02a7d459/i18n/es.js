@@ -117,6 +117,7 @@ DV.register("es", {
 
  /* ---- logbook shaka + replies (preview) ---- */
  "Hang loose": "Haz el shaka",
+ "Reply": "Responder",
  "Remove hang loose": "Quita el shaka",
  "Name (optional)": "Nombre (opcional)",
  "Anonymous": "Anónimo",

@@ -49,6 +49,34 @@
   fill: none;
   stroke: #E8FF00;
 }
+.cl-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.cl-reply-btn {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1A243F;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.cl-reply-btn:focus-visible {
+  outline: 2px solid #1A243F;
+  outline-offset: 3px;
+}
+.cl-reply-btn[aria-expanded="true"] { text-decoration-thickness: 2px; }
 .cl-shaka-count { color: #1A243F; }
 .cl-shaka.is-count-hidden .cl-shaka-count { display: none; }
 
@@ -104,8 +132,9 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
+.cl-reply-form[hidden] { display: none; }
 .cl-reply-name,
 .cl-reply-text {
   background: transparent;

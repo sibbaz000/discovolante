@@ -273,10 +273,36 @@
         textIn.value = "";
         delete drafts[id];
         renderReplies(ul, id);
+        closeComposer();
       });
     }).catch(function () {
       showErr(err, t("Couldn't send the reply. Try again."));
     }).finally(function () { send.disabled = false; });
+  }
+
+  var openFormId = null;
+  function closeComposer() {
+    openFormId = null;
+    document.querySelectorAll(".cl-reply-form").forEach(function (f) { f.hidden = true; });
+    document.querySelectorAll(".cl-reply-err").forEach(function (e) { e.hidden = true; e.textContent = ""; });
+    document.querySelectorAll(".cl-reply-btn").forEach(function (b) { b.setAttribute("aria-expanded", "false"); });
+  }
+  function openComposer(id, form, textEl, replyBtn) {
+    if (openFormId === id) { closeComposer(); return; }
+    closeComposer();
+    openFormId = id;
+    form.hidden = false;
+    if (replyBtn) replyBtn.setAttribute("aria-expanded", "true");
+    setTimeout(function () { try { textEl.focus(); } catch (e) {} }, 0);
+  }
+  if (!w.__dvSocialEsc) {
+    w.__dvSocialEsc = true;
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && openFormId) {
+        ev.preventDefault();
+        closeComposer();
+      }
+    });
   }
 
   function mount(art, id, foot) {
@@ -290,8 +316,11 @@
       };
     }
     if (old) old.remove();
-    var oldBtn = foot && foot.querySelector(".cl-shaka");
-    if (oldBtn) oldBtn.remove();
+    if (foot) {
+      var stale = foot.querySelector(".cl-actions") || foot.querySelector(".cl-shaka");
+      if (stale && stale.classList.contains("cl-actions")) stale.remove();
+      else if (stale) stale.remove();
+    }
 
     var btn = document.createElement("button");
     btn.type = "button";
@@ -302,7 +331,10 @@
     btn.appendChild(count);
     setShakaUi(btn, id, likeCache[id]);
     btn.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); toggleLike(id, btn); });
-    if (foot) foot.appendChild(btn);
+    var actions = document.createElement("div");
+    actions.className = "cl-actions";
+    actions.appendChild(btn);
+    if (foot) foot.appendChild(actions);
     loadLikes(id).then(function (rec) { setShakaUi(btn, id, rec); });
 
     var wrap = document.createElement("div");
@@ -316,6 +348,8 @@
       renderReplies(ul, id);
       var form = document.createElement("form");
       form.className = "cl-reply-form";
+      form.id = "cl-reply-form-" + id;
+      form.hidden = true;
       form.setAttribute("autocomplete", "off");
       var hp = document.createElement("input");
       hp.type = "text";
@@ -357,9 +391,22 @@
         ev.stopPropagation();
         submitReply(id, form, ul, err);
       });
+      var replyBtn = document.createElement("button");
+      replyBtn.type = "button";
+      replyBtn.className = "cl-reply-btn";
+      replyBtn.textContent = t("Reply");
+      replyBtn.setAttribute("aria-expanded", "false");
+      replyBtn.setAttribute("aria-controls", form.id);
+      replyBtn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        openComposer(id, form, text, replyBtn);
+      });
+      actions.appendChild(replyBtn);
       wrap.appendChild(ul);
       wrap.appendChild(form);
       wrap.appendChild(err);
+      if (openFormId === id) openComposer(id, form, text, replyBtn);
     });
   }
 
