@@ -105,7 +105,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261206-dtw1">
+  <link rel="stylesheet" href="site.css?v=20261206-freya1">
   <link rel="stylesheet" href="noon.css?v=20261203-noon-live1">
   <link rel="stylesheet" href="briefing.css?v=20261205-wx9">
   <!-- theme-fouc -->
@@ -341,6 +341,7 @@
           <dl id="facts"></dl>
           <p class="asof" id="as-of"></p>
           <p class="eta" id="eta"></p>
+          <p class="asof rival-line hidden" id="rival-line"></p>
         </div>
         <div class="logbook" id="logbook">
           <button type="button" class="ms-toggle" id="lb-toggle" aria-expanded="true" aria-controls="lb-panel">
@@ -640,6 +641,7 @@
       });
       setText("as-of", (L_.dataUtc || L_.fetchedUtc) ? _t("Figures as of {when}.", { when: DV.when(L_.dataUtc || L_.fetchedUtc, "full") }) : (L_.updatedText ? _t("Figures as of {when}.", { when: DV.rewriteTimes(L_.updatedText) }) : ""));
       setText("eta", etaSentence(L_));
+      renderRivalLine(data);
     }
 
     let map, routeLine, trackLine, boatMarker, routeBounds, boatBounds, preTrackLayers, preStartPath = [];
@@ -687,6 +689,63 @@
         layers.push(dots);
       }
       return layers;
+    }
+
+
+    // ---- FREYA (Swan 90): the gentlemen's-race rival --------------------------
+    // Positions are real AIS fixes received by Discovolante (data.rival). The track starts at our
+    // first AIS contact; nothing is interpolated. Out of AIS range: last fix stays, track stops.
+    const RIVAL_COLOR = "#FF2D95";
+    let rivalHalo, rivalLine, rivalMarker;
+    function rivalTrackPts(r) { return (r.track || []).map((p) => [p[1], p[2]]); }
+    function rivalPopup(r) {
+      const when = DV.when(r.utc, "full");
+      const lines = ["<b>FREYA · Swan 90</b>",
+        _t(r.status === "live" ? "Last fix {when}" : "Last seen {when}", { when: when })];
+      if (r.status === "live" && r.sogKn != null) {
+        lines.push(_t("{kn} kn on course {deg}°", { kn: DV.num(r.sogKn, 1), deg: Math.round(r.cogDeg || 0) }));
+      }
+      lines.push(_t("Track recorded since our first AIS contact with her."));
+      return lines.join("<br>");
+    }
+    function rivalIcon(r) {
+      return L.divIcon({
+        className: "", iconSize: [14, 14], iconAnchor: [7, 7],
+        html: '<div class="rival-dot' + (r.status === "live" ? "" : " is-lost") + '"><i></i><span class="rival-tag">FREYA · Swan 90</span></div>',
+      });
+    }
+    function renderRivalLine(data) {
+      const r = data.rival, el = $("rival-line");
+      if (!el) return;
+      if (!r || r.lat == null) { el.textContent = ""; el.classList.add("hidden"); return; }
+      let txt;
+      if (r.status === "live" && r.distNm != null) {
+        txt = _t("FREYA (Swan 90): {nm} nm {dir} of us · {kn} kn · as of {when}.", {
+          nm: DV.num(r.distNm, 0), dir: DV.compass(r.brgDeg), kn: DV.num(r.sogKn == null ? 0 : r.sogKn, 1),
+          when: DV.when(r.utc, "clock") });
+      } else {
+        txt = _t("FREYA (Swan 90): out of AIS range. Last seen {when}.", { when: DV.when(r.utc, "full") });
+      }
+      el.textContent = txt;
+      el.classList.remove("hidden");
+    }
+    function updateRivalLayers(data) {
+      renderRivalLine(data);
+      const r = data.rival;
+      if (!map || !r || r.lat == null) return;
+      const pts = rivalTrackPts(r);
+      if (pts.length > 1) {
+        if (rivalLine) { rivalHalo.setLatLngs(pts); rivalLine.setLatLngs(pts); }
+        else {
+          rivalHalo = L.polyline(pts, { color: PRE_TRACK_HALO, weight: 6.5, opacity: 0.5, lineJoin: "round", lineCap: "round", interactive: false }).addTo(map);
+          rivalLine = L.polyline(pts, { color: RIVAL_COLOR, weight: 3.5, opacity: 1, lineJoin: "round", lineCap: "round" }).addTo(map);
+        }
+        rivalLine.bindPopup(rivalPopup(r));
+      }
+      const ll = [r.lat, r.lon];
+      if (rivalMarker) { rivalMarker.setLatLng(ll); rivalMarker.setIcon(rivalIcon(r)); rivalMarker.setPopupContent(rivalPopup(r)); }
+      else rivalMarker = L.marker(ll, { zIndexOffset: 500, icon: rivalIcon(r) }).addTo(map).bindPopup(rivalPopup(r));
+      [rivalHalo, rivalLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
     }
 
     function isDest(wp) { return !!wp.destination || wp.id === "GEORGETOWN" || wp.label === "George Town"; }
@@ -825,6 +884,8 @@
         }).addTo(map).bindPopup(DV.coords(live.positionText || "") || "Discovolante");
       }
 
+      updateRivalLayers(data);
+
       routeBounds = route.length ? L.latLngBounds(route).pad(0.06) : (boat ? L.latLngBounds([boat, boat]).pad(0.4) : null);
       if (boat) {
         const pad = 0.45;
@@ -847,7 +908,7 @@
       ["btn-route", "btn-boat"].forEach((id) => $(id).addEventListener("click", () => { userMoved = true; }));
 
       function reprojectOverlays() {
-        [routeLine, trackLine].concat(preTrackLayers || []).forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+        [routeLine, trackLine, rivalHalo, rivalLine].concat(preTrackLayers || []).forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
       }
       let syncQueued = false;
       function syncMap(reason) {
@@ -1036,6 +1097,7 @@
           boatBounds = L.latLngBounds([boat[0] - pad, boat[1] - pad], [boat[0] + pad, boat[1] + pad]);
           if (trackLatLngs.length > 1) boatBounds.extend(L.latLngBounds(trackLatLngs).pad(0.3));
         }
+        updateRivalLayers(data);
         // Keep the visitor's view; just re-project overlays so they match the tiles.
         try { if (trackLine) trackLine.redraw(); } catch (e) {}
         if (window.__dvMapSync) window.__dvMapSync("data");
