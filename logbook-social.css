@@ -109,10 +109,10 @@
   overflow-wrap: anywhere;
 }
 .cl-reply-who {
-  font-family: var(--sans);
+  font-family: var(--mono); /* IBM Plex Mono, same as signatures (.cl-meta .cl-name) */
   font-size: inherit;
   font-weight: 600;
-  letter-spacing: 0;
+  letter-spacing: 0.04em;
   color: #1A243F;
 }
 .cl-reply-sep { font-weight: 400; color: #1A243F; }
