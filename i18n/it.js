@@ -127,6 +127,17 @@ DV.register("it", {
   "{u} UTC ({s} ship)": "{u} UTC ({s} ora di bordo)",
   "Original text in English; the Italian translation is on its way.": "Testo originale in inglese; la traduzione italiana è in arrivo.",
 
+  /* ---- logbook shaka + replies ---- */
+  "Hang loose": "Fai lo shaka",
+  "Reply": "Rispondi",
+  "Remove hang loose": "Togli lo shaka",
+  "Name (optional)": "Nome (facoltativo)",
+  "Anonymous": "Anonimo",
+  "Write a reply": "Scrivi una risposta",
+  "Send": "Invia",
+  "Links aren't allowed in replies.": "I link non sono ammessi nelle risposte.",
+  "Couldn't send the reply. Try again.": "Non è stato possibile inviare la risposta. Riprova.",
+
   /* ---- briefing ---- */
   "Briefing": "Bollettino",
   "Advisory": "Avviso",

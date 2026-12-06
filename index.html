@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script src="i18n.js?v=20261206-i18n2"></script>
+  <script src="i18n.js?v=20261206-i18n3"></script>
+  <script src="logbook-social.js?v=20261206-social-live1"></script>
   <script>
     /* The Games moved to games.html: old links to them from the Tracker land there. */
     (function () {
@@ -120,6 +121,7 @@
   <link rel="stylesheet" href="milestones.css?v=20261204-msclick2">
   <link rel="stylesheet" href="fuel.css?v=20261204-fuel4">
   <link rel="stylesheet" href="i18n.css?v=20261206-i18n5-games">
+  <link rel="stylesheet" href="logbook-social.css?v=20261206-social-live1">
 </head>
 <body class="tracker">
   <header id="site-nav">
@@ -1100,7 +1102,10 @@
         if (day) { meta.appendChild(el("span", "cl-dot", "\u00b7")); meta.appendChild(el("span", "cl-day", day)); }
         const when = logTime(e);
         if (when) { meta.appendChild(el("span", "cl-dot", "\u00b7")); meta.appendChild(el("span", "cl-time", when)); }
-        art.appendChild(meta);
+        const foot = el("div", "cl-foot");
+        foot.appendChild(meta);
+        art.appendChild(foot);
+        if (e.id && window.DVSocial) window.DVSocial.mount(art, String(e.id), foot);
         list.appendChild(art);
       });
     }
@@ -1144,7 +1149,7 @@
       const THRESH = 6;
       box.addEventListener("pointerdown", (ev) => {
         if (ev.pointerType !== "mouse" || ev.button !== 0) return;
-        if (ev.target && ev.target.closest && ev.target.closest("a")) return;
+        if (ev.target && ev.target.closest && ev.target.closest("a, button, input, textarea, select, label, .cl-social, .cl-shaka")) return;
         dragging = true; moved = false;
         startY = ev.clientY; startScroll = box.scrollTop;
         box.classList.add("is-grabbing");

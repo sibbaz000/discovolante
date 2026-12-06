@@ -114,6 +114,17 @@ DV.register("es", {
  "Photo from {who}": "Foto de {who}",
  "{u} UTC ({s} ship)": "{u} UTC ({s} hora de a bordo)",
  "Original text in English; the Italian translation is on its way.": "Texto original en inglés; la traducción al español está en camino.",
+
+ /* ---- logbook shaka + replies ---- */
+ "Hang loose": "Haz el shaka",
+ "Reply": "Responder",
+ "Remove hang loose": "Quita el shaka",
+ "Name (optional)": "Nombre (opcional)",
+ "Anonymous": "Anónimo",
+ "Write a reply": "Escribe una respuesta",
+ "Send": "Enviar",
+ "Links aren't allowed in replies.": "No se permiten enlaces en las respuestas.",
+ "Couldn't send the reply. Try again.": "No se ha podido enviar la respuesta. Inténtalo de nuevo.",
  "Briefing": "Boletín",
  "Advisory": "Aviso",
  "This briefing is shown in English: its Italian translation is on its way.": "Este boletín se muestra en inglés: la traducción al español está en camino.",
