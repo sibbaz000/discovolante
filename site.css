@@ -248,10 +248,41 @@ body.no-leaflet #svg-map { display: block; }
 .stat .unit { font-family: var(--display); font-size: clamp(18px, 1.6vw, 24px); margin-left: 6px; color: var(--muted); letter-spacing: -0.01em; }
 .stat .cap { margin-top: 14px; }
 .stat .cap2 { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-top: 4px; letter-spacing: .04em; }
+/* Two equal figures in the Distance to go box (DTG + DTW). */
+.stat-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.stat-split .stat-part { min-width: 0; }
+.stat-split .stat-part + .stat-part {
+  border-left: 1px solid var(--hair);
+  padding-left: 14px;
+}
+.stat-split .stat-part > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 5px;
+  row-gap: 0;
+}
+.stat-split .num {
+  /* Same type as the other stats; sized so two 4-digit figures and their
+     units sit side by side without colliding or stretching the row. */
+  font-size: clamp(28px, 3.2vw, 44px);
+}
 @media (max-width: 860px) {
   .stats { grid-template-columns: 1fr 1fr; }
   .stat:nth-child(3) { border-left: 0; padding-left: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--hair); }
+  .stat-split { column-gap: 8px; padding-left: 10px; padding-right: 8px; }
+  .stat-split .stat-part + .stat-part { padding-left: 8px; }
+  .stat-split .num { font-size: 24px; }
+  .stat-split .unit { font-size: 13px; margin-left: 0; }
+  .stat-split .cap { margin-top: 6px; }
 }
 .progress { margin-top: clamp(28px, 3.4vw, 44px); }
 .progress .track { position: relative; height: 1px; background: var(--ink); margin: 0 0 14px; }

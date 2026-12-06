@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script src="i18n.js?v=20261206-precross1"></script>
+  <script src="i18n.js?v=20261206-dtw1"></script>
   <script src="logbook-social.js?v=20261206-social-live3"></script>
   <script>
     /* The Games moved to games.html: old links to them from the Tracker land there. */
@@ -105,7 +105,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261206-precross1">
+  <link rel="stylesheet" href="site.css?v=20261206-dtw1">
   <link rel="stylesheet" href="noon.css?v=20261203-noon-live1">
   <link rel="stylesheet" href="briefing.css?v=20261205-wx9">
   <!-- theme-fouc -->
@@ -117,7 +117,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="dark.css?v=20261206-precross1">
+  <link rel="stylesheet" href="dark.css?v=20261206-dtw1">
   <link rel="stylesheet" href="milestones.css?v=20261204-msclick2">
   <link rel="stylesheet" href="fuel.css?v=20261204-fuel4">
   <link rel="stylesheet" href="i18n.css?v=20261206-i18n5-games">
@@ -518,15 +518,37 @@
       // Stats
       const stats = [];
       if (L_.sogKn != null) stats.push({ v: fmtNum(L_.sogKn, 1), u: _t("kn"), c: _t("Current speed"), c2: _t("Speed over ground") });
-      if (L_.dtgNm != null) stats.push({ v: fmtNum(L_.dtgNm, 0), u: _t("nm"), c: _t("Distance to go"), c2: _t("Along the planned route") });
+      if (L_.dtgNm != null) {
+        const dtg = { v: fmtNum(L_.dtgNm, 0), u: _t("nm"), c: _t("Distance to go"), c2: _t("Along the planned route") };
+        if (L_.dtwNm != null && L_.nextWp) {
+          const brg = L_.dtwBrgDeg;
+          const brgText = (brg != null && isFinite(Number(brg)))
+            ? String(((Math.round(Number(brg)) % 360) + 360) % 360).padStart(3, "0") + "°T"
+            : "";
+          dtg.split = {
+            v: fmtNum(L_.dtwNm, 0),
+            u: _t("nm"),
+            c: _t("DTW") + " · " + L_.nextWp,
+            c2: brgText
+          };
+        }
+        stats.push(dtg);
+      }
       if (L_.runNm != null) stats.push({ v: fmtNum(L_.runNm, 1), u: _t("nm"), c: _t("Distance run"), c2: _t("Since leaving La Palma") });
       if (L_.cogTrueDeg != null) stats.push({ v: pad2(Math.round(L_.cogTrueDeg)).padStart(3, "0") + "°", u: compass16(L_.cogTrueDeg), c: _t("Course"), c2: _t("True, over ground") });
-      $("stats").innerHTML = stats.map(() => '<div class="stat"><div><span class="num"></span><span class="unit"></span></div><p class="label cap"></p><p class="cap2"></p></div>').join("");
+      $("stats").innerHTML = stats.map((s) => s.split
+        ? '<div class="stat stat-split"><div class="stat-part"><div><span class="num"></span><span class="unit"></span></div><p class="label cap"></p><p class="cap2"></p></div><div class="stat-part"><div><span class="num"></span><span class="unit"></span></div><p class="label cap"></p><p class="cap2"></p></div></div>'
+        : '<div class="stat"><div><span class="num"></span><span class="unit"></span></div><p class="label cap"></p><p class="cap2"></p></div>').join("");
       Array.from($("stats").children).forEach((el, i) => {
-        el.querySelector(".num").textContent = stats[i].v;
-        el.querySelector(".unit").textContent = stats[i].u;
-        el.querySelector(".cap").textContent = stats[i].c;
-        el.querySelector(".cap2").textContent = stats[i].c2;
+        const s = stats[i];
+        const parts = el.classList.contains("stat-split") ? el.querySelectorAll(".stat-part") : [el];
+        const blocks = s.split ? [s, s.split] : [s];
+        blocks.forEach((b, j) => {
+          parts[j].querySelector(".num").textContent = b.v;
+          parts[j].querySelector(".unit").textContent = b.u;
+          parts[j].querySelector(".cap").textContent = b.c;
+          parts[j].querySelector(".cap2").textContent = b.c2 || "";
+        });
       });
       setText("as-of-short", (L_.fetchedUtc || L_.dataUtc) ? _t("As of {when}", { when: DV.when(L_.fetchedUtc || L_.dataUtc, "full") }) : "");
 
