@@ -138,7 +138,18 @@
 
   function dayNumber(d) {
     var dep = doc.departureUtc ? new Date(doc.departureUtc) : null;
-    return dep ? Math.max(1, Math.floor((d - dep) / 86400000) + 1) : null;
+    if (!dep || !d || d < dep) return null;
+    return Math.max(1, Math.floor((d - dep) / 86400000) + 1);
+  }
+  // Banner / ring freshness: use detectedUtc when present so a retroactive
+  // award announced today gets the normal 24 h window, rather than one that
+  // already expired with the original crossing time.
+  function awardedAt(it) {
+    if (it.detectedUtc) {
+      var d = new Date(it.detectedUtc);
+      if (!isNaN(d.getTime())) return d;
+    }
+    return it.when || null;
   }
 
   function fmtHours(h) {
@@ -163,6 +174,7 @@
     if (it.id === "sail14d") return [T("Two weeks under sail."), T("Fourteen days, no engine")];
     if (it.kind === "tropic") return [T("Tropic of Cancer."), T("Now in the tropics")];
     if (it.kind === "speed") return [T("{n} knots.", { n: DV.dec(fmtKn(it.thresholdKn)) }), T("Top speed so far: {v} kn", { v: DV.dec(Number(it.sogKn || it.thresholdKn).toFixed(1)) })];
+    if (it.kind === "manual" || it.id === "orcas-dodged") return [T("Orcas dodged in the Strait."), T("Westbound, no encounter")];
     return [T("Nautical time zone {z}.", { z: it.zoneLabel || zoneLabel(it.zoneOffset) }), T("Ship\u2019s clock stays on UTC")];
   }
 
@@ -171,8 +183,9 @@
     if (!wrap) return;
     var hours = doc.bannerHours || 24;
     var active = state.items.filter(function (it) {
-      return it.reached && it.when && (state.now - it.when) >= 0 && (state.now - it.when) < hours * 3600000;
-    }).sort(function (a, b) { return b.when - a.when; });      // all of them, newest first
+      var start = awardedAt(it);
+      return it.reached && start && (state.now - start) >= 0 && (state.now - start) < hours * 3600000;
+    }).sort(function (a, b) { return awardedAt(b) - awardedAt(a); });      // all of them, newest first
     var key = active.map(function (i) { return i.id + (i.demo ? ":d" : ""); }).join("|");
     if (key === lastBannerKey) return;
     lastBannerKey = key;
@@ -268,6 +281,7 @@
         day ? T("Day {n}", { n: day }) : null, it.dtgNm != null ? T("{n} nm to go", { n: nm(it.dtgNm) }) : null];
       when.appendChild(el("span", "ms-chip", T("Reached")));
       when.appendChild(el("span", "", DV.when(it.when, "full")));
+      if (it.retroactive) when.appendChild(el("span", "ms-when-sub", T("Awarded retroactively")));
     } else if (it.kind === "streak") {
       var running = it.engineState === "running", unknown = it.engineState === "unknown";
       var thr = it.thresholdHours, off = it.offHours;
@@ -371,7 +385,7 @@
     var hours = doc.bannerHours || 24;
     state.items.forEach(function (it) {
       if (!it.reached || it.lat == null) return;
-      var fresh = it.when && (state.now - it.when) < hours * 3600000;
+      var fresh = awardedAt(it) && (state.now - awardedAt(it)) < hours * 3600000;
       var icon = L.divIcon({ className: "", iconSize: [18, 18], iconAnchor: [9, 9],
         html: '<div class="ms-ring' + (fresh ? " is-new" : "") + '"><b></b><i></i></div>' });
       L.marker([it.lat, it.lon], { icon: icon, zIndexOffset: 300, keyboard: false })

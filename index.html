@@ -1021,7 +1021,7 @@
 
     function dayAtSea(utc) {
       const t = Date.parse(utc || "");
-      if (!isFinite(t)) return "";
+      if (!isFinite(t) || t < DEPARTURE_MS) return "";
       // Same rule as refresh_family.py: Day 1 starts at departure, a new day every 24 hours.
       return _t("Day {n}", { n: Math.max(1, Math.floor((t - DEPARTURE_MS) / 86400000) + 1) });
     }
