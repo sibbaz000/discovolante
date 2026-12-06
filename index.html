@@ -105,7 +105,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261206-freya5">
+  <link rel="stylesheet" href="site.css?v=20261206-freya6">
   <link rel="stylesheet" href="noon.css?v=20261203-noon-live1">
   <link rel="stylesheet" href="briefing.css?v=20261205-wx9">
   <!-- theme-fouc -->
@@ -944,18 +944,15 @@
 
       $("btn-route").addEventListener("click", () => { if (routeBounds) map.fitBounds(routeBounds); });
       $("btn-boat").addEventListener("click", () => {
-        // Tight frame on Discovolante and, while she has a recent AIS fix, FREYA too.
-        // Extra padding on the right leaves room for the name tags, which sit to the right of each dot.
+        // Sebi's framing: fixed zoom 8, Discovolante at ~42% across and mid-height, so FREYA (usually
+        // a little south-south-west) lands below-left of her and both name tags fit on the right.
+        // Anchored on Discovolante whether or not FREYA has a recent fix.
         const here = boatMarker ? boatMarker.getLatLng() : (boat ? L.latLng(boat) : null);
         if (here) {
-          const pts = [here];
-          if (rivalMarker && rivalLive) pts.push(rivalMarker.getLatLng());
+          const Z = 8;
           const w = map.getSize().x;
-          map.fitBounds(L.latLngBounds(pts), {
-            paddingTopLeft: [Math.min(56, w * 0.1), 64],
-            paddingBottomRight: [Math.min(200, w * 0.5), 56],
-            maxZoom: 10, animate: true,
-          });
+          const centre = map.unproject(map.project(here, Z).add([0.08 * w, 0]), Z);
+          map.setView(centre, Z, { animate: true });
         } else if (boatBounds) {
           map.fitBounds(boatBounds);
         }
