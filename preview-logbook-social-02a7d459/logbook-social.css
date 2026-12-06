@@ -56,12 +56,19 @@
 
 .cl-replies {
   list-style: none;
+  margin: 8px 0 0 2px;
+  padding: 2px 0 2px 12px;
+  border-left: 1px solid rgba(26, 36, 63, 0.45);
+}
+.cl-replies:empty {
+  display: none;
   margin: 0;
   padding: 0;
+  border: 0;
 }
 .cl-reply {
   margin: 0;
-  padding: 6px 0 0;
+  padding: 8px 0 2px;
 }
 .cl-reply-who, .cl-reply-when {
   font-family: var(--mono);
@@ -151,8 +158,14 @@
 .cl-reply-err[hidden] { display: none; }
 
 @media (max-width: 600px) {
+  .cl-replies { margin-left: 0; padding-left: 10px; }
   .cl-reply-form { flex-wrap: wrap; gap: 8px 10px; }
   .cl-reply-name { flex: 1 1 8em; width: auto; }
   .cl-reply-text { flex: 1 1 100%; }
   .cl-reply-send { margin-left: auto; }
+}
+
+/* Dark mode: the lime logbook stays lime; the thread line stays navy. */
+html.theme-dark .logbook .cl-replies {
+  border-left-color: rgba(26, 36, 63, 0.45);
 }
