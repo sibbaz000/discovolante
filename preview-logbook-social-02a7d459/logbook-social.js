@@ -198,29 +198,22 @@
       var li = document.createElement("li");
       li.className = "cl-reply";
       if (r.id) li.dataset.id = r.id;
-      var meta = document.createElement("p");
-      meta.className = "cl-reply-meta";
+      var line = document.createElement("p");
+      line.className = "cl-reply-line";
       var who = document.createElement("span");
       who.className = "cl-reply-who";
       var name = (r.name && String(r.name).trim()) ? String(r.name).trim() : "";
       who.textContent = name && name !== "Anonymous" ? name : t("Anonymous");
-      meta.appendChild(who);
-      var when = fmtWhen(r.utc);
-      if (when) {
-        var dot = document.createElement("span");
-        dot.className = "cl-reply-dot";
-        dot.textContent = "·";
-        var tm = document.createElement("span");
-        tm.className = "cl-reply-when";
-        tm.textContent = when;
-        meta.appendChild(dot);
-        meta.appendChild(tm);
-      }
-      var body = document.createElement("p");
+      var sep = document.createElement("span");
+      sep.className = "cl-reply-sep";
+      sep.textContent = " - ";
+      var body = document.createElement("span");
       body.className = "cl-reply-body";
       body.textContent = r.text;
-      li.appendChild(meta);
-      li.appendChild(body);
+      line.appendChild(who);
+      line.appendChild(sep);
+      line.appendChild(body);
+      li.appendChild(line);
       ul.appendChild(li);
     });
   }
