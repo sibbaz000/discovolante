@@ -1,4 +1,4 @@
-/* Shaka + replies — preview only. All text/icons on lime stay navy #1A243F. */
+/* Shaka + replies. Text on lime stays navy #1A243F. */
 
 .cl-foot {
   display: flex;
@@ -32,22 +32,40 @@
   outline-offset: 3px;
 }
 .cl-shaka-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
   width: 22px;
   height: 22px;
-  display: block;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 400;
+  font-variant-emoji: emoji;
+  line-height: 1;
+  letter-spacing: 0; /* keep base + skin-tone modifier as one glyph */
+  color: inherit;
+  opacity: 0.45;
+  transform: scale(1);
+  transform-origin: center center;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
-.cl-shaka-bg { fill: none; }
-.cl-shaka-hand {
-  fill: none;
-  stroke: #1A243F;
-  stroke-width: 1.55;
-  stroke-linejoin: round;
-  stroke-linecap: round;
+.cl-shaka.is-on .cl-shaka-icon {
+  opacity: 1;
+  animation: cl-shaka-pop 0.28s ease;
 }
-.cl-shaka.is-on .cl-shaka-bg { fill: #1A243F; }
-.cl-shaka.is-on .cl-shaka-hand {
-  fill: none;
-  stroke: #E8FF00;
+@keyframes cl-shaka-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-shaka-icon { transition: none; }
+  .cl-shaka.is-on .cl-shaka-icon { animation: none; }
 }
 .cl-actions {
   display: inline-flex;

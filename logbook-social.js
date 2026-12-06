@@ -111,34 +111,16 @@
     return "r-" + t + r;
   }
 
-  function shakaSvg() {
-    var ns = "http://www.w3.org/2000/svg";
-    var svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("class", "cl-shaka-icon");
-    svg.setAttribute("aria-hidden", "true");
-    svg.setAttribute("focusable", "false");
-    var bg = document.createElementNS(ns, "rect");
-    bg.setAttribute("class", "cl-shaka-bg");
-    bg.setAttribute("x", "1");
-    bg.setAttribute("y", "1");
-    bg.setAttribute("width", "22");
-    bg.setAttribute("height", "22");
-    bg.setAttribute("rx", "5");
-    var g = document.createElementNS(ns, "g");
-    g.setAttribute("transform", "translate(1.1 0.6) scale(0.9)");
-    var p = document.createElementNS(ns, "path");
-    p.setAttribute("class", "cl-shaka-hand");
-    /* Thumb and pinky extended, three fingers folded — a small hang-loose / shaka. */
-    p.setAttribute("d",
-      "M8.2 13.05c-1.9.1-3.45-1.45-3.35-3.35.12-2.15 1.95-3.4 3.4-2.15.4.35.7 1.05.85 1.95l.3 2.35" +
-      "c.05-1.8.75-3.2 1.95-3.1.95.08 1.3 1.1 1.2 2.4l-.12 1.15" +
-      "c.28-1.3.95-2.3 2.05-2.12.9.16 1.15 1.12.98 2.3l-.3 1.15" +
-      "c1-2.2 2.85-3.4 4.25-2.5 1.4.85 1.15 2.85-.5 5.05-1.8 2.4-3.2 4.75-4.55 5.7-1.35.95-3.15.5-4.3-.7-1.35-1.4-1.95-4.2-1.95-6.28z");
-    g.appendChild(p);
-    svg.appendChild(bg);
-    svg.appendChild(g);
-    return svg;
+  /* 🤙 + light skin tone (U+1F919 U+1F3FB). Rendered as text, not an image. */
+  var SHAKA = "\uD83E\uDD19\uD83C\uDFFB";
+
+  function shakaEmoji() {
+    var span = document.createElement("span");
+    span.className = "cl-shaka-icon";
+    span.setAttribute("aria-hidden", "true");
+    span.setAttribute("focusable", "false");
+    span.textContent = SHAKA;
+    return span;
   }
 
   function fmtWhen(utc) {
@@ -325,7 +307,7 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "cl-shaka";
-    btn.appendChild(shakaSvg());
+    btn.appendChild(shakaEmoji());
     var count = document.createElement("span");
     count.className = "cl-shaka-count";
     btn.appendChild(count);
