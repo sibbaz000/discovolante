@@ -1,18 +1,18 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-06T19:50:42Z",
+  "generated_utc": "2026-12-06T19:56:43Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
-  "data_through_utc": "2026-12-06T19:37:47Z",
-  "data_through_label": "6 Dec 19:37 UTC",
+  "data_through_utc": "2026-12-06T19:54:42Z",
+  "data_through_label": "6 Dec 19:54 UTC",
   "ship_zone_label": "UTC+0",
   "watch_hours": 3.0,
   "role_labels": {
     "captain": "Watch captain",
     "watchman": "Watchman"
   },
-  "boat_total_nm": 765.8,
+  "boat_total_nm": 768.2,
   "scoring": {
     "formula": "miles on watch + fish points + sighting points (sighting points include the flying-fish TILT award; sightings logged from the TILT start count x the TILT factor)",
     "miles_per_point": 1,
@@ -58,8 +58,8 @@
       "rank_label": "2",
       "name": "Marcin",
       "role": "watchman",
-      "total": 349.3,
-      "nm": 243.3,
+      "total": 351.7,
+      "nm": 245.7,
       "fish_points": 76,
       "sight_points": 30,
       "tilt_points": 30,
@@ -70,9 +70,9 @@
         }
       ],
       "sightings": [],
-      "behind_leader": 5.6,
+      "behind_leader": 3.2,
       "watches": 13,
-      "hours": 35.2,
+      "hours": 35.4,
       "best_watch_nm": 24.3,
       "best_watch_start": "2026-12-03T09:30:00Z",
       "best_watch_label": "09:30\u201312:30 UTC",
@@ -106,6 +106,31 @@
     {
       "rank": 4,
       "rank_label": "4",
+      "name": "Olli",
+      "role": "captain",
+      "total": 332.1,
+      "nm": 264.1,
+      "fish_points": 38,
+      "sight_points": 30,
+      "tilt_points": 30,
+      "fish": [
+        {
+          "id": "mahi-mahi",
+          "n": 1
+        }
+      ],
+      "sightings": [],
+      "behind_leader": 22.8,
+      "watches": 12,
+      "hours": 35.9,
+      "best_watch_nm": 25.8,
+      "best_watch_start": "2026-12-04T11:00:00Z",
+      "best_watch_label": "11:00\u201314:00 UTC",
+      "tied": false
+    },
+    {
+      "rank": 5,
+      "rank_label": "5",
       "name": "Andrea",
       "role": "captain",
       "total": 331.2,
@@ -126,31 +151,6 @@
       "best_watch_nm": 24.6,
       "best_watch_start": "2026-12-03T14:00:00Z",
       "best_watch_label": "14:00\u201317:00 UTC",
-      "tied": false
-    },
-    {
-      "rank": 5,
-      "rank_label": "5",
-      "name": "Olli",
-      "role": "captain",
-      "total": 329.7,
-      "nm": 261.7,
-      "fish_points": 38,
-      "sight_points": 30,
-      "tilt_points": 30,
-      "fish": [
-        {
-          "id": "mahi-mahi",
-          "n": 1
-        }
-      ],
-      "sightings": [],
-      "behind_leader": 25.2,
-      "watches": 12,
-      "hours": 35.6,
-      "best_watch_nm": 25.8,
-      "best_watch_start": "2026-12-04T11:00:00Z",
-      "best_watch_label": "11:00\u201314:00 UTC",
       "tied": false
     },
     {
@@ -202,7 +202,7 @@
         "start_ship": "17:00",
         "end_ship": "20:00",
         "label": "17:00\u201320:00 UTC",
-        "nm_so_far": 20.7
+        "nm_so_far": 23.1
       },
       {
         "name": "Marcin",
@@ -212,7 +212,7 @@
         "start_ship": "18:30",
         "end_ship": "21:30",
         "label": "18:30\u201321:30 UTC",
-        "nm_so_far": 8.3
+        "nm_so_far": 10.7
       }
     ],
     "next": {
@@ -332,8 +332,8 @@
     },
     {
       "start": "2026-12-06T18:30:00Z",
-      "end": "2026-12-06T19:37:47Z",
-      "label": "18:30\u201319:37 UTC",
+      "end": "2026-12-06T19:54:42Z",
+      "label": "18:30\u201319:54 UTC",
       "crew": [
         "Olli",
         "Marcin"
@@ -342,7 +342,7 @@
         "captain",
         "watchman"
       ],
-      "nm": 8.3,
+      "nm": 10.7,
       "in_progress": false
     }
   ],
@@ -350,14 +350,14 @@
   "data": {
     "sources": [
       "track.csv (+129 new fixes)",
-      "samples.jsonl (+232 new fixes)",
+      "samples.jsonl (+233 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 363,
+    "fixes_used": 364,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 13,
-    "check_sum_of_people_nm": 1531.6,
+    "stale_minutes": 2,
+    "check_sum_of_people_nm": 1536.4,
     "check_points": {
       "fish_assigned": 312,
       "fish_unassigned": 0,
@@ -365,6 +365,6 @@
       "tilt_award_each": 30,
       "sightings_unassigned": 0
     },
-    "check_twice_boat_nm": 1531.6
+    "check_twice_boat_nm": 1536.4
   }
 }
