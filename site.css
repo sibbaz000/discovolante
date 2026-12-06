@@ -761,3 +761,5 @@ body.design-build .shot.lead.tall img {
 .conditions .rival-line { margin-top: 6px; }
 .conditions .rival-line::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #FF2D95; margin-right: 7px; vertical-align: 0; }
 .rival-tags-off .rival-tag { display: none; }
+/* Discovolante's own dot (20 px) carries the same tag as FREYA's; same 6 px gap, vertically centred. */
+.boat-dot .rival-tag { left: 26px; top: 1px; }
