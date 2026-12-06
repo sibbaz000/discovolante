@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-06T12:04:27Z",
+  "generated_utc": "2026-12-06T12:05:27Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
   "data_through_utc": "2026-12-06T12:02:42Z",
@@ -27,6 +27,31 @@
     {
       "rank": 1,
       "rank_label": "1",
+      "name": "Chris",
+      "role": "watchman",
+      "total": 350.0,
+      "nm": 244.0,
+      "fish_points": 76,
+      "sight_points": 30,
+      "tilt_points": 30,
+      "fish": [
+        {
+          "id": "mahi-mahi",
+          "n": 2
+        }
+      ],
+      "sightings": [],
+      "behind_leader": 0.0,
+      "watches": 11,
+      "hours": 33.0,
+      "best_watch_nm": 25.5,
+      "best_watch_start": "2026-12-04T09:30:00Z",
+      "best_watch_label": "09:30\u201312:30 UTC",
+      "tied": false
+    },
+    {
+      "rank": 2,
+      "rank_label": "2",
       "name": "Martino",
       "role": "captain",
       "total": 340.1,
@@ -45,37 +70,12 @@
         }
       ],
       "sightings": [],
-      "behind_leader": 0.0,
+      "behind_leader": 10.0,
       "watches": 12,
       "hours": 33.6,
       "best_watch_nm": 23.3,
       "best_watch_start": "2026-12-03T11:00:00Z",
       "best_watch_label": "11:00\u201314:00 UTC",
-      "tied": false
-    },
-    {
-      "rank": 2,
-      "rank_label": "2",
-      "name": "Chris",
-      "role": "watchman",
-      "total": 312.0,
-      "nm": 244.0,
-      "fish_points": 38,
-      "sight_points": 30,
-      "tilt_points": 30,
-      "fish": [
-        {
-          "id": "mahi-mahi",
-          "n": 1
-        }
-      ],
-      "sightings": [],
-      "behind_leader": 28.0,
-      "watches": 11,
-      "hours": 33.0,
-      "best_watch_nm": 25.5,
-      "best_watch_start": "2026-12-04T09:30:00Z",
-      "best_watch_label": "09:30\u201312:30 UTC",
       "tied": false
     },
     {
@@ -95,7 +95,7 @@
         }
       ],
       "sightings": [],
-      "behind_leader": 31.1,
+      "behind_leader": 41.0,
       "watches": 11,
       "hours": 33.0,
       "best_watch_nm": 25.8,
@@ -120,7 +120,7 @@
         }
       ],
       "sightings": [],
-      "behind_leader": 31.9,
+      "behind_leader": 41.9,
       "watches": 11,
       "hours": 33.0,
       "best_watch_nm": 24.6,
@@ -145,7 +145,7 @@
         }
       ],
       "sightings": [],
-      "behind_leader": 40.5,
+      "behind_leader": 50.4,
       "watches": 11,
       "hours": 33.0,
       "best_watch_nm": 24.1,
@@ -170,7 +170,7 @@
         }
       ],
       "sightings": [],
-      "behind_leader": 40.5,
+      "behind_leader": 50.5,
       "watches": 12,
       "hours": 33.6,
       "best_watch_nm": 24.3,
@@ -351,10 +351,10 @@
     "fixes_used": 333,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 2,
+    "stale_minutes": 3,
     "check_sum_of_people_nm": 1414.4,
     "check_points": {
-      "fish_assigned": 274,
+      "fish_assigned": 312,
       "fish_unassigned": 0,
       "sightings_assigned": 0,
       "tilt_award_each": 30,
