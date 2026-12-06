@@ -1,7 +1,7 @@
 {
   "title": "Sea Watch",
   "passage": "La Palma to George Town, Dec 2026",
-  "updated_utc": "2026-12-05T10:29:48Z",
+  "updated_utc": "2026-12-06T19:50:40Z",
   "species": [
     {
       "id": "flying-fish",
@@ -38,9 +38,9 @@
       "name": "Cory's shearwater",
       "it": "Berta maggiore",
       "latin": "Calonectris borealis",
-      "seen": 0,
-      "last_seen": null,
-      "by": null,
+      "seen": 1,
+      "last_seen": "2026-12-06T18:06:16Z",
+      "by": "Ali",
       "rarity": 3,
       "smarts": 3,
       "strength": 3,
@@ -174,7 +174,18 @@
       "info_url": "https://en.wikipedia.org/wiki/Orca"
     }
   ],
-  "log": [],
+  "log": [
+    {
+      "ts": "2026-12-06T19:50:40Z",
+      "op": "sight",
+      "species": "corys-shearwater",
+      "n": 1,
+      "date": "2026-12-06T18:06:16Z",
+      "at": "2026-12-06T18:06:16Z",
+      "by": "Ali",
+      "source": "logbook:28090de766"
+    }
+  ],
   "trait_labels": {
     "rarity": "Rarity",
     "smarts": "Smarts",
@@ -199,7 +210,7 @@
     "sperm-whale",
     "orca"
   ],
-  "seen_total": 10,
-  "seen_points": 20,
+  "seen_total": 11,
+  "seen_points": 24,
   "caught_points": 312
 }

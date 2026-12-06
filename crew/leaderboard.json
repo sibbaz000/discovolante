@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-06T19:39:03Z",
+  "generated_utc": "2026-12-06T19:50:42Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
   "data_through_utc": "2026-12-06T19:37:47Z",
@@ -158,10 +158,10 @@
       "rank_label": "6",
       "name": "Ali",
       "role": "watchman",
-      "total": 321.7,
+      "total": 327.7,
       "nm": 253.7,
       "fish_points": 38,
-      "sight_points": 30,
+      "sight_points": 36,
       "tilt_points": 30,
       "fish": [
         {
@@ -169,8 +169,13 @@
           "n": 1
         }
       ],
-      "sightings": [],
-      "behind_leader": 33.2,
+      "sightings": [
+        {
+          "id": "corys-shearwater",
+          "n": 1
+        }
+      ],
+      "behind_leader": 27.2,
       "watches": 12,
       "hours": 36.0,
       "best_watch_nm": 24.1,
@@ -351,12 +356,12 @@
     "fixes_used": 363,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 1,
+    "stale_minutes": 13,
     "check_sum_of_people_nm": 1531.6,
     "check_points": {
       "fish_assigned": 312,
       "fish_unassigned": 0,
-      "sightings_assigned": 0,
+      "sightings_assigned": 6,
       "tilt_award_each": 30,
       "sightings_unassigned": 0
     },
