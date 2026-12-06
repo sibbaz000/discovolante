@@ -620,15 +620,18 @@
       setText("eta", etaSentence(L_));
     }
 
-    let map, routeLine, trackLine, boatMarker, routeBounds, boatBounds, preTrackLayers;
+    let map, routeLine, trackLine, boatMarker, routeBounds, boatBounds, preTrackLayers, preStartPath = [];
     const PRE_TRACK_COLOR = "#D8C3A0";
     const PRE_TRACK_HALO = "#1A243F";
 
     async function loadPreCrossing() {
       try {
-        const res = await fetch("track/precrossing.json");
+        const res = await fetch("track/precrossing.json?v=20261206-vinaros1");
         if (!res.ok) return [];
         const doc = await res.json();
+        const start = doc.startPath && Array.isArray(doc.startPath.points) ? doc.startPath.points
+          : (Array.isArray(doc.startPath) ? doc.startPath : []);
+        preStartPath = start;
         return Array.isArray(doc.segments) ? doc.segments : [];
       } catch (e) {
         return [];
@@ -648,11 +651,17 @@
         layers.push(halo, line);
       });
       // Straight dotted bridges across inReach-off gaps between solid segments.
-      // No line for the Vinaròs cast-off gap (no start fix) or the 10 m marina join to the yellow track.
+      // Vinaròs start is a schematic water-only connector (preStartPath), not recorded fixes.
+      // No line for the 10 m marina join to the yellow track.
       for (let i = 0; i < segs.length - 1; i++) {
         const a = segs[i][segs[i].length - 1];
         const b = segs[i + 1][0];
         const dots = L.polyline([a, b], { color: PRE_TRACK_COLOR, weight: 2.5, opacity: 1, dashArray: "1 6", lineCap: "round", lineJoin: "round", interactive: false }).addTo(target);
+        layers.push(dots);
+      }
+      const start = (preStartPath || []).map((p) => [p[0], p[1]]);
+      if (start.length >= 2) {
+        const dots = L.polyline(start, { color: PRE_TRACK_COLOR, weight: 2.5, opacity: 1, dashArray: "1 6", lineCap: "round", lineJoin: "round", interactive: false }).addTo(target);
         layers.push(dots);
       }
       return layers;
@@ -938,6 +947,10 @@
         const gap = [arr[arr.length - 1], preArr[i + 1][0]];
         add("polyline", { id: "svg-pretrack-gap-" + i, points: pts(gap), fill: "none", stroke: preC, "stroke-width": "2.5", "stroke-dasharray": "1 6", "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#svg-map-clip)" });
       });
+      const startPts = (preStartPath || []).map((pt) => [pt[1], pt[0]]);
+      if (startPts.length >= 2) {
+        add("polyline", { id: "svg-pretrack-start", points: pts(startPts), fill: "none", stroke: preC, "stroke-width": "2.5", "stroke-dasharray": "1 6", "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#svg-map-clip)" });
+      }
       if (track.length > 1) add("polyline", { id: "svg-track", points: pts(track), fill: "none", stroke: trackC, "stroke-width": "2.8", "stroke-linejoin": "round" });
       const placed = [];
       wps.forEach((wp) => {

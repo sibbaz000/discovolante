@@ -14,7 +14,7 @@
   "notes": [
     "Real recorded inReach fixes only; no smoothing or interpolated points.",
     "All 283 fixes have Valid GPS Fix = True. No outliers dropped (max implied speed between consecutive fixes, excluding gaps, 10.9 kn).",
-    "Tracking was turned on from the device at 2026-11-21T15:16:45Z, 3.1 h after cast-off from Vinaròs at 12:10 UTC, so the first miles out of harbour are not on this track.",
+    "Tracking was turned on from the device at 2026-11-21T15:16:45Z, 3.1 h after cast-off from Vinaròs at 12:10 UTC, so the first miles out of harbour are not recorded fixes. A dotted beige connector from Muelle de Poniente to the first fix is a schematic water-only line (not track), routed around the western pier and Dique de Levante so it does not cross land.",
     "Two underway gaps (inReach off) are left as breaks in the line, not joined with a straight rhumb.",
     "inReach went quiet in Santa Cruz de La Palma after 2026-11-29T15:50:00Z (normal in port). The last fix sits on the marina and joins the yellow crossing track that starts on 2 Dec."
   ],
@@ -53,7 +53,15 @@
       "from": "2026-11-21T12:10:00Z",
       "to": "2026-11-21T15:16:45Z",
       "hours": 3.1,
-      "note": "Cast-off from Vinaròs before tracking was turned on"
+      "note": "Cast-off from Muelle de Poniente, Vinaròs, before tracking was turned on; dotted water-only connector drawn to the first fix (not recorded track)",
+      "from_pos": [
+        40.46215,
+        0.475
+      ],
+      "to_pos": [
+        40.095183,
+        0.413446
+      ]
     },
     {
       "from": "2026-11-29T15:50:00Z",
@@ -1215,5 +1223,54 @@
         ]
       ]
     }
-  ]
+  ],
+  "startPath": {
+    "role": "cast-off connector",
+    "style": "dotted",
+    "points": [
+      [
+        40.46215,
+        0.475
+      ],
+      [
+        40.4629,
+        0.4765
+      ],
+      [
+        40.4568,
+        0.47585
+      ],
+      [
+        40.095183,
+        0.413446
+      ]
+    ],
+    "waypoints": [
+      {
+        "name": "Muelle de Poniente berth",
+        "lat": 40.46215,
+        "lon": 0.475,
+        "source": "IGN PNOA Máxima Actualidad orthophoto (WMS OI.OrthoimageCoverage, EPSG:4326). Water, about 10 m off the north/inner face of the western pier (dique/muelle de Poniente) in Puerto de Vinaròs, in the alongside berth area. Cross-checked with the official Plano del puerto de Vinaroz and Plan de Utilización de los Espacios Portuarios (Ports de la Generalitat / GVA)."
+      },
+      {
+        "name": "Inner harbour mid-channel",
+        "lat": 40.4629,
+        "lon": 0.4765,
+        "source": "IGN PNOA Máxima Actualidad. Intermediate point in open water north of the western pier head, so the connector does not cut Muelle de Poniente."
+      },
+      {
+        "name": "Harbour mouth",
+        "lat": 40.4568,
+        "lon": 0.47585,
+        "source": "IGN PNOA Máxima Actualidad. Open water just south-west of the Dique de Levante tip (IHM/NGA light Fl G 5s at 40.4574355 N, 0.4762726 E). Intermediate so the connector does not cut the eastern breakwater."
+      },
+      {
+        "name": "First inReach fix",
+        "lat": 40.095183,
+        "lon": 0.413446,
+        "utc": "2026-11-21T15:16:45Z",
+        "source": "Garmin inReach MapShare"
+      }
+    ]
+  }
 }
