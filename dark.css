@@ -182,6 +182,13 @@ html.theme-dark .logbook .label,
 html.theme-dark .logbook .label .sep {
   color: #1A243F;
 }
+html.theme-dark .logbook .ms-toggle,
+html.theme-dark .logbook .ms-toggle .daily-word {
+  color: #1A243F;
+}
+html.theme-dark .logbook .ms-toggle .daily-word { text-decoration-color: #1A243F; }
+html.theme-dark .logbook .ms-toggle .daily-chev { border-top-color: #1A243F; }
+html.theme-dark .logbook .ms-toggle:focus-visible { outline-color: #1A243F; }
 
 /* Sun / moon path above the map. No horizon line, no trail:
  * only the current sun (day) or current moon (night).

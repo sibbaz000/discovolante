@@ -600,6 +600,26 @@ body.design-build .shot.lead.tall img {
 .cl-empty { font-family: var(--sans); font-size: clamp(17px, 1.4vw, 20px); line-height: 1.45; margin: 0; padding: 18px 0 0; }
 @media (max-width: 860px) { .logbook { min-height: 0; } }
 
+/* Logbook collapse: same triangle toggle as Milestones (.ms-toggle / .daily-word / .daily-chev).
+ * On the lime/yellow logbook, underline, chevron and focus ring stay navy #1A243F. */
+.logbook .ms-toggle { padding: 0; color: #1A243F; }
+.logbook .ms-toggle .daily-word { color: #1A243F; text-decoration-color: #1A243F; }
+.logbook .ms-toggle .daily-chev { border-top-color: #1A243F; }
+.logbook .ms-toggle:focus-visible { outline-color: #1A243F; }
+#lb-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 28px;
+  min-height: 0;
+}
+#lb-panel[hidden] { display: none; }
+.logbook.is-collapsed {
+  padding-block: 14px;
+  gap: 0;
+  min-height: 0;
+}
+
 /* Daily average-speed disclosure in Sailing conditions */
 .conditions dl > div.fact-avg { display: block; padding: 0; }
 .fact-avg details { margin: 0; }
