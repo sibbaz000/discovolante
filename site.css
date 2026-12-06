@@ -26,6 +26,8 @@ html { scroll-behavior: smooth; }
   --sans: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif;
   --gutter: clamp(20px, 4vw, 56px);
   --maxw: 1360px;
+  --track-pre: #D8C3A0;
+  --track-pre-halo: #1A243F;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
@@ -233,7 +235,7 @@ a:hover { color: var(--navy); text-decoration-color: var(--yellow); }
 @keyframes ping { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(1.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .boat-dot b { animation: none; opacity: .5; } }
 #svg-map { display: none; width: 100%; height: auto; background: var(--navy);
-  --bg: #1A243F; --paper: #F3F1EC; --ink: #F3F1EC; --muted: rgba(243,241,236,.75); --line: rgba(243,241,236,.18); --route: #E2C79C; --track: #E8FF00; }
+  --bg: #1A243F; --paper: #F3F1EC; --ink: #F3F1EC; --muted: rgba(243,241,236,.75); --line: rgba(243,241,236,.18); --route: #E2C79C; --track: #E8FF00; --track-pre: #D8C3A0; --track-pre-halo: #1A243F; }
 body.no-leaflet #map { display: none; }
 body.no-leaflet #svg-map { display: block; }
 

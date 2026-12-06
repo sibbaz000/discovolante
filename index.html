@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script src="i18n.js?v=20261206-i18n3"></script>
+  <script src="i18n.js?v=20261206-precross1"></script>
   <script src="logbook-social.js?v=20261206-social-live3"></script>
   <script>
     /* The Games moved to games.html: old links to them from the Tracker land there. */
@@ -105,7 +105,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261206-logbook-collapse1">
+  <link rel="stylesheet" href="site.css?v=20261206-precross1">
   <link rel="stylesheet" href="noon.css?v=20261203-noon-live1">
   <link rel="stylesheet" href="briefing.css?v=20261205-wx9">
   <!-- theme-fouc -->
@@ -117,7 +117,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="dark.css?v=20261206-logbook-collapse1">
+  <link rel="stylesheet" href="dark.css?v=20261206-precross1">
   <link rel="stylesheet" href="milestones.css?v=20261204-msclick2">
   <link rel="stylesheet" href="fuel.css?v=20261204-fuel4">
   <link rel="stylesheet" href="i18n.css?v=20261206-i18n5-games">
@@ -304,7 +304,7 @@
         <span id="strip-pos">—</span>
         <span class="live" id="strip-live" data-i18n>Live position</span>
       </div>
-      <p class="map-caption" id="map-caption" data-i18n>Planned route (dashed), waypoints WP0–WP13 and track so far. Not for navigation.</p>
+      <p class="map-caption" id="map-caption" data-i18n>Planned route (dashed), Vinaròs → La Palma (beige) and track so far (yellow), waypoints WP0–WP13. Not for navigation.</p>
     </section>
 
     <section class="section">
@@ -620,7 +620,33 @@
       setText("eta", etaSentence(L_));
     }
 
-    let map, routeLine, trackLine, boatMarker, routeBounds, boatBounds;
+    let map, routeLine, trackLine, boatMarker, routeBounds, boatBounds, preTrackLayers;
+    const PRE_TRACK_COLOR = "#D8C3A0";
+    const PRE_TRACK_HALO = "#1A243F";
+
+    async function loadPreCrossing() {
+      try {
+        const res = await fetch("track/precrossing.json");
+        if (!res.ok) return [];
+        const doc = await res.json();
+        return Array.isArray(doc.segments) ? doc.segments : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function addPreCrossingTracks(target, segments) {
+      const layers = [];
+      (segments || []).forEach((seg) => {
+        const pts = (seg.points || []).map((p) => [p[0], p[1]]);
+        if (pts.length < 2) return;
+        const halo = L.polyline(pts, { color: PRE_TRACK_HALO, weight: 5.5, opacity: 0.65, lineJoin: "round", lineCap: "round", interactive: false }).addTo(target);
+        const line = L.polyline(pts, { color: PRE_TRACK_COLOR, weight: 3.5, opacity: 1, lineJoin: "round", lineCap: "round" }).addTo(target);
+        line.bindPopup(_t("Vinaròs → La Palma"));
+        layers.push(halo, line);
+      });
+      return layers;
+    }
 
     function isDest(wp) { return !!wp.destination || wp.id === "GEORGETOWN" || wp.label === "George Town"; }
 
@@ -723,7 +749,7 @@
       return layer;
     }
 
-    function setupLeaflet(data, waypoints) {
+    function setupLeaflet(data, waypoints, preSegments) {
       const wps = (waypoints && waypoints.length) ? waypoints : (data.route || []);
       const route = wps.map((p) => [p.lat, p.lon]);
       const track = (data.track || []).map((p) => [p.lat, p.lon]);
@@ -735,12 +761,14 @@
         L.Control.Zoom.prototype.options.zoomOutTitle = _t("Zoom out");
       }
       map = L.map("map", { scrollWheelZoom: false, worldCopyJump: false, zoomSnap: 0.25 });
+      window.__dvLeaflet = map;
       duotoneLayer().addTo(map);
 
       if (route.length) {
         routeLine = L.polyline(route, { color: "#E2C79C", weight: 1.6, dashArray: "5 7", opacity: 0.9 }).addTo(map);
         routeLine.bindPopup(_t("Planned route · La Palma to George Town"));
       }
+      preTrackLayers = addPreCrossingTracks(map, preSegments);
       if (track.length > 1) {
         trackLine = L.polyline(track, { color: "#E8FF00", weight: 3.5, opacity: 1 }).addTo(map);
         trackLine.bindPopup(_t("Track so far"));
@@ -778,7 +806,7 @@
       ["btn-route", "btn-boat"].forEach((id) => $(id).addEventListener("click", () => { userMoved = true; }));
 
       function reprojectOverlays() {
-        [routeLine, trackLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+        [routeLine, trackLine].concat(preTrackLayers || []).forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
       }
       let syncQueued = false;
       function syncMap(reason) {
@@ -826,7 +854,7 @@
       return { x, y };
     }
 
-    function setupSvg(data, waypoints) {
+    function setupSvg(data, waypoints, preSegments) {
       document.body.classList.add("no-leaflet");
       const svg = $("svg-map");
       const ink = svgVar("--ink");
@@ -878,6 +906,21 @@
         t.textContent = Math.abs(lon) + "°" + _t("W");
       });
       if (route.length) add("polyline", { points: pts(route), fill: "none", stroke: routeC, "stroke-width": "1.6", "stroke-dasharray": "6 5", "stroke-linejoin": "round", opacity: "0.75" });
+      add("clipPath", { id: "svg-map-clip" });
+      const clipRect = document.createElementNS(ns, "rect");
+      clipRect.setAttribute("x", String(box.x));
+      clipRect.setAttribute("y", String(box.y));
+      clipRect.setAttribute("width", String(box.w));
+      clipRect.setAttribute("height", String(box.h));
+      $("svg-map-clip").appendChild(clipRect);
+      const preC = svgVar("--track-pre") || "#D8C3A0";
+      const preHalo = svgVar("--track-pre-halo") || "#1A243F";
+      (preSegments || []).forEach((seg, i) => {
+        const arr = (seg.points || []).map((pt) => [pt[1], pt[0]]);
+        if (arr.length < 2) return;
+        add("polyline", { id: "svg-pretrack-halo-" + i, points: pts(arr), fill: "none", stroke: preHalo, "stroke-width": "5", "stroke-linejoin": "round", "stroke-linecap": "round", opacity: "0.65", "clip-path": "url(#svg-map-clip)" });
+        add("polyline", { id: "svg-pretrack-" + i, points: pts(arr), fill: "none", stroke: preC, "stroke-width": "2.8", "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#svg-map-clip)" });
+      });
       if (track.length > 1) add("polyline", { id: "svg-track", points: pts(track), fill: "none", stroke: trackC, "stroke-width": "2.8", "stroke-linejoin": "round" });
       const placed = [];
       wps.forEach((wp) => {
@@ -1188,12 +1231,13 @@
       }
       lastFetchAt = Date.now();
       const waypoints = await loadWaypoints(data.route);
+      const preSegments = await loadPreCrossing();
       renderText(data);
       await renderVisitors();
       loadLogbook();
-      if (window.L && typeof L.map === "function") setupLeaflet(data, waypoints);
-      else setupSvg(data, waypoints);
-      $("btn-route").addEventListener("click", () => { if (!map) setupSvg(data, waypoints); });
+      if (window.L && typeof L.map === "function") setupLeaflet(data, waypoints, preSegments);
+      else setupSvg(data, waypoints, preSegments);
+      $("btn-route").addEventListener("click", () => { if (!map) setupSvg(data, waypoints, preSegments); });
       startAutoRefresh();
     }
     main();

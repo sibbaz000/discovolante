@@ -35,8 +35,8 @@ DV.register("it", {
   "Zoom out": "Riduci",
   "Map of Discovolante's Atlantic crossing": "Mappa della traversata atlantica di Discovolante",
   "Live position": "Posizione in tempo reale",
-  "Planned route (dashed), waypoints WP0–WP13 and track so far. Not for navigation.":
-    "Rotta prevista (tratteggiata), waypoint WP0–WP13 e rotta percorsa finora. Non utilizzare per la navigazione.",
+  "Planned route (dashed), Vinaròs → La Palma (beige) and track so far (yellow), waypoints WP0–WP13. Not for navigation.":
+    "Rotta prevista (tratteggiata), Vinaròs → La Palma (beige) e rotta percorsa finora (giallo), waypoint WP0–WP13. Non utilizzare per la navigazione.",
   "The journey in numbers": "Il viaggio in numeri",
   "Milestones": "Traguardi",
   "Sailing conditions": "Condizioni di navigazione",
@@ -102,6 +102,7 @@ DV.register("it", {
   "Figures as of {when}.": "Dati aggiornati al {when}.",
   "Planned route · La Palma to George Town": "Rotta prevista · da La Palma a George Town",
   "Track so far": "Rotta percorsa finora",
+  "Vinaròs → La Palma": "Vinaròs → La Palma",
   "Atlantic Ocean": "Oceano Atlantico",
   "Santa Cruz de La Palma (depart)": "Santa Cruz de La Palma (partenza)",
   "E coast La Palma, 5 nm off": "Costa est di La Palma, a 5 miglia",
