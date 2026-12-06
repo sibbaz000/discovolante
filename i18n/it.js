@@ -75,6 +75,12 @@ DV.register("it", {
   "her {kind} of {n} kn": "sulla sua {kind} di {n} nodi",
   "ETA {utc} · {ship} · {cet}. Estimate based on {kind}, not a schedule.":
     "Arrivo stimato (ETA): {utc} · {ship} · {cet}. Stima basata {kind}; non è un orario garantito.",
+  "ETA {when}. Estimate based on {kind}, not a schedule.":
+    "Arrivo stimato (ETA): {when}. Stima basata {kind}; non è un orario garantito.",
+  "Updated {when}": "Aggiornato il {when}",
+  "Noon": "Mezzogiorno",
+  "about {t}, if the engine stays off": "circa alle {t}, se il motore resta spento",
+  "around {t}": "intorno alle {t}",
   "Current speed": "Velocità attuale",
   "Speed over ground": "Velocità sul fondo",
   "Distance to go": "Miglia mancanti",

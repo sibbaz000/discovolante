@@ -480,17 +480,18 @@
       if (/^a typical crossing speed of/.test(kind)) return short ? _t("typical crossing speed") : _t("a typical crossing speed");
       return _t(kind);
     }
-    // "ETA {utc} · {ship} · {cet}. Estimate based on her {kind} of {n} kn, not a schedule." (refresh_family.py)
+    // "ETA {when}. Estimate based on her {kind} of {n} kn, not a schedule."
     function etaSentence(L_) {
-      if (DV.lang === "en" || !L_.etaText) return L_.etaText || "";
-      const m = /^ETA (.+?) · (.+?) · (.+?)\. Estimate based on her /.exec(L_.etaText);
-      if (!m || L_.etaSpeedKn == null) return DV.label(L_.etaText);
-      return _t("ETA {utc} · {ship} · {cet}. Estimate based on {kind}, not a schedule.", {
-        utc: DV.label(m[1]), ship: DV.label(m[2]), cet: DV.label(m[3]),
-        kind: /^a typical crossing speed of/.test(L_.etaSpeedKind || "")
-          ? _t("a typical crossing speed of {n} kn", { n: DV.num(L_.etaSpeedKn, 1) })
-          : _t("her {kind} of {n} kn", { kind: etaKind(L_.etaSpeedKind), n: DV.num(L_.etaSpeedKn, 1) })
-      });
+      const when = DV.when(L_.etaUtc || L_.etaUtcLabel, "full");
+      if (!when) return L_.etaText ? DV.rewriteTimes(L_.etaText) : "";
+      if (L_.etaSpeedKn == null) return (DV.lang === "en" ? "ETA " : "") + when + ".";
+      const kind = /^a typical crossing speed of/.test(L_.etaSpeedKind || "")
+        ? _t("a typical crossing speed of {n} kn", { n: DV.num(L_.etaSpeedKn, 1) })
+        : (DV.lang === "en"
+            ? "her " + (L_.etaSpeedKind || "average") + " of " + fmtNum(L_.etaSpeedKn, 1) + " kn"
+            : _t("her {kind} of {n} kn", { kind: etaKind(L_.etaSpeedKind), n: DV.num(L_.etaSpeedKn, 1) }));
+      if (DV.lang === "en") return "ETA " + when + ". Estimate based on " + kind + ", not a schedule.";
+      return _t("ETA {when}. Estimate based on {kind}, not a schedule.", { when: when, kind: kind });
     }
     function renderText(data) {
       const L_ = data.live || {};
@@ -506,14 +507,13 @@
       // Colour blocks
       if (L_.dayCount != null) $("day-big").innerHTML = "<small>" + _t("Day") + "</small>" + pad2(L_.dayCount);
       else $("day-big").textContent = L_.dayText ? DV.units(L_.dayText.replace(/^Day (\d+)$/, (m, n) => _t("Day {n}", { n }))) : "—";
-      setText("departed", dep ? _t("Departed {when}", { when: pad2(dep.d) + " " + dep.m + ", " + dep.hm + " UTC" }) : "");
+      setText("departed", _t("Departed {when}", { when: DV.when(L_.departureUtc || "2026-12-02T08:30:00Z", "full") }) );
       $("eta-big").textContent = L_.etaShortText ? DV.label(L_.etaShortText) : "—";
       setText("eta-basis", L_.etaSpeedKn != null ? (DV.lang === "en" ? _t("Estimate") + " · " + fmtNum(L_.etaSpeedKn, 1) + " " + _t("kn") + " " + etaKind(L_.etaSpeedKind || "average", true) : _t("Estimate") + " · " + etaKind(L_.etaSpeedKind || "average", true) + ": " + fmtNum(L_.etaSpeedKn, 1) + " " + _t("kn")) : "");
 
       // Map strip
       setText("strip-pos", DV.coords(L_.positionText || ""));
-      const live = parseLabel(L_.dataUtcLabel);
-      setText("strip-live", live ? _t("Live position") + " — " + live.d + " " + live.m + " " + live.y + ", " + live.hm + " UTC" : "");
+      setText("strip-live", L_.dataUtc ? _t("Live position") + " — " + DV.when(L_.dataUtc, "full") : "");
 
       // Stats
       const stats = [];
@@ -528,8 +528,7 @@
         el.querySelector(".cap").textContent = stats[i].c;
         el.querySelector(".cap2").textContent = stats[i].c2;
       });
-      const short = parseLabel(L_.fetchedUtcLabel || L_.dataUtcLabel);
-      setText("as-of-short", short ? _t("As of {when}", { when: short.d + " " + short.m + ", " + short.hm + " UTC" }) : "");
+      setText("as-of-short", (L_.fetchedUtc || L_.dataUtc) ? _t("As of {when}", { when: DV.when(L_.fetchedUtc || L_.dataUtc, "full") }) : "");
 
       // Progress
       if (L_.progressPct != null) {
@@ -617,7 +616,7 @@
         }
         $("facts").appendChild(row);
       });
-      setText("as-of", L_.updatedText ? _t("Figures as of {when}.", { when: DV.label(L_.updatedText) }) : "");
+      setText("as-of", (L_.dataUtc || L_.fetchedUtc) ? _t("Figures as of {when}.", { when: DV.when(L_.dataUtc || L_.fetchedUtc, "full") }) : (L_.updatedText ? _t("Figures as of {when}.", { when: DV.rewriteTimes(L_.updatedText) }) : ""));
       setText("eta", etaSentence(L_));
     }
 
@@ -1026,23 +1025,8 @@
       // Same rule as refresh_family.py: Day 1 starts at departure, a new day every 24 hours.
       return _t("Day {n}", { n: Math.max(1, Math.floor((t - DEPARTURE_MS) / 86400000) + 1) });
     }
-    // Compact time from utcLabel / shipLabel: "13:22 UTC", or "13:22 UTC (09:22 ship)" when the zone differs.
-    function hmFrom(label, re) {
-      const m = (label || "").match(re);
-      return m ? m[1] : "";
-    }
     function logTime(e) {
-      const utcHm = hmFrom(e.utcLabel, /(\d{1,2}:\d{2})\s*UTC/) || (function () {
-        const t = Date.parse(e.utc || "");
-        if (!isFinite(t)) return "";
-        const d = new Date(t);
-        const p = (n) => String(n).padStart(2, "0");
-        return p(d.getUTCHours()) + ":" + p(d.getUTCMinutes());
-      })();
-      if (!utcHm) return "";
-      const shipHm = hmFrom(e.shipLabel, /(\d{1,2}:\d{2})\s*ship/);
-      if (shipHm && shipHm !== utcHm) return _t("{u} UTC ({s} ship)", { u: utcHm, s: shipHm });
-      return utcHm + " UTC";
+      return DV.when(e.utc, "clock");
     }
     function el(tag, cls, text) {
       const n = document.createElement(tag);

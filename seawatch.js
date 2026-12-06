@@ -172,7 +172,7 @@
       var k = tiltS ? seenCount(tiltS) : 10;
       intro.appendChild(el("p", "pts-formula", T("TILT equals {k} flying-fish sightings.", { k: k })));
       intro.appendChild(el("p", "pts-formula", T("Sightings logged from {t} onward count ×{f} ({tilt}).", {
-        t: DV.label("5 Dec 10:22 UTC"), f: DV.num(1.5, 1), tilt: "TILT" })));
+        t: DV.when("2026-12-05T10:22:00Z", "full"), f: DV.num(1.5, 1), tilt: "TILT" })));
     }
     card.appendChild(intro);
     var panel = card; /* formulas and table are built onto the card; overlay wraps it at the end */

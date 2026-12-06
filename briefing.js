@@ -435,10 +435,9 @@
     }
     if (!ok) {
       out._untranslated = true;
-      out.updatedText = doc.updatedText ? DV.label(doc.updatedText) : doc.updatedText;
       return out;
     }
-    ["title", "header", "timeLine", "updatedText", "advisory"].forEach(function (k) {
+    ["title", "header", "advisory"].forEach(function (k) {
       if (d[k] != null) out[k] = d[k];
     });
     out.sections = doc.sections.map(function (s, i) {
@@ -458,9 +457,13 @@
     node.appendChild(el("p", "label", T("Briefing")));
     node.appendChild(el("h2", "display", doc.title));
     if (doc._untranslated) node.appendChild(el("p", "briefing-lang-note", T("This briefing is shown in English: its Italian translation is on its way.")));
-    if (doc.updatedText) node.appendChild(el("p", "briefing-updated", doc.updatedText));
+    var when = DV.when(doc.utc, "full");
+    var clock = DV.when(doc.utc, "clock");
+    var updated = when ? T("Updated {when}", { when: when }) : (doc.updatedText ? DV.rewriteTimes(doc.updatedText, doc.utc) : "");
+    var line = clock || (doc.timeLine ? DV.rewriteTimes(doc.timeLine, doc.utc) : "");
+    if (updated) node.appendChild(el("p", "briefing-updated", updated));
     if (doc.header) node.appendChild(el("p", "briefing-header", doc.header, true));
-    if (doc.timeLine) node.appendChild(el("p", "briefing-timeline", doc.timeLine, true));
+    if (line) node.appendChild(el("p", "briefing-timeline", line, true));
     doc.sections.forEach(function (s) {
       var sec = el("div", "briefing-sec");
       var h = el("div", "briefing-sec-h");
@@ -469,7 +472,7 @@
       sec.appendChild(h);
       var ul = document.createElement("ul");
       (s.bullets || []).forEach(function (b) {
-        ul.appendChild(el("li", "", b, true));
+        ul.appendChild(el("li", "", DV.rewriteTimes(b, doc.utc), true));
       });
       if (ul.childNodes.length) sec.appendChild(ul);
       node.appendChild(sec);

@@ -63,9 +63,12 @@
     if (!d || !d.ranking || !d.ranking.length) { root.hidden = true; return; }
     var m = lookup(fish, sights);
 
-    if (d.departure_label && d.data_through_label) {
+    if (d.departure_utc && d.data_through_utc) {
       root.appendChild(el("p", "crew-asof", T("Miles since {a} · to {b}", {
-        a: DV.label(d.departure_label), b: DV.label(d.data_through_label) })));
+        a: DV.when(d.departure_utc, "full"), b: DV.when(d.data_through_utc, "full") })));
+    } else if (d.departure_label && d.data_through_label) {
+      root.appendChild(el("p", "crew-asof", T("Miles since {a} · to {b}", {
+        a: DV.rewriteTimes(d.departure_label, d.departure_utc), b: DV.rewriteTimes(d.data_through_label, d.data_through_utc) })));
     }
     var card = el("div", "crew-card");
 
@@ -91,7 +94,7 @@
         who.appendChild(el("span", "crew-now-pn", p.name));
         who.appendChild(el("span", "crew-role", roleLabel(d, p.role)));
         li.appendChild(who);
-        li.appendChild(el("p", "crew-now-when", DV.label(p.label || "")));
+        li.appendChild(el("p", "crew-now-when", (p.start && p.end) ? DV.whenRange(p.start, p.end, "clock") : DV.rewriteTimes(p.label || "")));
         var so = el("p", "crew-now-nm");
         so.appendChild(el("span", "hi", DV.units(Number(p.nm_so_far).toFixed(1) + " nm")));
         so.appendChild(document.createTextNode(" " + T("so far")));
@@ -101,7 +104,7 @@
       now.appendChild(people);
       if (on.next && on.next.name) {
         now.appendChild(el("p", "crew-now-next", T("Next: {name} relieves {from} at {t}", {
-          name: on.next.name, from: on.next.relieves || "", t: DV.label(on.next.label || "") })));
+          name: on.next.name, from: on.next.relieves || "", t: on.next.at ? DV.when(on.next.at, "clock") : DV.rewriteTimes(on.next.label || "") })));
       }
       card.appendChild(now);
     }
@@ -192,7 +195,7 @@
     root.appendChild(el("p", "crew-note", T("Points = miles on watch + fish caught + creatures seen. One mile is one point; rarer fish and sightings are worth more. Both people on a watch get its miles.")));
     if (tilt && sc.tilt_multiplier_from_label) {
       root.appendChild(el("p", "crew-note", T("Sightings logged from {t} onward count ×{f} ({tilt}).", {
-        t: DV.label(sc.tilt_multiplier_from_label), f: DV.num(Number(sc.tilt_multiplier), 1), tilt: "TILT" })));
+        t: sc.tilt_multiplier_from ? DV.when(sc.tilt_multiplier_from, "full") : DV.rewriteTimes(sc.tilt_multiplier_from_label), f: DV.num(Number(sc.tilt_multiplier), 1), tilt: "TILT" })));
     }
     root.hidden = false;
   }

@@ -110,8 +110,11 @@
     if (!reports.length) { root.hidden = true; return; }
     root.hidden = false;
     root.textContent = "";
-    var zone = data.shipZoneLabel || (reports[0] && reports[0].shipZoneLabel) || "";
-    root.appendChild(el("p", "label", T("Ship's noon") + " · 12:00" + (zone ? " " + zone : "")));
+    var noonSample = (reports[0] && reports[0].noonUtc) || (function () {
+      var n = new Date();
+      return new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate(), 12, 0, 0));
+    })();
+    root.appendChild(el("p", "label", T("Noon") + " · " + (DV.when(noonSample, "clock") || "12:00 UTC")));
     var title = el("h2", "display", T("Noon report."));
     root.appendChild(title);
     var box = el("div", "noon-box");

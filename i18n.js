@@ -17,7 +17,9 @@
  *
  * API (window.DV):
  *   DV.lang, DV.t(key, vars), DV.num(n, decimals), DV.compass(deg), DV.mon(i), DV.monEn(abbr),
- *   DV.label(str), DV.fp(strings), DV.langSwitch(), DV.apply(root), DV.missing, DV.ready(fn)
+ *   DV.label(str), DV.instant(v), DV.when(v, style), DV.whenRange(a, b, style),
+ *   DV.rewriteTimes(str, isoHint), DV.fp(strings), DV.langSwitch(), DV.apply(root),
+ *   DV.missing, DV.ready(fn)
  */
 (function (w) {
   "use strict";
@@ -152,14 +154,176 @@
     return pts[Math.round((((deg % 360) + 360) % 360) / 22.5) % 16];
   };
 
-  /* Re-localise a label the pipeline wrote in English: "5 Dec 2026 06:35 UTC",
-     "... ship's time (UTC+0)", "... CET (Europe/Madrid)". Numbers are untouched. */
+  /* Re-localise a date label the pipeline wrote in English: "5 Dec 2026 06:35 UTC".
+     Numbers are untouched. Times themselves are formatted by DV.when. */
   DV.label = function (s) {
     if (lang === DEFAULT || s == null) return s;
-    var out = String(s).replace(/(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?= \d{4}|\b)/g,
+    return String(s).replace(/(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?= \d{4}|\b)/g,
       function (m, d, mo) { return d + " " + DV.monEn(mo); });
-    out = out.replace(/ship['\u2019]s time/g, DV.t("ship\u2019s time"));
-    out = out.replace(/CET \(Europe\/Madrid\)/g, DV.t("CET (Europe/Madrid)"));
+  };
+
+  /* Public times: UTC plus the visitor's own local zone, formatted with Intl.
+     style: "clock" → "09:10 UTC · 10:10 CET"
+            "full"  → "6 Dec 2026 09:10 UTC · 10:10 CET" (local date included when it differs)
+     If the visitor is on UTC, only the UTC side is shown. */
+  function pad2(n) { return String(n).padStart(2, "0"); }
+  function hmOf(h, m) { return pad2(h) + ":" + pad2(m); }
+  DV.instant = function (v) {
+    if (v == null || v === "") return null;
+    if (v instanceof Date) return isNaN(v.getTime()) ? null : v;
+    if (typeof v === "number" && isFinite(v)) {
+      var d = new Date(v);
+      return isNaN(d.getTime()) ? null : d;
+    }
+    var s = String(v).trim();
+    if (!s) return null;
+    var d = new Date(s);
+    if (!isNaN(d.getTime())) return d;
+    var m = /^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})(?:[ ,]+)(\d{1,2}:\d{2})(?:\s*UTC)?$/i.exec(s);
+    if (m) {
+      d = new Date(Date.UTC(+m[3], MON_EN.indexOf(m[2].slice(0, 3)), +m[1],
+        +m[4].split(":")[0], +m[4].split(":")[1]));
+      return isNaN(d.getTime()) ? null : d;
+    }
+    return null;
+  };
+  function tzName(date, kind, loc) {
+    try {
+      var parts = new Intl.DateTimeFormat(loc || DV.locale || "en-GB", {
+        hour: "2-digit", minute: "2-digit", hour12: false, hourCycle: "h23",
+        timeZoneName: kind
+      }).formatToParts(date);
+      for (var i = 0; i < parts.length; i++) if (parts[i].type === "timeZoneName") return parts[i].value;
+    } catch (e) {}
+    return "";
+  }
+  function isOffsetName(s) {
+    return !s || /^(GMT|UTC|UT)$/i.test(s) || /^(GMT|UTC|UT)[+\-]/i.test(s);
+  }
+  function visitorZone(date) {
+    /* en-GB often says GMT-5 where en-US says EST; en-US often says GMT+1 where en-GB says CET.
+       Try a few locales and keep the first real abbreviation, then fall back to the offset. */
+    var locs = [DV.locale || "en-GB", "en-GB", "en-US", "it-IT", "es-ES"];
+    var seen = {}, short = "", i, loc, name;
+    for (i = 0; i < locs.length; i++) {
+      loc = locs[i];
+      if (seen[loc]) continue;
+      seen[loc] = 1;
+      name = tzName(date, "short", loc);
+      if (name && !short) short = name;
+      if (name && !isOffsetName(name)) return name;
+    }
+    var off = tzName(date, "shortOffset") || tzName(date, "longOffset") || "";
+    if (off) return off.replace(/^UTC/i, "GMT");
+    if (short) return short;
+    var min = -date.getTimezoneOffset();
+    var sign = min >= 0 ? "+" : "-";
+    var a = Math.abs(min);
+    return "GMT" + sign + Math.floor(a / 60) + (a % 60 ? ":" + pad2(a % 60) : "");
+  }
+  function dateStr(y, mo, d) { return d + " " + DV.mon(mo) + " " + y; }
+  function pair(date, style) {
+    if (!date) return "";
+    style = style || "full";
+    var utcHm = hmOf(date.getUTCHours(), date.getUTCMinutes());
+    var utcDate = dateStr(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+    var utcSide = (style === "clock") ? utcHm + " UTC" : utcDate + " " + utcHm + " UTC";
+    if (date.getTimezoneOffset() === 0) return utcSide;
+    var locHm = hmOf(date.getHours(), date.getMinutes());
+    var locDate = dateStr(date.getFullYear(), date.getMonth(), date.getDate());
+    var sameDate = date.getUTCFullYear() === date.getFullYear() &&
+      date.getUTCMonth() === date.getMonth() && date.getUTCDate() === date.getDate();
+    var zone = visitorZone(date);
+    var locSide;
+    if (style === "clock") locSide = locHm + " " + zone;
+    else locSide = (sameDate ? locHm : (locDate + " " + locHm)) + " " + zone;
+    return utcSide + " \u00b7 " + locSide;
+  }
+  DV.when = function (v, style) {
+    var d = DV.instant(v);
+    return d ? pair(d, style || "full") : "";
+  };
+  DV.whenRange = function (a, b, style) {
+    var s = DV.instant(a), e = DV.instant(b);
+    if (!s || !e) return s ? DV.when(s, style) : "";
+    style = style || "clock";
+    function side(date, useUtc, withDate) {
+      var y = useUtc ? date.getUTCFullYear() : date.getFullYear();
+      var mo = useUtc ? date.getUTCMonth() : date.getMonth();
+      var d = useUtc ? date.getUTCDate() : date.getDate();
+      var hm = useUtc ? hmOf(date.getUTCHours(), date.getUTCMinutes()) : hmOf(date.getHours(), date.getMinutes());
+      return (withDate ? dateStr(y, mo, d) + " " : "") + hm;
+    }
+    var utcSameDate = s.getUTCFullYear() === e.getUTCFullYear() && s.getUTCMonth() === e.getUTCMonth() && s.getUTCDate() === e.getUTCDate();
+    var locSameDate = s.getFullYear() === e.getFullYear() && s.getMonth() === e.getMonth() && s.getDate() === e.getDate();
+    var wantDates = style === "full" || !utcSameDate;
+    var utc = side(s, true, wantDates) + "\u2013" + side(e, true, wantDates && !utcSameDate) + " UTC";
+    if (s.getTimezoneOffset() === 0) return utc;
+    var locWantDates = style === "full" || !locSameDate ||
+      s.getUTCDate() !== s.getDate() || e.getUTCDate() !== e.getDate();
+    var loc = side(s, false, locWantDates) + "\u2013" + side(e, false, locWantDates && !locSameDate) + " " + visitorZone(s);
+    return utc + " \u00b7 " + loc;
+  };
+  /* Turn stored "06:45 UTC = 06:45 ship's time (UTC+0) = 07:45 CET (Europe/Madrid)"
+     (and the Italian / Spanish wording, and the three-part updated/ETA lines)
+     into UTC plus the visitor's local time. isoHint supplies the instant when
+     the text has a clock but no date. */
+  var SHIP_WORDS = "ship['\\u2019]s time|ora di bordo|hora de a bordo|hora del barco";
+  var CET_TAIL = "CES?T(?:\\s*\\([^)]*\\))?";
+  function rewriteOneClock(text, isoHint) {
+    var re = new RegExp(
+      "(\\d{1,2}:\\d{2})\\s*UTC\\s*=\\s*\\d{1,2}:\\d{2}\\s*(?:" + SHIP_WORDS + ")\\s*\\([^)]*\\)\\s*=\\s*\\d{1,2}:\\d{2}\\s*" + CET_TAIL,
+      "gi"
+    );
+    return text.replace(re, function (m, hm) {
+      var d = DV.instant(isoHint);
+      if (!d) {
+        var today = new Date();
+        var p = hm.split(":");
+        d = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate(), +p[0], +p[1]));
+      }
+      return pair(d, "clock");
+    });
+  }
+  function rewriteTripleLine(text, isoHint) {
+    var re = new RegExp(
+      "^((?:Updated |Aggiornato il |Actualizado el )?)(\\d{1,2} \\S+ \\d{4} \\d{1,2}:\\d{2} UTC)\\s*\\u00b7\\s*.+?(?:" + SHIP_WORDS + ").+$",
+      "i"
+    );
+    var m = re.exec(text);
+    if (!m) return text;
+    var d = DV.instant(isoHint) || DV.instant(m[2]);
+    if (!d) return text;
+    var prefix = m[1] || "";
+    return prefix + pair(d, "full");
+  }
+  function rewriteEta(text, isoHint) {
+    var re = new RegExp(
+      "^(ETA |Arrivo stimato \\(ETA\\): |Llegada estimada \\(ETA\\): )(\\d{1,2} \\S+ \\d{4} \\d{1,2}:\\d{2} UTC)\\s*\\u00b7\\s*.+?(?:" + SHIP_WORDS + ").+?(?=\\. )",
+      "i"
+    );
+    var m = re.exec(text);
+    if (!m) return text;
+    var d = DV.instant(isoHint) || DV.instant(m[2]);
+    if (!d) return text;
+    return text.replace(re, m[1] + pair(d, "full"));
+  }
+  function stripShipAndCet(text) {
+    var out = String(text);
+    out = out.replace(new RegExp("\\s*\\u00b7\\s*\\d{1,2} \\S+ \\d{4} \\d{1,2}:\\d{2} (?:" + SHIP_WORDS + ")\\s*\\([^)]*\\)", "gi"), "");
+    out = out.replace(new RegExp("\\s*\\u00b7\\s*\\d{1,2} \\S+ \\d{4} \\d{1,2}:\\d{2} " + CET_TAIL, "gi"), "");
+    out = out.replace(new RegExp("\\s*=\\s*\\d{1,2}:\\d{2} (?:" + SHIP_WORDS + ")\\s*\\([^)]*\\)", "gi"), "");
+    out = out.replace(new RegExp("\\s*=\\s*\\d{1,2}:\\d{2} " + CET_TAIL, "gi"), "");
+    out = out.replace(new RegExp("\\s*\\((?:\\d{1,2}:\\d{2}) ship\\)", "gi"), "");
+    return out;
+  }
+  DV.rewriteTimes = function (text, isoHint) {
+    if (text == null || text === "") return text;
+    var out = String(text);
+    out = rewriteOneClock(out, isoHint);
+    out = rewriteTripleLine(out, isoHint);
+    out = rewriteEta(out, isoHint);
+    out = stripShipAndCet(out);
     return out;
   };
 

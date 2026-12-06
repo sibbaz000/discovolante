@@ -262,7 +262,7 @@
     return null;
   }
   function eventLabel(name, d) {
-    return d ? ((window.DV ? DV.t(name) : name) + " " + hmUtc(d) + " UTC") : "";
+    return d ? ((window.DV ? DV.t(name) : name) + " " + (window.DV && DV.when ? DV.when(d, "clock") : (hmUtc(d) + " UTC"))) : "";
   }
 
   function render() {

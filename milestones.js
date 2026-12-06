@@ -149,7 +149,7 @@
   function sinceText(it) {
     if (it.demo) return "";
     var st = it.streakStartUtc ? new Date(it.streakStartUtc) : (it.when ? new Date(it.when.getTime() - it.thresholdHours * 3600000) : null);
-    return st ? T("Engine off since {t}.", { t: fmtUtc(st) }) : "";
+    return st ? T("Engine off since {t}.", { t: DV.when(st, "full") }) : "";
   }
 
   // Banner descriptions are shown in CAPS on ONE line (white-space: nowrap), so keep them short.
@@ -267,8 +267,7 @@
       meta = [it.kind === "speed" && it.sogKn != null ? T("{v} kn over ground", { v: DV.dec(Number(it.sogKn).toFixed(1)) }) : null,
         day ? T("Day {n}", { n: day }) : null, it.dtgNm != null ? T("{n} nm to go", { n: nm(it.dtgNm) }) : null];
       when.appendChild(el("span", "ms-chip", T("Reached")));
-      when.appendChild(el("span", "", fmtUtc(it.when)));
-      when.appendChild(el("span", "ms-when-sub", T("{t} ship\u2019s time ({z})", { t: shipHM(it.when, it.shipOffsetHours), z: zoneLabel(it.shipOffsetHours || 0) })));
+      when.appendChild(el("span", "", DV.when(it.when, "full")));
     } else if (it.kind === "streak") {
       var running = it.engineState === "running", unknown = it.engineState === "unknown";
       var thr = it.thresholdHours, off = it.offHours;
@@ -280,9 +279,9 @@
         meta = [T("Engine data unavailable") + " \u00b7 " + T("clock not started")];
         when.appendChild(el("span", "ms-when-sub", T("no engine signal right now")));
       } else {
-        meta = [T("Engine off for {a} of {b}", { a: fmtHours(off), b: fmtHours(thr) }) + (it.offSinceUtc ? " \u00b7 " + T("since {t}", { t: fmtUtc(new Date(it.offSinceUtc)) }) : "")];
+        meta = [T("Engine off for {a} of {b}", { a: fmtHours(off), b: fmtHours(thr) }) + (it.offSinceUtc ? " \u00b7 " + T("since {t}", { t: DV.when(it.offSinceUtc, "full") }) : "")];
         when.appendChild(el("span", "", T("Projected {d}", { d: fmtDate(it.when) })));
-        when.appendChild(el("span", "ms-when-sub", T("about {t} UTC, if the engine stays off", { t: fmtHM(it.when) })));
+        when.appendChild(el("span", "ms-when-sub", T("about {t}, if the engine stays off", { t: DV.when(it.when, "clock") })));
         bar = el("span", "ms-streak");
         var fill = el("i"); fill.style.width = Math.max(1, Math.min(100, off / thr * 100)) + "%";
         bar.appendChild(fill);
@@ -298,7 +297,7 @@
       if (it.when) {
         var r = new Date(Math.round(it.when.getTime() / 3600000) * 3600000);
         when.appendChild(el("span", "", T("ETA about {d}", { d: fmtDate(r) })));
-        when.appendChild(el("span", "ms-when-sub", T("around {t} UTC", { t: fmtHM(r) })));
+        when.appendChild(el("span", "ms-when-sub", T("around {t}", { t: DV.when(r, "clock") })));
       } else {
         when.appendChild(el("span", "ms-when-sub", T("ETA not available yet")));
       }
@@ -356,7 +355,7 @@
       if (!TICK_IDS[it.id] || it.progressPct == null) return;
       var t = el("span", "ms-tick" + (it.reached ? " is-reached" : ""));
       t.style.left = it.progressPct + "%";
-      t.title = title(it) + (it.reached ? " \u00b7 " + T("reached {t}", { t: fmtUtc(it.when) }) : "");
+      t.title = title(it) + (it.reached ? " \u00b7 " + T("reached {t}", { t: DV.when(it.when, "full") }) : "");
       track.appendChild(t);
     });
   }
@@ -376,7 +375,7 @@
       var icon = L.divIcon({ className: "", iconSize: [18, 18], iconAnchor: [9, 9],
         html: '<div class="ms-ring' + (fresh ? " is-new" : "") + '"><b></b><i></i></div>' });
       L.marker([it.lat, it.lon], { icon: icon, zIndexOffset: 300, keyboard: false })
-        .bindPopup(title(it) + " \u00b7 " + fmtUtc(it.when)).addTo(ringLayer);
+        .bindPopup(title(it) + " \u00b7 " + DV.when(it.when, "full")).addTo(ringLayer);
     });
   }
 
