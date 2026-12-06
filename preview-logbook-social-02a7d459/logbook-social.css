@@ -52,12 +52,12 @@
 .cl-shaka-count { color: #1A243F; }
 .cl-shaka.is-count-hidden .cl-shaka-count { display: none; }
 
-.cl-social { margin-top: 8px; }
+.cl-social { margin-top: 4px; }
 
 .cl-replies {
   list-style: none;
-  margin: 8px 0 0 2px;
-  padding: 2px 0 2px 12px;
+  margin: 0 0 0 2px;
+  padding: 0 0 0 12px;
   border-left: 1px solid rgba(26, 36, 63, 0.45);
 }
 .cl-replies:empty {
@@ -68,8 +68,9 @@
 }
 .cl-reply {
   margin: 0;
-  padding: 8px 0 2px;
+  padding: 4px 0 2px;
 }
+.cl-reply + .cl-reply { padding-top: 8px; }
 .cl-reply-who, .cl-reply-when {
   font-family: var(--mono);
   font-size: 12px;
