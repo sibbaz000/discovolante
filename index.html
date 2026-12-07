@@ -1416,7 +1416,7 @@
       const src = text || "";
       // Inline formatting: a same-page hash link (raw HTML, legacy notes), a web link written
       // [label](https://...), and **bold**. Everything else stays plain text.
-      const re = /<a href="#([A-Za-z][\w:-]*)">([^<]*)<\/a>|\[([^\]\n]+)\]\((https:\/\/[^\s()<>"]+)\)|\*\*([^*\n]+)\*\*/g;
+      const re = /<a href="#([A-Za-z][\w:-]*)">([^<]*)<\/a>|\[([^\]\n]+)\]\((https?:\/\/[^\s()<>"]+)\)|\*\*([^*\n]+)\*\*/g;
       let last = 0, m;
       while ((m = re.exec(src))) {
         if (m.index > last) p.appendChild(document.createTextNode(src.slice(last, m.index)));
@@ -1429,6 +1429,8 @@
         } else if (m[4] !== undefined) {
           const a = document.createElement("a");
           a.href = m[4];
+          a.target = "_blank";
+          a.rel = "noopener";
           a.textContent = m[3];
           a.className = "cl-inpage cl-ext";
           p.appendChild(a);
