@@ -1414,16 +1414,27 @@
     function renderLogText(text) {
       const p = el("p", "cl-text");
       const src = text || "";
-      // Allow a same-page hash link only; everything else stays plain text.
-      const re = /<a href="#([A-Za-z][\w:-]*)">([^<]*)<\/a>/g;
+      // Inline formatting: a same-page hash link (raw HTML, legacy notes), a web link written
+      // [label](https://...), and **bold**. Everything else stays plain text.
+      const re = /<a href="#([A-Za-z][\w:-]*)">([^<]*)<\/a>|\[([^\]\n]+)\]\((https:\/\/[^\s()<>"]+)\)|\*\*([^*\n]+)\*\*/g;
       let last = 0, m;
       while ((m = re.exec(src))) {
         if (m.index > last) p.appendChild(document.createTextNode(src.slice(last, m.index)));
-        const a = document.createElement("a");
-        a.href = "#" + m[1];
-        a.textContent = m[2];
-        a.className = "cl-inpage";
-        p.appendChild(a);
+        if (m[1] !== undefined) {
+          const a = document.createElement("a");
+          a.href = "#" + m[1];
+          a.textContent = m[2];
+          a.className = "cl-inpage";
+          p.appendChild(a);
+        } else if (m[4] !== undefined) {
+          const a = document.createElement("a");
+          a.href = m[4];
+          a.textContent = m[3];
+          a.className = "cl-inpage cl-ext";
+          p.appendChild(a);
+        } else {
+          p.appendChild(el("strong", "cl-bold", m[5]));
+        }
         last = re.lastIndex;
       }
       if (last < src.length) p.appendChild(document.createTextNode(src.slice(last)));
@@ -1440,6 +1451,7 @@
       $("cl-box").classList.toggle("is-empty", n === 0);
       logEntries.forEach((e) => {
         const art = el("article", "cl-note");
+        if (e.id && /^[\w-]+$/.test(String(e.id))) art.id = "note-" + e.id;
         art.appendChild(renderLogText(e.text || ""));
         if (e._untranslated) art.appendChild(el("p", "cl-lang-note", _t("Original text in English; the Italian translation is on its way.")));
         if (LOGBOOK_PHOTOS && Array.isArray(e.photos)) {
