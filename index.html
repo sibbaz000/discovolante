@@ -1241,14 +1241,26 @@
           const ph = el("div", "cl-photos");
           e.photos.forEach((p) => {
             if (!p || !/^photos\/[\w.-]+\.jpg$/.test(p.src || "")) return;
+            const fig = document.createElement("figure");
+            fig.className = "cl-photo";
             const a = document.createElement("a");
             a.href = "logbook/" + p.src; a.target = "_blank"; a.rel = "noopener";
             const img = document.createElement("img");
             img.src = "logbook/" + p.src;
-            img.alt = _t("Photo from {who}", { who: e.name ? (DV.has(e.name) ? _t(e.name) : e.name) : _t("the crew") });
+            const alt = (p.alt && String(p.alt).trim()) || "";
+            img.alt = alt ? (DV.has(alt) ? _t(alt) : alt) : _t("Photo from {who}", { who: e.name ? (DV.has(e.name) ? _t(e.name) : e.name) : _t("the crew") });
             img.loading = "lazy";
             if (p.w && p.h) { img.width = p.w; img.height = p.h; }
-            a.appendChild(img); ph.appendChild(a);
+            a.appendChild(img);
+            fig.appendChild(a);
+            const credit = (p.credit && String(p.credit).trim()) || "";
+            if (credit) {
+              const cap = document.createElement("figcaption");
+              cap.className = "cl-photo-credit";
+              cap.textContent = DV.has(credit) ? _t(credit) : credit;
+              fig.appendChild(cap);
+            }
+            ph.appendChild(fig);
           });
           if (ph.childNodes.length) art.appendChild(ph);
         }
