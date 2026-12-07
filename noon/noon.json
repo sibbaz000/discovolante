@@ -1,11 +1,40 @@
 {
-  "generatedUtc": "2026-12-07T11:54:29Z",
-  "dataUtc": "2026-12-07T11:53:37Z",
+  "generatedUtc": "2026-12-07T12:07:59Z",
+  "dataUtc": "2026-12-07T12:07:14Z",
   "order": "newest first",
   "definition": "Ship's noon is 12:00 UTC (the ship's clock stays on UTC for the crossing). Day numbers follow the logbook: Day 1 starts at departure, 2 Dec 2026 08:30 UTC, and Day N's noon is the noon inside logbook day N. The first report covers departure to the first noon only.",
   "shipZoneLabel": "UTC+0",
   "noSeaState": "Sea state is not recorded by the boat, so it is not shown.",
   "reports": [
+    {
+      "day": 6,
+      "noonUtc": "2026-12-07T12:00:00Z",
+      "noonUtcLabel": "7 Dec 2026 12:00 UTC",
+      "dateLabel": "7 Dec 2026",
+      "shipZoneLabel": "UTC+0",
+      "partial": false,
+      "fromLabel": "Since previous noon",
+      "periodStartUtc": "2026-12-06T12:00:00Z",
+      "periodHours": 24.0,
+      "lat": 23.48961,
+      "lon": -30.43177,
+      "positionText": "23°29'N 30°26'W",
+      "fixGapMin": 14,
+      "runNm": 206.2,
+      "avgKn": 8.6,
+      "bestKn": 11.2,
+      "wind": {
+        "twsKn": 19.6,
+        "twdDeg": 63,
+        "text": "20 kn from the ENE (063°)",
+        "readings": 5,
+        "fromUtc": "2026-12-07T11:07:38Z",
+        "toUtc": "2026-12-07T12:07:14Z",
+        "basis": "Mean of 5 recorded true-wind readings, 11:07–12:07 UTC"
+      },
+      "sailedNm": 913,
+      "dtgNm": 2584
+    },
     {
       "day": 5,
       "noonUtc": "2026-12-06T12:00:00Z",
