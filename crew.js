@@ -135,7 +135,7 @@
       if (onSet[r.name]) nm.appendChild(el("span", "crew-chip", T("On watch")));
       if (r.badge === "nostradamus") nm.appendChild(el("span", "crew-chip crew-nost", T("Nostradamus")));
       if (r.watch_bonus === "pending" || r.watch_bonus === "active") {
-        nm.appendChild(el("span", "crew-chip crew-x2", T("×2")));
+        nm.appendChild(el("span", "crew-chip crew-x2", T(r.watch_bonus === "active" ? "Nostradamus x2 now" : "Nostradamus x2 next round")));
       }
       who.appendChild(nm);
       var sub = r.shore
@@ -181,7 +181,7 @@
         name: r.name, rank: rk, total: dec1(r.total), miles: dec1(r.nm), fish: pts(r.fish_points), seen: pts(r.sight_points) })
         + (r.tilt_points ? ", " + T("{tilt} award +{n}", { tilt: "TILT", n: pts(r.tilt_points) }) : "")
         + (r.shore ? ", " + T("Nostradamus") : "")
-        + (r.watch_bonus ? ", " + T("×2") : ""));
+        + (r.watch_bonus === "pending" ? ", " + T("Nostradamus x2 next round") : r.watch_bonus ? ", " + T("Nostradamus x2 now") : ""));
       list.appendChild(li);
     });
     card.appendChild(list);

@@ -221,4 +221,7 @@ html.theme-dark .crew-card { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.1
 .crew-chip.crew-nost { background: var(--crew-lime); color: var(--crew-navy); letter-spacing: 0.06em; }
 
 /* ×2 watch-bonus chip (pending or active): navy on lime, like the other chips */
-.crew-chip.crew-x2 { background: var(--crew-lime); color: var(--crew-navy); letter-spacing: 0.06em; }
+.crew-chip.crew-x2 { background: var(--crew-lime); color: var(--crew-navy); letter-spacing: 0.06em; white-space: normal; max-width: 100%; line-height: 1.3; }
+@media (max-width: 480px) {
+  .crew-chip.crew-x2 { display: block; width: fit-content; }
+}
