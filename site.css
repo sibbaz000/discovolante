@@ -774,3 +774,9 @@ body.design-build .shot.lead.tall img {
 .rival-tags-off .rival-tag { display: none; }
 /* Discovolante's own dot (20 px) carries the same tag as FREYA's; same 6 px gap, vertically centred. */
 .boat-dot .rival-tag { left: 26px; top: 1px; }
+/* Estimated (dead-reckoned) FREYA: hollow, dashed outline, tag marked (est.). Last real fix beside it has no tag. */
+.rival-dot.is-est { width: 16px; height: 16px; }
+.rival-dot.is-est i { inset: 1px; background: rgba(255,45,149,.18); box-shadow: none; border: 2px dashed #FF2D95; border-radius: 50%; box-sizing: border-box; }
+.rival-dot.is-est .rival-tag { left: 22px; top: -2px; border-style: dashed; }
+.rival-dot.no-tag .rival-tag { display: none; }
+.rival-dot.is-lost.no-tag i { background: #FF2D95; border: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(26,36,63,.55); }

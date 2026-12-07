@@ -105,7 +105,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261207-freya7">
+  <link rel="stylesheet" href="site.css?v=20261207-freya8">
   <link rel="stylesheet" href="noon.css?v=20261203-noon-live1">
   <link rel="stylesheet" href="briefing.css?v=20261205-wx9">
   <!-- theme-fouc -->
@@ -696,7 +696,7 @@
     // Positions are real AIS fixes received by Discovolante (data.rival). The track starts at our
     // first AIS contact; nothing is interpolated. Out of AIS range: last fix stays, track stops.
     const RIVAL_COLOR = "#FF2D95";
-    let rivalHalo, rivalLine, rivalMarker, rivalLive = false;
+    let rivalHalo, rivalLine, rivalMarker, rivalLive = false, estMarker, estLine;
     function rivalTrackPts(r) { return (r.track || []).map((p) => [p[1], p[2]]); }
     function rivalPopup(r) {
       const when = DV.when(r.utc, "full");
@@ -708,10 +708,28 @@
       lines.push(_t("Track recorded since our first AIS contact with her."));
       return lines.join("<br>");
     }
+    function estPopup(r) {
+      const e = r.estimate;
+      return ["<b>" + _t("FREYA · Swan 90 (est.)") + "</b>",
+        _t("Estimated position, not a fix."),
+        _t("Dead-reckoned from the last AIS fix at {when} ({h} h ago), ~{kn} kn on ~{deg}°.", {
+          when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1), deg: e.cogDeg }),
+        e.distNm != null ? _t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(e.distNm, 0), dir: DV.compass(e.brgDeg) }) : "",
+        _t("Uncertainty grows with time; no estimate is shown after {h} h.", { h: e.maxAgeH || 36 }),
+      ].filter(Boolean).join("<br>");
+    }
     function rivalIcon(r) {
+      // With an estimate on the map, the last real fix is a plain dot; the tag belongs to the estimate.
+      const cls = r.status === "live" ? "" : (r.estimate ? " is-lost no-tag" : " is-lost");
       return L.divIcon({
         className: "", iconSize: [14, 14], iconAnchor: [7, 7],
-        html: '<div class="rival-dot' + (r.status === "live" ? "" : " is-lost") + '"><i></i><span class="rival-tag">FREYA · Swan 90</span></div>',
+        html: '<div class="rival-dot' + cls + '"><i></i><span class="rival-tag">FREYA · Swan 90</span></div>',
+      });
+    }
+    function estIcon(r) {
+      return L.divIcon({
+        className: "", iconSize: [16, 16], iconAnchor: [8, 8],
+        html: '<div class="rival-dot is-est"><i></i><span class="rival-tag">' + _t("FREYA · Swan 90 (est.)") + '</span></div>',
       });
     }
     function renderRivalLine(data) {
@@ -723,6 +741,11 @@
         txt = _t("FREYA (Swan 90): {nm} nm {dir} of us · {kn} kn · as of {when}.", {
           nm: DV.num(r.distNm, 0), dir: DV.compass(r.brgDeg), kn: DV.num(r.sogKn == null ? 0 : r.sogKn, 1),
           when: DV.when(r.utc, "clock") });
+      } else if (r.estimate && r.estimate.distNm != null) {
+        const e = r.estimate;
+        txt = _t("FREYA (Swan 90): estimated position, not a fix. Dead-reckoned from the last AIS fix at {when} ({h} h ago) at ~{kn} kn on ~{deg}°. ~{nm} nm {dir} of us.", {
+          when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1), deg: e.cogDeg,
+          nm: DV.num(e.distNm, 0), dir: DV.compass(e.brgDeg) });
       } else {
         txt = _t("FREYA (Swan 90): out of AIS range. Last seen {when}.", { when: DV.when(r.utc, "full") });
       }
@@ -746,7 +769,19 @@
       const ll = [r.lat, r.lon];
       if (rivalMarker) { rivalMarker.setLatLng(ll); rivalMarker.setIcon(rivalIcon(r)); rivalMarker.setPopupContent(rivalPopup(r)); }
       else rivalMarker = L.marker(ll, { zIndexOffset: 500, icon: rivalIcon(r) }).addTo(map).bindPopup(rivalPopup(r));
-      [rivalHalo, rivalLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+      // Dead-reckoned estimate (only while she is out of AIS range): dashed hollow circle + dashed line.
+      // Kept apart from the real track; gone as soon as a real fix is back or the estimate expires.
+      if (r.estimate && r.status !== "live") {
+        const e = r.estimate, ell = [e.lat, e.lon];
+        if (estLine) estLine.setLatLngs([ll, ell]);
+        else estLine = L.polyline([ll, ell], { color: RIVAL_COLOR, weight: 2, opacity: 0.95, dashArray: "5 6", lineCap: "round", interactive: false }).addTo(map);
+        if (estMarker) { estMarker.setLatLng(ell); estMarker.setIcon(estIcon(r)); estMarker.setPopupContent(estPopup(r)); }
+        else estMarker = L.marker(ell, { zIndexOffset: 450, icon: estIcon(r) }).addTo(map).bindPopup(estPopup(r));
+      } else {
+        if (estLine) { map.removeLayer(estLine); estLine = null; }
+        if (estMarker) { map.removeLayer(estMarker); estMarker = null; }
+      }
+      [rivalHalo, rivalLine, estLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
       if (!map.__rivalZoomBound) {
         map.__rivalZoomBound = true;
         // The label would sit on top of Discovolante and the waypoints in the whole-route view.
