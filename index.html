@@ -711,11 +711,15 @@
     function estPopup(r) {
       const e = r.estimate;
       const where = e.distNm != null ? _t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(e.distNm, 0), dir: DV.compass(e.brgDeg) }) : "";
-      if (e.model === "gybe-antigua") {
+      if (e.model === "gybe-antigua" || e.model === "gybe-antigua-wx") {
+        const gybeLine = e.model === "gybe-antigua-wx"
+          ? _t("Assumes she gybes downwind toward Antigua at ~{kn} kn, using the GFS and IFS wind forecast, from the last AIS fix at {when} ({h} h ago).", {
+              when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1) })
+          : _t("Assumes she gybes downwind toward Antigua at ~{kn} kn, from the last AIS fix at {when} ({h} h ago).", {
+              when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1) });
         return ["<b>" + _t("FREYA · Swan 90 (est.)") + "</b>",
           _t("Estimated position, not a fix."),
-          _t("Assumes she gybes downwind toward Antigua at ~{kn} kn, from the last AIS fix at {when} ({h} h ago).", {
-            when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1) }),
+          gybeLine,
           where,
           e.nextGybe ? _t("Next gybe about {when} (predicted).", { when: DV.when(e.nextGybe.utc, "full") }) : "",
           _t("Solid dashes: the track so far. Lighter dashes: the next {h} h.", { h: e.futureH || 24 }),
@@ -755,7 +759,11 @@
           when: DV.when(r.utc, "clock") });
       } else if (r.estimate && r.estimate.distNm != null) {
         const e = r.estimate;
-        txt = e.model === "gybe-antigua"
+        txt = e.model === "gybe-antigua-wx"
+          ? _t("FREYA (Swan 90): estimated position, not a fix. Assumes she gybes downwind toward Antigua, using the GFS and IFS wind forecast, from the last AIS fix at {when} ({h} h ago) at ~{kn} kn. ~{nm} nm {dir} of us.", {
+              when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1),
+              nm: DV.num(e.distNm, 0), dir: DV.compass(e.brgDeg) })
+          : e.model === "gybe-antigua"
           ? _t("FREYA (Swan 90): estimated position, not a fix. Assumes she gybes downwind toward Antigua from the last AIS fix at {when} ({h} h ago) at ~{kn} kn. ~{nm} nm {dir} of us.", {
               when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1),
               nm: DV.num(e.distNm, 0), dir: DV.compass(e.brgDeg) })
