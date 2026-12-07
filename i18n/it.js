@@ -325,5 +325,11 @@ DV.register("it", {
     "Quando navigava ancora con il nome di Silandra, la Dogana francese la intercettò al largo della Martinica e sequestrò più di due tonnellate di cocaina. Accadde ben prima degli attuali armatori.",
   "The Orca Attack (2024)": "L’attacco delle orche (2024)",
   "In July 2024, orcas struck the yacht in the Strait of Gibraltar, damaging the rudder, propeller shaft and hull. She continued to Ibiza under her own helm, and the first refurbishments began at Varadero Ibiza.":
-    "Nel luglio 2024 alcune orche colpirono la barca nello Stretto di Gibilterra, danneggiando pala del timone, linea d’asse e scafo. Proseguì per Ibiza governando con il proprio timone, e i primi lavori di ripristino cominciarono al Varadero Ibiza."
+    "Nel luglio 2024 alcune orche colpirono la barca nello Stretto di Gibilterra, danneggiando pala del timone, linea d’asse e scafo. Proseguì per Ibiza governando con il proprio timone, e i primi lavori di ripristino cominciarono al Varadero Ibiza.",
+  /* ---- history: Bruce Farr ---- */
+  "Bruce Farr": "Bruce Farr",
+  "Bruce Farr (1981–2012)": "Bruce Farr (1981–2012)",
+  "The New Zealand designer whose Annapolis studio drew the Nauta 70: dinghies and ton-cup racers, Whitbread winners including Steinlager 2, and the hull lines of Discovolante.":
+    "Il progettista neozelandese il cui studio di Annapolis ha disegnato il Nauta 70: derive e barche dei ton-cup, vincitrici della Whitbread tra cui Steinlager 2, e le linee dello scafo di Discovolante."
+
 });

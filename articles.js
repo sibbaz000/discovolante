@@ -20,6 +20,13 @@ window.DISCOVOLANTE_HISTORY = [
     summary: __dvt("Bruce Farr and Nauta Yachts’ Nauta 70, reproduced with the kind permission of Domus — photographs and the Italian and English text as printed.")
   },
   {
+    id: "bruce-farr",
+    title: __dvt("Bruce Farr (1981–2012)"),
+    href: "history-bruce-farr.html",
+    year: "1981–2012",
+    summary: __dvt("The New Zealand designer whose Annapolis studio drew the Nauta 70: dinghies and ton-cup racers, Whitbread winners including Steinlager 2, and the hull lines of Discovolante.")
+  },
+  {
     id: "drug-bust",
     title: __dvt("Drug Bust (2015)"),
     href: "history-drug-bust.html",

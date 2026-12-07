@@ -288,36 +288,10 @@ DV.register("es", {
  "Yachting & Boating World, 21 April 2015": "Yachting & Boating World, 21 de abril de 2015",
  "When the yacht still sailed as Silandra, French Customs intercepted her off Martinique and seized more than two tonnes of cocaine. This was well before the current owners.": "Cuando aún navegaba con el nombre de Silandra, la Aduana francesa la interceptó frente a Martinica e incautó más de dos toneladas de cocaína. Fue mucho antes de los actuales propietarios.",
  "The Orca Attack (2024)": "El ataque de las orcas (2024)",
- "In July 2024, orcas struck the yacht in the Strait of Gibraltar, damaging the rudder, propeller shaft and hull. She continued to Ibiza under her own helm, and the first refurbishments began at Varadero Ibiza.": "En julio de 2024 unas orcas golpearon el barco en el Estrecho de Gibraltar y dañaron la pala del timón, la línea de ejes y el casco. Siguió hasta Ibiza gobernando con su propio timón, y las primeras reparaciones empezaron en Varadero Ibiza."
+ "In July 2024, orcas struck the yacht in the Strait of Gibraltar, damaging the rudder, propeller shaft and hull. She continued to Ibiza under her own helm, and the first refurbishments began at Varadero Ibiza.": "En julio de 2024 unas orcas golpearon el barco en el Estrecho de Gibraltar y dañaron la pala del timón, la línea de ejes y el casco. Siguió hasta Ibiza gobernando con su propio timón, y las primeras reparaciones empezaron en Varadero Ibiza.",
+  /* ---- history: Bruce Farr ---- */
+  "Bruce Farr": "Bruce Farr",
+  "Bruce Farr (1981–2012)": "Bruce Farr (1981–2012)",
+  "The New Zealand designer whose Annapolis studio drew the Nauta 70: dinghies and ton-cup racers, Whitbread winners including Steinlager 2, and the hull lines of Discovolante.": "El proyectista neozelandés cuyo estudio de Annapolis dibujó el Nauta 70: veleros ligeros y barcos de los ton-cup, ganadores de la Whitbread entre ellos Steinlager 2, y las líneas del casco de Discovolante."
+
 });
-/* species common names by id (fish.js / seawatch.js use DV.sp) */
-DV.species = {
- "mahi-mahi": "Dorado (lampuga)",
- "skipjack": "Listado",
- "yellowfin": "Rabil",
- "wahoo": "Peto (wahoo)",
- "blackfin": "Atún de aleta negra",
- "little-tunny": "Bacoreta",
- "barracuda": "Barracuda",
- "blue-marlin": "Marlín azul",
- "sailfish": "Pez vela",
- "king-mackerel": "Carite lucio",
- "shortfin-mako": "Marrajo dientuso",
- "blue-shark": "Tintorera",
- "atlantic-bonito": "Bonito atlántico",
- "swordfish": "Pez espada",
- "longbill-spearfish": "Aguja picuda",
- "opah": "Opa",
- "flying-fish": "Pez volador",
- "man-o-war": "Carabela portuguesa",
- "corys-shearwater": "Pardela cenicienta",
- "tropicbird": "Rabijunco etéreo",
- "common-dolphin": "Delfín común",
- "spotted-dolphin": "Delfín moteado del Atlántico",
- "bottlenose-dolphin": "Delfín mular",
- "loggerhead": "Tortuga boba",
- "pilot-whale": "Calderón",
- "humpback": "Ballena jorobada",
- "sperm-whale": "Cachalote",
- "orca": "Orca"
-};
