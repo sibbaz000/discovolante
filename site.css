@@ -767,8 +767,10 @@ body.design-build .shot.lead.tall img {
 .rival-dot i { position: absolute; inset: 1px; border-radius: 50%; background: #FF2D95; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(26,36,63,.55); }
 .rival-dot.is-lost i { background: #fff; border: 2.5px solid #FF2D95; inset: 1px; box-sizing: border-box; }
 .rival-tag { position: absolute; left: 20px; top: -3px; white-space: nowrap; font: 650 10.5px/1 "IBM Plex Mono", monospace; letter-spacing: .02em; color: #1A243F; background: rgba(255,255,255,.94); border: 1px solid #FF2D95; border-radius: 3px; padding: 3px 5px; pointer-events: none; }
-.conditions .rival-line { margin-top: 6px; }
-.conditions .rival-line::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #FF2D95; margin-right: 7px; vertical-align: 0; }
+/* FREYA legend line: third row of the live position strip under the map. */
+.map-strip .rival-line { flex: 1 0 100%; text-transform: none; letter-spacing: .04em; font-size: 11px; line-height: 1.5; color: rgba(243,241,236,.78); }
+.map-strip .rival-line.hidden { display: none; }
+.map-strip .rival-line::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #FF2D95; margin-right: 10px; vertical-align: 0; }
 .rival-tags-off .rival-tag { display: none; }
 /* Discovolante's own dot (20 px) carries the same tag as FREYA's; same 6 px gap, vertically centred. */
 .boat-dot .rival-tag { left: 26px; top: 1px; }
