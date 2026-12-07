@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-07T00:51:39Z",
+  "generatedUtc": "2026-12-07T01:10:45Z",
   "route": [
     {
       "name": "WP0",
@@ -87,28 +87,28 @@
     }
   ],
   "live": {
-    "lat": 22.745987,
-    "lon": -28.780163,
-    "positionText": "22°44.76'N 28°46.81'W",
-    "sogKn": 9.02,
-    "sogText": "9.0 kn",
-    "cogTrueDeg": 284.2,
-    "cogText": "284° (west-northwest)",
-    "twsKn": 22.2,
-    "twsText": "22.2 kn from the ENE (068°)",
-    "twdTrueDeg": 68.3,
-    "twdText": "068°",
-    "runNm": 811.3,
-    "runText": "811.3 nm",
-    "dtgNm": 2661,
-    "dtgText": "2,661 nm",
+    "lat": 22.761482,
+    "lon": -28.827485,
+    "positionText": "22°45.69'N 28°49.65'W",
+    "sogKn": 7.7,
+    "sogText": "7.7 kn",
+    "cogTrueDeg": 290.9,
+    "cogText": "291° (west-northwest)",
+    "twsKn": 15.9,
+    "twsText": "15.9 kn from the E (080°)",
+    "twdTrueDeg": 80.0,
+    "twdText": "080°",
+    "runNm": 814.1,
+    "runText": "814.1 nm",
+    "dtgNm": 2659,
+    "dtgText": "2,659 nm",
     "nextWp": "WP5",
-    "dtwNm": 408,
-    "dtwText": "408 nm",
+    "dtwNm": 406,
+    "dtwText": "406 nm",
     "dtwBrgDeg": 261,
     "avgKn": 7.2,
     "avgText": "7.2 kn",
-    "recentAvgKn": 8.1,
+    "recentAvgKn": 8.2,
     "dailyAvgSpeeds": [
       {
         "day": 1,
@@ -154,29 +154,29 @@
         "day": 6,
         "date": "2026-12-07",
         "dateLabel": "Dec 7",
-        "kn": 9.2,
+        "kn": 9.1,
         "partial": true,
-        "text": "9.2 kn so far"
+        "text": "9.1 kn so far"
       }
     ],
-    "etaSpeedKn": 8.1,
+    "etaSpeedKn": 8.2,
     "etaSpeedKind": "recent average speed",
-    "etaText": "ETA 20 Dec 2026 15:27 UTC. Estimate based on her recent average speed of 8.1 kn, not a schedule.",
+    "etaText": "ETA 20 Dec 2026 13:44 UTC. Estimate based on her recent average speed of 8.2 kn, not a schedule.",
     "etaShortText": "20 Dec",
-    "etaUtc": "2026-12-20T15:27:03Z",
-    "etaUtcLabel": "20 Dec 2026 15:27 UTC",
+    "etaUtc": "2026-12-20T13:44:46Z",
+    "etaUtcLabel": "20 Dec 2026 13:44 UTC",
     "dayCount": 5,
     "dayText": "Day 5",
-    "fetchedUtc": "2026-12-07T00:51:39Z",
-    "fetchedUtcLabel": "7 Dec 2026 00:51 UTC",
-    "dataUtc": "2026-12-07T00:51:43Z",
-    "dataUtcLabel": "7 Dec 2026 00:51 UTC",
-    "updatedText": "7 Dec 2026 00:51 UTC",
+    "fetchedUtc": "2026-12-07T01:10:45Z",
+    "fetchedUtcLabel": "7 Dec 2026 01:10 UTC",
+    "dataUtc": "2026-12-07T01:10:50Z",
+    "dataUtcLabel": "7 Dec 2026 01:10 UTC",
+    "updatedText": "7 Dec 2026 01:10 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 21.55,
+    "progressPct": 21.62,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "George Town, Exumas · about 3,392 nm"
@@ -858,9 +858,9 @@
       "lon": -28.737842
     },
     {
-      "t": "2026-12-07T00:51:43Z",
-      "lat": 22.745987,
-      "lon": -28.780163
+      "t": "2026-12-07T01:10:50Z",
+      "lat": 22.761482,
+      "lon": -28.827485
     }
   ],
   "rival": {
@@ -868,15 +868,15 @@
     "type": "Swan 90",
     "mmsi": 319038700,
     "status": "live",
-    "lat": 22.36973,
-    "lon": -28.97003,
-    "utc": "2026-12-07T00:50:18Z",
-    "sogKn": 10.1,
-    "cogDeg": 284.0,
+    "lat": 22.38898,
+    "lon": -29.02811,
+    "utc": "2026-12-07T01:09:53Z",
+    "sogKn": 11.0,
+    "cogDeg": 299.0,
     "trackStartUtc": "2026-12-06T20:24:00Z",
     "historyNote": "Track recorded from the first fix Discovolante's AIS received (6 Dec 2026, 20:24 UTC). No public source has her earlier track.",
-    "distNm": 24.9,
-    "brgDeg": 205,
+    "distNm": 25.0,
+    "brgDeg": 206,
     "track": [
       [
         1796588640,
@@ -987,6 +987,11 @@
         1796604618,
         22.3697,
         -28.97
+      ],
+      [
+        1796605793,
+        22.389,
+        -29.0281
       ]
     ]
   }
