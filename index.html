@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script src="i18n.js?v=20261206-dtw1"></script>
+  <script src="i18n.js?v=20261207-sat1"></script>
   <script src="logbook-social.js?v=20261206-social-live3"></script>
   <script>
     /* The Games moved to games.html: old links to them from the Tracker land there. */
@@ -697,6 +697,7 @@
     // first AIS contact; nothing is interpolated. Out of AIS range: last fix stays, track stops.
     const RIVAL_COLOR = "#FF2D95";
     let rivalHalo, rivalLine, rivalMarker, rivalLive = false, estMarker, estLine, estFuture, estGybes = [];
+    let satRecon, satGybeMarkers = [], satLastAis;
     function rivalTrackPts(r) { return (r.track || []).map((p) => [p[1], p[2]]); }
     function rivalPopup(r) {
       const when = DV.when(r.utc, "full");
@@ -748,12 +749,97 @@
         html: '<div class="rival-dot is-est"><i></i><span class="rival-tag">' + _t("FREYA · Swan 90 (est.)") + '</span></div>',
       });
     }
+    // ---- Satellite-AIS mode: her newest position is a satellite fix (data.rival.sat), newer than our own AIS ----
+    function satMode(r) { return !!(r && r.sat && r.sat.latest && r.sat.latest.utc && Date.parse(r.sat.latest.utc) > Date.parse(r.utc)); }
+    function satPopup(r) {
+      const s = r.sat.latest;
+      const lines = ["<b>FREYA · Swan 90</b>",
+        _t("Satellite AIS fix {when}", { when: DV.when(s.utc, "full") })];
+      if (s.sogKn != null) lines.push(_t("{kn} kn on course {deg}°", { kn: DV.num(s.sogKn, 1), deg: Math.round(s.cogDeg || 0) }));
+      if (s.distNm != null) lines.push(_t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(s.distNm, 0), dir: DV.compass(s.brgDeg) }));
+      lines.push(_t("Position from satellite AIS (MarineTraffic), not from our own receiver."));
+      return lines.join("<br>");
+    }
+    function satIcon(r) {
+      return L.divIcon({
+        className: "", iconSize: [14, 14], iconAnchor: [7, 7],
+        html: '<div class="rival-dot"><i></i><span class="rival-tag">' + _t("FREYA · satellite AIS {when}", { when: DV.when(r.sat.latest.utc, "clock") }) + '</span></div>',
+      });
+    }
+    function predEndPopup(r) {
+      const p = r.sat.prediction;
+      return ["<b>" + _t("Nettuno’s prediction for {when}", { when: DV.when(p.endUtc, "clock") }) + "</b>",
+        _t("{nm} nm from her satellite fix.", { nm: DV.num(p.errorNm, 0) }),
+        _t("Predicted from her last own-AIS fix at {when}, assuming she gybes downwind toward Antigua (GFS and IFS wind forecast).", { when: DV.when(p.anchorUtc, "clock") }),
+        _t("Dashed line: the prediction, up to the time of her satellite fix."),
+      ].join("<br>");
+    }
+    function predEndIcon(r) {
+      const p = r.sat.prediction;
+      return L.divIcon({
+        className: "", iconSize: [16, 16], iconAnchor: [8, 8],
+        html: '<div class="rival-dot is-est"><i></i><span class="rival-tag">' + _t("Nettuno’s prediction for {when}, {nm} nm off", { when: DV.when(p.endUtc, "clock"), nm: DV.num(p.errorNm, 0) }) + '</span></div>',
+      });
+    }
+    function updateSatLayers(r) {
+      const ll2 = (a) => (a || []).map((p) => [p[1], p[2]]);
+      const s = r.sat, ell = s.prediction ? [s.prediction.endLat, s.prediction.endLon] : null;
+      // Reconstructed line (own AIS end -> approx. gybe -> satellite fix): thinner and fainter than the recorded track.
+      const recon = ll2(s.recon);
+      if (recon.length > 1) {
+        const o = { color: RIVAL_COLOR, weight: 2, opacity: 0.55, lineJoin: "round", lineCap: "round" };
+        if (satRecon) satRecon.setLatLngs(recon); else satRecon = L.polyline(recon, o).addTo(map);
+        satRecon.bindPopup("<b>" + _t("Reconstructed track") + "</b><br>" + _t("Drawn from her last own-AIS fix through the approximate gybe to her satellite fix. Not a recorded track."), { maxWidth: 230 });
+      } else if (satRecon) { map.removeLayer(satRecon); satRecon = null; }
+      satGybeMarkers.forEach((g) => map.removeLayer(g)); satGybeMarkers = [];
+      (s.approxGybes || []).forEach((g) => {
+        const m = L.circleMarker([g.lat, g.lon], { radius: 4.5, color: RIVAL_COLOR, weight: 2, dashArray: "2 2", fillColor: RIVAL_COLOR, fillOpacity: 0.3 })
+          .addTo(map).bindPopup("<b>" + _t("Approx. gybe {when}", { when: DV.when(g.utc, "clock") }) + "</b><br>" + _t("Time read from the satellite timeline; position reconstructed, not a recorded fix."), { maxWidth: 230 });
+        satGybeMarkers.push(m);
+      });
+      // Last fix from our own AIS: small dot.
+      if (satLastAis) { map.removeLayer(satLastAis); satLastAis = null; }
+      if (r.lat != null) {
+        satLastAis = L.circleMarker([r.lat, r.lon], { radius: 3, color: "#fff", weight: 1, fillColor: RIVAL_COLOR, fillOpacity: 1 })
+          .addTo(map).bindPopup(_t("Last fix received by our own AIS: {when}", { when: DV.when(r.utc, "full") }), { maxWidth: 220 });
+      }
+      // Nettuno's prediction: dashed, only up to the time of the latest satellite fix.
+      const pred = s.prediction;
+      if (pred && pred.path && pred.path.length > 1) {
+        const dashPast = { color: RIVAL_COLOR, weight: 2, opacity: 0.95, dashArray: "5 6", lineCap: "round", interactive: false };
+        if (estLine) estLine.setLatLngs(ll2(pred.path)); else estLine = L.polyline(ll2(pred.path), dashPast).addTo(map);
+        if (estFuture) { map.removeLayer(estFuture); estFuture = null; }
+        estGybes.forEach((g) => map.removeLayer(g)); estGybes = [];
+        (pred.gybes || []).forEach((g) => {
+          const m = L.circleMarker([g.lat, g.lon], { radius: 4, color: RIVAL_COLOR, weight: 2, fillColor: "#fff", fillOpacity: 1 })
+            .addTo(map).bindPopup("<b>" + _t("Predicted gybe") + "</b><br>" + DV.when(g.utc, "full") + "<br>" + _t("to {deg}°", { deg: g.toCogDeg }), { maxWidth: 220 });
+          estGybes.push(m);
+        });
+        if (estMarker) { estMarker.setLatLng(ell); estMarker.setIcon(predEndIcon(r)); estMarker.setPopupContent(predEndPopup(r)); }
+        else estMarker = L.marker(ell, { zIndexOffset: 450, icon: predEndIcon(r) }).addTo(map).bindPopup(predEndPopup(r), { maxWidth: 230, autoPanPadding: [16, 16] });
+      } else {
+        if (estLine) { map.removeLayer(estLine); estLine = null; }
+        estGybes.forEach((g) => map.removeLayer(g)); estGybes = [];
+        if (estMarker) { map.removeLayer(estMarker); estMarker = null; }
+      }
+    }
+    function clearSatLayers() {
+      if (satRecon) { map.removeLayer(satRecon); satRecon = null; }
+      satGybeMarkers.forEach((g) => map.removeLayer(g)); satGybeMarkers = [];
+      if (satLastAis) { map.removeLayer(satLastAis); satLastAis = null; }
+    }
     function renderRivalLine(data) {
       const r = data.rival, el = $("rival-line");
       if (!el) return;
       if (!r || r.lat == null) { el.textContent = ""; el.classList.add("hidden"); return; }
       let txt;
-      if (r.status === "live" && r.distNm != null) {
+      if (satMode(r)) {
+        const sl = r.sat.latest, p = r.sat.prediction;
+        txt = _t("FREYA (Swan 90): satellite AIS fix at {when}, {nm} nm {dir} of us · {kn} kn.", {
+          when: DV.when(sl.utc, "clock"), nm: DV.num(sl.distNm == null ? 0 : sl.distNm, 0), dir: DV.compass(sl.brgDeg), kn: DV.num(sl.sogKn == null ? 0 : sl.sogKn, 1) });
+        if (p) txt += " " + _t("Nettuno’s prediction for that time was {nm} nm off.", { nm: DV.num(p.errorNm, 0) });
+        txt += " " + _t("Solid line: our own AIS. Faint line: reconstructed from the satellite fix and the approximate gybe. Dashes: Nettuno’s prediction.");
+      } else if (r.status === "live" && r.distNm != null) {
         txt = _t("FREYA (Swan 90): {nm} nm {dir} of us · {kn} kn · as of {when}.", {
           nm: DV.num(r.distNm, 0), dir: DV.compass(r.brgDeg), kn: DV.num(r.sogKn == null ? 0 : r.sogKn, 1),
           when: DV.when(r.utc, "clock") });
@@ -790,9 +876,18 @@
         }
         rivalLine.bindPopup(rivalPopup(r));
       }
-      const ll = [r.lat, r.lon];
-      if (rivalMarker) { rivalMarker.setLatLng(ll); rivalMarker.setIcon(rivalIcon(r)); rivalMarker.setPopupContent(rivalPopup(r)); }
-      else rivalMarker = L.marker(ll, { zIndexOffset: 500, icon: rivalIcon(r) }).addTo(map).bindPopup(rivalPopup(r));
+      const sm = satMode(r);
+      const ll = sm ? [r.sat.latest.lat, r.sat.latest.lon] : [r.lat, r.lon];
+      const mIcon = sm ? satIcon(r) : rivalIcon(r), mPop = sm ? satPopup(r) : rivalPopup(r);
+      if (rivalMarker) { rivalMarker.setLatLng(ll); rivalMarker.setIcon(mIcon); rivalMarker.setPopupContent(mPop); }
+      else rivalMarker = L.marker(ll, { zIndexOffset: 500, icon: mIcon }).addTo(map).bindPopup(mPop);
+      if (sm) {
+        updateSatLayers(r);
+        [rivalHalo, rivalLine, satRecon, estLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+        bindRivalZoom();
+        return;
+      }
+      clearSatLayers();
       // Estimate (only while she is out of AIS range): hollow dashed circle, dashed path from her last fix to
       // "now" and a lighter dashed path for the next ~24 h. Gone as soon as a real fix is back or it expires.
       if (r.estimate && r.status !== "live") {
@@ -822,6 +917,9 @@
         if (estMarker) { map.removeLayer(estMarker); estMarker = null; }
       }
       [rivalHalo, rivalLine, estLine, estFuture].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+      bindRivalZoom();
+    }
+    function bindRivalZoom() {
       if (!map.__rivalZoomBound) {
         map.__rivalZoomBound = true;
         // The label would sit on top of Discovolante and the waypoints in the whole-route view.
