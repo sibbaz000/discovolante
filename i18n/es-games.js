@@ -14,6 +14,7 @@ DV.register("es", {
  "Watchman": "Marinero de guardia",
  "Shore desk": "Base en tierra",
  "Nostradamus": "Nostradamus",
+ "{name} joined the board with the Nostradamus badge: its prediction of FREYA's position was close enough when she was found again. Its score is frozen, so the crew will overtake it as they keep watch.": "{name} entra en la clasificación con la insignia Nostradamus: su predicción de la posición de FREYA estuvo lo bastante cerca cuando fue encontrada. Su puntuación queda congelada, así que la tripulación lo adelantará al seguir de guardia.",
  "Nostradamus: miles ×{n}": "Nostradamus: millas ×{n}",
  "{name} joined the board with the Nostradamus badge: its prediction of FREYA's position was within {nm} nm when her AIS came back. Its miles count ×{n}.": "{name} entra en la clasificación con la insignia Nostradamus: su predicción de la posición de FREYA estaba a menos de {nm} millas cuando volvió su AIS. Sus millas cuentan ×{n}.",
  "×2": "×2",

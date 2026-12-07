@@ -206,8 +206,8 @@
     root.appendChild(el("p", "crew-note", T("Points = miles on watch + fish caught + creatures seen. One mile is one point; rarer fish and sightings are worth more. Both people on a watch get its miles.")));
     if (d.nostradamus && d.nostradamus.active) {
       var nst = d.nostradamus;
-      root.appendChild(el("p", "crew-note", T("{name} joined the board with the Nostradamus badge: its prediction of FREYA's position was within {nm} nm when her AIS came back. Its score is frozen, so the crew will overtake it as they keep watch.", {
-        name: nst.name, nm: DV.num(Number(nst.threshold_nm) || 20, 0) })));
+      root.appendChild(el("p", "crew-note", T("{name} joined the board with the Nostradamus badge: its prediction of FREYA's position was close enough when she was found again. Its score is frozen, so the crew will overtake it as they keep watch.", {
+        name: nst.name })));
       var crew = nst.bonusCrew || [];
       if (nst.bonusResolved && crew.length >= 2) {
         root.appendChild(el("p", "crew-note", T("{a} and {b} have their miles counted ×2 on their next watch together.", { a: crew[0], b: crew[1] })));
