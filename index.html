@@ -696,7 +696,7 @@
     // Positions are real AIS fixes received by Discovolante (data.rival). The track starts at our
     // first AIS contact; nothing is interpolated. Out of AIS range: last fix stays, track stops.
     const RIVAL_COLOR = "#FF2D95";
-    let rivalHalo, rivalLine, rivalMarker, rivalLive = false, estMarker, estLine;
+    let rivalHalo, rivalLine, rivalMarker, rivalLive = false, estMarker, estLine, estFuture, estGybes = [];
     function rivalTrackPts(r) { return (r.track || []).map((p) => [p[1], p[2]]); }
     function rivalPopup(r) {
       const when = DV.when(r.utc, "full");
@@ -710,11 +710,23 @@
     }
     function estPopup(r) {
       const e = r.estimate;
+      const where = e.distNm != null ? _t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(e.distNm, 0), dir: DV.compass(e.brgDeg) }) : "";
+      if (e.model === "gybe-antigua") {
+        return ["<b>" + _t("FREYA · Swan 90 (est.)") + "</b>",
+          _t("Estimated position, not a fix."),
+          _t("Assumes she gybes downwind toward Antigua at ~{kn} kn, from the last AIS fix at {when} ({h} h ago).", {
+            when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1) }),
+          where,
+          e.nextGybe ? _t("Next gybe about {when} (predicted).", { when: DV.when(e.nextGybe.utc, "full") }) : "",
+          _t("Solid dashes: the track so far. Lighter dashes: the next {h} h.", { h: e.futureH || 24 }),
+          _t("Uncertainty grows with time; no estimate is shown after {h} h.", { h: e.maxAgeH || 36 }),
+        ].filter(Boolean).join("<br>");
+      }
       return ["<b>" + _t("FREYA · Swan 90 (est.)") + "</b>",
         _t("Estimated position, not a fix."),
         _t("Dead-reckoned from the last AIS fix at {when} ({h} h ago), ~{kn} kn on ~{deg}°.", {
           when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1), deg: e.cogDeg }),
-        e.distNm != null ? _t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(e.distNm, 0), dir: DV.compass(e.brgDeg) }) : "",
+        where,
         _t("Uncertainty grows with time; no estimate is shown after {h} h.", { h: e.maxAgeH || 36 }),
       ].filter(Boolean).join("<br>");
     }
@@ -743,9 +755,13 @@
           when: DV.when(r.utc, "clock") });
       } else if (r.estimate && r.estimate.distNm != null) {
         const e = r.estimate;
-        txt = _t("FREYA (Swan 90): estimated position, not a fix. Dead-reckoned from the last AIS fix at {when} ({h} h ago) at ~{kn} kn on ~{deg}°. ~{nm} nm {dir} of us.", {
-          when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1), deg: e.cogDeg,
-          nm: DV.num(e.distNm, 0), dir: DV.compass(e.brgDeg) });
+        txt = e.model === "gybe-antigua"
+          ? _t("FREYA (Swan 90): estimated position, not a fix. Assumes she gybes downwind toward Antigua from the last AIS fix at {when} ({h} h ago) at ~{kn} kn. ~{nm} nm {dir} of us.", {
+              when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1),
+              nm: DV.num(e.distNm, 0), dir: DV.compass(e.brgDeg) })
+          : _t("FREYA (Swan 90): estimated position, not a fix. Dead-reckoned from the last AIS fix at {when} ({h} h ago) at ~{kn} kn on ~{deg}°. ~{nm} nm {dir} of us.", {
+              when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1), deg: e.cogDeg,
+              nm: DV.num(e.distNm, 0), dir: DV.compass(e.brgDeg) });
       } else {
         txt = _t("FREYA (Swan 90): out of AIS range. Last seen {when}.", { when: DV.when(r.utc, "full") });
       }
@@ -769,19 +785,35 @@
       const ll = [r.lat, r.lon];
       if (rivalMarker) { rivalMarker.setLatLng(ll); rivalMarker.setIcon(rivalIcon(r)); rivalMarker.setPopupContent(rivalPopup(r)); }
       else rivalMarker = L.marker(ll, { zIndexOffset: 500, icon: rivalIcon(r) }).addTo(map).bindPopup(rivalPopup(r));
-      // Dead-reckoned estimate (only while she is out of AIS range): dashed hollow circle + dashed line.
-      // Kept apart from the real track; gone as soon as a real fix is back or the estimate expires.
+      // Estimate (only while she is out of AIS range): hollow dashed circle, dashed path from her last fix to
+      // "now" and a lighter dashed path for the next ~24 h. Gone as soon as a real fix is back or it expires.
       if (r.estimate && r.status !== "live") {
         const e = r.estimate, ell = [e.lat, e.lon];
-        if (estLine) estLine.setLatLngs([ll, ell]);
-        else estLine = L.polyline([ll, ell], { color: RIVAL_COLOR, weight: 2, opacity: 0.95, dashArray: "5 6", lineCap: "round", interactive: false }).addTo(map);
+        const ll2 = (a) => (a || []).map((p) => [p[1], p[2]]);
+        const past = e.path && e.path.length > 1 ? ll2(e.path) : [ll, ell];
+        const fut = e.future && e.future.length > 1 ? ll2(e.future) : [];
+        const dashPast = { color: RIVAL_COLOR, weight: 2, opacity: 0.95, dashArray: "5 6", lineCap: "round", interactive: false };
+        const dashFut = { color: RIVAL_COLOR, weight: 2, opacity: 0.7, dashArray: "2 7", lineCap: "round", interactive: false };
+        if (estLine) estLine.setLatLngs(past); else estLine = L.polyline(past, dashPast).addTo(map);
+        if (fut.length) {
+          if (estFuture) estFuture.setLatLngs(fut); else estFuture = L.polyline(fut, dashFut).addTo(map);
+        } else if (estFuture) { map.removeLayer(estFuture); estFuture = null; }
+        // Predicted gybe corners still ahead (small hollow dots, popup with the time).
+        estGybes.forEach((g) => map.removeLayer(g)); estGybes = [];
+        (e.gybes || []).filter((g) => !g.past).forEach((g) => {
+          const m = L.circleMarker([g.lat, g.lon], { radius: 4, color: RIVAL_COLOR, weight: 2, fillColor: "#fff", fillOpacity: 1 })
+            .addTo(map).bindPopup("<b>" + _t("Predicted gybe") + "</b><br>" + DV.when(g.utc, "full") + "<br>" + _t("to {deg}°", { deg: g.toCogDeg }), { maxWidth: 220 });
+          estGybes.push(m);
+        });
         if (estMarker) { estMarker.setLatLng(ell); estMarker.setIcon(estIcon(r)); estMarker.setPopupContent(estPopup(r)); }
         else estMarker = L.marker(ell, { zIndexOffset: 450, icon: estIcon(r) }).addTo(map).bindPopup(estPopup(r), { maxWidth: 230, autoPanPadding: [16, 16] });
       } else {
         if (estLine) { map.removeLayer(estLine); estLine = null; }
+        if (estFuture) { map.removeLayer(estFuture); estFuture = null; }
+        estGybes.forEach((g) => map.removeLayer(g)); estGybes = [];
         if (estMarker) { map.removeLayer(estMarker); estMarker = null; }
       }
-      [rivalHalo, rivalLine, estLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+      [rivalHalo, rivalLine, estLine, estFuture].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
       if (!map.__rivalZoomBound) {
         map.__rivalZoomBound = true;
         // The label would sit on top of Discovolante and the waypoints in the whole-route view.

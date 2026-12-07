@@ -216,3 +216,6 @@ html.theme-dark .crew-card { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.1
 @media (min-width: 700px) {
   .crew-stat .crew-tiltaward { display: block; text-align: right; }
 }
+
+/* Nostradamus badge (only rendered once the hidden bonus has triggered): navy text on the lime chip */
+.crew-chip.crew-nost { background: var(--crew-lime); color: var(--crew-navy); letter-spacing: 0.06em; }

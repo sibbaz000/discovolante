@@ -133,9 +133,12 @@
       var who = el("div", "crew-who");
       var nm = el("span", "crew-name", r.name);
       if (onSet[r.name]) nm.appendChild(el("span", "crew-chip", T("On watch")));
+      if (r.badge === "nostradamus") nm.appendChild(el("span", "crew-chip crew-nost", T("Nostradamus")));
       who.appendChild(nm);
-      var sub = roleLabel(d, r.role) + " · " +
-        T("{n} watch|{n} watches", { n: r.watches }) + " · " + DV.num(r.hours, 1) + " h";
+      var sub = r.shore
+        ? roleLabel(d, r.role) + " · " + T("Nostradamus: miles ×{n}", { n: DV.num(Number(r.multiplier) || 2, 0) })
+        : roleLabel(d, r.role) + " · " +
+          T("{n} watch|{n} watches", { n: r.watches }) + " · " + DV.num(r.hours, 1) + " h";
       who.appendChild(el("span", "crew-sub", sub));
       li.appendChild(who);
 
@@ -147,7 +150,8 @@
       fb.appendChild(iconCell("flying-fish", fly, "TILT"));
       if (hasFish) ic.appendChild(iconRow(r.fish, m, "is-fish"));
       if (hasSight) ic.appendChild(iconRow(r.sightings, m, "is-sight"));
-      ic.appendChild(fb);
+      if (!r.shore) ic.appendChild(fb);
+      else ic.classList.add("is-empty");
       li.appendChild(ic);
 
       function stat(cls, label, val, zero) {
@@ -157,10 +161,12 @@
         return s;
       }
       var stats = el("div", "crew-stats");
-      stats.appendChild(stat("crew-s-miles", T("Miles"), dec1(r.nm), false));
+      var milesStat = stat("crew-s-miles", T("Miles"), dec1(r.nm), false);
+      if (r.shore) milesStat.appendChild(el("em", "crew-tilt", "×" + DV.num(Number(r.multiplier) || 2, 0)));
+      stats.appendChild(milesStat);
       stats.appendChild(stat("crew-s-fish", T("Fish pts"), pts(r.fish_points), !r.fish_points));
       var seenStat = stat("crew-s-seen", T("Seen pts"), pts(r.sight_points), !r.sight_points);
-      if (tilt) seenStat.appendChild(el("em", "crew-tilt", tilt));
+      if (tilt && !r.shore) seenStat.appendChild(el("em", "crew-tilt", tilt));
       stats.appendChild(seenStat);
       li.appendChild(stats);
       var tot = el("span", "crew-total");
@@ -170,7 +176,8 @@
 
       li.setAttribute("aria-label", T("{name}: rank {rank}, {total} points ({miles} miles, {fish} fish, {seen} seen)", {
         name: r.name, rank: rk, total: dec1(r.total), miles: dec1(r.nm), fish: pts(r.fish_points), seen: pts(r.sight_points) })
-        + (r.tilt_points ? ", " + T("{tilt} award +{n}", { tilt: "TILT", n: pts(r.tilt_points) }) : ""));
+        + (r.tilt_points ? ", " + T("{tilt} award +{n}", { tilt: "TILT", n: pts(r.tilt_points) }) : "")
+        + (r.shore ? ", " + T("Nostradamus: miles ×{n}", { n: DV.num(Number(r.multiplier) || 2, 0) }) : ""));
       list.appendChild(li);
     });
     card.appendChild(list);
@@ -193,6 +200,10 @@
     root.appendChild(card);
 
     root.appendChild(el("p", "crew-note", T("Points = miles on watch + fish caught + creatures seen. One mile is one point; rarer fish and sightings are worth more. Both people on a watch get its miles.")));
+    if (d.nostradamus && d.nostradamus.active) {
+      root.appendChild(el("p", "crew-note", T("{name} joined the board with the Nostradamus badge: its prediction of FREYA's position was within {nm} nm when her AIS came back. Its miles count ×{n}.", {
+        name: d.nostradamus.name, nm: DV.num(Number(d.nostradamus.threshold_nm) || 20, 0), n: DV.num(Number(d.nostradamus.multiplier) || 2, 0) })));
+    }
     if (tilt && sc.tilt_multiplier_from_label) {
       root.appendChild(el("p", "crew-note", T("Sightings logged from {t} onward count ×{f} ({tilt}).", {
         t: sc.tilt_multiplier_from ? DV.when(sc.tilt_multiplier_from, "full") : DV.rewriteTimes(sc.tilt_multiplier_from_label), f: DV.num(Number(sc.tilt_multiplier), 1), tilt: "TILT" })));
