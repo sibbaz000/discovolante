@@ -447,16 +447,41 @@
    "shipOffsetHours": 0
   },
   {
-   "id": "speed12",
+   "id": "speed14",
    "kind": "speed",
-   "title": "Top speed 12 kn",
-   "short": "12 kn",
-   "thresholdKn": 12.0,
+   "title": "Top speed 14 kn",
+   "short": "14 kn",
+   "thresholdKn": 14.0,
    "ladder": true,
-   "progressPct": null,
-   "reached": false,
-   "bestKn": 11.23,
-   "next": true
+   "progressPct": 23.7,
+   "reached": true,
+   "utc": "2026-12-07T11:18:00Z",
+   "sogKn": 14.0,
+   "peak": "crew-reported",
+   "crewReported": true,
+   "skippedSteps": [
+    12.0,
+    12.5,
+    13.0,
+    13.5
+   ],
+   "lat": 23.44484,
+   "lon": -30.33128,
+   "runNm": 906.9,
+   "dtgNm": 2588,
+   "detectedUtc": "2026-12-07T11:23:57Z",
+   "breaks": [
+    {
+     "utc": "2026-12-07T11:18:00Z",
+     "lat": 23.44484,
+     "lon": -30.33128,
+     "sogKn": 14.0,
+     "peak": "crew-reported"
+    }
+   ],
+   "breakCount": 1,
+   "positionText": "23°26.69'N 30°19.88'W",
+   "shipOffsetHours": 0
   },
   {
    "id": "orcas-dodged",
