@@ -161,6 +161,7 @@ DV.register("es", {
  "Photo from {who}": "Foto de {who}",
  "Photo: Carlo Borlenghi / Rolex · Rolex Swan Cup 2022": "Foto: Carlo Borlenghi / Rolex · Rolex Swan Cup 2022",
  "Photo: © Jeff Brown - Breed Media": "Foto: © Jeff Brown - Breed Media",
+ "Photo: © Jeff Brown - Breed Media (edited)": "Foto: © Jeff Brown - Breed Media (editada)",
  "The Swan 90 FREYA under sail at the Rolex Swan Cup 2022, dark hull, FREYA GEORGE TOWN on the transom, crew in yellow.": "El Swan 90 FREYA navegando en la Rolex Swan Cup 2022, casco oscuro, FREYA GEORGE TOWN en la popa, tripulación de amarillo.",
  "{u} UTC ({s} ship)": "{u} UTC ({s} hora de a bordo)",
  "Original text in English; the Italian translation is on its way.": "Texto original en inglés; la traducción al español está en camino.",
