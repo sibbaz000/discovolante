@@ -1,11 +1,11 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-08T18:20:09Z",
+  "generated_utc": "2026-12-08T18:34:35Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
-  "data_through_utc": "2026-12-08T18:18:27Z",
-  "data_through_label": "8 Dec 18:18 UTC",
+  "data_through_utc": "2026-12-08T18:33:10Z",
+  "data_through_label": "8 Dec 18:33 UTC",
   "ship_zone_label": "UTC+0",
   "watch_hours": 3.0,
   "role_labels": {
@@ -48,7 +48,7 @@
       "sightings": [],
       "behind_leader": 0.0,
       "watches": 18,
-      "hours": 51.8,
+      "hours": 52.1,
       "best_watch_nm": 27.6,
       "best_watch_start": "2026-12-07T05:00:00Z",
       "best_watch_label": "05:00\u201308:00 UTC",
@@ -73,7 +73,7 @@
       "sightings": [],
       "behind_leader": 4.0,
       "watches": 18,
-      "hours": 51.8,
+      "hours": 52.0,
       "best_watch_nm": 28.4,
       "best_watch_start": "2026-12-07T03:30:00Z",
       "best_watch_label": "03:30\u201306:30 UTC",
@@ -158,8 +158,8 @@
         }
       ],
       "behind_leader": 16.9,
-      "watches": 17,
-      "hours": 51.0,
+      "watches": 18,
+      "hours": 51.1,
       "best_watch_nm": 26.7,
       "best_watch_start": "2026-12-07T06:30:00Z",
       "best_watch_label": "06:30\u201309:30 UTC",
@@ -261,41 +261,26 @@
         "nm_so_far": 9.3
       },
       {
-        "name": "Marcin",
+        "name": "Ali",
         "role": "watchman",
-        "start": "2026-12-08T15:30:00Z",
-        "end": "2026-12-08T18:30:00Z",
-        "start_ship": "15:30",
-        "end_ship": "18:30",
-        "label": "15:30\u201318:30 UTC",
-        "nm_so_far": 20.7
+        "start": "2026-12-08T18:30:00Z",
+        "end": "2026-12-08T21:30:00Z",
+        "start_ship": "18:30",
+        "end_ship": "21:30",
+        "label": "18:30\u201321:30 UTC",
+        "nm_so_far": 0.0
       }
     ],
     "next": {
-      "name": "Ali",
-      "role": "watchman",
-      "relieves": "Marcin",
-      "at": "2026-12-08T18:30:00Z",
-      "at_ship": "18:30",
-      "label": "18:30 UTC"
+      "name": "Andrea",
+      "role": "captain",
+      "relieves": "Martino",
+      "at": "2026-12-08T20:00:00Z",
+      "at_ship": "20:00",
+      "label": "20:00 UTC"
     }
   },
   "recent_slices": [
-    {
-      "start": "2026-12-08T06:30:00Z",
-      "end": "2026-12-08T08:00:00Z",
-      "label": "06:30\u201308:00 UTC",
-      "crew": [
-        "Olli",
-        "Marcin"
-      ],
-      "roles": [
-        "captain",
-        "watchman"
-      ],
-      "nm": 9.5,
-      "in_progress": false
-    },
     {
       "start": "2026-12-08T08:00:00Z",
       "end": "2026-12-08T09:30:00Z",
@@ -388,8 +373,8 @@
     },
     {
       "start": "2026-12-08T17:00:00Z",
-      "end": "2026-12-08T18:18:27Z",
-      "label": "17:00\u201318:18 UTC",
+      "end": "2026-12-08T18:30:00Z",
+      "label": "17:00\u201318:30 UTC",
       "crew": [
         "Martino",
         "Marcin"
@@ -400,19 +385,34 @@
       ],
       "nm": 9.3,
       "in_progress": false
+    },
+    {
+      "start": "2026-12-08T18:30:00Z",
+      "end": "2026-12-08T18:33:10Z",
+      "label": "18:30\u201318:33 UTC",
+      "crew": [
+        "Martino",
+        "Ali"
+      ],
+      "roles": [
+        "captain",
+        "watchman"
+      ],
+      "nm": 0.0,
+      "in_progress": false
     }
   ],
   "note": "Watches are 3 h on / 6 h off, two groups staggered by 90 min: watch captains change on the hour, watchmen on the half hour. Always one captain and one watchman. Each person gets the miles the boat sailed while they were on. Times are UTC. The site adds the visitor's local time.",
   "data": {
     "sources": [
       "track.csv (+190 new fixes)",
-      "samples.jsonl (+360 new fixes)",
+      "samples.jsonl (+361 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 552,
+    "fixes_used": 553,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 2,
+    "stale_minutes": 1,
     "check_sum_of_people_nm": 2295.0,
     "check_points": {
       "fish_assigned": 312,
