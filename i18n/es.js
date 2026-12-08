@@ -116,7 +116,7 @@ DV.register("es", {
  "Dead-reckoned from her last satellite fix at {when} ({h} h ago), {kn} kn on {deg}°.": "Estimada a partir de su última posición satelital de las {when} (hace {h} h), {kn} nudos a {deg}°.",
  "Reset by each new satellite fix; hidden after {h} h.": "Se reinicia con cada nueva posición satelital; pasadas {h} h se oculta.",
  "FREYA (Swan 90): estimated {nm} nm {dir} of us, dead-reckoned from her satellite AIS fix at {when} on {deg}° at {kn} kn.": "FREYA (Swan 90): estimada a {nm} millas al {dir} de nosotros, calculada desde su posición AIS satelital de las {when} a {deg}° y {kn} nudos.",
- "Solid line: our own AIS. Faint line: reconstructed from the satellite fix and the approximate gybe. Dashes: Nettuno’s prediction. Dots: her estimated track since the satellite fix.": "Línea continua: nuestro AIS. Línea tenue: reconstruida a partir de la posición satelital y la trasluchada aproximada. Guiones: la predicción de Nettuno. Puntos: su recorrido estimado desde la posición satelital.",
+ "Solid line: our own AIS. Faint line: reconstructed from the satellite fix and the approximate gybe. Dashes: Nettuno’s prediction. Dots: her estimated track since the satellite fix.": "Línea continua: nuestro AIS. Línea tenue: reconstruida a partir de la posición satelital y la trasluchada aproximada. Puntos: su recorrido estimado desde la posición satelital.",
  "Satellite AIS fix {when}": "Posición AIS satelital: {when}",
  "Position from satellite AIS (MarineTraffic), not from our own receiver.": "Posición del AIS satelital (MarineTraffic), no de nuestro receptor.",
  "FREYA · satellite AIS {when}": "FREYA · AIS satelital {when}",
