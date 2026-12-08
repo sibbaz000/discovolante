@@ -1,11 +1,11 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-08T21:36:17Z",
+  "generated_utc": "2026-12-08T21:49:30Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
-  "data_through_utc": "2026-12-08T21:32:16Z",
-  "data_through_label": "8 Dec 21:32 UTC",
+  "data_through_utc": "2026-12-08T21:48:02Z",
+  "data_through_label": "8 Dec 21:48 UTC",
   "ship_zone_label": "UTC+0",
   "watch_hours": 3.0,
   "role_labels": {
@@ -13,7 +13,7 @@
     "watchman": "Watchman",
     "shore": "Shore desk"
   },
-  "boat_total_nm": 1167.6,
+  "boat_total_nm": 1169.5,
   "scoring": {
     "formula": "miles on watch + fish points + sighting points (sighting points include the flying-fish TILT award; sightings logged from the TILT start count x the TILT factor)",
     "miles_per_point": 1,
@@ -68,8 +68,8 @@
       "rank_label": "2",
       "name": "Andrea",
       "role": "captain",
-      "total": 489.6,
-      "nm": 417.6,
+      "total": 491.6,
+      "nm": 419.6,
       "fish_points": 42,
       "sight_points": 30,
       "tilt_points": 30,
@@ -80,9 +80,9 @@
         }
       ],
       "sightings": [],
-      "behind_leader": 5.7,
+      "behind_leader": 3.8,
       "watches": 18,
-      "hours": 52.5,
+      "hours": 52.8,
       "best_watch_nm": 32.1,
       "best_watch_start": "2026-12-08T02:00:00Z",
       "best_watch_label": "02:00\u201305:00 UTC",
@@ -145,6 +145,31 @@
     {
       "rank": 5,
       "rank_label": "5",
+      "name": "Chris",
+      "role": "watchman",
+      "total": 473.5,
+      "nm": 405.5,
+      "fish_points": 38,
+      "sight_points": 30,
+      "tilt_points": 30,
+      "fish": [
+        {
+          "id": "mahi-mahi",
+          "n": 1
+        }
+      ],
+      "sightings": [],
+      "behind_leader": 21.9,
+      "watches": 18,
+      "hours": 51.3,
+      "best_watch_nm": 31.8,
+      "best_watch_start": "2026-12-08T03:30:00Z",
+      "best_watch_label": "03:30\u201306:30 UTC",
+      "tied": false
+    },
+    {
+      "rank": 6,
+      "rank_label": "6",
       "name": "NETTUNO SHORESIDE",
       "role": "shore",
       "total": 471.8,
@@ -163,31 +188,6 @@
       "shore": true,
       "badge": "nostradamus",
       "frozen_total": 471.8,
-      "tied": false
-    },
-    {
-      "rank": 6,
-      "rank_label": "6",
-      "name": "Chris",
-      "role": "watchman",
-      "total": 471.5,
-      "nm": 403.5,
-      "fish_points": 38,
-      "sight_points": 30,
-      "tilt_points": 30,
-      "fish": [
-        {
-          "id": "mahi-mahi",
-          "n": 1
-        }
-      ],
-      "sightings": [],
-      "behind_leader": 23.8,
-      "watches": 18,
-      "hours": 51.0,
-      "best_watch_nm": 31.8,
-      "best_watch_start": "2026-12-08T03:30:00Z",
-      "best_watch_label": "03:30\u201306:30 UTC",
       "tied": false
     },
     {
@@ -258,7 +258,7 @@
         "start_ship": "20:00",
         "end_ship": "23:00",
         "label": "20:00\u201323:00 UTC",
-        "nm_so_far": 25.6
+        "nm_so_far": 27.6
       },
       {
         "name": "Chris",
@@ -268,7 +268,7 @@
         "start_ship": "21:30",
         "end_ship": "00:30",
         "label": "21:30\u201300:30 UTC",
-        "nm_so_far": 0.3
+        "nm_so_far": 2.3
       }
     ],
     "next": {
@@ -388,8 +388,8 @@
     },
     {
       "start": "2026-12-08T21:30:00Z",
-      "end": "2026-12-08T21:32:16Z",
-      "label": "21:30\u201321:32 UTC",
+      "end": "2026-12-08T21:48:02Z",
+      "label": "21:30\u201321:48 UTC",
       "crew": [
         "Andrea",
         "Chris"
@@ -398,7 +398,7 @@
         "captain",
         "watchman"
       ],
-      "nm": 0.3,
+      "nm": 2.3,
       "in_progress": false
     }
   ],
@@ -406,14 +406,14 @@
   "data": {
     "sources": [
       "track.csv (+194 new fixes)",
-      "samples.jsonl (+369 new fixes)",
+      "samples.jsonl (+370 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 565,
+    "fixes_used": 566,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 4,
-    "check_sum_of_people_nm": 2356.8,
+    "stale_minutes": 1,
+    "check_sum_of_people_nm": 2360.8,
     "check_points": {
       "fish_assigned": 312,
       "fish_unassigned": 0,
@@ -421,6 +421,6 @@
       "tilt_award_each": 30,
       "sightings_unassigned": 0
     },
-    "check_twice_boat_nm": 2335.2
+    "check_twice_boat_nm": 2339.1
   }
 }
