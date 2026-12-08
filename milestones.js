@@ -364,7 +364,7 @@
     var track = document.querySelector("#progress .track");
     if (!track) return;
     Array.prototype.forEach.call(track.querySelectorAll(".ms-tick"), function (t) { t.remove(); });
-    var TICK_IDS = { "tropic-cancer": 1, "zone-1": 1, "zone-3": 1, "run1000": 1, halfway: 1, dtg1000: 1 };
+    var TICK_IDS = { "tropic-cancer": 1, "zone-1": 1, "zone-2": 1, "zone-3": 1, "run1000": 1, halfway: 1, dtg1000: 1 };
     state.items.forEach(function (it) {
       if (!TICK_IDS[it.id] || it.progressPct == null) return;
       var t = el("span", "ms-tick" + (it.reached ? " is-reached" : ""));
