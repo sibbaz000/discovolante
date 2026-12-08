@@ -22,6 +22,7 @@ DV.register("it", {
  "×2": "×2",
  "{name} joined the board with the Nostradamus badge: its prediction of FREYA's position was within {nm} nm when her AIS came back. Its score is frozen, so the crew will overtake it as they keep watch.": "{name} è entrato in classifica con il badge Nostradamus: la sua previsione della posizione di FREYA era abbastanza vicina quando è stata ritrovata. Il suo punteggio è congelato, così l’equipaggio lo sorpasserà continuando le guardie.",
  "{a} and {b} have their miles counted ×2 on their next watch together.": "{a} e {b} hanno le miglia contate ×2 nel loro prossimo turno di guardia insieme.",
+ "{a} and {b} had their miles counted ×2 on their watch together, {utc} on {d}{loc} (+{n} each).": "{a} e {b} hanno avuto le miglia contate ×2 nel loro turno di guardia insieme, {utc} dell’{d}{loc} (+{n} ciascuno).",
  "so far": "finora",
  "Next: {name} relieves {from} at {t}": "Poi: {name} dà il cambio a {from} alle {t}",
  "Miles": "Miglia",

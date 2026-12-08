@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-08T12:11:34Z",
+  "generated_utc": "2026-12-08T12:13:40Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
   "data_through_utc": "2026-12-08T12:10:41Z",
@@ -234,7 +234,11 @@
     "bonusEndUtc": "2026-12-08T05:00:00Z",
     "bonusResolved": true,
     "bonusStatus": "done",
-    "bonusUnresolvedReason": null
+    "bonusUnresolvedReason": null,
+    "bonusExtraNm": {
+      "Andrea": 10.8,
+      "Chris": 10.8
+    }
   },
   "unassigned": {
     "fish": [],
@@ -408,7 +412,7 @@
     "fixes_used": 527,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 1,
+    "stale_minutes": 3,
     "check_sum_of_people_nm": 2194.8,
     "check_points": {
       "fish_assigned": 312,

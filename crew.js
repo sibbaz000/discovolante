@@ -58,6 +58,29 @@
     return row;
   }
 
+  /* Past-tense note once the ×2 watch bonus is over (bonusStatus "done"): e.g.
+     "Andrea and Chris had their miles counted ×2 on their watch together, 03:30–05:00 UTC on 8 Dec (+10.8 each)."
+     The window is UTC plus the visitor's local time (DV.whenRange). Returns null when the data is
+     incomplete, so the existing "next watch together" wording is kept. Pending/active bonuses are unchanged. */
+  function bonusDoneNote(nst, crew) {
+    var x = nst.bonusExtraNm || {};
+    var n = x[crew[0]];
+    if (!nst.bonusStartUtc || !nst.bonusEndUtc || n == null) return null;
+    var same = crew.every(function (c) { return x[c] != null && Math.abs(Number(x[c]) - Number(n)) < 0.05; });
+    if (!same) return null;
+    var s = DV.instant(nst.bonusStartUtc);
+    if (!s) return null;
+    /* DV.whenRange "clock" → "03:30–05:00 UTC · 04:30–06:00 CET"; the UTC day goes right after
+       the UTC side, so: "03:30–05:00 UTC on 8 Dec · 04:30–06:00 CET". */
+    var clock = String(DV.whenRange(nst.bonusStartUtc, nst.bonusEndUtc, "clock"));
+    var day = s.getUTCDate() + " " + DV.mon(s.getUTCMonth());
+    var parts = clock.split(" \u00b7 ");
+    return T("{a} and {b} had their miles counted ×2 on their watch together, {utc} on {d}{loc} (+{n} each).", {
+      a: crew[0], b: crew[1], utc: parts[0], d: day,
+      loc: parts.length > 1 ? " \u00b7 " + parts.slice(1).join(" \u00b7 ") : "",
+      n: DV.num(Number(n), 1) });
+  }
+
   function render(d, fish, sights) {
     root.textContent = "";
     if (!d || !d.ranking || !d.ranking.length) { root.hidden = true; return; }
@@ -210,7 +233,8 @@
         name: nst.name })));
       var crew = nst.bonusCrew || [];
       if (nst.bonusResolved && crew.length >= 2) {
-        root.appendChild(el("p", "crew-note", T("{a} and {b} have their miles counted ×2 on their next watch together.", { a: crew[0], b: crew[1] })));
+        var doneNote = nst.bonusStatus === "done" ? bonusDoneNote(nst, crew) : null;
+        root.appendChild(el("p", "crew-note", doneNote || T("{a} and {b} have their miles counted ×2 on their next watch together.", { a: crew[0], b: crew[1] })));
       }
     }
     if (tilt && sc.tilt_multiplier_from_label) {
