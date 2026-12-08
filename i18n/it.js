@@ -124,6 +124,7 @@ DV.register("it", {
   "Predicted gybe": "Strambata prevista",
   "to {deg}°": "a {deg}°",
   "FREYA estimate: {deg}° at {kn} kn from last satellite fix": "Stima FREYA: {deg}° a {kn} nodi dall’ultimo punto satellitare",
+  "Est. {deg}° · {kn} kn": "Stim. {deg}° · {kn} nodi",
   "Dead-reckoned from her last satellite fix at {when} ({h} h ago), {kn} kn on {deg}°.": "Stimata a partire dal suo ultimo punto satellitare delle {when} ({h} h fa), {kn} nodi su {deg}°.",
   "Reset by each new satellite fix; hidden after {h} h.": "Si azzera a ogni nuovo punto satellitare; dopo {h} h non viene più mostrata.",
   "FREYA (Swan 90): estimated {nm} nm {dir} of us, dead-reckoned from her satellite AIS fix at {when} on {deg}° at {kn} kn.": "FREYA (Swan 90): stimata a {nm} miglia a {dir} da noi, calcolata dal suo punto AIS satellitare delle {when} su {deg}° a {kn} nodi.",

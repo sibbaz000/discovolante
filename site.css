@@ -784,3 +784,10 @@ body.design-build .shot.lead.tall img {
 .rival-dot.is-dr .rival-tag { left: 22px; top: 12px; border-style: dotted; }
 .rival-dot.no-tag .rival-tag { display: none; }
 .rival-dot.is-lost.no-tag i { background: #FF2D95; border: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(26,36,63,.55); }
+
+/* Phones: FREYA's second map label uses a compact form ("Est. 215° · 10 kn") so it fits at the default view (Sebi, 8 Dec 2026). */
+.rival-tag .rt-short { display: none; }
+@media (max-width: 600px) {
+  .rival-tag .rt-full { display: none; }
+  .rival-tag .rt-short { display: inline; }
+}
