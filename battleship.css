@@ -1,0 +1,91 @@
+/* Battleship page. Navy cards in light and dark (same ground, like the fuel gauges and crew board).
+ * Anything sitting ON yellow or lime (banner on your turn, hit cells, primary buttons) is navy #1A243F. */
+.battleship-page .bs { display: grid; gap: 18px; color: var(--ink); max-width: 1100px; }
+.bs-loading, .bs-muted { color: var(--muted); }
+html.theme-dark .bs-muted { color: #9AA3B5; }
+.bs-fine { font-size: 13px; margin: 0; }
+.bs-card { background: #1A243F; color: #F3F1EC; border-radius: 4px; padding: clamp(14px, 2.4vw, 22px); }
+.bs-card .bs-muted { color: #B8C0D0; }
+.bs-card a, .bs-card .bs-link { color: #E8FF00; }
+.bs-h { margin: 0 0 12px; font-family: var(--display); font-weight: 500; font-size: clamp(18px, 2.4vw, 24px); letter-spacing: -0.02em; }
+.bs-card p { margin: 0 0 10px; }
+.bs-boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; align-items: start; }
+
+/* status banner: lime with navy text in light AND dark */
+.bs-banner { border: 1px solid var(--hair); border-radius: 4px; padding: 14px 18px; font-family: var(--display); font-size: clamp(18px, 2.6vw, 26px); letter-spacing: -0.02em; color: var(--ink); }
+.bs-banner.bs-turn, .bs-banner.bs-win,
+html.theme-dark .bs-banner.bs-turn, html.theme-dark .bs-banner.bs-win { background: #E8FF00; color: #1A243F; border-color: #E8FF00; }
+.bs-banner.bs-turn strong, .bs-banner.bs-win strong { color: #1A243F; }
+.bs-msg { margin: 0; padding: 10px 14px; border-radius: 4px; border-left: 4px solid #E2C79C; background: rgba(226, 199, 156, .18); color: var(--ink); }
+.bs-msg.is-good { border-left-color: #1A243F; background: #E8FF00; color: #1A243F; }
+html.theme-dark .bs-msg.is-good { color: #1A243F; }
+.bs-msg.is-warn { border-left-color: #C4381F; }
+.bs-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 14px; }
+.bs-last { margin: 0; font-size: 15px; }
+.bs-k { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; margin-right: 6px; }
+
+/* controls */
+.bs-btn { font: inherit; font-weight: 600; cursor: pointer; border: 2px solid #E8FF00; background: #E8FF00; color: #1A243F; border-radius: 4px; padding: 8px 16px; min-height: 40px; }
+.bs-btn:disabled { opacity: .45; cursor: default; }
+.bs-btn.bs-ghost { background: transparent; color: inherit; border-color: currentColor; }
+.bs-bar .bs-btn.bs-ghost { color: var(--ink); }
+.bs-card .bs-btn.bs-ghost { color: #F3F1EC; }
+.bs-msg .bs-btn { margin-left: 8px; color: var(--ink); }
+.bs-link { font: inherit; background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 0 4px; }
+.bs-in { font: inherit; background: #F3F1EC; color: #1A243F; border: 2px solid transparent; border-radius: 4px; padding: 8px 10px; min-height: 40px; max-width: 100%; }
+.bs-in:focus-visible, .bs-btn:focus-visible, .bs-c:focus-visible, .bs-pickbtn:focus-visible { outline: 3px solid #E8FF00; outline-offset: 2px; }
+.bs-lbl { display: grid; gap: 4px; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.bs-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-top: 12px; }
+.bs-fire { align-items: center; }
+.bs-fire .bs-in { min-width: 150px; }
+.bs-admin summary, .bs-join summary { cursor: pointer; font-family: var(--display); font-size: 18px; }
+.bs-codes code { background: rgba(243,241,236,.12); padding: 2px 6px; border-radius: 3px; font-family: var(--mono); }
+
+/* boards */
+.bs-grid1 { max-width: 420px; }
+.bs-board { --cs: minmax(0, 1fr); display: grid; grid-template-columns: 22px repeat(10, var(--cs)); gap: 2px; width: 100%; max-width: 420px; user-select: none; }
+.bs-ax, .bs-corner { font-family: var(--mono); font-size: 11px; color: #B8C0D0; display: flex; align-items: center; justify-content: center; aspect-ratio: auto; min-height: 18px; }
+.bs-c { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border: 0; padding: 0; border-radius: 2px;
+  background: #2A3658; color: #F3F1EC; font-family: var(--mono); font-weight: 600; font-size: clamp(11px, 2.6vw, 16px); }
+button.bs-c { cursor: pointer; }
+button.bs-c:hover { background: #3A4A75; }
+.bs-c.is-ship { background: #E2C79C; color: #1A243F; }
+.bs-c.is-miss { color: #B8C0D0; font-size: 22px; line-height: 1; }
+.bs-c.is-hit { background: #E8FF00; color: #1A243F; }
+.bs-c.is-sunk { background: #C4381F; color: #fff; }
+.bs-c.is-pending { background: #3A4A75; color: #E8FF00; }
+.bs-c.is-sel { outline: 3px solid #E8FF00; outline-offset: -3px; background: #3A4A75; }
+.bs-place-wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+
+/* fleets and silhouettes */
+.bs-fleet { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.bs-fleet li, .bs-pickbtn { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 10px; }
+.bs-pickbtn { width: 100%; font: inherit; text-align: left; color: #F3F1EC; background: rgba(243,241,236,.07); border: 2px solid transparent; border-radius: 4px; padding: 4px 8px; cursor: pointer; }
+.bs-pickbtn.is-on { border-color: #E8FF00; }
+.bs-pickbtn.is-done { opacity: .75; }
+.bs-sil { width: 64px; height: 32px; color: #F3F1EC; }
+.bs-fn { display: grid; line-height: 1.25; }
+.bs-fn small { color: #B8C0D0; font-size: 12px; }
+.bs-fs { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.bs-fleet li.is-sunk .bs-fn strong { text-decoration: line-through; }
+.bs-fleet li.is-sunk .bs-fs { color: #FF8A73; }
+.bs-fleet li.is-sunk .bs-sil { opacity: .45; transform: rotate(8deg); }
+
+/* history */
+.bs-hist { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 420px; overflow: auto; }
+.bs-hist li { display: grid; grid-template-columns: 32px 1fr auto; gap: 4px 10px; padding: 6px 4px; border-bottom: 1px solid rgba(243,241,236,.14); font-size: 14px; }
+.bs-hn { font-family: var(--mono); color: #B8C0D0; }
+.bs-hr { font-weight: 600; text-align: right; }
+.bs-hist li.is-hit .bs-hr { color: #E8FF00; }
+.bs-hist li.is-sunk .bs-hr { color: #FF8A73; }
+.bs-hw { grid-column: 2 / -1; font-size: 12px; color: #B8C0D0; }
+.bs-team { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.bs-team.bs-shore { color: #E2C79C; }
+.bs-team.bs-crew { color: #E8FF00; }
+@media (max-width: 420px) { .bs-fleet li, .bs-pickbtn { grid-template-columns: 52px 1fr auto; } .bs-sil { width: 52px; } }
+
+/* practice banner: yellow with navy text, light and dark */
+.bs-practice, html.theme-dark .bs-practice { background: #E8FF00; color: #1A243F; font-family: var(--display); font-weight: 600;
+  font-size: clamp(15px, 2vw, 19px); padding: 10px 16px; border-radius: 4px; letter-spacing: -0.01em; }
+.bs-who .bs-btn { margin-right: 6px; }
+.bs-c { font-size: clamp(9px, 2.2vw, 14px); }
