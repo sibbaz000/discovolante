@@ -1,11 +1,11 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-08T19:05:58Z",
+  "generated_utc": "2026-12-08T19:21:07Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
-  "data_through_utc": "2026-12-08T19:04:46Z",
-  "data_through_label": "8 Dec 19:04 UTC",
+  "data_through_utc": "2026-12-08T19:19:26Z",
+  "data_through_label": "8 Dec 19:19 UTC",
   "ship_zone_label": "UTC+0",
   "watch_hours": 3.0,
   "role_labels": {
@@ -48,7 +48,7 @@
       "sightings": [],
       "behind_leader": 0.0,
       "watches": 18,
-      "hours": 52.6,
+      "hours": 52.9,
       "best_watch_nm": 27.6,
       "best_watch_start": "2026-12-07T05:00:00Z",
       "best_watch_label": "05:00\u201308:00 UTC",
@@ -159,7 +159,7 @@
       ],
       "behind_leader": 16.9,
       "watches": 18,
-      "hours": 51.6,
+      "hours": 51.8,
       "best_watch_nm": 26.7,
       "best_watch_start": "2026-12-07T06:30:00Z",
       "best_watch_label": "06:30\u201309:30 UTC",
@@ -388,8 +388,8 @@
     },
     {
       "start": "2026-12-08T18:30:00Z",
-      "end": "2026-12-08T19:04:46Z",
-      "label": "18:30\u201319:04 UTC",
+      "end": "2026-12-08T19:19:26Z",
+      "label": "18:30\u201319:19 UTC",
       "crew": [
         "Martino",
         "Ali"
@@ -406,13 +406,13 @@
   "data": {
     "sources": [
       "track.csv (+190 new fixes)",
-      "samples.jsonl (+363 new fixes)",
+      "samples.jsonl (+364 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 555,
+    "fixes_used": 556,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 1,
+    "stale_minutes": 2,
     "check_sum_of_people_nm": 2295.0,
     "check_points": {
       "fish_assigned": 312,
