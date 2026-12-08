@@ -36,6 +36,21 @@
     return w.text || null;
   }
 
+  /* Where the top speed comes from: the tracker snapshots or a crew report.
+   * When a crew report wins, the tracker figure is shown next to it. */
+  function sourceText(r) {
+    if (!r.bestSource) return "";
+    if (r.bestSource === "crew") {
+      var by = r.bestBy && r.bestBy !== "the crew" ? r.bestBy : "";
+      var s = by ? T("(crew report, {name})", { name: by }) : T("(crew report)");
+      if (r.trackerBestKn != null && Number(r.trackerBestKn) < Number(r.bestKn)) {
+        s += " · " + T("Tracker {v} kn", { v: DV.num(r.trackerBestKn, 1) }).replace(/ (kn|nodi|nudos)$/, "\u00a0$1");
+      }
+      return s;
+    }
+    return T("(tracker)");
+  }
+
   function card(r) {
     var li = el("li", "noon-card");
     var when = T("Day {n}", { n: r.day }) + " · " + DV.label(r.dateLabel);
@@ -46,6 +61,8 @@
       top.appendChild(el("span", "lab", T("Top Speed")));
       top.appendChild(document.createTextNode(kn(r.bestKn)));
       li.appendChild(top);
+      var src = sourceText(r);
+      if (src) li.appendChild(el("p", "noon-src", src));
     }
     var dl = el("dl", "noon-facts");
     var runLabel = r.partial ? T("Run") : T("Run, {h}", { h: hrs(r.periodHours) });
