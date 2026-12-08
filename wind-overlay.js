@@ -24,7 +24,7 @@
   var LIGHT = 15, NEAR = 22, OVER = 25;           /* kn; 22/25 are the briefing limits; under 15 is the turquoise tier (Sebi, 8 Dec) */                       /* kn, same limits as the briefing */
   var COL = {
     light: { light: "#40E0D0", ok: "#20CC00", near: "#FF8A1A", over: "#FF2226" },
-    dark:  { light: "#40E0D0", ok: "#E8FF00", near: "#FF8A1A", over: "#FF2226" }
+    dark:  { light: "#40E0D0", ok: "#20CC00", near: "#FF8A1A", over: "#FF2226" }
   };
   var GRID_STEPS = [10, 5, 2, 1, 0.5, 1 / 6];    /* degrees, coarse to fine */
 
@@ -209,13 +209,26 @@
         labels.push({ t: fmtDM(((lon + 540) % 360) - 180, false), x: x + 4, y: 13, a: "left", lon: true });
       }
       ctx.font = font; ctx.textBaseline = "alphabetic"; ctx.lineJoin = "round";
+      /* Latitude labels sit at the left edge, where the zoom control (+/-) can cover them on phones.
+         Measure the control; a latitude label that would run under it is drawn just right of it instead. */
+      var zc = map.getContainer().querySelector(".leaflet-control-zoom"), zr = null;
+      if (zc) {
+        var cr = map.getContainer().getBoundingClientRect(), zb = zc.getBoundingClientRect();
+        if (zb.width) zr = { l: zb.left - cr.left, r: zb.right - cr.left, t: zb.top - cr.top, b: zb.bottom - cr.top };
+      }
       labels.forEach(function (l) {
         if (!l.lon && l.y < 26) return;            /* keep clear of the top row of longitude labels */
         if (l.lon && l.x < 48) return;             /* ... and of the zoom control */
         if (l.y > h - 4 || l.x > w - 20) return;
-        ctx.textAlign = l.a;
-        ctx.strokeStyle = "rgba(26,36,63,0.9)"; ctx.lineWidth = 3; ctx.strokeText(l.t, l.x, l.y);
-        ctx.fillStyle = "#E4EAF6"; ctx.fillText(l.t, l.x, l.y);
+        var align = l.a, lx = l.x;
+        if (!l.lon && zr) {
+          var tw = ctx.measureText(l.t).width;
+          var overlaps = lx < zr.r + 4 && lx + tw > zr.l - 4 && (l.y + 3) > zr.t - 4 && (l.y - 9) < zr.b + 4;
+          if (overlaps) lx = zr.r + 6;
+        }
+        ctx.textAlign = align;
+        ctx.strokeStyle = "rgba(26,36,63,0.9)"; ctx.lineWidth = 3; ctx.strokeText(l.t, lx, l.y);
+        ctx.fillStyle = "#E4EAF6"; ctx.fillText(l.t, lx, l.y);
       });
     }
 

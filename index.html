@@ -122,7 +122,7 @@
   <link rel="stylesheet" href="fuel.css?v=20261204-fuel4">
   <link rel="stylesheet" href="i18n.css?v=20261206-i18n5-games">
   <link rel="stylesheet" href="logbook-social.css?v=20261206-social-live3">
-  <link rel="stylesheet" href="wind-overlay.css?v=20261208-wind3">
+  <link rel="stylesheet" href="wind-overlay.css?v=20261208-wind4">
 </head>
 <body class="tracker">
   <header id="site-nav">
@@ -1096,7 +1096,13 @@
       // old whole-route view is used. The two buttons are unchanged.
       const DEFAULT_BOAT_ZOOM = 7;
       function applyDefaultView(animate) {
-        if (boat) map.setView(boat, DEFAULT_BOAT_ZOOM, { animate: !!animate });
+        if (boat) {
+          // Same horizontal offset as the "Zoom to the boat" button: Discovolante at ~42% across,
+          // so FREYA's name tags (usually south-south-west of her) fit on the right, also on mobile.
+          const Z = DEFAULT_BOAT_ZOOM, w = map.getSize().x;
+          const centre = map.unproject(map.project(L.latLng(boat), Z).add([0.08 * w, 0]), Z);
+          map.setView(centre, Z, { animate: !!animate });
+        }
         else if (routeBounds) map.fitBounds(routeBounds, { animate: !!animate });
       }
       applyDefaultView(false);
@@ -1610,7 +1616,7 @@
   <script src="articles.js"></script>
   <script src="site-nav.js"></script>
   <script src="noon.js?v=20261208-crewspeed" defer></script>
-  <script src="wind-overlay.js?v=20261208-wind3" defer></script>
+  <script src="wind-overlay.js?v=20261208-wind4" defer></script>
   <script src="briefing.js?v=20261206-wx6" defer></script>
   <script src="theme.js?v=20261203-darklive5" defer></script>
   <script src="milestones-icons.js?v=20261208-zones" defer></script>
