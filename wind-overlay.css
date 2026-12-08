@@ -1,0 +1,70 @@
+/* Optional wind-forecast overlay and lat/long grid on the tracker map (wind-overlay.js).
+ * Rules: text on yellow or lime is navy #1A243F in light AND dark mode (never white);
+ * wind colours are the briefing scale (see wind-overlay.js header). */
+
+/* Toggle buttons live in .map-tools next to "Whole route" / "Zoom to the boat". */
+.map-tools { flex-wrap: wrap; justify-content: flex-end; }
+.map-tools button.dv-toggle[aria-pressed="true"],
+.map-tools button.dv-toggle[aria-pressed="true"]:hover,
+html.theme-dark .map-tools button.dv-toggle[aria-pressed="true"],
+html.theme-dark .map-tools button.dv-toggle[aria-pressed="true"]:hover {
+  background: #E8FF00;
+  color: #1A243F;
+  box-shadow: inset 0 -2px 0 #1A243F;
+}
+.dv-canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+
+/* Legend on the map, bottom-left (attribution is bottom-right). */
+.dv-wind-legend {
+  position: absolute; left: 10px; bottom: 26px; z-index: 590;
+  max-width: calc(100% - 20px); box-sizing: border-box;
+  padding: 7px 10px; background: rgba(26, 36, 63, 0.86); color: #F3F1EC;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .03em; line-height: 1.45;
+  pointer-events: none;
+}
+html.theme-dark .dv-wind-legend { background: rgba(11, 15, 24, 0.88); }
+.dv-wind-legend[hidden] { display: none; }
+.dv-lg-row { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.dv-lg-i { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+/* plain coloured dot per tier */
+.dv-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.dv-dot-light { color: #40E0D0; } .dv-dot-ok { color: #20CC00; } .dv-dot-near { color: #FF8A1A; } .dv-dot-over { color: #FF2226; }
+html.theme-dark .dv-dot-ok { color: #E8FF00; }
+.dv-lg-model { margin-top: 3px; opacity: .88; }
+
+/* Timeline panel under the map. */
+.dv-wind-panel {
+  background: #1A243F; color: #F3F1EC; box-sizing: border-box;
+  padding: 12px 16px 10px; font-family: var(--mono);
+  border-top: 1px solid rgba(243, 241, 236, .16);
+}
+html.theme-dark .dv-wind-panel { background: #0B0F18; }
+.dv-wind-panel[hidden] { display: none; }
+.dv-wp-heading { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #E8FF00; margin: 0 0 4px; }
+.dv-wp-when { font-size: 13px; font-weight: 600; letter-spacing: .03em; }
+.dv-wp-ctl { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.dv-wp-range:focus-visible, .map-tools button.dv-toggle:focus-visible { outline: 2px solid #E8FF00; outline-offset: 2px; }
+.dv-wp-range { flex: 1 1 auto; min-width: 0; width: 100%; height: 30px; margin: 0; accent-color: #E8FF00; background: transparent; padding: 0; -webkit-appearance: none; appearance: none; }
+.dv-wp-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: rgba(243, 241, 236, .28); }
+.dv-wp-range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #E8FF00; border: 2px solid #1A243F; margin-top: -7px; }
+.dv-wp-range::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(243, 241, 236, .28); }
+.dv-wp-range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #E8FF00; border: 2px solid #1A243F; }
+/* tick labels every 6 h under the slider; --thumb is the slider thumb width used to line ticks up with the positions */
+.dv-wp-ticks { --thumb: 18px; position: relative; height: 24px; margin-top: -2px; font-size: 10.5px; letter-spacing: .02em; }
+.dv-tick { position: absolute; top: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; white-space: nowrap; color: rgba(243, 241, 236, .72); }
+.dv-tick i { display: block; width: 1px; height: 5px; background: rgba(243, 241, 236, .55); }
+.dv-tick b { font-weight: 500; }
+.dv-tick-day { color: #F3F1EC; }
+.dv-tick-day i { height: 7px; background: #E8FF00; }
+.dv-tick.dv-nolabel b { visibility: hidden; }
+.dv-wp-read { margin-top: 6px; font-size: 12px; color: rgba(243, 241, 236, .92); min-height: 1.4em; }
+.dv-wp-note { margin-top: 2px; font-size: 10.5px; color: rgba(243, 241, 236, .62); }
+
+@media (max-width: 640px) {
+  .map-tools { max-width: calc(100% - 66px); gap: 6px; }
+  .map-tools button { padding: 8px 10px; font-size: 10.5px; }
+  .dv-wind-legend { bottom: 30px; font-size: 10px; padding: 6px 8px; }
+  .dv-wind-panel { padding: 10px 12px 8px; }
+  .dv-wp-when { font-size: 12px; }
+  .dv-wp-ticks { font-size: 10px; }
+}

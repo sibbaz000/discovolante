@@ -122,6 +122,7 @@
   <link rel="stylesheet" href="fuel.css?v=20261204-fuel4">
   <link rel="stylesheet" href="i18n.css?v=20261206-i18n5-games">
   <link rel="stylesheet" href="logbook-social.css?v=20261206-social-live3">
+  <link rel="stylesheet" href="wind-overlay.css?v=20261208-wind2">
 </head>
 <body class="tracker">
   <header id="site-nav">
@@ -1059,6 +1060,7 @@
       }
       map = L.map("map", { scrollWheelZoom: false, worldCopyJump: false, zoomSnap: 0.25 });
       window.__dvLeaflet = map;
+      document.dispatchEvent(new CustomEvent("dv-map-ready", { detail: { map: map, boat: boat } }));
       duotoneLayer().addTo(map);
 
       if (route.length) {
@@ -1601,6 +1603,7 @@
   <script src="articles.js"></script>
   <script src="site-nav.js"></script>
   <script src="noon.js?v=20261208-crewspeed" defer></script>
+  <script src="wind-overlay.js?v=20261208-wind2" defer></script>
   <script src="briefing.js?v=20261206-wx6" defer></script>
   <script src="theme.js?v=20261203-darklive5" defer></script>
   <script src="milestones-icons.js?v=20261208-zones" defer></script>
