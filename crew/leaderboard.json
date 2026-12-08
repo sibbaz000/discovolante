@@ -1,11 +1,11 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-08T11:32:23Z",
+  "generated_utc": "2026-12-08T11:50:55Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
-  "data_through_utc": "2026-12-08T11:31:39Z",
-  "data_through_label": "8 Dec 11:31 UTC",
+  "data_through_utc": "2026-12-08T11:49:51Z",
+  "data_through_label": "8 Dec 11:49 UTC",
   "ship_zone_label": "UTC+0",
   "watch_hours": 3.0,
   "role_labels": {
@@ -13,7 +13,7 @@
     "watchman": "Watchman",
     "shore": "Shore desk"
   },
-  "boat_total_nm": 1081.5,
+  "boat_total_nm": 1083.8,
   "scoring": {
     "formula": "miles on watch + fish points + sighting points (sighting points include the flying-fish TILT award; sightings logged from the TILT start count x the TILT factor)",
     "miles_per_point": 1,
@@ -82,8 +82,8 @@
       "rank_label": "3",
       "name": "Ali",
       "role": "watchman",
-      "total": 456.9,
-      "nm": 364.9,
+      "total": 459.2,
+      "nm": 367.2,
       "fish_points": 38,
       "sight_points": 54,
       "tilt_points": 30,
@@ -107,9 +107,9 @@
           "n": 1
         }
       ],
-      "behind_leader": 15.4,
+      "behind_leader": 13.1,
       "watches": 17,
-      "hours": 50.0,
+      "hours": 50.3,
       "best_watch_nm": 26.7,
       "best_watch_start": "2026-12-07T06:30:00Z",
       "best_watch_label": "06:30\u201309:30 UTC",
@@ -143,6 +143,31 @@
     {
       "rank": 5,
       "rank_label": "5",
+      "name": "Andrea",
+      "role": "captain",
+      "total": 445.2,
+      "nm": 373.2,
+      "fish_points": 42,
+      "sight_points": 30,
+      "tilt_points": 30,
+      "fish": [
+        {
+          "id": "atlantic-bonito",
+          "n": 1
+        }
+      ],
+      "sightings": [],
+      "behind_leader": 27.1,
+      "watches": 17,
+      "hours": 48.8,
+      "best_watch_nm": 32.1,
+      "best_watch_start": "2026-12-08T02:00:00Z",
+      "best_watch_label": "02:00\u201305:00 UTC",
+      "tied": false
+    },
+    {
+      "rank": 6,
+      "rank_label": "6",
       "name": "Chris",
       "role": "watchman",
       "total": 444.6,
@@ -163,31 +188,6 @@
       "best_watch_nm": 31.8,
       "best_watch_start": "2026-12-08T03:30:00Z",
       "best_watch_label": "03:30\u201306:30 UTC",
-      "tied": false
-    },
-    {
-      "rank": 6,
-      "rank_label": "6",
-      "name": "Andrea",
-      "role": "captain",
-      "total": 442.8,
-      "nm": 370.8,
-      "fish_points": 42,
-      "sight_points": 30,
-      "tilt_points": 30,
-      "fish": [
-        {
-          "id": "atlantic-bonito",
-          "n": 1
-        }
-      ],
-      "sightings": [],
-      "behind_leader": 29.4,
-      "watches": 17,
-      "hours": 48.5,
-      "best_watch_nm": 32.1,
-      "best_watch_start": "2026-12-08T02:00:00Z",
-      "best_watch_label": "02:00\u201305:00 UTC",
       "tied": false
     },
     {
@@ -254,7 +254,7 @@
         "start_ship": "11:00",
         "end_ship": "14:00",
         "label": "11:00\u201314:00 UTC",
-        "nm_so_far": 4.3
+        "nm_so_far": 6.6
       },
       {
         "name": "Ali",
@@ -264,7 +264,7 @@
         "start_ship": "09:30",
         "end_ship": "12:30",
         "label": "09:30\u201312:30 UTC",
-        "nm_so_far": 15.4
+        "nm_so_far": 17.7
       }
     ],
     "next": {
@@ -384,8 +384,8 @@
     },
     {
       "start": "2026-12-08T11:00:00Z",
-      "end": "2026-12-08T11:31:39Z",
-      "label": "11:00\u201311:31 UTC",
+      "end": "2026-12-08T11:49:51Z",
+      "label": "11:00\u201311:49 UTC",
       "crew": [
         "Andrea",
         "Ali"
@@ -394,7 +394,7 @@
         "captain",
         "watchman"
       ],
-      "nm": 4.3,
+      "nm": 6.6,
       "in_progress": false
     }
   ],
@@ -402,14 +402,14 @@
   "data": {
     "sources": [
       "track.csv (+181 new fixes)",
-      "samples.jsonl (+342 new fixes)",
+      "samples.jsonl (+343 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 525,
+    "fixes_used": 526,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
     "stale_minutes": 1,
-    "check_sum_of_people_nm": 2184.6,
+    "check_sum_of_people_nm": 2189.3,
     "check_points": {
       "fish_assigned": 312,
       "fish_unassigned": 0,
@@ -417,6 +417,6 @@
       "tilt_award_each": 30,
       "sightings_unassigned": 0
     },
-    "check_twice_boat_nm": 2162.9
+    "check_twice_boat_nm": 2167.6
   }
 }
