@@ -102,7 +102,7 @@
     var frame = document.querySelector(".map-frame");
     if (!map || !tools || !frame || document.getElementById("btn-wind")) return;
 
-    var S = { wind: false, grid: false, step: 0,
+    var S = { wind: true, grid: true, step: 0,   /* both layers ON by default (Sebi, 8 Dec 2026) */
               data: null, loading: false, probe: null, cache: {} };
 
     /* ----- DOM: buttons, legend (on the map), timeline panel (under the map) ----- */
@@ -424,6 +424,12 @@
       if (on) load();
       vis(); redraw();
     }
+    /* Default ON: reflect it on the buttons and fetch the forecast now. */
+    bWind.setAttribute("aria-pressed", S.wind ? "true" : "false");
+    bGrid.setAttribute("aria-pressed", S.grid ? "true" : "false");
+    if (S.wind) setWind(true);
+    if (S.grid) redraw();
+
     bWind.addEventListener("click", function () { setWind(!S.wind); });
     bGrid.addEventListener("click", function () {
       S.grid = !S.grid;

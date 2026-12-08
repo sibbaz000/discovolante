@@ -122,7 +122,7 @@
   <link rel="stylesheet" href="fuel.css?v=20261204-fuel4">
   <link rel="stylesheet" href="i18n.css?v=20261206-i18n5-games">
   <link rel="stylesheet" href="logbook-social.css?v=20261206-social-live3">
-  <link rel="stylesheet" href="wind-overlay.css?v=20261208-wind2">
+  <link rel="stylesheet" href="wind-overlay.css?v=20261208-wind3">
 </head>
 <body class="tracker">
   <header id="site-nav">
@@ -1091,8 +1091,15 @@
         boatBounds = L.latLngBounds([boat[0] - pad, boat[1] - pad], [boat[0] + pad, boat[1] + pad]);
         if (track.length > 1) boatBounds.extend(L.latLngBounds(track).pad(0.3));
       }
-      if (routeBounds) map.fitBounds(routeBounds, { animate: false });
-      else if (boat) map.setView(boat, 7, { animate: false });
+      // Default view on load (Sebi, 8 Dec 2026): the "Zoom to the boat" framing (zoom 8),
+      // one zoom level out (zoom 7), centred on Discovolante. Without a boat position the
+      // old whole-route view is used. The two buttons are unchanged.
+      const DEFAULT_BOAT_ZOOM = 7;
+      function applyDefaultView(animate) {
+        if (boat) map.setView(boat, DEFAULT_BOAT_ZOOM, { animate: !!animate });
+        else if (routeBounds) map.fitBounds(routeBounds, { animate: !!animate });
+      }
+      applyDefaultView(false);
 
       // ---- View stability --------------------------------------------------
       // The map only changes view (a) on the first fit above, (b) when the visitor
@@ -1121,7 +1128,7 @@
           if (sz.x !== w || sz.y !== hgt) {
             const center = map.getCenter(), zoom = map.getZoom();
             map.invalidateSize({ animate: false, pan: false });
-            if (!userMoved && routeBounds) map.fitBounds(routeBounds, { animate: false });
+            if (!userMoved && (boat || routeBounds)) applyDefaultView(false);
             else map.setView(center, zoom, { animate: false, reset: true });
           }
           reprojectOverlays();
@@ -1603,7 +1610,7 @@
   <script src="articles.js"></script>
   <script src="site-nav.js"></script>
   <script src="noon.js?v=20261208-crewspeed" defer></script>
-  <script src="wind-overlay.js?v=20261208-wind2" defer></script>
+  <script src="wind-overlay.js?v=20261208-wind3" defer></script>
   <script src="briefing.js?v=20261206-wx6" defer></script>
   <script src="theme.js?v=20261203-darklive5" defer></script>
   <script src="milestones-icons.js?v=20261208-zones" defer></script>
