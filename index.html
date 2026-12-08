@@ -316,6 +316,7 @@
           <p class="label" id="as-of-short" style="color:var(--muted)"></p>
         </div>
         <div class="stats" id="stats"></div>
+        <p class="label stale-note" id="stale-note" hidden></p>
         <div class="progress" id="progress">
           <div class="track"><div class="fill" id="p-fill"></div><div class="dot" id="p-dot"></div></div>
           <div class="ends"><span class="label" data-i18n>La Palma</span><span class="label pct" id="p-pct"></span><span class="label" data-i18n>George Town</span></div>
@@ -495,6 +496,130 @@
       if (DV.lang === "en") return "ETA " + when + ". Estimate based on " + kind + ", not a schedule.";
       return _t("ETA {when}. Estimate based on {kind}, not a schedule.", { when: when, kind: kind });
     }
+    // ---- Stale live position (lesson from the 8 Dec 2026 gateway outage) -------------------
+    // positionUtc = time of the position fix itself (navigation.position). When it is more than
+    // 20 min old the position is "last known": the strip says so, speed / DTG / ETA are marked
+    // as based on last known data, and a dotted dead-reckoned line runs on from the last fix.
+    const NAV_STALE_MIN = 20;
+    const STALE_PROJ_MAX_H = 12;
+    function positionFixIso(L_) {
+      return (L_ && (L_.positionUtc || L_.dataUtc)) || null;
+    }
+    function isPositionStale(L_) {
+      const d = DV.instant(positionFixIso(L_));
+      if (d && (Date.now() - d.getTime()) / 60000 > NAV_STALE_MIN) return true;
+      return !!(L_ && L_.positionStale);
+    }
+    // Great-circle destination, distance in nm.
+    function destPoint(lat, lon, brgDeg, distNm) {
+      const R = 3440.065, d = distNm / R, b = brgDeg * Math.PI / 180;
+      const p1 = lat * Math.PI / 180, l1 = lon * Math.PI / 180;
+      const p2 = Math.asin(Math.sin(p1) * Math.cos(d) + Math.cos(p1) * Math.sin(d) * Math.cos(b));
+      const l2 = l1 + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(p1), Math.cos(d) - Math.sin(p1) * Math.sin(p2));
+      return [p2 * 180 / Math.PI, ((l2 * 180 / Math.PI + 540) % 360) - 180];
+    }
+    // [[lat, lon], [lat, lon]] from the last known fix along its COG at its SOG, up to now (max 12 h).
+    function staleProjection(data) {
+      const L_ = (data && data.live) || {};
+      if (!isPositionStale(L_) || L_.lat == null || L_.lon == null) return null;
+      const sog = Number(L_.sogKn), cog = Number(L_.cogTrueDeg);
+      if (!isFinite(sog) || !isFinite(cog) || sog < 0.5) return null;
+      const fix = DV.instant(positionFixIso(L_));
+      if (!fix) return null;
+      const hours = Math.min(STALE_PROJ_MAX_H, Math.max(0, (Date.now() - fix.getTime()) / 3600000));
+      if (hours < 0.1) return null;
+      const end = destPoint(Number(L_.lat), Number(L_.lon), cog, sog * hours);
+      return { path: [[Number(L_.lat), Number(L_.lon)], end], hours: hours, sogKn: sog, cogDeg: cog, fixIso: positionFixIso(L_) };
+    }
+    // Historical nav gaps (data.navGaps, from family/nav_gaps.json): the recorded track between the
+    // last good fix and the first fresh fix is drawn dotted, in the same dotted style.
+    let gapDotLines = [];
+    function trackTime(p) { const d = DV.instant(p && (p.t || p.utc)); return d ? d.getTime() : null; }
+    function splitTrackByGaps(data) {
+      const pts = (data.track || []).filter((p) => p && p.lat != null && p.lon != null)
+        .map((p) => ({ t: trackTime(p), ll: [p.lat, p.lon] }));
+      const gaps = (data.navGaps || []).filter((g) => g && g.fromLat != null && DV.instant(g.fromUtc))
+        .map((g) => ({ a: DV.instant(g.fromUtc).getTime(), b: g.toUtc && DV.instant(g.toUtc) ? DV.instant(g.toUtc).getTime() : Infinity,
+                       from: [g.fromLat, g.fromLon], to: g.toLat != null ? [g.toLat, g.toLon] : null }));
+      const solid = [], dotted = [];
+      let cur = [];
+      const flush = () => { if (cur.length > 1) solid.push(cur); cur = []; };
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        if (i > 0) {
+          const q = pts[i - 1];
+          const g = gaps.find((g) => q.t != null && p.t != null && q.t >= g.a - 1000 && p.t <= g.b + 1000 && p.t > g.a);
+          if (g && g.to) {
+            flush();
+            dotted.push([q.ll, p.ll]);
+            cur = [p.ll];
+            continue;
+          }
+        }
+        cur.push(p.ll);
+      }
+      flush();
+      if (!solid.length && pts.length > 1 && !dotted.length) solid.push(pts.map((p) => p.ll));
+      return { solid: solid, dotted: dotted };
+    }
+    function syncGapDotLines(data) {
+      if (!map || !window.L) return;
+      const segs = splitTrackByGaps(data).dotted;
+      while (gapDotLines.length > segs.length) map.removeLayer(gapDotLines.pop());
+      const style = { color: "#E8FF00", weight: 3, opacity: 0.95, dashArray: "1 6", lineCap: "round" };
+      segs.forEach((seg, i) => {
+        if (gapDotLines[i]) gapDotLines[i].setLatLngs(seg);
+        else gapDotLines[i] = L.polyline(seg, style).addTo(map)
+          .bindPopup("<b>" + _t("No recorded positions here.") + "</b><br>" + _t("The boat's navigation data was unavailable; this dotted line joins the last good fix to the next one."), { maxWidth: 240 });
+      });
+    }
+
+    let staleLine = null, staleEndMarker = null;
+    function stalePopup(pr) {
+      return "<b>" + _t("Estimated track, not recorded.") + "</b><br>" +
+        _t("Projected from the last known position at {when}, {kn} kn on {deg}°.", {
+          when: DV.when(pr.fixIso, "clock"), kn: fmtNum(pr.sogKn, 1),
+          deg: String(Math.round(pr.cogDeg) % 360).padStart(3, "0") });
+    }
+    function updateStaleProjection(data) {
+      const pr = staleProjection(data);
+      if (map && window.L) {
+        if (!pr) {
+          if (staleLine) { map.removeLayer(staleLine); staleLine = null; }
+          if (staleEndMarker) { map.removeLayer(staleEndMarker); staleEndMarker = null; }
+          return;
+        }
+        // Same dotted style as FREYA's dead-reckoned estimate (round dots, dashArray "1 6").
+        const style = { color: "#E8FF00", weight: 3, opacity: 0.95, dashArray: "1 6", lineCap: "round", interactive: true };
+        if (staleLine) staleLine.setLatLngs(pr.path); else staleLine = L.polyline(pr.path, style).addTo(map);
+        staleLine.bindPopup(stalePopup(pr), { maxWidth: 240 });
+        const endIcon = L.divIcon({ className: "", iconSize: [14, 14], iconAnchor: [7, 7],
+          html: '<div style="width:10px;height:10px;border-radius:50%;border:2px dotted #E8FF00;background:rgba(26,36,63,.35)"></div>' });
+        const end = pr.path[pr.path.length - 1];
+        if (staleEndMarker) { staleEndMarker.setLatLng(end); staleEndMarker.setPopupContent(stalePopup(pr)); }
+        else staleEndMarker = L.marker(end, { zIndexOffset: 450, icon: endIcon, interactive: true }).addTo(map).bindPopup(stalePopup(pr), { maxWidth: 240 });
+        return;
+      }
+      const svg = $("svg-map");
+      if (!svg || !document.body.classList.contains("no-leaflet")) return;
+      let el = $("svg-stale-proj");
+      if (!pr) { if (el) el.parentNode.removeChild(el); return; }
+      const bounds = { west: -83, east: -11, south: 16.5, north: 32.5 };
+      const box = { x: 44, y: 22, w: 740, h: 300 };
+      const ptsStr = pr.path.map(([la, lo]) => { const q = project(lo, la, bounds, box); return q.x.toFixed(1) + "," + q.y.toFixed(1); }).join(" ");
+      if (!el) {
+        el = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        el.setAttribute("id", "svg-stale-proj");
+        el.setAttribute("fill", "none");
+        el.setAttribute("stroke", "#E8FF00");
+        el.setAttribute("stroke-width", "2.5");
+        el.setAttribute("stroke-dasharray", "1 6");
+        el.setAttribute("stroke-linecap", "round");
+        svg.appendChild(el);
+      }
+      el.setAttribute("points", ptsStr);
+    }
+
     function renderText(data) {
       const L_ = data.live || {};
       const dep = parseDeparture(L_.departureText);
@@ -512,14 +637,21 @@
       setText("departed", _t("Departed {when}", { when: DV.when(L_.departureUtc || "2026-12-02T08:30:00Z", "full") }) );
       $("eta-big").textContent = L_.etaShortText ? DV.label(L_.etaShortText) : "—";
       setText("eta-basis", L_.etaSpeedKn != null ? (DV.lang === "en" ? _t("Estimate") + " · " + fmtNum(L_.etaSpeedKn, 1) + " " + _t("kn") + " " + etaKind(L_.etaSpeedKind || "average", true) : _t("Estimate") + " · " + etaKind(L_.etaSpeedKind || "average", true) + ": " + fmtNum(L_.etaSpeedKn, 1) + " " + _t("kn")) : "");
+      if (isPositionStale(L_) && $("eta-basis") && $("eta-basis").textContent) setText("eta-basis", $("eta-basis").textContent + " · " + _t("based on last known data"));
 
       // Map strip
       setText("strip-pos", DV.coords(L_.positionText || ""));
-      setText("strip-live", L_.dataUtc ? _t("Live position") + " — " + DV.when(L_.dataUtc, "full") : "");
+      const stale = isPositionStale(L_);
+      const fixIso = positionFixIso(L_);
+      const stripLive = $("strip-live");
+      if (stripLive) stripLive.classList.toggle("is-stale", stale);
+      if (stale && fixIso) setText("strip-live", _t("Last known position at {when}", { when: DV.when(fixIso, "clock") }));
+      else setText("strip-live", L_.dataUtc ? _t("Live position") + " — " + DV.when(L_.dataUtc, "full") : "");
+      const staleNote = stale ? _t("Based on last known data") : "";
 
       // Stats
       const stats = [];
-      if (L_.sogKn != null) stats.push({ v: fmtNum(L_.sogKn, 1), u: _t("kn"), c: _t("Current speed"), c2: _t("Speed over ground") });
+      if (L_.sogKn != null) stats.push({ v: fmtNum(L_.sogKn, 1), u: _t("kn"), c: _t("Current speed"), c2: staleNote || _t("Speed over ground") });
       if (L_.dtgNm != null) {
         const dtg = { v: fmtNum(L_.dtgNm, 0), u: _t("nm"), c: _t("Distance to go"), c2: _t("Along the planned route") };
         if (L_.dtwNm != null && L_.nextWp) {
@@ -552,7 +684,13 @@
           parts[j].querySelector(".cap2").textContent = b.c2 || "";
         });
       });
-      setText("as-of-short", (L_.fetchedUtc || L_.dataUtc) ? _t("As of {when}", { when: DV.when(L_.fetchedUtc || L_.dataUtc, "full") }) : "");
+      const asOfIso = isPositionStale(L_) ? positionFixIso(L_) : (L_.fetchedUtc || L_.dataUtc);
+      const staleNoteEl = $("stale-note");
+      if (staleNoteEl) {
+        staleNoteEl.textContent = stale ? _t("Speed, distance to go and ETA are based on last known data.") : "";
+        staleNoteEl.hidden = !stale;
+      }
+      setText("as-of-short", asOfIso ? _t("As of {when}", { when: DV.when(asOfIso, "full") }) : "");
 
       // Progress
       if (L_.progressPct != null) {
@@ -640,8 +778,9 @@
         }
         $("facts").appendChild(row);
       });
-      setText("as-of", (L_.dataUtc || L_.fetchedUtc) ? _t("Figures as of {when}.", { when: DV.when(L_.dataUtc || L_.fetchedUtc, "full") }) : (L_.updatedText ? _t("Figures as of {when}.", { when: DV.rewriteTimes(L_.updatedText) }) : ""));
-      setText("eta", etaSentence(L_));
+      const figIso = isPositionStale(L_) ? positionFixIso(L_) : (L_.dataUtc || L_.fetchedUtc);
+      setText("as-of", figIso ? _t("Figures as of {when}.", { when: DV.when(figIso, "full") }) : (L_.updatedText ? _t("Figures as of {when}.", { when: DV.rewriteTimes(L_.updatedText) }) : ""));
+      setText("eta", etaSentence(L_) + (stale && etaSentence(L_) ? " " + _t("Based on last known data.") : ""));
       renderRivalLine(data);
     }
 
@@ -1068,10 +1207,15 @@
         routeLine.bindPopup(_t("Planned route · La Palma to George Town"));
       }
       preTrackLayers = addPreCrossingTracks(map, preSegments);
-      if (track.length > 1) {
+      const split0 = splitTrackByGaps(data);
+      if (split0.solid.length) {
+        trackLine = L.polyline(split0.solid, { color: "#E8FF00", weight: 3.5, opacity: 1 }).addTo(map);
+        trackLine.bindPopup(_t("Track so far"));
+      } else if (track.length > 1 && !split0.dotted.length) {
         trackLine = L.polyline(track, { color: "#E8FF00", weight: 3.5, opacity: 1 }).addTo(map);
         trackLine.bindPopup(_t("Track so far"));
       }
+      syncGapDotLines(data);
       addWaypointLayer(map, wps);
       placeLabel(map, [29.6, -46], _t("Atlantic Ocean"), "ocean");
       placeLabel(map, [29.35, -17.9], _t("La Palma"), "", "-50%,-100%");
@@ -1084,6 +1228,7 @@
       }
 
       updateRivalLayers(data);
+      updateStaleProjection(data);
 
       routeBounds = route.length ? L.latLngBounds(route).pad(0.06) : (boat ? L.latLngBounds([boat, boat]).pad(0.4) : null);
       if (boat) {
@@ -1297,13 +1442,16 @@
       const boat = live.lat != null && live.lon != null ? [live.lat, live.lon] : (trackLatLngs.length ? trackLatLngs[trackLatLngs.length - 1] : null);
 
       if (map) {
-        if (trackLatLngs.length > 1) {
-          if (trackLine) trackLine.setLatLngs(trackLatLngs);
-          else {
-            trackLine = L.polyline(trackLatLngs, { color: "#E8FF00", weight: 3.5, opacity: 1 }).addTo(map);
+        const splitU = splitTrackByGaps(data);
+        if (splitU.solid.length || trackLatLngs.length > 1) {
+          const segs = splitU.solid.length ? splitU.solid : (splitU.dotted.length ? [] : [trackLatLngs]);
+          if (trackLine) trackLine.setLatLngs(segs);
+          else if (segs.length) {
+            trackLine = L.polyline(segs, { color: "#E8FF00", weight: 3.5, opacity: 1 }).addTo(map);
             trackLine.bindPopup(_t("Track so far"));
           }
         }
+        syncGapDotLines(data);
         if (boat) {
           if (boatMarker) {
             boatMarker.setLatLng(boat);
@@ -1318,6 +1466,7 @@
           if (trackLatLngs.length > 1) boatBounds.extend(L.latLngBounds(trackLatLngs).pad(0.3));
         }
         updateRivalLayers(data);
+        updateStaleProjection(data);
         // Keep the visitor's view; just re-project overlays so they match the tiles.
         try { if (trackLine) trackLine.redraw(); } catch (e) {}
         if (window.__dvMapSync) window.__dvMapSync("data");
@@ -1369,6 +1518,7 @@
         g.appendChild(poly);
         svg.appendChild(g);
       }
+      updateStaleProjection(data);
     }
 
     // Logbook section toggle: same triangle button as Milestones / Daily.

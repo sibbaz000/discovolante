@@ -791,3 +791,7 @@ body.design-build .shot.lead.tall img {
   .rival-tag .rt-full { display: none; }
   .rival-tag .rt-short { display: inline; }
 }
+
+/* Stale live position: one note under the figures (the narrow DTG box wraps badly on phones). */
+.stale-note { margin: 12px 0 0; color: var(--muted); text-transform: none; letter-spacing: .02em; }
+.stale-note[hidden] { display: none; }
