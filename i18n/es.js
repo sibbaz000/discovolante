@@ -351,4 +351,6 @@ DV.register("es", {
   "{name} ({kind}): out of AIS range. Last seen {when}.": "{name} ({kind}): fuera del alcance del AIS. Vista por última vez el {when}.",
   "Track from her earliest fix at {when} (VesselFinder, roaming AIS).": "Recorrido desde su primera posición a las {when} (VesselFinder, AIS roaming).",
   "Track from her earliest fix at {when}.": "Recorrido desde su primera posición a las {when}.",
+  "Solid thicker line: her track from our AIS. Thin line: straight-line estimate from her fix at {when} (VesselFinder, roaming AIS) to our AIS pickup.": "Línea continua más gruesa: su recorrido desde nuestro AIS. Línea fina: estimación en línea recta desde su posición de las {when} (VesselFinder, AIS roaming) hasta que la captó nuestro AIS.",
+  "Straight-line estimate, not a recorded track: from her fix at {from} to our AIS pickup at {to}.": "Estimación en línea recta, no un recorrido registrado: desde su posición de las {from} hasta que la captó nuestro AIS a las {to}.",
 });

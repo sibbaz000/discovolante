@@ -345,5 +345,7 @@ DV.register("au", {
  "{name} ({kind}): {nm} nm {dir} of us · {kn} kn · as of {when}.": "{name} ({kind}): {nm} nm {dir} of us · {kn} kn · as of {when}.",
  "{name} ({kind}): out of AIS range. Last seen {when}.": "{name} ({kind}): out of AIS range. Last seen {when}.",
  "Track from her earliest fix at {when} (VesselFinder, roaming AIS).": "Track from her earliest fix at {when} (VesselFinder, roaming AIS).",
- "Track from her earliest fix at {when}.": "Track from her earliest fix at {when}."
+ "Track from her earliest fix at {when}.": "Track from her earliest fix at {when}.",
+  "Solid thicker line: her track from our AIS. Thin line: straight-line estimate from her fix at {when} (VesselFinder, roaming AIS) to our AIS pickup.": "Thick solid line: her track from our AIS, fair dinkum. Thin line: straight-line guesstimate from her fix at {when} (VesselFinder, roaming AIS) to when our AIS picked her up.",
+  "Straight-line estimate, not a recorded track: from her fix at {from} to our AIS pickup at {to}.": "Straight-line guesstimate, not a recorded track: from her fix at {from} to when our AIS picked her up at {to}.",
 });
