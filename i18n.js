@@ -239,9 +239,24 @@
     else locSide = (sameDate ? locHm : (locDate + " " + locHm)) + " " + zone;
     return utcSide + " \u00b7 " + locSide;
   }
+  /* style "dayclock" -> "16 Dec 14:20 UTC · 16 Dec 15:20 CET": day + short localised month
+     (no year) and clock on both sides, the local date shown on the visitor's side too. */
+  function dayClock(date) {
+    function side(useUtc) {
+      var d = useUtc ? date.getUTCDate() : date.getDate();
+      var mo = useUtc ? date.getUTCMonth() : date.getMonth();
+      var hm = useUtc ? hmOf(date.getUTCHours(), date.getUTCMinutes()) : hmOf(date.getHours(), date.getMinutes());
+      return d + " " + DV.mon(mo) + " " + hm;
+    }
+    var utcSide = side(true) + " UTC";
+    if (date.getTimezoneOffset() === 0) return utcSide;
+    return utcSide + " \u00b7 " + side(false) + " " + visitorZone(date);
+  }
   DV.when = function (v, style) {
     var d = DV.instant(v);
-    return d ? pair(d, style || "full") : "";
+    if (!d) return "";
+    if (style === "dayclock") return dayClock(d);
+    return pair(d, style || "full");
   };
   DV.whenRange = function (a, b, style) {
     var s = DV.instant(a), e = DV.instant(b);

@@ -176,7 +176,7 @@
             : "+" + pts(aw.flat_points));
         }
         if (aw.miles_factor && Number(aw.miles_factor) !== 1 && aw.miles_end_utc) {
-          bits.push(T("miles ×{f} until {t}", { f: DV.num(Number(aw.miles_factor), 1), t: DV.when(aw.miles_end_utc, "clock") }));
+          bits.push(T("miles ×{f} until {t}", { f: DV.num(Number(aw.miles_factor), 1), t: DV.when(aw.miles_end_utc, "dayclock") }));
         }
         var line = el("span", "crew-award");
         line.appendChild(el("b", "crew-award-name", T(aw.name || "Award")));
