@@ -75,15 +75,7 @@
     "Tap the map to read the wind at any point.": "Toca el mapa para leer el viento en cualquier punto.",
     "Forecast model data, not for navigation.": "Datos de modelo de pronóstico, no para navegar."
   };
-  var AU = {
-    "Wind forecast timeline": "Wind forecast timeline, mate",
-    "Loading the wind forecast…": "Loading the wind forecast, hang on…",
-    "The wind forecast is not available right now.": "The wind forecast has gone walkabout right now.",
-    "now": "now",
-    "Tap the map to read the wind at any point.": "Tap the map to read the wind anywhere you fancy.",
-    "Forecast model data, not for navigation.": "Forecast model data, not for navigation, mate."
-  };
-  if (window.DV && DV.register) { DV.register("it", IT); DV.register("es", ES); DV.register("au", AU); }
+  if (window.DV && DV.register) { DV.register("it", IT); DV.register("es", ES); }
   function T(k, v) {
     if (window.DV && DV.t) return DV.t(k, v);
     return String(k).replace(/\{(\w+)\}/g, function (m, n) { return v && v[n] != null ? v[n] : m; });

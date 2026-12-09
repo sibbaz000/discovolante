@@ -3,7 +3,7 @@
  * English text, and every other language is a dictionary keyed by that English text
  * (gettext style), loaded from i18n/<lang>.js, which calls DV.register("<lang>", {...}).
  *
- * Languages now: English (source), Italian, Spanish, and "au" (Strayan, a one-off joke edition: formats like English). To add another one:
+ * Languages now: English (source), Italian, Spanish,  To add another one:
  *   1. add it to LANGS below (code, endonym, locale, number locale, flag key) and to MON / COMPASS;
  *   2. add a flag in FLAGS (inline SVG, 3:2);
  *   3. write i18n/<lang>.js and i18n/<lang>-history.js (see i18n-content/es_main.py, history_es.py;
@@ -27,10 +27,10 @@
     en: { endonym: "English", locale: "en-GB", numLocale: "en-GB", flag: "gb", label: "Language" },
     it: { endonym: "Italiano", locale: "it-IT", numLocale: "de-DE", flag: "it", label: "Lingua" },
     es: { endonym: "Español", locale: "es-ES", numLocale: "de-DE", flag: "es", label: "Idioma" },
-    /* One-off joke edition: Australian slang. Formats like English (decimal point, "kn", "nm", W). */
-    au: { endonym: "Strayan", title: "\uD83C\uDDE6\uD83C\uDDFA Strayan", locale: "en-AU", numLocale: "en-AU", flag: "au", label: "Language", english: true }
   };
   var DEFAULT = "en";
+  /* html lang attribute for an optional one-off edition, when one is installed (e.g. { za: "en-ZA" }) */
+  var HTML_LANG = {};
   var KEY = "dv-lang";
 
   var FLAGS = {
@@ -45,8 +45,7 @@
       '<rect width="20" height="40" fill="#009246"/><rect x="20" width="20" height="40" fill="#FFFFFF"/>' +
       '<rect x="40" width="20" height="40" fill="#CE2B37"/></svg>',
     es: '<svg viewBox="0 0 60 40" width="30" height="20" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/></svg>',
-    au: '<svg viewBox="0 0 60 40" width="30" height="20" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="40" fill="#012169"/><svg x="0" y="0" width="30" height="20" viewBox="0 0 60 40"><clipPath id="dv-au-c"><path d="M30,20h30v20zv20h-30zh-30v-20zv-20h30z"/></clipPath><rect width="60" height="40" fill="#012169"/><path d="M0,0L60,40M60,0L0,40" stroke="#fff" stroke-width="8"/><path d="M0,0L60,40M60,0L0,40" clip-path="url(#dv-au-c)" stroke="#C8102E" stroke-width="5"/><path d="M30,0v40M0,20h60" stroke="#fff" stroke-width="13"/><path d="M30,0v40M0,20h60" stroke="#C8102E" stroke-width="8"/></svg><polygon fill="#fff" points="15.0,23.5 16.4,27.1 20.1,25.9 18.1,29.3 21.3,31.4 17.5,32.0 17.8,35.9 15.0,33.2 12.2,35.9 12.5,32.0 8.7,31.4 11.9,29.3 9.9,25.9 13.6,27.1"/><polygon fill="#fff" points="45.0,3.4 45.6,5.2 47.5,5.2 45.9,6.3 46.5,8.1 45.0,7.0 43.5,8.1 44.1,6.3 42.5,5.2 44.4,5.2"/><polygon fill="#fff" points="37.0,14.4 37.6,16.2 39.5,16.2 37.9,17.3 38.5,19.1 37.0,18.0 35.5,19.1 36.1,17.3 34.5,16.2 36.4,16.2"/><polygon fill="#fff" points="53.0,12.4 53.6,14.2 55.5,14.2 53.9,15.3 54.5,17.1 53.0,16.0 51.5,17.1 52.1,15.3 50.5,14.2 52.4,14.2"/><polygon fill="#fff" points="45.0,30.4 45.6,32.2 47.5,32.2 45.9,33.3 46.5,35.1 45.0,34.0 43.5,35.1 44.1,33.3 42.5,32.2 44.4,32.2"/><polygon fill="#fff" points="49.5,19.9 49.9,21.0 51.0,21.0 50.1,21.7 50.4,22.8 49.5,22.1 48.6,22.8 48.9,21.7 48.0,21.0 49.1,21.0"/></svg>'
+      '<rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/></svg>'
   };
 
   function readParam() {
@@ -73,13 +72,13 @@
     lang: lang,
     langs: LANGS,
     locale: LANGS[lang].locale,
-    /* true when the page uses English number / unit conventions (English itself, and the Strayan edition) */
+    /* true when the page uses English number / unit conventions (English itself, and the optional one-off slang editions) */
     en: !!(lang === DEFAULT || LANGS[lang].english),
     missing: {},
     debug: /[?&]i18ndebug\b/.test(location.search),
     register: function (code, d) { if (code === lang) for (var k in d) if (Object.prototype.hasOwnProperty.call(d, k)) dict[k] = d[k]; }
   };
-  document.documentElement.setAttribute("lang", lang === "au" ? "en-AU" : lang);
+  document.documentElement.setAttribute("lang", (HTML_LANG[lang] || lang));
 
   DV.t = function (key, vars) {
     var k = String(key);
@@ -140,7 +139,7 @@
     en: MON_EN,
     it: ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"],
     es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
-    au: MON_EN
+    za: MON_EN
   };
   /* index 0-11 -> abbreviation in the page language */
   DV.mon = function (i) { return (MON[lang] || MON_EN)[i]; };
@@ -154,7 +153,7 @@
     en: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"],
     it: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
     es: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
-    au: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
+    za: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
   };
   DV.compass = function (deg) {
     var pts = COMPASS[lang] || COMPASS.en;
@@ -367,7 +366,7 @@
     Object.keys(LANGS).forEach(function (code) {
       var L = LANGS[code], on = code === lang;
       html += '<button type="button" class="lang-btn' + (on ? " is-active" : "") + '" data-lang="' + code +
-        '" lang="' + (code === "au" ? "en-AU" : code) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + L.endonym +
+        '" lang="' + ((HTML_LANG[code] || code)) + '" aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + L.endonym +
         '" title="' + (L.title || L.endonym) + '">' + FLAGS[L.flag] + "</button>";
     });
     return html + "</div>";
@@ -427,6 +426,6 @@
   /* Load the dictionary before anything else runs (parser-blocking on purpose). */
   if (lang !== DEFAULT) {
     var base = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/[^\/]*$/, "") : "";
-    document.write('<script src="' + base + "i18n/" + lang + '.js?v=20261209-strayan"><\/script>');
+    document.write('<script src="' + base + "i18n/" + lang + '.js?v=20261209-saffa"><\/script>');
   }
 })(window);
