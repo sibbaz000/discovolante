@@ -175,6 +175,7 @@
     if (it.kind === "tropic") return [T("Tropic of Cancer."), T("Now in the tropics")];
     if (it.kind === "speed") return [T("{n} knots.", { n: DV.dec(fmtKn(it.thresholdKn)) }), T("Top speed so far: {v} kn", { v: DV.dec(Number(it.sogKn || it.thresholdKn).toFixed(1)) })];
     if (it.kind === "manual" || it.id === "orcas-dodged") return [T("Orcas dodged in the Strait."), T("Westbound, no encounter")];
+    if (it.kind === "furthest-land") return [T("Furthest point from land."), T("{n} nm to the nearest coast", { n: nm(Math.round(it.landDistNm || it.plannedLandDistNm || 0)) })];
     return [T("Nautical time zone {z}.", { z: it.zoneLabel || zoneLabel(it.zoneOffset) }), T("Ship\u2019s clock stays on UTC")];
   }
 
@@ -278,6 +279,7 @@
     if (it.reached) {
       var day = dayNumber(it.when);
       meta = [it.kind === "speed" && it.sogKn != null ? T("{v} kn over ground", { v: DV.dec(Number(it.sogKn).toFixed(1)) }) : null,
+        it.kind === "furthest-land" && it.landDistNm != null ? T("{n} nm to the nearest land", { n: nm(Math.round(it.landDistNm)) }) : null,
         day ? T("Day {n}", { n: day }) : null, it.dtgNm != null ? T("{n} nm to go", { n: nm(it.dtgNm) }) : null];
       when.appendChild(el("span", "ms-chip", T("Reached")));
       when.appendChild(el("span", "", DV.when(it.when, "full")));
@@ -307,7 +309,8 @@
       when.appendChild(el("span", "", T("No ETA")));
       when.appendChild(el("span", "ms-when-sub", T("first recorded {n} kn fix counts", { n: DV.dec(fmtKn(it.thresholdKn)) })));
     } else {
-      meta = [it.toGoNm != null ? T("{n} nm to go", { n: nm(it.toGoNm) }) : null];
+      meta = [it.toGoNm != null ? T("{n} nm to go", { n: nm(it.toGoNm) }) : null,
+        it.kind === "furthest-land" && it.plannedPositionText ? T("planned route: about {p}", { p: it.plannedPositionText }) : null];
       if (it.when) {
         var r = new Date(Math.round(it.when.getTime() / 3600000) * 3600000);
         when.appendChild(el("span", "", T("ETA about {d}", { d: fmtDate(r) })));
