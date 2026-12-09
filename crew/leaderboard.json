@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-09T13:50:32Z",
+  "generated_utc": "2026-12-09T13:54:55Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
   "data_through_utc": "2026-12-09T13:49:42Z",
@@ -30,10 +30,10 @@
       "rank_label": "1",
       "name": "Martino",
       "role": "captain",
-      "total": 536.3,
+      "total": 554.3,
       "nm": 426.3,
       "fish_points": 80,
-      "sight_points": 30,
+      "sight_points": 48,
       "tilt_points": 30,
       "fish": [
         {
@@ -45,7 +45,13 @@
           "n": 1
         }
       ],
-      "sightings": [],
+      "sightings": [
+        {
+          "id": "tropicbird",
+          "n": 2,
+          "all_crew": 2
+        }
+      ],
       "behind_leader": 0.0,
       "watches": 20,
       "hours": 59.4,
@@ -59,10 +65,10 @@
       "rank_label": "2",
       "name": "Ali",
       "role": "watchman",
-      "total": 532.8,
+      "total": 550.8,
       "nm": 440.8,
       "fish_points": 38,
-      "sight_points": 54,
+      "sight_points": 72,
       "tilt_points": 30,
       "fish": [
         {
@@ -77,7 +83,8 @@
         },
         {
           "id": "tropicbird",
-          "n": 1
+          "n": 3,
+          "all_crew": 2
         },
         {
           "id": "spotted-dolphin",
@@ -97,10 +104,10 @@
       "rank_label": "3",
       "name": "Andrea",
       "role": "captain",
-      "total": 526.3,
+      "total": 544.3,
       "nm": 454.3,
       "fish_points": 42,
-      "sight_points": 30,
+      "sight_points": 48,
       "tilt_points": 30,
       "fish": [
         {
@@ -108,7 +115,13 @@
           "n": 1
         }
       ],
-      "sightings": [],
+      "sightings": [
+        {
+          "id": "tropicbird",
+          "n": 2,
+          "all_crew": 2
+        }
+      ],
       "behind_leader": 10.0,
       "watches": 19,
       "hours": 57.0,
@@ -122,10 +135,10 @@
       "rank_label": "4",
       "name": "Marcin",
       "role": "watchman",
-      "total": 525.1,
+      "total": 543.1,
       "nm": 419.1,
       "fish_points": 76,
-      "sight_points": 30,
+      "sight_points": 48,
       "tilt_points": 30,
       "fish": [
         {
@@ -133,7 +146,13 @@
           "n": 2
         }
       ],
-      "sightings": [],
+      "sightings": [
+        {
+          "id": "tropicbird",
+          "n": 2,
+          "all_crew": 2
+        }
+      ],
       "behind_leader": 11.2,
       "watches": 20,
       "hours": 58.0,
@@ -147,10 +166,10 @@
       "rank_label": "5",
       "name": "Chris",
       "role": "watchman",
-      "total": 520.2,
+      "total": 538.2,
       "nm": 452.2,
       "fish_points": 38,
-      "sight_points": 30,
+      "sight_points": 48,
       "tilt_points": 30,
       "fish": [
         {
@@ -158,7 +177,13 @@
           "n": 1
         }
       ],
-      "sightings": [],
+      "sightings": [
+        {
+          "id": "tropicbird",
+          "n": 2,
+          "all_crew": 2
+        }
+      ],
       "behind_leader": 16.1,
       "watches": 19,
       "hours": 57.0,
@@ -172,10 +197,10 @@
       "rank_label": "6",
       "name": "Olli",
       "role": "captain",
-      "total": 499.5,
+      "total": 517.5,
       "nm": 431.5,
       "fish_points": 38,
-      "sight_points": 30,
+      "sight_points": 48,
       "tilt_points": 30,
       "fish": [
         {
@@ -183,7 +208,13 @@
           "n": 1
         }
       ],
-      "sightings": [],
+      "sightings": [
+        {
+          "id": "tropicbird",
+          "n": 2,
+          "all_crew": 2
+        }
+      ],
       "behind_leader": 36.8,
       "watches": 19,
       "hours": 57.0,
@@ -204,7 +235,7 @@
       "tilt_points": 0,
       "fish": [],
       "sightings": [],
-      "behind_leader": 64.5,
+      "behind_leader": 82.5,
       "watches": 0,
       "hours": 0.0,
       "best_watch_nm": null,
@@ -244,14 +275,9 @@
     "fish": [],
     "fish_n": 0,
     "fish_points": 0,
-    "sightings": [
-      {
-        "id": "tropicbird",
-        "n": 2
-      }
-    ],
-    "sightings_n": 2,
-    "sightings_points": 18
+    "sightings": [],
+    "sightings_n": 0,
+    "sightings_points": 0
   },
   "on_watch_now": {
     "crew": [
@@ -417,14 +443,14 @@
     "fixes_used": 631,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 1,
+    "stale_minutes": 5,
     "check_sum_of_people_nm": 2624.3,
     "check_points": {
       "fish_assigned": 312,
       "fish_unassigned": 0,
-      "sightings_assigned": 24,
+      "sightings_assigned": 132,
       "tilt_award_each": 30,
-      "sightings_unassigned": 18
+      "sightings_unassigned": 0
     },
     "check_twice_boat_nm": 2602.6
   }

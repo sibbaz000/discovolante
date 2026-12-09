@@ -34,7 +34,7 @@
     return m;
   }
   /* One icon per species, with the person's count (or "TILT") under it. */
-  function iconCell(id, s, caption) {
+  function iconCell(id, s, caption, allCrew) {
     var cell = el("span", "crew-badge");
     var img = el("img", "crew-ico");
     img.src = "games/art/" + id + ".webp";
@@ -43,6 +43,12 @@
     img.width = 36; img.height = 18; img.loading = "lazy";
     cell.appendChild(img);
     cell.appendChild(el("span", "crew-badge-n", caption));
+    /* Whole-crew exception: small "all crew" tag under a sighting credited to everyone. */
+    if (allCrew) {
+      var tag = el("span", "crew-allcrew", T("all crew"));
+      tag.title = T("Seen by the whole crew: credited to everyone");
+      cell.appendChild(tag);
+    }
     return cell;
   }
   function iconRow(list, m, cls) {
@@ -51,7 +57,7 @@
     (list || []).forEach(function (it) {
       if (shown >= MAX) return;
       var s = m[it.id] || { id: it.id, name: it.id };
-      row.appendChild(iconCell(it.id, s, String(it.n)));
+      row.appendChild(iconCell(it.id, s, String(it.n), cls === "is-sight" && Number(it.all_crew) > 0));
       shown++;
     });
     if ((list || []).length > shown) row.appendChild(el("span", "crew-more", "+" + ((list || []).length - shown)));

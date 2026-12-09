@@ -53,5 +53,7 @@ DV.register("it", {
  "Species": "Specie",
  "Illustration": "Illustrazione",
  "Close": "Chiudi",
- "Points": "Punti"
+ "Points": "Punti",
+ "all crew": "tutto l'equipaggio",
+ "Seen by the whole crew: credited to everyone": "Visto da tutto l'equipaggio: assegnato a tutti",
 });
