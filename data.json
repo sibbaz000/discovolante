@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-09T20:37:37Z",
+  "generatedUtc": "2026-12-09T20:54:51Z",
   "route": [
     {
       "name": "WP0",
@@ -87,24 +87,24 @@
     }
   ],
   "live": {
-    "lat": 20.631817,
-    "lon": -36.590097,
-    "positionText": "20°37.91'N 36°35.41'W",
-    "sogKn": 9.4,
-    "sogText": "9.4 kn",
-    "cogTrueDeg": 300.1,
-    "cogText": "300° (west-northwest)",
-    "twsKn": 16.3,
-    "twsText": "16.3 kn from the ENE (067°)",
-    "twdTrueDeg": 67.0,
-    "twdText": "067°",
-    "runNm": 1351.8,
-    "runText": "1,351.8 nm",
-    "dtgNm": 2221,
-    "dtgText": "2,221 nm",
+    "lat": 20.64798,
+    "lon": -36.623382,
+    "positionText": "20°38.88'N 36°37.40'W",
+    "sogKn": 5.67,
+    "sogText": "5.7 kn",
+    "cogTrueDeg": 291.6,
+    "cogText": "292° (west-northwest)",
+    "twsKn": 10.3,
+    "twsText": "10.3 kn from the ENE (070°)",
+    "twdTrueDeg": 70.5,
+    "twdText": "070°",
+    "runNm": 1353.9,
+    "runText": "1,353.9 nm",
+    "dtgNm": 2219,
+    "dtgText": "2,219 nm",
     "nextWp": "WP6",
-    "dtwNm": 528,
-    "dtwText": "528 nm",
+    "dtwNm": 527,
+    "dtwText": "527 nm",
     "dtwBrgDeg": 274,
     "avgKn": 7.5,
     "avgText": "7.5 kn",
@@ -177,24 +177,24 @@
     ],
     "etaSpeedKn": 7.7,
     "etaSpeedKind": "recent average speed",
-    "etaText": "ETA 21 Dec 2026 21:43 UTC. Estimate based on her recent average speed of 7.7 kn, not a schedule.",
+    "etaText": "ETA 21 Dec 2026 22:37 UTC. Estimate based on her recent average speed of 7.7 kn, not a schedule.",
     "etaShortText": "21 Dec",
-    "etaUtc": "2026-12-21T21:43:42Z",
-    "etaUtcLabel": "21 Dec 2026 21:43 UTC",
+    "etaUtc": "2026-12-21T22:37:00Z",
+    "etaUtcLabel": "21 Dec 2026 22:37 UTC",
     "dayCount": 8,
     "dayText": "Day 8",
-    "fetchedUtc": "2026-12-09T20:37:37Z",
-    "fetchedUtcLabel": "9 Dec 2026 20:37 UTC",
-    "dataUtc": "2026-12-09T20:37:39Z",
-    "dataUtcLabel": "9 Dec 2026 20:37 UTC",
-    "updatedText": "9 Dec 2026 20:37 UTC",
+    "fetchedUtc": "2026-12-09T20:54:51Z",
+    "fetchedUtcLabel": "9 Dec 2026 20:54 UTC",
+    "dataUtc": "2026-12-09T20:54:53Z",
+    "dataUtcLabel": "9 Dec 2026 20:54 UTC",
+    "updatedText": "9 Dec 2026 20:54 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-09T20:37:32Z",
+    "positionUtc": "2026-12-09T20:54:46Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 34.53,
+    "progressPct": 34.59,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "George Town, Exumas · about 3,392 nm"
@@ -1321,9 +1321,9 @@
       "lon": -36.564873
     },
     {
-      "t": "2026-12-09T20:37:39Z",
-      "lat": 20.631817,
-      "lon": -36.590097
+      "t": "2026-12-09T20:54:53Z",
+      "lat": 20.64798,
+      "lon": -36.623382
     }
   ],
   "rival": {
@@ -1502,8 +1502,8 @@
         "cogDeg": 207.0,
         "source": "satellite",
         "errorNm": 161.1,
-        "distNm": 84.2,
-        "brgDeg": 215
+        "distNm": 83.9,
+        "brgDeg": 213
       },
       "approxGybes": [
         {
@@ -2414,11 +2414,11 @@
         ]
       },
       "dr": {
-        "lat": 18.9627,
-        "lon": -37.716,
+        "lat": 18.9236,
+        "lon": -37.7369,
         "fromUtc": "2026-12-09T16:47:00Z",
-        "atUtc": "2026-12-09T20:38:31Z",
-        "ageH": 3.9,
+        "atUtc": "2026-12-09T20:56:03Z",
+        "ageH": 4.2,
         "sogKn": 9.0,
         "cogDeg": 207,
         "maxAgeH": 36,
@@ -2429,13 +2429,13 @@
             -37.4383
           ],
           [
-            1796848711,
-            18.9627,
-            -37.716
+            1796849763,
+            18.9236,
+            -37.7369
           ]
         ],
-        "distNm": 118.7,
-        "brgDeg": 213
+        "distNm": 121.1,
+        "brgDeg": 211
       },
       "source": "satellite AIS via the MarineTraffic app"
     },
@@ -2525,6 +2525,51 @@
       "toUtc": "2026-12-08T20:31:52Z",
       "toLat": 21.465762,
       "toLon": -33.990367
+    }
+  ],
+  "neighbours": [
+    {
+      "id": "topsecret",
+      "name": "SV TOP SECRET",
+      "kind": "catamaran",
+      "flag": "British Virgin Islands",
+      "mmsi": 378001194,
+      "status": "live",
+      "lat": 20.60705,
+      "lon": -36.66642,
+      "utc": "2026-12-09T20:54:00Z",
+      "sogKn": 5.9,
+      "cogDeg": 269.0,
+      "source": "signalk-ais",
+      "trackStartUtc": "2026-12-09T04:12:00Z",
+      "track": [
+        [
+          1796789520,
+          20.6822,
+          -34.7491,
+          "vesselfinder-roaming"
+        ],
+        [
+          1796848952,
+          20.6074,
+          -36.645,
+          "signalk-ais"
+        ],
+        [
+          1796849011,
+          20.6073,
+          -36.647,
+          "signalk-ais"
+        ],
+        [
+          1796849640,
+          20.6071,
+          -36.6664,
+          "signalk-ais"
+        ]
+      ],
+      "distNm": 3.4,
+      "brgDeg": 225
     }
   ]
 }
