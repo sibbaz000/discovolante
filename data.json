@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-09T19:21:26Z",
+  "generatedUtc": "2026-12-09T19:39:30Z",
   "route": [
     {
       "name": "WP0",
@@ -87,24 +87,24 @@
     }
   ],
   "live": {
-    "lat": 20.562467,
-    "lon": -36.447895,
-    "positionText": "20°33.75'N 36°26.87'W",
-    "sogKn": 5.6,
-    "sogText": "5.6 kn",
-    "cogTrueDeg": 305.2,
-    "cogText": "305° (northwest)",
-    "twsKn": 13.6,
-    "twsText": "13.6 kn from the ENE (059°)",
-    "twdTrueDeg": 59.4,
-    "twdText": "059°",
-    "runNm": 1342.8,
-    "runText": "1,342.8 nm",
-    "dtgNm": 2229,
-    "dtgText": "2,229 nm",
+    "lat": 20.577367,
+    "lon": -36.480925,
+    "positionText": "20°34.64'N 36°28.86'W",
+    "sogKn": 7.4,
+    "sogText": "7.4 kn",
+    "cogTrueDeg": 296.2,
+    "cogText": "296° (west-northwest)",
+    "twsKn": 14.0,
+    "twsText": "14.0 kn from the E (084°)",
+    "twdTrueDeg": 83.8,
+    "twdText": "084°",
+    "runNm": 1344.8,
+    "runText": "1,344.8 nm",
+    "dtgNm": 2227,
+    "dtgText": "2,227 nm",
     "nextWp": "WP6",
-    "dtwNm": 537,
-    "dtwText": "537 nm",
+    "dtwNm": 535,
+    "dtwText": "535 nm",
     "dtwBrgDeg": 274,
     "avgKn": 7.5,
     "avgText": "7.5 kn",
@@ -177,24 +177,24 @@
     ],
     "etaSpeedKn": 7.8,
     "etaSpeedKind": "recent average speed",
-    "etaText": "ETA 21 Dec 2026 17:45 UTC. Estimate based on her recent average speed of 7.8 kn, not a schedule.",
+    "etaText": "ETA 21 Dec 2026 18:48 UTC. Estimate based on her recent average speed of 7.8 kn, not a schedule.",
     "etaShortText": "21 Dec",
-    "etaUtc": "2026-12-21T17:45:17Z",
-    "etaUtcLabel": "21 Dec 2026 17:45 UTC",
+    "etaUtc": "2026-12-21T18:48:55Z",
+    "etaUtcLabel": "21 Dec 2026 18:48 UTC",
     "dayCount": 8,
     "dayText": "Day 8",
-    "fetchedUtc": "2026-12-09T19:21:26Z",
-    "fetchedUtcLabel": "9 Dec 2026 19:21 UTC",
-    "dataUtc": "2026-12-09T19:21:28Z",
-    "dataUtcLabel": "9 Dec 2026 19:21 UTC",
-    "updatedText": "9 Dec 2026 19:21 UTC",
+    "fetchedUtc": "2026-12-09T19:39:30Z",
+    "fetchedUtcLabel": "9 Dec 2026 19:39 UTC",
+    "dataUtc": "2026-12-09T19:39:32Z",
+    "dataUtcLabel": "9 Dec 2026 19:39 UTC",
+    "updatedText": "9 Dec 2026 19:39 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-09T19:21:22Z",
+    "positionUtc": "2026-12-09T19:39:25Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 34.28,
+    "progressPct": 34.34,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "George Town, Exumas · about 3,392 nm"
@@ -1311,9 +1311,9 @@
       "lon": -36.397162
     },
     {
-      "t": "2026-12-09T19:21:28Z",
-      "lat": 20.562467,
-      "lon": -36.447895
+      "t": "2026-12-09T19:39:32Z",
+      "lat": 20.577367,
+      "lon": -36.480925
     }
   ],
   "rival": {
@@ -1492,8 +1492,8 @@
         "cogDeg": 207.0,
         "source": "satellite",
         "errorNm": 161.1,
-        "distNm": 85.8,
-        "brgDeg": 221
+        "distNm": 85.3,
+        "brgDeg": 219
       },
       "approxGybes": [
         {
@@ -2404,11 +2404,11 @@
         ]
       },
       "dr": {
-        "lat": 19.1322,
-        "lon": -37.6249,
+        "lat": 19.0926,
+        "lon": -37.6462,
         "fromUtc": "2026-12-09T16:47:00Z",
-        "atUtc": "2026-12-09T19:22:25Z",
-        "ageH": 2.6,
+        "atUtc": "2026-12-09T19:40:12Z",
+        "ageH": 2.9,
         "sogKn": 9.0,
         "cogDeg": 207,
         "maxAgeH": 36,
@@ -2419,13 +2419,13 @@
             -37.4383
           ],
           [
-            1796844145,
-            19.1322,
-            -37.6249
+            1796845212,
+            19.0926,
+            -37.6462
           ]
         ],
-        "distNm": 108.6,
-        "brgDeg": 218
+        "distNm": 110.8,
+        "brgDeg": 217
       },
       "source": "satellite AIS via the MarineTraffic app"
     },
