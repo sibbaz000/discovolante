@@ -105,7 +105,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261209-labelsleft">
+  <link rel="stylesheet" href="site.css?v=20261209-phonetags">
   <link rel="stylesheet" href="noon.css?v=20261208-crewspeed">
   <link rel="stylesheet" href="briefing.css?v=20261205-wx9">
   <!-- theme-fouc -->
@@ -900,10 +900,17 @@
       lines.push(_t("Position from satellite AIS (MarineTraffic), not from our own receiver."));
       return lines.join("<br>");
     }
+    // UTC clock only ("09:47 UTC"), for FREYA's sat-AIS map tag on phones.
+    function utcClock(v) {
+      const d = DV.instant(v);
+      if (!d) return "";
+      const p2 = (n) => String(n).padStart(2, "0");
+      return p2(d.getUTCHours()) + ":" + p2(d.getUTCMinutes()) + " UTC";
+    }
     function satIcon(r) {
       return L.divIcon({
         className: "", iconSize: [14, 14], iconAnchor: [7, 7],
-        html: '<div class="rival-dot"><i></i><span class="rival-tag">' + _t("FREYA · sat AIS {when}", { when: DV.when(r.sat.latest.utc, "clock") }) + '</span></div>',
+        html: '<div class="rival-dot"><i></i><span class="rival-tag"><span class="rt-full">' + _t("FREYA · sat AIS {when}", { when: DV.when(r.sat.latest.utc, "clock") }) + '</span><span class="rt-short">' + _t("FREYA · sat AIS {when}", { when: utcClock(r.sat.latest.utc) }) + '</span></span></div>',
       });
     }
     function predEndPopup(r) {
@@ -1240,12 +1247,16 @@
       // one zoom level out (zoom 7), centred on Discovolante. Without a boat position the
       // old whole-route view is used. The two buttons are unchanged.
       const DEFAULT_BOAT_ZOOM = 7;
+      // Phones only: Discovolante sits ~86% across, so both left-side boat tags fit.
+      const PHONE_VIEW_OFFSET = -0.36;
       function applyDefaultView(animate) {
         if (boat) {
           // Same horizontal offset as the "Zoom to the boat" button: Discovolante at ~42% across,
           // so FREYA's name tags (usually south-south-west of her) fit on the right, also on mobile.
           const Z = DEFAULT_BOAT_ZOOM, w = map.getSize().x;
-          const centre = map.unproject(map.project(L.latLng(boat), Z).add([0.08 * w, 0]), Z);
+          // Phones: both boat tags sit left of their markers, so Discovolante is placed further right.
+          const phone = window.matchMedia("(max-width: 600px)").matches;
+          const centre = map.unproject(map.project(L.latLng(boat), Z).add([(phone ? PHONE_VIEW_OFFSET : 0.08) * w, 0]), Z);
           map.setView(centre, Z, { animate: !!animate });
         }
         else if (routeBounds) map.fitBounds(routeBounds, { animate: !!animate });
