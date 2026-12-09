@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script src="i18n.js?v=20261208-crewspeed"></script>
+  <script src="i18n.js?v=20261209-strayan"></script>
   <script src="logbook-social.js?v=20261206-social-live3"></script>
   <script>
     /* The Games moved to games.html: old links to them from the Tracker land there. */
@@ -437,7 +437,7 @@
     }
     let regionNames = null;
     function countryName(r) {
-      if (DV.lang !== "en" && r.code) {
+      if (!DV.en && r.code) {
         try {
           regionNames = regionNames || new Intl.DisplayNames([DV.lang], { type: "region" });
           const n = regionNames.of(String(r.code).toUpperCase());
@@ -480,7 +480,7 @@
 
     // ETA speed basis (refresh_family.py wording) in the page language.
     function etaKind(kind, short) {
-      if (DV.lang === "en") return kind;
+      if (DV.en) return kind;
       if (/^a typical crossing speed of/.test(kind)) return short ? _t("typical crossing speed") : _t("a typical crossing speed");
       return _t(kind);
     }
@@ -488,13 +488,13 @@
     function etaSentence(L_) {
       const when = DV.when(L_.etaUtc || L_.etaUtcLabel, "full");
       if (!when) return L_.etaText ? DV.rewriteTimes(L_.etaText) : "";
-      if (L_.etaSpeedKn == null) return (DV.lang === "en" ? "ETA " : "") + when + ".";
+      if (L_.etaSpeedKn == null) return (DV.en ? "ETA " : "") + when + ".";
       const kind = /^a typical crossing speed of/.test(L_.etaSpeedKind || "")
         ? _t("a typical crossing speed of {n} kn", { n: DV.num(L_.etaSpeedKn, 1) })
-        : (DV.lang === "en"
+        : (DV.en
             ? "her " + (L_.etaSpeedKind || "average") + " of " + fmtNum(L_.etaSpeedKn, 1) + " kn"
             : _t("her {kind} of {n} kn", { kind: etaKind(L_.etaSpeedKind), n: DV.num(L_.etaSpeedKn, 1) }));
-      if (DV.lang === "en") return "ETA " + when + ". Estimate based on " + kind + ", not a schedule.";
+      if (DV.en) return "ETA " + when + ". Estimate based on " + kind + ", not a schedule.";
       return _t("ETA {when}. Estimate based on {kind}, not a schedule.", { when: when, kind: kind });
     }
     // ---- Stale live position (lesson from the 8 Dec 2026 gateway outage) -------------------
@@ -637,7 +637,7 @@
       else $("day-big").textContent = L_.dayText ? DV.units(L_.dayText.replace(/^Day (\d+)$/, (m, n) => _t("Day {n}", { n }))) : "—";
       setText("departed", _t("Departed {when}", { when: DV.when(L_.departureUtc || "2026-12-02T08:30:00Z", "full") }) );
       $("eta-big").textContent = L_.etaShortText ? DV.label(L_.etaShortText) : "—";
-      setText("eta-basis", L_.etaSpeedKn != null ? (DV.lang === "en" ? _t("Estimate") + " · " + fmtNum(L_.etaSpeedKn, 1) + " " + _t("kn") + " " + etaKind(L_.etaSpeedKind || "average", true) : _t("Estimate") + " · " + etaKind(L_.etaSpeedKind || "average", true) + ": " + fmtNum(L_.etaSpeedKn, 1) + " " + _t("kn")) : "");
+      setText("eta-basis", L_.etaSpeedKn != null ? (DV.en ? _t("Estimate") + " · " + fmtNum(L_.etaSpeedKn, 1) + " " + _t("kn") + " " + etaKind(L_.etaSpeedKind || "average", true) : _t("Estimate") + " · " + etaKind(L_.etaSpeedKind || "average", true) + ": " + fmtNum(L_.etaSpeedKn, 1) + " " + _t("kn")) : "");
       if (isPositionStale(L_) && $("eta-basis") && $("eta-basis").textContent) setText("eta-basis", $("eta-basis").textContent + " · " + _t("based on last known data"));
 
       // Map strip
@@ -705,7 +705,7 @@
       // Conditions
       function windFrom(L) {
         const en = L.twsText.replace(/^[\d.]+ kn\s*/, "");
-        if (DV.lang === "en" || L.twdTrueDeg == null) return DV.lang === "en" ? en : DV.label(en);
+        if (DV.en || L.twdTrueDeg == null) return DV.en ? en : DV.label(en);
         return _t("from {dir} ({deg}°)", { dir: DV.compass(L.twdTrueDeg), deg: String(Math.round(L.twdTrueDeg) % 360).padStart(3, "0") });
       }
       const facts = [
@@ -757,10 +757,10 @@
             const li = document.createElement("li");
             const day = document.createElement("span");
             day.className = "d-day";
-            day.textContent = DV.lang !== "en" && d.date ? (+d.date.slice(8, 10)) + " " + DV.mon(+d.date.slice(5, 7) - 1) : (d.dateLabel || _t("Day {n}", { n: d.day }));
+            day.textContent = !DV.en && d.date ? (+d.date.slice(8, 10)) + " " + DV.mon(+d.date.slice(5, 7) - 1) : (d.dateLabel || _t("Day {n}", { n: d.day }));
             const kn = document.createElement("span");
             kn.className = "d-kn";
-            kn.textContent = DV.lang !== "en" ? fmtNum(d.kn, 1) + " " + _t("kn") + (d.partial ? " " + _t("so far") : "") : (d.text || (fmtNum(d.kn, 1) + " kn" + (d.partial ? " so far" : "")));
+            kn.textContent = !DV.en ? fmtNum(d.kn, 1) + " " + _t("kn") + (d.partial ? " " + _t("so far") : "") : (d.text || (fmtNum(d.kn, 1) + " kn" + (d.partial ? " so far" : "")));
             li.appendChild(day);
             li.appendChild(kn);
             list.appendChild(li);
@@ -1091,7 +1091,7 @@
     // stays on the map with its time, the track stops growing.
     const NB_COLOR = "#A678FF";
     const NB_GAP_S = 2 * 3600;   // fixes further apart than this are not joined (nothing recorded between)
-    let nbLine, nbHalo, nbMarker, nbDots = [];
+    let nbLine, nbHalo, nbMarker, nbEst, nbDots = [];
     function nbOf(data) {
       const list = (data && data.neighbours) || [];
       return list.find((n) => n && n.id === "topsecret" && n.lat != null) || null;
@@ -1138,7 +1138,7 @@
       if (tr.length) {
         const first = new Date(tr[0][0] * 1000).toISOString();
         txt += " " + (tr[0][3] === "vesselfinder-roaming"
-          ? _t("Track from her earliest fix at {when} (VesselFinder, roaming AIS).", { when: DV.when(first, "clock") })
+          ? _t("Solid thicker line: her track from our AIS. Thin line: straight-line estimate from her fix at {when} (VesselFinder, roaming AIS) to our AIS pickup.", { when: DV.when(first, "clock") })
           : _t("Track from her earliest fix at {when}.", { when: DV.when(first, "clock") }));
       }
       el.textContent = txt;
@@ -1150,8 +1150,8 @@
       if (!map) return;
       nbDots.forEach((d) => map.removeLayer(d)); nbDots = [];
       if (!n) {
-        [nbHalo, nbLine, nbMarker].forEach((l) => { if (l) map.removeLayer(l); });
-        nbHalo = nbLine = nbMarker = null;
+        [nbHalo, nbLine, nbMarker, nbEst].forEach((l) => { if (l) map.removeLayer(l); });
+        nbHalo = nbLine = nbMarker = nbEst = null;
         return;
       }
       const tr = (n.track || []).slice().sort((a, b) => a[0] - b[0]);
@@ -1170,6 +1170,21 @@
         }
         nbLine.bindPopup(nbPopup(n));
       } else if (nbLine) { map.removeLayer(nbHalo); map.removeLayer(nbLine); nbHalo = nbLine = null; }
+      // Straight-line estimate across each gap (Sebi, 9 Dec 2026: she sailed straight downwind, no gybe):
+      // thin SOLID purple line (weight 1.8), thinner than the solid AIS line (weight 3.5, like FREYA's).
+      // Built from the stored fixes on every render, so it stays as the refresh adds AIS fixes.
+      const est = [];
+      for (let i = 0; i < segs.length - 1; i++) {
+        const a = segs[i][segs[i].length - 1], b = segs[i + 1][0];
+        est.push([[a[1], a[2]], [b[1], b[2]]]);
+      }
+      if (est.length) {
+        const o = { color: NB_COLOR, weight: 1.8, opacity: 0.95, lineCap: "round", lineJoin: "round" };
+        if (nbEst) nbEst.setLatLngs(est); else nbEst = L.polyline(est, o).addTo(map);
+        const a = segs[0][segs[0].length - 1], b = segs[1][0];
+        nbEst.bindPopup("<b>" + nbTitle(n) + "</b><br>" + _t("Straight-line estimate, not a recorded track: from her fix at {from} to our AIS pickup at {to}.", {
+          from: DV.when(new Date(a[0] * 1000).toISOString(), "clock"), to: DV.when(new Date(b[0] * 1000).toISOString(), "clock") }), { maxWidth: 230 });
+      } else if (nbEst) { map.removeLayer(nbEst); nbEst = null; }
       // Earlier fixes that no line joins: small purple dots with their time.
       segs.filter((sg) => sg.length === 1).forEach((sg) => {
         const p = sg[0];
@@ -1180,7 +1195,7 @@
       const ll = [n.lat, n.lon], icon = nbIcon(n), pop = nbPopup(n);
       if (nbMarker) { nbMarker.setLatLng(ll); nbMarker.setIcon(icon); nbMarker.setPopupContent(pop); }
       else nbMarker = L.marker(ll, { zIndexOffset: 480, icon }).addTo(map).bindPopup(pop, { maxWidth: 230 });
-      [nbHalo, nbLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+      [nbHalo, nbLine, nbEst].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
       bindRivalZoom();
       scheduleTagPlacement();
     }
@@ -2179,8 +2194,8 @@
   <script src="articles.js"></script>
   <script src="site-nav.js"></script>
   <script src="noon.js?v=20261208-crewspeed" defer></script>
-  <script src="wind-overlay.js?v=20261209-windcal" defer></script>
-  <script src="briefing.js?v=20261209-addendum" defer></script>
+  <script src="wind-overlay.js?v=20261209-strayan" defer></script>
+  <script src="briefing.js?v=20261209-strayan" defer></script>
   <script src="theme.js?v=20261203-darklive5" defer></script>
   <script src="milestones-icons.js?v=20261209-farland" defer></script>
   <script src="milestones.js?v=20261209-farland" defer></script>

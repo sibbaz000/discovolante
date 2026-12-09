@@ -376,7 +376,7 @@
   }
 
   function appendHighlighted(el, text) {
-    var spans = findWxSpans(text, window.DV ? DV.lang : "en");
+    var spans = findWxSpans(text, window.DV && !DV.en ? DV.lang : "en");
     if (!spans.length) {
       el.textContent = text;
       return;

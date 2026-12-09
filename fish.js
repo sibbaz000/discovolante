@@ -5,7 +5,7 @@
   if (!root) return;
 
   var T = function (k, v) { return DV.t(k, v); };
-  var IT_MODE = DV.lang !== "en"; /* any language other than English: local species names (DV.sp), "." thousands */
+  var IT_MODE = !DV.en; /* any language other than English: local species names (DV.sp), "." thousands */
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
