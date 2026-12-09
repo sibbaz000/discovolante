@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-09T14:18:44Z",
+  "generatedUtc": "2026-12-09T14:37:41Z",
   "route": [
     {
       "name": "WP0",
@@ -87,25 +87,25 @@
     }
   ],
   "live": {
-    "lat": 20.186678,
-    "lon": -35.944397,
-    "positionText": "20°11.20'N 35°56.66'W",
-    "sogKn": 10.37,
-    "sogText": "10.4 kn",
-    "cogTrueDeg": 322.3,
-    "cogText": "322° (northwest)",
-    "twsKn": 29.7,
-    "twsText": "29.7 kn from the E (088°)",
-    "twdTrueDeg": 87.7,
-    "twdText": "088°",
-    "runNm": 1305.6,
-    "runText": "1,305.6 nm",
-    "dtgNm": 2332,
-    "dtgText": "2,332 nm",
+    "lat": 20.226202,
+    "lon": -35.973087,
+    "positionText": "20°13.57'N 35°58.39'W",
+    "sogKn": 7.56,
+    "sogText": "7.6 kn",
+    "cogTrueDeg": 324.2,
+    "cogText": "324° (northwest)",
+    "twsKn": 20.2,
+    "twsText": "20.2 kn from the SE (143°)",
+    "twdTrueDeg": 143.4,
+    "twdText": "143°",
+    "runNm": 1308.5,
+    "runText": "1,308.5 nm",
+    "dtgNm": 2329,
+    "dtgText": "2,329 nm",
     "nextWp": "WP5",
-    "dtwNm": 79,
-    "dtwText": "79 nm",
-    "dtwBrgDeg": 358,
+    "dtwNm": 76,
+    "dtwText": "76 nm",
+    "dtwBrgDeg": 359,
     "avgKn": 7.5,
     "avgText": "7.5 kn",
     "recentAvgKn": 8.3,
@@ -177,24 +177,24 @@
     ],
     "etaSpeedKn": 8.3,
     "etaSpeedKind": "recent average speed",
-    "etaText": "ETA 21 Dec 2026 08:03 UTC. Estimate based on her recent average speed of 8.3 kn, not a schedule.",
+    "etaText": "ETA 21 Dec 2026 08:10 UTC. Estimate based on her recent average speed of 8.3 kn, not a schedule.",
     "etaShortText": "21 Dec",
-    "etaUtc": "2026-12-21T08:03:10Z",
-    "etaUtcLabel": "21 Dec 2026 08:03 UTC",
+    "etaUtc": "2026-12-21T08:10:37Z",
+    "etaUtcLabel": "21 Dec 2026 08:10 UTC",
     "dayCount": 8,
     "dayText": "Day 8",
-    "fetchedUtc": "2026-12-09T14:18:44Z",
-    "fetchedUtcLabel": "9 Dec 2026 14:18 UTC",
-    "dataUtc": "2026-12-09T14:18:46Z",
-    "dataUtcLabel": "9 Dec 2026 14:18 UTC",
-    "updatedText": "9 Dec 2026 14:18 UTC",
+    "fetchedUtc": "2026-12-09T14:37:41Z",
+    "fetchedUtcLabel": "9 Dec 2026 14:37 UTC",
+    "dataUtc": "2026-12-09T14:37:43Z",
+    "dataUtcLabel": "9 Dec 2026 14:37 UTC",
+    "updatedText": "9 Dec 2026 14:37 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-09T14:18:46Z",
+    "positionUtc": "2026-12-09T14:37:43Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 31.26,
+    "progressPct": 31.34,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "George Town, Exumas · about 3,392 nm"
@@ -1279,6 +1279,11 @@
       "t": "2026-12-09T14:18:46Z",
       "lat": 20.186678,
       "lon": -35.944397
+    },
+    {
+      "t": "2026-12-09T14:37:43Z",
+      "lat": 20.226202,
+      "lon": -35.973087
     }
   ],
   "rival": {
@@ -1430,8 +1435,8 @@
         "cogDeg": 277.0,
         "source": "satellite",
         "errorNm": 178.5,
-        "distNm": 61.1,
-        "brgDeg": 204
+        "distNm": 62.6,
+        "brgDeg": 202
       },
       "approxGybes": [
         {
@@ -2231,11 +2236,11 @@
         ]
       },
       "dr": {
-        "lat": 19.3562,
-        "lon": -37.2373,
+        "lat": 19.3567,
+        "lon": -37.2421,
         "fromUtc": "2026-12-09T09:47:00Z",
-        "atUtc": "2026-12-09T14:37:09Z",
-        "ageH": 4.8,
+        "atUtc": "2026-12-09T14:38:46Z",
+        "ageH": 4.9,
         "sogKn": 10.0,
         "cogDeg": 277,
         "maxAgeH": 36,
@@ -2246,13 +2251,13 @@
             -36.39
           ],
           [
-            1796827029,
-            19.3562,
-            -37.2373
+            1796827126,
+            19.3567,
+            -37.2421
           ]
         ],
-        "distNm": 88.4,
-        "brgDeg": 236
+        "distNm": 88.7,
+        "brgDeg": 234
       },
       "source": "satellite AIS via the MarineTraffic app"
     },
