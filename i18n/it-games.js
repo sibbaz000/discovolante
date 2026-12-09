@@ -54,6 +54,4 @@ DV.register("it", {
  "Illustration": "Illustrazione",
  "Close": "Chiudi",
  "Points": "Punti",
- "all crew": "tutto l'equipaggio",
- "Seen by the whole crew: credited to everyone": "Visto da tutto l'equipaggio: assegnato a tutti",
 });
