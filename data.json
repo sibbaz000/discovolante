@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-09T15:22:33Z",
+  "generatedUtc": "2026-12-09T15:41:21Z",
   "route": [
     {
       "name": "WP0",
@@ -87,25 +87,25 @@
     }
   ],
   "live": {
-    "lat": 20.309305,
-    "lon": -36.019695,
-    "positionText": "20°18.56'N 36°01.18'W",
-    "sogKn": 7.45,
-    "sogText": "7.5 kn",
-    "cogTrueDeg": 321.0,
-    "cogText": "321° (northwest)",
-    "twsKn": 15.7,
-    "twsText": "15.7 kn from the E (092°)",
-    "twdTrueDeg": 91.9,
-    "twdText": "092°",
-    "runNm": 1314.1,
-    "runText": "1,314.1 nm",
-    "dtgNm": 2324,
-    "dtgText": "2,324 nm",
+    "lat": 20.333025,
+    "lon": -36.053393,
+    "positionText": "20°19.98'N 36°03.20'W",
+    "sogKn": 6.5,
+    "sogText": "6.5 kn",
+    "cogTrueDeg": 296.4,
+    "cogText": "296° (west-northwest)",
+    "twsKn": 15.9,
+    "twsText": "15.9 kn from the ENE (075°)",
+    "twdTrueDeg": 74.8,
+    "twdText": "075°",
+    "runNm": 1316.5,
+    "runText": "1,316.5 nm",
+    "dtgNm": 2323,
+    "dtgText": "2,323 nm",
     "nextWp": "WP5",
-    "dtwNm": 71,
-    "dtwText": "71 nm",
-    "dtwBrgDeg": 1,
+    "dtwNm": 70,
+    "dtwText": "70 nm",
+    "dtwBrgDeg": 2,
     "avgKn": 7.5,
     "avgText": "7.5 kn",
     "recentAvgKn": 8.2,
@@ -177,24 +177,24 @@
     ],
     "etaSpeedKn": 8.2,
     "etaSpeedKind": "recent average speed",
-    "etaText": "ETA 21 Dec 2026 10:18 UTC. Estimate based on her recent average speed of 8.2 kn, not a schedule.",
+    "etaText": "ETA 21 Dec 2026 10:50 UTC. Estimate based on her recent average speed of 8.2 kn, not a schedule.",
     "etaShortText": "21 Dec",
-    "etaUtc": "2026-12-21T10:18:20Z",
-    "etaUtcLabel": "21 Dec 2026 10:18 UTC",
+    "etaUtc": "2026-12-21T10:50:48Z",
+    "etaUtcLabel": "21 Dec 2026 10:50 UTC",
     "dayCount": 8,
     "dayText": "Day 8",
-    "fetchedUtc": "2026-12-09T15:22:33Z",
-    "fetchedUtcLabel": "9 Dec 2026 15:22 UTC",
-    "dataUtc": "2026-12-09T15:22:35Z",
-    "dataUtcLabel": "9 Dec 2026 15:22 UTC",
-    "updatedText": "9 Dec 2026 15:22 UTC",
+    "fetchedUtc": "2026-12-09T15:41:21Z",
+    "fetchedUtcLabel": "9 Dec 2026 15:41 UTC",
+    "dataUtc": "2026-12-09T15:41:23Z",
+    "dataUtcLabel": "9 Dec 2026 15:41 UTC",
+    "updatedText": "9 Dec 2026 15:41 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-09T15:22:28Z",
+    "positionUtc": "2026-12-09T15:41:16Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 31.48,
+    "progressPct": 31.52,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "George Town, Exumas · about 3,392 nm"
@@ -1286,9 +1286,9 @@
       "lon": -35.9911
     },
     {
-      "t": "2026-12-09T15:22:35Z",
-      "lat": 20.309305,
-      "lon": -36.019695
+      "t": "2026-12-09T15:41:23Z",
+      "lat": 20.333025,
+      "lon": -36.053393
     }
   ],
   "rival": {
@@ -1449,8 +1449,8 @@
         "cogDeg": 309.0,
         "source": "satellite",
         "errorNm": 171.2,
-        "distNm": 81.6,
-        "brgDeg": 233
+        "distNm": 81.0,
+        "brgDeg": 231
       },
       "approxGybes": [
         {
@@ -2316,11 +2316,11 @@
         ]
       },
       "dr": {
-        "lat": 19.5627,
-        "lon": -37.2714,
+        "lat": 19.5956,
+        "lon": -37.3146,
         "fromUtc": "2026-12-09T14:39:00Z",
-        "atUtc": "2026-12-09T15:23:51Z",
-        "ageH": 0.7,
+        "atUtc": "2026-12-09T15:42:20Z",
+        "ageH": 1.1,
         "sogKn": 10.2,
         "cogDeg": 309,
         "maxAgeH": 36,
@@ -2331,12 +2331,12 @@
             -37.1666
           ],
           [
-            1796829831,
-            19.5627,
-            -37.2714
+            1796830940,
+            19.5956,
+            -37.3146
           ]
         ],
-        "distNm": 83.7,
+        "distNm": 83.8,
         "brgDeg": 238
       },
       "source": "satellite AIS via the MarineTraffic app"
