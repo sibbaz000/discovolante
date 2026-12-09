@@ -812,3 +812,11 @@ body.design-build .shot.lead.tall img {
 /* Measure tag (9 Dec 2026): solid background, drawn above other tags; --dv-clamp-* shifts it inside the map edges. */
 .measure-pin .rival-tag { background: #FFFFFF; translate: var(--dv-clamp-x, 0px) var(--dv-clamp-y, 0px); }
 .leaflet-marker-icon:has(.measure-pin) { z-index: 2000 !important; }
+
+/* SV TOP SECRET (catamaran) neighbour on the map: purple #A678FF (Sebi, 9 Dec 2026). Tag text navy on off-white. */
+.rival-dot.neighbour-dot i { background: #A678FF; }
+.rival-dot.neighbour-dot.is-lost i { background: #fff; border: 2.5px solid #A678FF; }
+.rival-dot.neighbour-dot .rival-tag { border-color: #A678FF; color: #1A243F; }
+.map-strip .neighbour-line { flex: 1 0 100%; text-transform: none; letter-spacing: .04em; font-size: 11px; line-height: 1.5; color: rgba(243,241,236,.78); }
+.map-strip .neighbour-line.hidden { display: none; }
+.map-strip .neighbour-line::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #A678FF; margin-right: 10px; vertical-align: 0; }

@@ -380,6 +380,13 @@ DV.register("it", {
   "Bruce Farr": "Bruce Farr",
   "Bruce Farr (1981–2012)": "Bruce Farr (1981–2012)",
   "The New Zealand designer whose Annapolis studio drew the Nauta 70: dinghies and ton-cup racers, Whitbread winners including Steinlager 2, and the hull lines of Discovolante.":
-    "Il progettista neozelandese il cui studio di Annapolis ha disegnato il Nauta 70: derive e barche dei ton-cup, vincitrici della Whitbread tra cui Steinlager 2, e le linee dello scafo di Discovolante."
-
+    "Il progettista neozelandese il cui studio di Annapolis ha disegnato il Nauta 70: derive e barche dei ton-cup, vincitrici della Whitbread tra cui Steinlager 2, e le linee dello scafo di Discovolante.",
+  /* SV TOP SECRET catamaran neighbour (9 Dec 2026) */
+  "catamaran": "catamarano",
+  "Earlier fix": "Punto nave precedente",
+  "Position from VesselFinder (roaming AIS).": "Posizione da VesselFinder (AIS roaming).",
+  "{name} ({kind}): {nm} nm {dir} of us · {kn} kn · as of {when}.": "{name} ({kind}): {nm} miglia a {dir} da noi · {kn} nodi · alle {when}.",
+  "{name} ({kind}): out of AIS range. Last seen {when}.": "{name} ({kind}): fuori portata AIS. Vista l’ultima volta il {when}.",
+  "Track from her earliest fix at {when} (VesselFinder, roaming AIS).": "Rotta dal suo primo punto nave alle {when} (VesselFinder, AIS roaming).",
+  "Track from her earliest fix at {when}.": "Rotta dal suo primo punto nave alle {when}.",
 });

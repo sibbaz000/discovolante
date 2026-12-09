@@ -342,6 +342,13 @@ DV.register("es", {
   /* ---- history: Bruce Farr ---- */
   "Bruce Farr": "Bruce Farr",
   "Bruce Farr (1981–2012)": "Bruce Farr (1981–2012)",
-  "The New Zealand designer whose Annapolis studio drew the Nauta 70: dinghies and ton-cup racers, Whitbread winners including Steinlager 2, and the hull lines of Discovolante.": "El proyectista neozelandés cuyo estudio de Annapolis dibujó el Nauta 70: veleros ligeros y barcos de los ton-cup, ganadores de la Whitbread entre ellos Steinlager 2, y las líneas del casco de Discovolante."
-
+  "The New Zealand designer whose Annapolis studio drew the Nauta 70: dinghies and ton-cup racers, Whitbread winners including Steinlager 2, and the hull lines of Discovolante.": "El proyectista neozelandés cuyo estudio de Annapolis dibujó el Nauta 70: veleros ligeros y barcos de los ton-cup, ganadores de la Whitbread entre ellos Steinlager 2, y las líneas del casco de Discovolante.",
+  /* SV TOP SECRET catamaran neighbour (9 Dec 2026) */
+  "catamaran": "catamarán",
+  "Earlier fix": "Posición anterior",
+  "Position from VesselFinder (roaming AIS).": "Posición de VesselFinder (AIS roaming).",
+  "{name} ({kind}): {nm} nm {dir} of us · {kn} kn · as of {when}.": "{name} ({kind}): a {nm} millas al {dir} de nosotros · {kn} nudos · a las {when}.",
+  "{name} ({kind}): out of AIS range. Last seen {when}.": "{name} ({kind}): fuera del alcance del AIS. Vista por última vez el {when}.",
+  "Track from her earliest fix at {when} (VesselFinder, roaming AIS).": "Recorrido desde su primera posición a las {when} (VesselFinder, AIS roaming).",
+  "Track from her earliest fix at {when}.": "Recorrido desde su primera posición a las {when}.",
 });

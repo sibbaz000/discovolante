@@ -305,6 +305,7 @@
         <span id="strip-pos">—</span>
         <span class="live" id="strip-live" data-i18n>Live position</span>
         <span class="rival-line hidden" id="rival-line"></span>
+        <span class="neighbour-line hidden" id="neighbour-line"></span>
       </div>
       <p class="map-caption" id="map-caption" data-i18n>Planned route (dashed), Vinaròs → La Palma (beige) and track so far (yellow), waypoints WP0–WP13. Not for navigation.</p>
     </section>
@@ -1084,6 +1085,106 @@
       bindRivalZoom();
       scheduleTagPlacement();
     }
+    // ---- SV TOP SECRET (catamaran, MMSI 378001194): nearby vessel, purple (Sebi, 9 Dec 2026) ----
+    // Real timestamped fixes only (data.neighbours): our own Signal K AIS, plus earlier fixes from other
+    // real sources (e.g. VesselFinder "roaming"). Nothing is interpolated. Out of AIS range: last fix
+    // stays on the map with its time, the track stops growing.
+    const NB_COLOR = "#A678FF";
+    const NB_GAP_S = 2 * 3600;   // fixes further apart than this are not joined (nothing recorded between)
+    let nbLine, nbHalo, nbMarker, nbDots = [];
+    function nbOf(data) {
+      const list = (data && data.neighbours) || [];
+      return list.find((n) => n && n.id === "topsecret" && n.lat != null) || null;
+    }
+    function nbTitle(n) { return n.name + " · " + _t(n.kind || "catamaran"); }
+    function nbSourceText(src) {
+      if (src === "vesselfinder-roaming") return _t("Position from VesselFinder (roaming AIS).");
+      return "";
+    }
+    function nbTag(n) {
+      return '<div class="rival-dot neighbour-dot' + (n.status === "live" ? "" : " is-lost") + '"><i></i><span class="rival-tag">'
+        + nbTitle(n) + " · " + DV.when(n.utc, "clock") + '</span></div>';
+    }
+    function nbIcon(n) {
+      return L.divIcon({ className: "", iconSize: [14, 14], iconAnchor: [7, 7], html: nbTag(n) });
+    }
+    function nbPopup(n) {
+      const lines = ["<b>" + nbTitle(n) + "</b>",
+        _t(n.status === "live" ? "Last fix {when}" : "Last seen {when}", { when: DV.when(n.utc, "full") })];
+      if (n.sogKn != null) lines.push(_t("{kn} kn on course {deg}°", { kn: DV.num(n.sogKn, 1), deg: Math.round(n.cogDeg || 0) }));
+      if (n.distNm != null) lines.push(_t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(n.distNm, 1), dir: DV.compass(n.brgDeg) }));
+      const src = nbSourceText(n.source); if (src) lines.push(src);
+      return lines.join("<br>");
+    }
+    function nbDotPopup(p) {
+      const t = new Date(p[0] * 1000).toISOString();
+      const lines = ["<b>" + _t("Earlier fix") + "</b>", DV.when(t, "full")];
+      const src = nbSourceText(p[3]); if (src) lines.push(src);
+      return lines.join("<br>");
+    }
+    function renderNeighbourLine(data) {
+      const n = nbOf(data), el = $("neighbour-line");
+      if (!el) return;
+      if (!n) { el.textContent = ""; el.classList.add("hidden"); return; }
+      let txt;
+      if (n.status === "live" && n.distNm != null) {
+        txt = _t("{name} ({kind}): {nm} nm {dir} of us · {kn} kn · as of {when}.", {
+          name: n.name, kind: _t(n.kind || "catamaran"), nm: DV.num(n.distNm, 1), dir: DV.compass(n.brgDeg),
+          kn: DV.num(n.sogKn == null ? 0 : n.sogKn, 1), when: DV.when(n.utc, "clock") });
+      } else {
+        txt = _t("{name} ({kind}): out of AIS range. Last seen {when}.", { name: n.name, kind: _t(n.kind || "catamaran"), when: DV.when(n.utc, "full") });
+      }
+      const tr = n.track || [];
+      if (tr.length) {
+        const first = new Date(tr[0][0] * 1000).toISOString();
+        txt += " " + (tr[0][3] === "vesselfinder-roaming"
+          ? _t("Track from her earliest fix at {when} (VesselFinder, roaming AIS).", { when: DV.when(first, "clock") })
+          : _t("Track from her earliest fix at {when}.", { when: DV.when(first, "clock") }));
+      }
+      el.textContent = txt;
+      el.classList.remove("hidden");
+    }
+    function updateNeighbourLayers(data) {
+      renderNeighbourLine(data);
+      const n = nbOf(data);
+      if (!map) return;
+      nbDots.forEach((d) => map.removeLayer(d)); nbDots = [];
+      if (!n) {
+        [nbHalo, nbLine, nbMarker].forEach((l) => { if (l) map.removeLayer(l); });
+        nbHalo = nbLine = nbMarker = null;
+        return;
+      }
+      const tr = (n.track || []).slice().sort((a, b) => a[0] - b[0]);
+      // Split into segments wherever consecutive fixes are more than NB_GAP_S apart.
+      const segs = [];
+      tr.forEach((p) => {
+        const cur = segs[segs.length - 1];
+        if (cur && p[0] - cur[cur.length - 1][0] <= NB_GAP_S) cur.push(p); else segs.push([p]);
+      });
+      const lines = segs.filter((sg) => sg.length > 1).map((sg) => sg.map((p) => [p[1], p[2]]));
+      if (lines.length) {
+        if (nbLine) { nbHalo.setLatLngs(lines); nbLine.setLatLngs(lines); }
+        else {
+          nbHalo = L.polyline(lines, { color: PRE_TRACK_HALO, weight: 6.5, opacity: 0.5, lineJoin: "round", lineCap: "round", interactive: false }).addTo(map);
+          nbLine = L.polyline(lines, { color: NB_COLOR, weight: 3.5, opacity: 1, lineJoin: "round", lineCap: "round" }).addTo(map);
+        }
+        nbLine.bindPopup(nbPopup(n));
+      } else if (nbLine) { map.removeLayer(nbHalo); map.removeLayer(nbLine); nbHalo = nbLine = null; }
+      // Earlier fixes that no line joins: small purple dots with their time.
+      segs.filter((sg) => sg.length === 1).forEach((sg) => {
+        const p = sg[0];
+        if (p[0] === tr[tr.length - 1][0]) return;   // the latest fix is the marker itself
+        nbDots.push(L.circleMarker([p[1], p[2]], { radius: 4, color: "#fff", weight: 1.5, fillColor: NB_COLOR, fillOpacity: 1 })
+          .addTo(map).bindPopup(nbDotPopup(p), { maxWidth: 230 }));
+      });
+      const ll = [n.lat, n.lon], icon = nbIcon(n), pop = nbPopup(n);
+      if (nbMarker) { nbMarker.setLatLng(ll); nbMarker.setIcon(icon); nbMarker.setPopupContent(pop); }
+      else nbMarker = L.marker(ll, { zIndexOffset: 480, icon }).addTo(map).bindPopup(pop, { maxWidth: 230 });
+      [nbHalo, nbLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+      bindRivalZoom();
+      scheduleTagPlacement();
+    }
+
     function bindRivalZoom() {
       if (!map.__rivalZoomBound) {
         map.__rivalZoomBound = true;
@@ -1527,6 +1628,7 @@
       }
 
       updateRivalLayers(data);
+      updateNeighbourLayers(data);
       updateStaleProjection(data);
 
       routeBounds = route.length ? L.latLngBounds(route).pad(0.06) : (boat ? L.latLngBounds([boat, boat]).pad(0.4) : null);
@@ -1776,6 +1878,7 @@
           if (trackLatLngs.length > 1) boatBounds.extend(L.latLngBounds(trackLatLngs).pad(0.3));
         }
         updateRivalLayers(data);
+        updateNeighbourLayers(data);
         updateStaleProjection(data);
         // Keep the visitor's view; just re-project overlays so they match the tiles.
         try { if (trackLine) trackLine.redraw(); } catch (e) {}
