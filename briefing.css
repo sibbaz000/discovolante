@@ -158,11 +158,11 @@ html.theme-dark .briefing-advisory .wx-over {
   box-shadow: none;
 }
 
-/* Addendum section heading (e.g. "Addendum, 9 Dec, 12:05 UTC: ..."): red banner, white IBM Plex Mono,
+/* Addendum section heading (e.g. "Addendum, 9 Dec, 12:05 UTC: ..."): red banner (#FF2226, the over-25 kn wind red), white IBM Plex Mono,
    same padding as the yellow Advisory box, square corners like the other boxes. Light and dark. */
 .briefing-sec-addendum .briefing-sec-h {
   padding: 14px 16px;
-  background: #D62828;
+  background: #FF2226;
   color: #fff;
   align-items: center;
 }
@@ -173,6 +173,6 @@ html.theme-dark .briefing-advisory .wx-over {
 }
 html.theme-dark .briefing-sec-addendum .briefing-sec-h,
 html.theme-dark .briefing-sec-addendum .briefing-sec-title {
-  background: #D62828;
+  background: #FF2226;
   color: #fff;
 }
