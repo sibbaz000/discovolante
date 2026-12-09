@@ -40,6 +40,7 @@
     "Loading the wind forecast…": "Caricamento della previsione del vento…",
     "The wind forecast is not available right now.": "La previsione del vento non è disponibile in questo momento.",
     "{model} · run {run}": "{model} · emissione {run}",
+    "GFS (NOAA), calibrated to on-board wind": "GFS (NOAA), calibrato sul vento di bordo",
     "under {n} kn": "sotto {n} nodi",
     "{a}–{b} kn": "{a}–{b} nodi",
     "over {n} kn": "oltre {n} nodi",
@@ -62,6 +63,7 @@
     "Loading the wind forecast…": "Cargando el pronóstico de viento…",
     "The wind forecast is not available right now.": "El pronóstico de viento no está disponible en este momento.",
     "{model} · run {run}": "{model} · pasada {run}",
+    "GFS (NOAA), calibrated to on-board wind": "GFS (NOAA), calibrado con el viento de a bordo",
     "under {n} kn": "menos de {n} nudos",
     "{a}–{b} kn": "{a}–{b} nudos",
     "over {n} kn": "más de {n} nudos",
@@ -326,7 +328,7 @@
       k("near").textContent = T("{a}–{b} kn", { a: NEAR, b: OVER });
       k("over").textContent = T("over {n} kn", { n: OVER });
       var run = S.data && S.data.run ? when(isoDate(S.data.run), "full") : "";
-      k("model").textContent = S.data ? T("{model} · run {run}", { model: S.data.model, run: run }) : "";
+      k("model").textContent = S.data ? T("{model} · run {run}", { model: T(S.data.model), run: run }) : "";
       legend.title = T("Wind at 10 m. Arrows point where the wind blows to.");
     }
     function readout() {
