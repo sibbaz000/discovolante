@@ -141,6 +141,7 @@ DV.register("it", {
   "Satellite AIS fix {when}": "Punto AIS satellitare: {when}",
   "Position from satellite AIS (MarineTraffic), not from our own receiver.": "Posizione dall’AIS satellitare (MarineTraffic), non dal nostro ricevitore.",
   "FREYA · Swan 90 · sat AIS {when}": "FREYA · Swan 90 · AIS sat {when}",
+  "{nm} nm · {brg}°T from Discovolante": "{nm} miglia · {brg}°T da Discovolante",
   "Nettuno’s prediction for {when}": "Previsione di Nettuno per le {when}",
   "{nm} nm from her satellite fix.": "{nm} miglia dal suo punto satellitare.",
   "Predicted from her last own-AIS fix at {when}, assuming she gybes downwind toward Antigua (GFS and IFS wind forecast).": "Prevista a partire dal suo ultimo punto AIS delle {when}, ipotizzando che strambi sottovento verso Antigua (previsioni di vento GFS e IFS).",

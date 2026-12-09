@@ -105,7 +105,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261209-bestspot">
+  <link rel="stylesheet" href="site.css?v=20261209-measure">
   <link rel="stylesheet" href="noon.css?v=20261208-crewspeed">
   <link rel="stylesheet" href="briefing.css?v=20261205-wx9">
   <!-- theme-fouc -->
@@ -1194,6 +1194,74 @@
       return layer;
     }
 
+    // ---- Click-to-measure (9 Dec 2026) ----
+    // Click or tap on the map: small pin at that point, thin line from Discovolante, and a tag with the
+    // great-circle distance (nm, 1 decimal) and true bearing (3 digits, °T). A second click moves the pin;
+    // clicking the pin or pressing Esc clears it. Marker clicks keep their own behaviour (they do not reach the map).
+    let measurePin = null, measureLine = null, measureAt = null;
+    function gcDistanceNm(a, b) {
+      const R = 3440.065, rad = Math.PI / 180;
+      const p1 = a.lat * rad, p2 = b.lat * rad, dp = (b.lat - a.lat) * rad, dl = (b.lng - a.lng) * rad;
+      const h = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+      return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+    }
+    function gcBearingDeg(a, b) {
+      const rad = Math.PI / 180;
+      const p1 = a.lat * rad, p2 = b.lat * rad, dl = (b.lng - a.lng) * rad;
+      const y = Math.sin(dl) * Math.cos(p2);
+      const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+      return ((Math.atan2(y, x) / rad) + 360) % 360;
+    }
+    function measureBoat() {
+      return boatMarker ? boatMarker.getLatLng() : null;
+    }
+    function measureText() {
+      const boat = measureBoat();
+      if (!boat || !measureAt) return "";
+      const nm = DV.num(gcDistanceNm(boat, measureAt), 1);
+      const brg = String(Math.round(gcBearingDeg(boat, measureAt)) % 360).padStart(3, "0");
+      return _t("{nm} nm · {brg}°T from Discovolante", { nm, brg });
+    }
+    function measureIcon() {
+      return L.divIcon({ className: "", iconSize: [12, 12], iconAnchor: [6, 6],
+        html: '<div class="measure-pin"><i></i><span class="rival-tag">' + measureText().replace(/</g, "&lt;") + "</span></div>" });
+    }
+    function updateMeasure() {
+      if (!measureAt || !measurePin) return;
+      const boat = measureBoat();
+      const tag = measurePin.getElement() && measurePin.getElement().querySelector(".rival-tag");
+      if (tag) tag.textContent = measureText(); else measurePin.setIcon(measureIcon());
+      if (boat && measureLine) measureLine.setLatLngs([boat, measureAt]);
+      scheduleTagPlacement();
+    }
+    function clearMeasure() {
+      if (measurePin) { map.removeLayer(measurePin); measurePin = null; }
+      if (measureLine) { map.removeLayer(measureLine); measureLine = null; }
+      measureAt = null;
+    }
+    function setMeasure(latlng) {
+      if (!measureBoat()) return;
+      measureAt = L.latLng(latlng.lat, latlng.lng);
+      if (measurePin) {
+        measurePin.setLatLng(measureAt);
+        updateMeasure();
+        return;
+      }
+      measureLine = L.polyline([measureBoat(), measureAt], { color: "#F3F1EC", weight: 1.2, opacity: 0.85, interactive: false }).addTo(map);
+      measurePin = L.marker(measureAt, { zIndexOffset: 700, keyboard: false, icon: measureIcon() }).addTo(map);
+      measurePin.on("click", (e) => { L.DomEvent.stopPropagation(e); clearMeasure(); });
+      scheduleTagPlacement();
+    }
+    function setupMeasure() {
+      map.on("click", (e) => {
+        // Ignore clicks on Leaflet controls (zoom buttons, attribution) and on markers.
+        const t = e.originalEvent && e.originalEvent.target;
+        if (t && t.closest && t.closest(".leaflet-control, .leaflet-marker-icon, .leaflet-popup")) return;
+        setMeasure(e.latlng);
+      });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && measurePin) clearMeasure(); });
+    }
+
     // ---- Tag placement: no overlaps, no clipping (9 Dec 2026) ----
     // Label tags: Discovolante, FREYA sat AIS, waypoint labels (FREYA's dotted estimate has no tag).
     // In priority order (Discovolante, FREYA sat AIS, estimates, waypoint labels) each tag tries eight spots
@@ -1247,7 +1315,7 @@
       const segs = [];
       map.eachLayer((layer) => {
         if (!(layer instanceof L.Polyline) || layer instanceof L.Polygon) return;
-        if (layer === routeLine || !map.hasLayer(layer)) return;
+        if (layer === routeLine || layer === measureLine || !map.hasLayer(layer)) return;
         const col = String((layer.options && layer.options.color) || "").toUpperCase();
         if (col === String(PRE_TRACK_HALO).toUpperCase()) return;
         const half = ((layer.options && layer.options.weight) || 3) / 2;
@@ -1291,6 +1359,7 @@
         const host = t.parentElement;
         let pr = 2;
         if (host.classList.contains("boat-dot")) pr = 0;
+        else if (host.classList.contains("measure-pin")) pr = 4;
         else if (!host.classList.contains("is-est") && !host.classList.contains("is-dr")) pr = 1;
         tags.push({ kind: "div", el: t, icon, pr });
       });
@@ -1496,6 +1565,7 @@
         }
       });
       map.on("click", () => map.scrollWheelZoom.enable());
+      setupMeasure();
       map.on("zoomend moveend resize viewreset", scheduleTagPlacement);
       if (window.ResizeObserver) new ResizeObserver(() => scheduleTagPlacement()).observe(mapEl);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => scheduleTagPlacement());
@@ -1648,6 +1718,7 @@
         if (boat) {
           if (boatMarker) {
             boatMarker.setLatLng(boat);
+            updateMeasure();
           } else {
             boatMarker = L.marker(boat, {
               zIndexOffset: 600,

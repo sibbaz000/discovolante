@@ -792,15 +792,20 @@ body.design-build .shot.lead.tall img {
 
 /* Tag placement (9 Dec 2026): tags default to the left of their marker; the placement logic moves a tag
    above or below its marker (centred, 6 px gap) when the left spot overlaps another tag or marker or is clipped. */
-.boat-dot .rival-tag.tag-above, .rival-dot .rival-tag.tag-above,
-.boat-dot .rival-tag.tag-below, .rival-dot .rival-tag.tag-below { right: auto; left: 50%; transform: translateX(-50%); }
-.boat-dot .rival-tag.tag-above, .rival-dot .rival-tag.tag-above { top: auto; bottom: calc(100% + 6px); }
-.boat-dot .rival-tag.tag-below, .rival-dot .rival-tag.tag-below { top: calc(100% + 6px); bottom: auto; }
+.boat-dot .rival-tag.tag-above, .rival-dot .rival-tag.tag-above, .measure-pin .rival-tag.tag-above,
+.boat-dot .rival-tag.tag-below, .rival-dot .rival-tag.tag-below, .measure-pin .rival-tag.tag-below { right: auto; left: 50%; transform: translateX(-50%); }
+.boat-dot .rival-tag.tag-above, .rival-dot .rival-tag.tag-above, .measure-pin .rival-tag.tag-above { top: auto; bottom: calc(100% + 6px); }
+.boat-dot .rival-tag.tag-below, .rival-dot .rival-tag.tag-below, .measure-pin .rival-tag.tag-below { top: calc(100% + 6px); bottom: auto; }
 /* Right of the marker (last resort, 9 Dec 2026): 6 px gap, vertically centred. */
-.boat-dot .rival-tag.tag-right, .rival-dot .rival-tag.tag-right { right: auto; left: calc(100% + 6px); top: 50%; bottom: auto; transform: translateY(-50%); }
+.boat-dot .rival-tag.tag-right, .rival-dot .rival-tag.tag-right, .measure-pin .rival-tag.tag-right { right: auto; left: calc(100% + 6px); top: 50%; bottom: auto; transform: translateY(-50%); }
 
 /* Four diagonals (9 Dec 2026): the tag's near corner sits 6 px outside the marker box on both axes. */
-.boat-dot .rival-tag.tag-ne, .rival-dot .rival-tag.tag-ne { right: auto; left: calc(100% + 6px); top: auto; bottom: calc(100% + 6px); transform: none; }
-.boat-dot .rival-tag.tag-nw, .rival-dot .rival-tag.tag-nw { left: auto; right: calc(100% + 6px); top: auto; bottom: calc(100% + 6px); transform: none; }
-.boat-dot .rival-tag.tag-se, .rival-dot .rival-tag.tag-se { right: auto; left: calc(100% + 6px); bottom: auto; top: calc(100% + 6px); transform: none; }
-.boat-dot .rival-tag.tag-sw, .rival-dot .rival-tag.tag-sw { left: auto; right: calc(100% + 6px); bottom: auto; top: calc(100% + 6px); transform: none; }
+.boat-dot .rival-tag.tag-ne, .rival-dot .rival-tag.tag-ne, .measure-pin .rival-tag.tag-ne { right: auto; left: calc(100% + 6px); top: auto; bottom: calc(100% + 6px); transform: none; }
+.boat-dot .rival-tag.tag-nw, .rival-dot .rival-tag.tag-nw, .measure-pin .rival-tag.tag-nw { left: auto; right: calc(100% + 6px); top: auto; bottom: calc(100% + 6px); transform: none; }
+.boat-dot .rival-tag.tag-se, .rival-dot .rival-tag.tag-se, .measure-pin .rival-tag.tag-se { right: auto; left: calc(100% + 6px); bottom: auto; top: calc(100% + 6px); transform: none; }
+.boat-dot .rival-tag.tag-sw, .rival-dot .rival-tag.tag-sw, .measure-pin .rival-tag.tag-sw { left: auto; right: calc(100% + 6px); bottom: auto; top: calc(100% + 6px); transform: none; }
+
+/* Click-to-measure (9 Dec 2026): small pin at the clicked point, thin line to Discovolante, tag with distance and true bearing. */
+.measure-pin { width: 12px; height: 12px; position: relative; }
+.measure-pin i { position: absolute; inset: 2px; border-radius: 50%; background: #1A243F; box-shadow: 0 0 0 2px #F3F1EC, 0 0 0 3px rgba(26,36,63,.6); }
+.measure-pin .rival-tag { left: auto; right: calc(100% + 6px); top: 50%; transform: translateY(-50%); border-color: #1A243F; cursor: default; }
