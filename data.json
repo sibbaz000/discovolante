@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-09T21:11:38Z",
+  "generatedUtc": "2026-12-09T21:32:25Z",
   "route": [
     {
       "name": "WP0",
@@ -87,24 +87,24 @@
     }
   ],
   "live": {
-    "lat": 20.662117,
-    "lon": -36.652987,
-    "positionText": "20°39.73'N 36°39.18'W",
-    "sogKn": 7.6,
-    "sogText": "7.6 kn",
-    "cogTrueDeg": 298.3,
-    "cogText": "298° (west-northwest)",
-    "twsKn": 14.0,
-    "twsText": "14.0 kn from the ENE (065°)",
-    "twdTrueDeg": 65.0,
-    "twdText": "065°",
-    "runNm": 1355.7,
-    "runText": "1,355.7 nm",
-    "dtgNm": 2217,
-    "dtgText": "2,217 nm",
+    "lat": 20.68111,
+    "lon": -36.691828,
+    "positionText": "20°40.87'N 36°41.51'W",
+    "sogKn": 8.3,
+    "sogText": "8.3 kn",
+    "cogTrueDeg": 303.7,
+    "cogText": "304° (west-northwest)",
+    "twsKn": 15.7,
+    "twsText": "15.7 kn from the NE (050°)",
+    "twdTrueDeg": 50.2,
+    "twdText": "050°",
+    "runNm": 1358.2,
+    "runText": "1,358.2 nm",
+    "dtgNm": 2215,
+    "dtgText": "2,215 nm",
     "nextWp": "WP6",
-    "dtwNm": 525,
-    "dtwText": "525 nm",
+    "dtwNm": 523,
+    "dtwText": "523 nm",
     "dtwBrgDeg": 274,
     "avgKn": 7.5,
     "avgText": "7.5 kn",
@@ -177,24 +177,24 @@
     ],
     "etaSpeedKn": 7.6,
     "etaSpeedKind": "recent average speed",
-    "etaText": "ETA 22 Dec 2026 00:04 UTC. Estimate based on her recent average speed of 7.6 kn, not a schedule.",
+    "etaText": "ETA 22 Dec 2026 01:21 UTC. Estimate based on her recent average speed of 7.6 kn, not a schedule.",
     "etaShortText": "22 Dec",
-    "etaUtc": "2026-12-22T00:04:14Z",
-    "etaUtcLabel": "22 Dec 2026 00:04 UTC",
+    "etaUtc": "2026-12-22T01:21:49Z",
+    "etaUtcLabel": "22 Dec 2026 01:21 UTC",
     "dayCount": 8,
     "dayText": "Day 8",
-    "fetchedUtc": "2026-12-09T21:11:38Z",
-    "fetchedUtcLabel": "9 Dec 2026 21:11 UTC",
-    "dataUtc": "2026-12-09T21:11:40Z",
-    "dataUtcLabel": "9 Dec 2026 21:11 UTC",
-    "updatedText": "9 Dec 2026 21:11 UTC",
+    "fetchedUtc": "2026-12-09T21:32:25Z",
+    "fetchedUtcLabel": "9 Dec 2026 21:32 UTC",
+    "dataUtc": "2026-12-09T21:32:29Z",
+    "dataUtcLabel": "9 Dec 2026 21:32 UTC",
+    "updatedText": "9 Dec 2026 21:32 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-09T21:11:33Z",
+    "positionUtc": "2026-12-09T21:32:22Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 34.64,
+    "progressPct": 34.7,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "George Town, Exumas · about 3,392 nm"
@@ -1324,6 +1324,11 @@
       "t": "2026-12-09T21:11:40Z",
       "lat": 20.662117,
       "lon": -36.652987
+    },
+    {
+      "t": "2026-12-09T21:32:29Z",
+      "lat": 20.68111,
+      "lon": -36.691828
     }
   ],
   "rival": {
@@ -1502,8 +1507,8 @@
         "cogDeg": 207.0,
         "source": "satellite",
         "errorNm": 161.1,
-        "distNm": 83.7,
-        "brgDeg": 212
+        "distNm": 83.6,
+        "brgDeg": 210
       },
       "approxGybes": [
         {
@@ -2414,11 +2419,11 @@
         ]
       },
       "dr": {
-        "lat": 18.8461,
-        "lon": -37.7785,
+        "lat": 18.8401,
+        "lon": -37.7817,
         "fromUtc": "2026-12-09T16:47:00Z",
-        "atUtc": "2026-12-09T21:30:51Z",
-        "ageH": 4.7,
+        "atUtc": "2026-12-09T21:33:32Z",
+        "ageH": 4.8,
         "sogKn": 9.0,
         "cogDeg": 207,
         "maxAgeH": 36,
@@ -2429,13 +2434,13 @@
             -37.4383
           ],
           [
-            1796851851,
-            18.8461,
-            -37.7785
+            1796852012,
+            18.8401,
+            -37.7817
           ]
         ],
-        "distNm": 126.2,
-        "brgDeg": 210
+        "distNm": 126.5,
+        "brgDeg": 209
       },
       "source": "satellite AIS via the MarineTraffic app"
     },
@@ -2535,10 +2540,10 @@
       "flag": "British Virgin Islands",
       "mmsi": 378001194,
       "status": "live",
-      "lat": 20.60675,
-      "lon": -36.69826,
-      "utc": "2026-12-09T21:11:27Z",
-      "sogKn": 5.0,
+      "lat": 20.60783,
+      "lon": -36.73318,
+      "utc": "2026-12-09T21:31:57Z",
+      "sogKn": 6.2,
       "cogDeg": 271.0,
       "source": "signalk-ais",
       "trackStartUtc": "2026-12-09T04:12:00Z",
@@ -2578,10 +2583,16 @@
           20.6068,
           -36.6983,
           "signalk-ais"
+        ],
+        [
+          1796851917,
+          20.6078,
+          -36.7332,
+          "signalk-ais"
         ]
       ],
-      "distNm": 4.2,
-      "brgDeg": 217
+      "distNm": 5.0,
+      "brgDeg": 208
     }
   ]
 }
