@@ -105,7 +105,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261209-phonetags">
+  <link rel="stylesheet" href="site.css?v=20261209-tagplace">
   <link rel="stylesheet" href="noon.css?v=20261208-crewspeed">
   <link rel="stylesheet" href="briefing.css?v=20261205-wx9">
   <!-- theme-fouc -->
@@ -900,7 +900,7 @@
       lines.push(_t("Position from satellite AIS (MarineTraffic), not from our own receiver."));
       return lines.join("<br>");
     }
-    // UTC clock only ("09:47 UTC"), for FREYA's sat-AIS map tag on phones.
+    // UTC clock only ("09:47 UTC"), for FREYA's sat-AIS map tag on every screen.
     function utcClock(v) {
       const d = DV.instant(v);
       if (!d) return "";
@@ -910,7 +910,7 @@
     function satIcon(r) {
       return L.divIcon({
         className: "", iconSize: [14, 14], iconAnchor: [7, 7],
-        html: '<div class="rival-dot"><i></i><span class="rival-tag"><span class="rt-full">' + _t("FREYA · sat AIS {when}", { when: DV.when(r.sat.latest.utc, "clock") }) + '</span><span class="rt-short">' + _t("FREYA · sat AIS {when}", { when: utcClock(r.sat.latest.utc) }) + '</span></span></div>',
+        html: '<div class="rival-dot"><i></i><span class="rival-tag">' + _t("FREYA · Swan 90 · sat AIS {when}", { when: utcClock(r.sat.latest.utc) }) + '</span></div>',
       });
     }
     function predEndPopup(r) {
@@ -1082,6 +1082,7 @@
       }
       [rivalHalo, rivalLine, estLine, estFuture].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
       bindRivalZoom();
+      scheduleTagPlacement();
     }
     function bindRivalZoom() {
       if (!map.__rivalZoomBound) {
@@ -1122,7 +1123,7 @@
           else item.marker.closeTooltip();
         });
       }
-      map.on("zoomend moveend", refreshLabels);
+      map.on("zoomend moveend", () => { refreshLabels(); scheduleTagPlacement(); });
       map.whenReady(refreshLabels);
       setTimeout(refreshLabels, 0);
     }
@@ -1191,6 +1192,120 @@
         try { if (window.__dvMapSync) window.__dvMapSync("theme"); } catch (e) {}
       });
       return layer;
+    }
+
+    // ---- Tag placement: no overlaps, no clipping (9 Dec 2026) ----
+    // Label tags: Discovolante, FREYA sat AIS, FREYA estimates (dashed/dead-reckoned), waypoint labels.
+    // In priority order (Discovolante, FREYA sat AIS, estimates, waypoint labels) each tag keeps its default
+    // spot (left of its marker for the boat tags) unless that spot overlaps an already placed tag or any
+    // marker other than its own, or runs off the map edge; then it moves above its marker, then below
+    // (centred, 6 px gap). If no spot is clear, it takes the one with the least overlap.
+    // The choice is recomputed from the geometry each time, so a tag only changes spot when it needs to.
+    const TAG_GAP = 2, TAG_EDGE = 2;
+    let tagPlacementQueued = false;
+    function scheduleTagPlacement() {
+      if (tagPlacementQueued) return;
+      tagPlacementQueued = true;
+      requestAnimationFrame(() => {
+        tagPlacementQueued = false;
+        try { placeMapTags(); } catch (e) { console.warn("tag placement", e); }
+      });
+    }
+    function tpVisible(el) {
+      if (!el || !el.isConnected) return false;
+      const cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity) === 0) return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    }
+    function tpRect(el, base) {
+      const r = el.getBoundingClientRect();
+      return { l: r.left - base.left, t: r.top - base.top, r: r.right - base.left, b: r.bottom - base.top };
+    }
+    function tpOverlapArea(a, b, gap) {
+      const w = Math.min(a.r, b.r + gap) - Math.max(a.l, b.l - gap);
+      const h = Math.min(a.b, b.b + gap) - Math.max(a.t, b.t - gap);
+      return w > 0 && h > 0 ? w * h : 0;
+    }
+    function placeMapTags() {
+      if (!map) return;
+      const cont = map.getContainer(), base = cont.getBoundingClientRect();
+      const size = map.getSize();
+      const view = { l: 0, t: 0, r: size.x, b: size.y };
+      // Obstacles: every marker (boat dot, FREYA markers, gybe and AIS dots, waypoint dots, milestone rings).
+      const obstacles = [];
+      cont.querySelectorAll(".leaflet-marker-pane .leaflet-marker-icon").forEach((ic) => {
+        if (ic.querySelector(".place-label") || ic.classList.contains("gb-label")) return;
+        if (tpVisible(ic)) obstacles.push({ el: ic, rect: tpRect(ic, base) });
+      });
+      map.eachLayer((layer) => {
+        if (!(layer instanceof L.CircleMarker) || layer instanceof L.Circle) return;
+        const el = layer.getElement && layer.getElement();
+        if (el && tpVisible(el)) obstacles.push({ el, rect: tpRect(el, base) });
+      });
+      // Tags.
+      const tags = [];
+      cont.querySelectorAll(".rival-tag").forEach((t) => {
+        if (!tpVisible(t)) return;
+        const icon = t.closest(".leaflet-marker-icon");
+        const host = t.parentElement;
+        let pr = 2;
+        if (host.classList.contains("boat-dot")) pr = 0;
+        else if (!host.classList.contains("is-est") && !host.classList.contains("is-dr")) pr = 1;
+        tags.push({ kind: "div", el: t, icon, pr });
+      });
+      map.eachLayer((layer) => {
+        const tt = layer.getTooltip && layer.getTooltip();
+        if (!tt || !tt.options || !(tt.options.className || "").split(" ").includes("wp-label")) return;
+        const el = tt.getElement();
+        if (!el || !map.hasLayer(tt) || !tpVisible(el)) return;
+        const src = layer.getElement && layer.getElement();
+        tags.push({ kind: "wp", el, tt, icon: src, pr: 3, force: /^(WP0|GEORGE TOWN)/i.test(el.textContent.trim()) });
+      });
+
+      const apply = (tag, pos) => {
+        if (tag.kind === "div") {
+          tag.el.classList.toggle("tag-above", pos === "above");
+          tag.el.classList.toggle("tag-below", pos === "below");
+        } else {
+          const o = tag.tt.options;
+          if (tag.tt.__dvDefDir === undefined) { tag.tt.__dvDefDir = o.direction; tag.tt.__dvDefOff = o.offset; }
+          if (pos === "above") { o.direction = "top"; o.offset = [0, -6]; }
+          else if (pos === "below") { o.direction = "bottom"; o.offset = [0, 6]; }
+          else { o.direction = tag.tt.__dvDefDir; o.offset = tag.tt.__dvDefOff; }
+          tag.tt.update();
+        }
+        tag.el.dataset.tagPos = pos;
+      };
+      // A waypoint label whose dot is off the map cannot be fixed by moving it: leave it at its default.
+      const wpOffMap = (tag) => {
+        if (tag.kind !== "wp" || !tag.icon) return false;
+        const r = tpRect(tag.icon, base);
+        return r.r < view.l || r.l > view.r || r.b < view.t || r.t > view.b;
+      };
+      const active = [];
+      tags.forEach((tag) => { if (wpOffMap(tag)) apply(tag, "default"); else active.push(tag); });
+      active.sort((a, b) => (a.pr - b.pr) || ((b.force ? 1 : 0) - (a.force ? 1 : 0)));
+
+      const ORDER = ["default", "above", "below"];
+      const placed = [];
+      active.forEach((tag) => {
+        const score = {};
+        ORDER.forEach((pos) => {
+          apply(tag, pos);
+          const r = tpRect(tag.el, base);
+          let pen = 0;
+          placed.forEach((p) => { pen += tpOverlapArea(r, p, TAG_GAP); });
+          obstacles.forEach((o) => { if (o.el !== tag.icon) pen += tpOverlapArea(r, o.rect, TAG_GAP); });
+          const out = Math.max(0, view.l + TAG_EDGE - r.l) + Math.max(0, r.r - (view.r - TAG_EDGE))
+                    + Math.max(0, view.t + TAG_EDGE - r.t) + Math.max(0, r.b - (view.b - TAG_EDGE));
+          score[pos] = pen + out * 40;
+        });
+        let best = ORDER.find((pos) => score[pos] === 0);
+        if (!best) best = ORDER.reduce((a, b) => (score[b] < score[a] ? b : a), "default");
+        apply(tag, best);
+        placed.push(tpRect(tag.el, base));
+      });
     }
 
     function setupLeaflet(data, waypoints, preSegments) {
@@ -1319,6 +1434,11 @@
         }
       });
       map.on("click", () => map.scrollWheelZoom.enable());
+      map.on("zoomend moveend resize viewreset", scheduleTagPlacement);
+      if (window.ResizeObserver) new ResizeObserver(() => scheduleTagPlacement()).observe(mapEl);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => scheduleTagPlacement());
+      [0, 300, 1200, 3000].forEach((d) => setTimeout(scheduleTagPlacement, d));
+      scheduleTagPlacement();
     }
 
     function mercatorY(lat) {

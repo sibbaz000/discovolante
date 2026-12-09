@@ -795,3 +795,10 @@ body.design-build .shot.lead.tall img {
 /* Stale live position: one note under the figures (the narrow DTG box wraps badly on phones). */
 .stale-note { margin: 12px 0 0; color: var(--muted); text-transform: none; letter-spacing: .02em; }
 .stale-note[hidden] { display: none; }
+
+/* Tag placement (9 Dec 2026): tags default to the left of their marker; the placement logic moves a tag
+   above or below its marker (centred, 6 px gap) when the left spot overlaps another tag or marker or is clipped. */
+.boat-dot .rival-tag.tag-above, .rival-dot .rival-tag.tag-above,
+.boat-dot .rival-tag.tag-below, .rival-dot .rival-tag.tag-below { right: auto; left: 50%; transform: translateX(-50%); }
+.boat-dot .rival-tag.tag-above, .rival-dot .rival-tag.tag-above { top: auto; bottom: calc(100% + 6px); }
+.boat-dot .rival-tag.tag-below, .rival-dot .rival-tag.tag-below { top: calc(100% + 6px); bottom: auto; }

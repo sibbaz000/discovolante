@@ -140,7 +140,7 @@ DV.register("it", {
   "Solid line: our own AIS. Faint line: reconstructed from the satellite fix and the approximate gybe. Dashes: Nettuno’s prediction. Dots: her estimated track since the satellite fix.": "Linea continua: il nostro AIS. Linea tenue: ricostruita dal punto satellitare e dalla strambata approssimativa. Puntini: la sua rotta stimata dal punto satellitare.",
   "Satellite AIS fix {when}": "Punto AIS satellitare: {when}",
   "Position from satellite AIS (MarineTraffic), not from our own receiver.": "Posizione dall’AIS satellitare (MarineTraffic), non dal nostro ricevitore.",
-  "FREYA · sat AIS {when}": "FREYA · AIS sat {when}",
+  "FREYA · Swan 90 · sat AIS {when}": "FREYA · Swan 90 · AIS sat {when}",
   "Nettuno’s prediction for {when}": "Previsione di Nettuno per le {when}",
   "{nm} nm from her satellite fix.": "{nm} miglia dal suo punto satellitare.",
   "Predicted from her last own-AIS fix at {when}, assuming she gybes downwind toward Antigua (GFS and IFS wind forecast).": "Prevista a partire dal suo ultimo punto AIS delle {when}, ipotizzando che strambi sottovento verso Antigua (previsioni di vento GFS e IFS).",
