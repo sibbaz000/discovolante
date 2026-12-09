@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-09T14:19:16Z",
+  "generated_utc": "2026-12-09T14:23:23Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
   "data_through_utc": "2026-12-09T14:18:46Z",
@@ -28,6 +28,49 @@
     {
       "rank": 1,
       "rank_label": "1",
+      "name": "Andrea",
+      "role": "captain",
+      "total": 647.1,
+      "nm": 457.1,
+      "fish_points": 42,
+      "sight_points": 48,
+      "tilt_points": 30,
+      "fish": [
+        {
+          "id": "atlantic-bonito",
+          "n": 1
+        }
+      ],
+      "sightings": [
+        {
+          "id": "tropicbird",
+          "n": 2,
+          "all_crew": 2
+        }
+      ],
+      "behind_leader": 0.0,
+      "watches": 20,
+      "hours": 57.3,
+      "awards": [
+        {
+          "id": "gryffindor-2026-12-09",
+          "name": "Gryffindor Seamanship Award",
+          "flat_points": 100,
+          "flat_revoked": false,
+          "miles_factor": 1.5,
+          "miles_start_utc": "2026-12-09T14:20:00Z",
+          "miles_end_utc": "2026-12-16T14:20:00Z"
+        }
+      ],
+      "award_points": 100,
+      "best_watch_nm": 37.2,
+      "best_watch_start": "2026-12-08T20:00:00Z",
+      "best_watch_label": "20:00\u201323:00 UTC",
+      "tied": false
+    },
+    {
+      "rank": 2,
+      "rank_label": "2",
       "name": "Martino",
       "role": "captain",
       "total": 555.8,
@@ -52,7 +95,7 @@
           "all_crew": 2
         }
       ],
-      "behind_leader": 0.0,
+      "behind_leader": 91.4,
       "watches": 20,
       "hours": 59.5,
       "best_watch_nm": 27.6,
@@ -61,8 +104,8 @@
       "tied": false
     },
     {
-      "rank": 2,
-      "rank_label": "2",
+      "rank": 3,
+      "rank_label": "3",
       "name": "Ali",
       "role": "watchman",
       "total": 555.1,
@@ -91,43 +134,12 @@
           "n": 1
         }
       ],
-      "behind_leader": 0.7,
+      "behind_leader": 92.0,
       "watches": 20,
       "hours": 58.8,
       "best_watch_nm": 30.6,
       "best_watch_start": "2026-12-08T18:30:00Z",
       "best_watch_label": "18:30\u201321:30 UTC",
-      "tied": false
-    },
-    {
-      "rank": 3,
-      "rank_label": "3",
-      "name": "Andrea",
-      "role": "captain",
-      "total": 547.1,
-      "nm": 457.1,
-      "fish_points": 42,
-      "sight_points": 48,
-      "tilt_points": 30,
-      "fish": [
-        {
-          "id": "atlantic-bonito",
-          "n": 1
-        }
-      ],
-      "sightings": [
-        {
-          "id": "tropicbird",
-          "n": 2,
-          "all_crew": 2
-        }
-      ],
-      "behind_leader": 8.6,
-      "watches": 20,
-      "hours": 57.3,
-      "best_watch_nm": 37.2,
-      "best_watch_start": "2026-12-08T20:00:00Z",
-      "best_watch_label": "20:00\u201323:00 UTC",
       "tied": false
     },
     {
@@ -153,7 +165,7 @@
           "all_crew": 2
         }
       ],
-      "behind_leader": 12.7,
+      "behind_leader": 104.0,
       "watches": 20,
       "hours": 58.0,
       "best_watch_nm": 28.4,
@@ -184,7 +196,7 @@
           "all_crew": 2
         }
       ],
-      "behind_leader": 17.5,
+      "behind_leader": 108.9,
       "watches": 19,
       "hours": 57.0,
       "best_watch_nm": 31.8,
@@ -215,7 +227,7 @@
           "all_crew": 2
         }
       ],
-      "behind_leader": 38.2,
+      "behind_leader": 129.6,
       "watches": 19,
       "hours": 57.0,
       "best_watch_nm": 28.2,
@@ -235,7 +247,7 @@
       "tilt_points": 0,
       "fish": [],
       "sightings": [],
-      "behind_leader": 84.0,
+      "behind_leader": 175.3,
       "watches": 0,
       "hours": 0.0,
       "best_watch_nm": null,
@@ -443,7 +455,7 @@
     "fixes_used": 633,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 1,
+    "stale_minutes": 5,
     "check_sum_of_people_nm": 2632.8,
     "check_points": {
       "fish_assigned": 312,

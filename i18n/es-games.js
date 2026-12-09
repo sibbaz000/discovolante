@@ -54,4 +54,7 @@ DV.register("es", {
  "Illustration": "Ilustración",
  "Close": "Cerrar",
  "Points": "Puntos",
+ "Gryffindor Seamanship Award": "Premio Gryffindor de Marinería",
+ "+{n} revoked (patch failed)": "+{n} revocados (parche cedido)",
+ "miles ×{f} until {t}": "millas ×{f} hasta el {t}",
 });
