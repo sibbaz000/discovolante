@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-09T13:21:49Z",
+  "generated_utc": "2026-12-09T13:35:44Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
   "data_through_utc": "2026-12-09T13:21:20Z",
@@ -244,9 +244,14 @@
     "fish": [],
     "fish_n": 0,
     "fish_points": 0,
-    "sightings": [],
-    "sightings_n": 0,
-    "sightings_points": 0
+    "sightings": [
+      {
+        "id": "tropicbird",
+        "n": 2
+      }
+    ],
+    "sightings_n": 2,
+    "sightings_points": 18
   },
   "on_watch_now": {
     "crew": [
@@ -412,14 +417,14 @@
     "fixes_used": 629,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 0,
+    "stale_minutes": 14,
     "check_sum_of_people_nm": 2616.0,
     "check_points": {
       "fish_assigned": 312,
       "fish_unassigned": 0,
       "sightings_assigned": 24,
       "tilt_award_each": 30,
-      "sightings_unassigned": 0
+      "sightings_unassigned": 18
     },
     "check_twice_boat_nm": 2594.3
   }
