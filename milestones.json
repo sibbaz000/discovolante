@@ -1,25 +1,25 @@
 {
  "version": 2,
- "generatedUtc": "2026-12-09T11:36:04Z",
+ "generatedUtc": "2026-12-09T11:47:46Z",
  "bannerHours": 24,
  "confettiSeconds": 10,
  "departureUtc": "2026-12-02T08:30:00Z",
  "basis": {
   "totalNm": 3392.0,
   "note": "Total is the planned route length used by the progress bar; halfway = progress 50%.",
-  "runNm": 1282.0,
-  "dtgNm": 2342,
-  "progressPct": 30.95,
-  "speedKn": 8.2,
+  "runNm": 1283.5,
+  "dtgNm": 2341,
+  "progressPct": 30.98,
+  "speedKn": 8.1,
   "zoneRule": "Ship's clock stays on UTC+0 for the whole crossing. Nautical zone meridians (UTC-1 at 25.26°W, then one hour per 15° further west) are geographic markers only; the clocks on board do not change."
  },
  "engine": {
   "source": "Victron VRM 15-min battery voltage (alternator signature); Signal K has no propulsion paths",
   "criterion": "battery max >= 27.3 V = engine running (solar-explained charge excluded); gaps > 45 min never counted",
   "state": "off",
-  "offSinceUtc": "2026-12-08T16:14:52Z",
-  "offHours": 19.35,
-  "lastSampleUtc": "2026-12-09T11:15:00Z",
+  "offSinceUtc": "2026-12-09T11:29:00Z",
+  "offHours": 0.31,
+  "lastSampleUtc": "2026-12-09T11:30:00Z",
   "stale": false
  },
  "items": [
@@ -140,11 +140,11 @@
    "progressPct": null,
    "reached": false,
    "engineState": "off",
-   "offHours": 19.35,
-   "offSinceUtc": "2026-12-08T16:14:52Z",
+   "offHours": 0.31,
+   "offSinceUtc": "2026-12-09T11:29:00Z",
    "stale": false,
-   "etaUtc": "2026-12-11T16:14:52Z",
-   "hoursLeft": 52.6
+   "etaUtc": "2026-12-12T11:29:00Z",
+   "hoursLeft": 71.7
   },
   {
    "id": "zone-2",
@@ -156,8 +156,8 @@
    "west": 40.26,
    "progressPct": 40.63,
    "reached": false,
-   "etaUtc": "2026-12-11T03:50:21Z",
-   "toGoNm": 328,
+   "etaUtc": "2026-12-11T03:57:25Z",
+   "toGoNm": 327,
    "plannedPositionText": "21°17.22'N 40°15.60'W"
   },
   {
@@ -168,8 +168,8 @@
    "thresholdNm": 1696.0,
    "progressPct": 50.0,
    "reached": false,
-   "etaUtc": "2026-12-12T18:49:34Z",
-   "toGoNm": 646,
+   "etaUtc": "2026-12-12T18:57:55Z",
+   "toGoNm": 645,
    "plannedPositionText": "21°00.20'N 45°56.05'W"
   },
   {
@@ -182,8 +182,8 @@
    "west": 55.26,
    "progressPct": 65.4,
    "reached": false,
-   "etaUtc": "2026-12-15T10:54:17Z",
-   "toGoNm": 1169,
+   "etaUtc": "2026-12-15T11:04:46Z",
+   "toGoNm": 1168,
    "plannedPositionText": "21°27.78'N 55°15.60'W"
   },
   {
@@ -194,8 +194,8 @@
    "thresholdNm": 1000.0,
    "progressPct": 70.52,
    "reached": false,
-   "etaUtc": "2026-12-16T08:10:44Z",
-   "toGoNm": 1342,
+   "etaUtc": "2026-12-16T08:21:56Z",
+   "toGoNm": 1341,
    "plannedPositionText": "21°47.63'N 58°21.03'W"
   },
   {
@@ -207,11 +207,11 @@
    "progressPct": null,
    "reached": false,
    "engineState": "off",
-   "offHours": 19.35,
-   "offSinceUtc": "2026-12-08T16:14:52Z",
+   "offHours": 0.31,
+   "offSinceUtc": "2026-12-09T11:29:00Z",
    "stale": false,
-   "etaUtc": "2026-12-15T16:14:52Z",
-   "hoursLeft": 148.7
+   "etaUtc": "2026-12-16T11:29:00Z",
+   "hoursLeft": 167.7
   },
   {
    "id": "sail14d",
@@ -222,11 +222,11 @@
    "progressPct": null,
    "reached": false,
    "engineState": "off",
-   "offHours": 19.35,
-   "offSinceUtc": "2026-12-08T16:14:52Z",
+   "offHours": 0.31,
+   "offSinceUtc": "2026-12-09T11:29:00Z",
    "stale": false,
-   "etaUtc": "2026-12-22T16:14:52Z",
-   "hoursLeft": 316.6
+   "etaUtc": "2026-12-23T11:29:00Z",
+   "hoursLeft": 335.7
   },
   {
    "id": "speed10",
@@ -596,6 +596,32 @@
    ],
    "positionText": "35°52.74'N 5°57.73'W",
    "shipOffsetHours": 0
+  },
+  {
+   "id": "furthest-land",
+   "kind": "furthest-land",
+   "title": "Furthest point from land",
+   "short": "Furthest from land",
+   "reached": false,
+   "progressPct": 45.57,
+   "plannedLat": 21.137377,
+   "plannedLon": -43.252453,
+   "plannedPositionText": "21°08.24'N 43°15.15'W",
+   "plannedLandDistNm": 1042.5,
+   "eastLand": {
+    "name": "Santo Antão, Cape Verde",
+    "distNm": 1042.9,
+    "lat": 17.05524,
+    "lon": -25.36042
+   },
+   "westLand": {
+    "name": "Barbados",
+    "distNm": 1042.5,
+    "lat": 13.16039,
+    "lon": -59.42691
+   },
+   "etaUtc": "2026-12-11T17:18:09Z",
+   "toGoNm": 436
   }
  ],
  "demo": {
@@ -785,6 +811,26 @@
    "dtgNm": 2657,
    "sogKn": 14.2,
    "peak": "single-fix"
+  },
+  "furthest-land": {
+   "lat": 21.137377,
+   "lon": -43.252453,
+   "shipOffsetHours": 0,
+   "positionText": "21°08.24'N 43°15.15'W",
+   "progressPct": 45.57,
+   "landDistNm": 1042.5,
+   "eastLand": {
+    "name": "Santo Antão, Cape Verde",
+    "distNm": 1042.9,
+    "lat": 17.05524,
+    "lon": -25.36042
+   },
+   "westLand": {
+    "name": "Barbados",
+    "distNm": 1042.5,
+    "lat": 13.16039,
+    "lon": -59.42691
+   }
   }
  }
 }
