@@ -785,12 +785,6 @@ body.design-build .shot.lead.tall img {
 .rival-dot.no-tag .rival-tag { display: none; }
 .rival-dot.is-lost.no-tag i { background: #FF2D95; border: 0; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(26,36,63,.55); }
 
-/* Phones: FREYA's second map label uses a compact form ("Est. 215° · 10 kn") so it fits at the default view (Sebi, 8 Dec 2026). */
-.rival-tag .rt-short { display: none; }
-@media (max-width: 600px) {
-  .rival-tag .rt-full { display: none; }
-  .rival-tag .rt-short { display: inline; }
-}
 
 /* Stale live position: one note under the figures (the narrow DTG box wraps badly on phones). */
 .stale-note { margin: 12px 0 0; color: var(--muted); text-transform: none; letter-spacing: .02em; }
@@ -802,3 +796,11 @@ body.design-build .shot.lead.tall img {
 .boat-dot .rival-tag.tag-below, .rival-dot .rival-tag.tag-below { right: auto; left: 50%; transform: translateX(-50%); }
 .boat-dot .rival-tag.tag-above, .rival-dot .rival-tag.tag-above { top: auto; bottom: calc(100% + 6px); }
 .boat-dot .rival-tag.tag-below, .rival-dot .rival-tag.tag-below { top: calc(100% + 6px); bottom: auto; }
+/* Right of the marker (last resort, 9 Dec 2026): 6 px gap, vertically centred. */
+.boat-dot .rival-tag.tag-right, .rival-dot .rival-tag.tag-right { right: auto; left: calc(100% + 6px); top: 50%; bottom: auto; transform: translateY(-50%); }
+
+/* Four diagonals (9 Dec 2026): the tag's near corner sits 6 px outside the marker box on both axes. */
+.boat-dot .rival-tag.tag-ne, .rival-dot .rival-tag.tag-ne { right: auto; left: calc(100% + 6px); top: auto; bottom: calc(100% + 6px); transform: none; }
+.boat-dot .rival-tag.tag-nw, .rival-dot .rival-tag.tag-nw { left: auto; right: calc(100% + 6px); top: auto; bottom: calc(100% + 6px); transform: none; }
+.boat-dot .rival-tag.tag-se, .rival-dot .rival-tag.tag-se { right: auto; left: calc(100% + 6px); bottom: auto; top: calc(100% + 6px); transform: none; }
+.boat-dot .rival-tag.tag-sw, .rival-dot .rival-tag.tag-sw { left: auto; right: calc(100% + 6px); bottom: auto; top: calc(100% + 6px); transform: none; }

@@ -105,7 +105,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261209-tagplace">
+  <link rel="stylesheet" href="site.css?v=20261209-bestspot">
   <link rel="stylesheet" href="noon.css?v=20261208-crewspeed">
   <link rel="stylesheet" href="briefing.css?v=20261205-wx9">
   <!-- theme-fouc -->
@@ -932,7 +932,7 @@
       const d = r.sat.dr;
       return L.divIcon({
         className: "", iconSize: [16, 16], iconAnchor: [8, 8],
-        html: '<div class="rival-dot is-dr"><i></i><span class="rival-tag"><span class="rt-full">' + _t("FREYA estimate: {deg}° at {kn} kn from last satellite fix", { deg: d.cogDeg, kn: DV.num(d.sogKn, 0) }) + '</span><span class="rt-short">' + _t("Est. {deg}° · {kn} kn", { deg: d.cogDeg, kn: DV.num(d.sogKn, 0) }) + '</span></span></div>',
+        html: '<div class="rival-dot is-dr"><i></i></div>',
       });
     }
     function drPopup(r) {
@@ -1195,13 +1195,14 @@
     }
 
     // ---- Tag placement: no overlaps, no clipping (9 Dec 2026) ----
-    // Label tags: Discovolante, FREYA sat AIS, FREYA estimates (dashed/dead-reckoned), waypoint labels.
-    // In priority order (Discovolante, FREYA sat AIS, estimates, waypoint labels) each tag keeps its default
-    // spot (left of its marker for the boat tags) unless that spot overlaps an already placed tag or any
-    // marker other than its own, or runs off the map edge; then it moves above its marker, then below
-    // (centred, 6 px gap). If no spot is clear, it takes the one with the least overlap.
-    // The choice is recomputed from the geometry each time, so a tag only changes spot when it needs to.
+    // Label tags: Discovolante, FREYA sat AIS, waypoint labels (FREYA's dotted estimate has no tag).
+    // In priority order (Discovolante, FREYA sat AIS, estimates, waypoint labels) each tag tries eight spots
+    // around its marker: left, above, below, right, and the four diagonals (6 px gap). Each spot is scored by
+    // how much it overlaps already placed tags and any other marker (heaviest), the track lines (Discovolante's
+    // tracks, FREYA's tracks, the dashed prediction, the dotted estimate) and the map edge. The lowest score
+    // wins; on a tie the spot from the previous render is kept so tags don't jump.
     const TAG_GAP = 2, TAG_EDGE = 2;
+    const W_MARKER = 1e6, W_TRACK = 10, W_EDGE = 200;
     let tagPlacementQueued = false;
     function scheduleTagPlacement() {
       if (tagPlacementQueued) return;
@@ -1227,6 +1228,44 @@
       const h = Math.min(a.b, b.b + gap) - Math.max(a.t, b.t - gap);
       return w > 0 && h > 0 ? w * h : 0;
     }
+    // Length of segment (x1,y1)-(x2,y2) inside rect r (Liang-Barsky).
+    function tpSegInRect(x1, y1, x2, y2, r) {
+      let t0 = 0, t1 = 1;
+      const dx = x2 - x1, dy = y2 - y1;
+      const clip = (p, q) => {
+        if (p === 0) return q >= 0;
+        const t = q / p;
+        if (p < 0) { if (t > t1) return false; if (t > t0) t0 = t; }
+        else { if (t < t0) return false; if (t < t1) t1 = t; }
+        return true;
+      };
+      if (!clip(-dx, x1 - r.l) || !clip(dx, r.r - x1) || !clip(-dy, y1 - r.t) || !clip(dy, r.b - y1)) return 0;
+      return Math.hypot(dx, dy) * (t1 - t0);
+    }
+    // Screen-space segments of the tracks (halos and the planned route excluded).
+    function tpTrackSegments(base) {
+      const segs = [];
+      map.eachLayer((layer) => {
+        if (!(layer instanceof L.Polyline) || layer instanceof L.Polygon) return;
+        if (layer === routeLine || !map.hasLayer(layer)) return;
+        const col = String((layer.options && layer.options.color) || "").toUpperCase();
+        if (col === String(PRE_TRACK_HALO).toUpperCase()) return;
+        const half = ((layer.options && layer.options.weight) || 3) / 2;
+        const walk = (arr) => {
+          if (!arr || !arr.length) return;
+          if (Array.isArray(arr[0]) || (arr[0] && arr[0].lat === undefined && typeof arr[0] === "object" && arr[0].length)) { arr.forEach(walk); return; }
+          let prev = null;
+          arr.forEach((ll) => {
+            const p = map.latLngToContainerPoint(ll);
+            if (prev) segs.push([prev.x, prev.y, p.x, p.y, half]);
+            prev = p;
+          });
+        };
+        walk(layer.getLatLngs());
+      });
+      return segs;
+    }
+    const TAG_POS_CLASSES = ["tag-above", "tag-below", "tag-right", "tag-ne", "tag-nw", "tag-se", "tag-sw"];
     function placeMapTags() {
       if (!map) return;
       const cont = map.getContainer(), base = cont.getBoundingClientRect();
@@ -1243,6 +1282,7 @@
         const el = layer.getElement && layer.getElement();
         if (el && tpVisible(el)) obstacles.push({ el, rect: tpRect(el, base) });
       });
+      const tracks = tpTrackSegments(base);
       // Tags.
       const tags = [];
       cont.querySelectorAll(".rival-tag").forEach((t) => {
@@ -1265,17 +1305,29 @@
 
       const apply = (tag, pos) => {
         if (tag.kind === "div") {
-          tag.el.classList.toggle("tag-above", pos === "above");
-          tag.el.classList.toggle("tag-below", pos === "below");
+          TAG_POS_CLASSES.forEach((c) => tag.el.classList.toggle(c, c === "tag-" + pos));
         } else {
           const o = tag.tt.options;
           if (tag.tt.__dvDefDir === undefined) { tag.tt.__dvDefDir = o.direction; tag.tt.__dvDefOff = o.offset; }
-          if (pos === "above") { o.direction = "top"; o.offset = [0, -6]; }
-          else if (pos === "below") { o.direction = "bottom"; o.offset = [0, 6]; }
+          const g = 6;
+          const h = tag.el.offsetHeight || 12;
+          if (pos === "above") { o.direction = "top"; o.offset = [0, -g]; }
+          else if (pos === "below") { o.direction = "bottom"; o.offset = [0, g]; }
+          else if (pos === "right") { o.direction = "right"; o.offset = [g, 0]; }
+          else if (pos === "left") { o.direction = "left"; o.offset = [-g, 0]; }
+          else if (pos === "ne") { o.direction = "right"; o.offset = [g, -(h / 2 + g)]; }
+          else if (pos === "nw") { o.direction = "left"; o.offset = [-g, -(h / 2 + g)]; }
+          else if (pos === "se") { o.direction = "right"; o.offset = [g, h / 2 + g]; }
+          else if (pos === "sw") { o.direction = "left"; o.offset = [-g, h / 2 + g]; }
           else { o.direction = tag.tt.__dvDefDir; o.offset = tag.tt.__dvDefOff; }
           tag.tt.update();
         }
         tag.el.dataset.tagPos = pos;
+      };
+      const restoreWpDefault = (tag) => {
+        if (tag.kind !== "wp") return;
+        const o = tag.tt.options;
+        if (tag.tt.__dvDefDir !== undefined) { o.direction = tag.tt.__dvDefDir; o.offset = tag.tt.__dvDefOff; tag.tt.update(); }
       };
       // A waypoint label whose dot is off the map cannot be fixed by moving it: leave it at its default.
       const wpOffMap = (tag) => {
@@ -1284,25 +1336,35 @@
         return r.r < view.l || r.l > view.r || r.b < view.t || r.t > view.b;
       };
       const active = [];
-      tags.forEach((tag) => { if (wpOffMap(tag)) apply(tag, "default"); else active.push(tag); });
+      tags.forEach((tag) => { if (wpOffMap(tag)) { restoreWpDefault(tag); tag.el.dataset.tagPos = "default"; } else active.push(tag); });
       active.sort((a, b) => (a.pr - b.pr) || ((b.force ? 1 : 0) - (a.force ? 1 : 0)));
 
-      const ORDER = ["default", "above", "below"];
+      // Tie-break order only (used when no previous spot is among the tied spots).
+      const ORDER = ["left", "above", "below", "right", "ne", "nw", "se", "sw"];
       const placed = [];
       active.forEach((tag) => {
+        // Spot used on the previous render (for ties), or the tag's original default spot on the first render.
+        let prev = tag.el.dataset.tagPos;
+        if (!prev || prev === "default") prev = tag.kind === "wp" ? ({ left: "left", right: "right", top: "above", bottom: "below" }[tag.tt.__dvDefDir] || "right") : "left";
         const score = {};
         ORDER.forEach((pos) => {
           apply(tag, pos);
           const r = tpRect(tag.el, base);
-          let pen = 0;
-          placed.forEach((p) => { pen += tpOverlapArea(r, p, TAG_GAP); });
-          obstacles.forEach((o) => { if (o.el !== tag.icon) pen += tpOverlapArea(r, o.rect, TAG_GAP); });
+          let mk = 0, tr = 0;
+          placed.forEach((p) => { mk += tpOverlapArea(r, p, TAG_GAP); });
+          obstacles.forEach((o) => { if (o.el !== tag.icon) mk += tpOverlapArea(r, o.rect, TAG_GAP); });
+          const rb = { l: r.l - TAG_GAP, t: r.t - TAG_GAP, r: r.r + TAG_GAP, b: r.b + TAG_GAP };
+          tracks.forEach((s) => {
+            const box = { l: rb.l - s[4], t: rb.t - s[4], r: rb.r + s[4], b: rb.b + s[4] };
+            tr += tpSegInRect(s[0], s[1], s[2], s[3], box);
+          });
           const out = Math.max(0, view.l + TAG_EDGE - r.l) + Math.max(0, r.r - (view.r - TAG_EDGE))
                     + Math.max(0, view.t + TAG_EDGE - r.t) + Math.max(0, r.b - (view.b - TAG_EDGE));
-          score[pos] = pen + out * 40;
+          score[pos] = mk * W_MARKER + tr * W_TRACK + out * W_EDGE;
         });
-        let best = ORDER.find((pos) => score[pos] === 0);
-        if (!best) best = ORDER.reduce((a, b) => (score[b] < score[a] ? b : a), "default");
+        const min = Math.min(...ORDER.map((p) => score[p]));
+        const tied = ORDER.filter((p) => score[p] <= min + 1e-6);
+        const best = tied.includes(prev) ? prev : tied[0];
         apply(tag, best);
         placed.push(tpRect(tag.el, base));
       });
