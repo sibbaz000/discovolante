@@ -367,5 +367,7 @@ DV.register("es", {
   "Her AIS fixes": "Sus posiciones AIS",
   "Great-circle lines between her AIS fixes. Not a recorded track.": "Líneas ortodrómicas entre sus posiciones AIS. No es un recorrido registrado.",
   "AIS fix {when} (MarineTraffic, in terrestrial range)": "Posición AIS de las {when} (MarineTraffic, en alcance terrestre)",
-  "Faint line: great-circle line between her AIS fixes, not a recorded track.": "Línea tenue: ortodrómica entre sus posiciones AIS, no un recorrido registrado."
+  "Thin line: great-circle line between her AIS fixes, not a recorded track.": "Línea fina: ortodrómica entre sus posiciones AIS, no un recorrido registrado.",
+  "Solid thicker line: her track from our own AIS.": "Línea continua más gruesa: su recorrido desde nuestro AIS.",
+  "Dots: her estimated track since the last fix.": "Puntos: su recorrido estimado desde la última posición."
 });

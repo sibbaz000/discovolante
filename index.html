@@ -1245,26 +1245,35 @@
       scheduleTagPlacement();
     }
 
-    // ---- LOVE THE SEA (Oyster 82, UK, pleasure craft): satellite-AIS vessel, hull colour #4DA9D8 (Sebi, 10 Dec 2026) ----
-    // data.neighbours entry id "lovethesea": satellite fixes only (read from the MarineTraffic app), never interpolated.
-    // Mirrors FREYA's satellite mode: marker with a UTC-only tag, faint line through the satellite fixes, and a dotted
-    // dead-reckoned estimate from the latest fix (no tag on the estimate).
+    // ---- LOVE THE SEA (Oyster 82, UK, pleasure craft): hull colour #4DA9D8 (Sebi, 10 Dec 2026) ----
+    // data.neighbours entry id "lovethesea". Fixes come from Sebi's MarineTraffic screenshots (satellite / terrestrial range)
+    // and, once Discovolante's own AIS picks her up (matched by MMSI or by name), from Signal K. Nothing is interpolated.
+    //   - thin solid connector line (weight 1.8, like TOP SECRET's thin line): every leg that touches a satellite fix (n.thin, great-circle legs)
+    //   - full-weight track (weight 3.5, with halo, like TOP SECRET's and FREYA's): only stretches recorded by our own AIS (n.solid)
+    //   - dotted dead-reckoned estimate from the latest fix, no tag
+    // Tag: sat fix -> "LOVE THE SEA · Oyster 82 · sat AIS HH:MM UTC"; own AIS live -> no time; own AIS lost -> " · HH:MM UTC".
     const LTS_COLOR = "#4DA9D8";
-    let ltsMarker, ltsLine, ltsDrLine, ltsDrMarker, ltsDots = [];
+    let ltsMarker, ltsThin, ltsHalo, ltsSolid, ltsDrLine, ltsDrMarker, ltsDots = [];
     function ltsOf(data) {
       const list = (data && data.neighbours) || [];
       return list.find((n) => n && n.id === "lovethesea" && n.lat != null) || null;
     }
     function ltsTitle(n) { return String(n.name) + " · " + String(n.kind); }
+    function ltsTagText(n) {
+      if (n.status === "sat") return _t("LOVE THE SEA · Oyster 82 · sat AIS {when}", { when: utcClock(n.utc) });
+      return "LOVE THE SEA · Oyster 82" + (n.status === "live" ? "" : " · " + utcClock(n.utc));
+    }
     function ltsIcon(n) {
       return L.divIcon({ className: "", iconSize: [14, 14], iconAnchor: [7, 7],
-        html: '<div class="rival-dot lts-dot"><i></i><span class="rival-tag">' + _t("LOVE THE SEA · Oyster 82 · sat AIS {when}", { when: utcClock(n.utc) }) + '</span></div>' });
+        html: '<div class="rival-dot lts-dot' + (n.status === "lost" ? " is-lost" : "") + '"><i></i><span class="rival-tag">' + ltsTagText(n) + '</span></div>' });
     }
     function ltsPopup(n) {
-      const lines = ["<b>" + ltsTitle(n) + "</b>", _t("Satellite AIS fix {when}", { when: DV.when(n.utc, "full") })];
+      const lines = ["<b>" + ltsTitle(n) + "</b>"];
+      if (n.status === "sat") lines.push(_t("Satellite AIS fix {when}", { when: DV.when(n.utc, "full") }));
+      else lines.push(_t(n.status === "live" ? "Last fix {when}" : "Last seen {when}", { when: DV.when(n.utc, "full") }));
       if (n.sogKn != null) lines.push(_t("{kn} kn on course {deg}°", { kn: DV.num(n.sogKn, 1), deg: Math.round(n.cogDeg || 0) }));
       if (n.distNm != null) lines.push(_t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(n.distNm, 0), dir: DV.compass(n.brgDeg) }));
-      lines.push(_t("Position from satellite AIS (MarineTraffic), not from our own receiver."));
+      if (n.status === "sat") lines.push(_t("Position from satellite AIS (MarineTraffic), not from our own receiver."));
       return lines.join("<br>");
     }
     function ltsDrIcon() {
@@ -1274,9 +1283,9 @@
       const d = n.estimate;
       return ["<b>" + _t("LOVE THE SEA · Oyster 82 (est.)") + "</b>",
         _t("Estimated position, not a fix."),
-        _t("Dead-reckoned from her last satellite fix at {when} ({h} h ago), {kn} kn on {deg}°.", { when: DV.when(d.fromUtc, "clock"), h: DV.num(d.ageH, 1), kn: DV.num(d.sogKn, 1), deg: d.cogDeg }),
+        _t(n.status === "sat" ? "Dead-reckoned from her last satellite fix at {when} ({h} h ago), {kn} kn on {deg}°." : "Dead-reckoned from her last fix at {when} ({h} h ago), {kn} kn on {deg}°.", { when: DV.when(d.fromUtc, "clock"), h: DV.num(d.ageH, 1), kn: DV.num(d.sogKn, 1), deg: d.cogDeg }),
         d.distNm != null ? _t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(d.distNm, 0), dir: DV.compass(d.brgDeg) }) : "",
-        _t("Reset by each new satellite fix; hidden after {h} h.", { h: d.maxAgeH || 36 }),
+        _t(n.status === "sat" ? "Reset by each new satellite fix; hidden after {h} h." : "Reset by each new fix; hidden when she is back on our AIS or after {h} h.", { h: d.maxAgeH || 36 }),
       ].filter(Boolean).join("<br>");
     }
     function renderLtsLine(data) {
@@ -1284,19 +1293,29 @@
       if (!el) return;
       if (!n) { el.textContent = ""; el.classList.add("hidden"); return; }
       const d = n.estimate;
-      let txt = d && d.distNm != null
-        ? _t("LOVE THE SEA (Oyster 82): estimated {nm} nm {dir} of us, dead-reckoned from her satellite AIS fix at {when} on {deg}° at {kn} kn.", {
-            nm: DV.num(d.distNm, 0), dir: DV.compass(d.brgDeg), when: DV.when(n.utc, "clock"), deg: d.cogDeg, kn: DV.num(d.sogKn, 0) })
-        : _t("LOVE THE SEA (Oyster 82): satellite AIS fix at {when}, {nm} nm {dir} of us · {kn} kn.", {
-            when: DV.when(n.utc, "clock"), nm: DV.num(n.distNm == null ? 0 : n.distNm, 0), dir: DV.compass(n.brgDeg), kn: DV.num(n.sogKn == null ? 0 : n.sogKn, 1) });
-      if (n.line) txt += " " + _t("Faint line: great-circle line between her AIS fixes, not a recorded track.");
-      if (d) txt += " " + _t("Dots: her estimated track since the satellite fix.");
+      let txt;
+      if (n.status === "live") {
+        txt = _t("{name} ({kind}): {nm} nm {dir} of us · {kn} kn · as of {when}.", {
+          name: n.name, kind: n.kind, nm: DV.num(n.distNm == null ? 0 : n.distNm, 1), dir: DV.compass(n.brgDeg),
+          kn: DV.num(n.sogKn == null ? 0 : n.sogKn, 1), when: DV.when(n.utc, "clock") });
+      } else if (n.status === "lost") {
+        txt = _t("{name} ({kind}): out of AIS range. Last seen {when}.", { name: n.name, kind: n.kind, when: DV.when(n.utc, "full") });
+      } else {
+        txt = d && d.distNm != null
+          ? _t("LOVE THE SEA (Oyster 82): estimated {nm} nm {dir} of us, dead-reckoned from her satellite AIS fix at {when} on {deg}° at {kn} kn.", {
+              nm: DV.num(d.distNm, 0), dir: DV.compass(d.brgDeg), when: DV.when(n.utc, "clock"), deg: d.cogDeg, kn: DV.num(d.sogKn, 0) })
+          : _t("LOVE THE SEA (Oyster 82): satellite AIS fix at {when}, {nm} nm {dir} of us · {kn} kn.", {
+              when: DV.when(n.utc, "clock"), nm: DV.num(n.distNm == null ? 0 : n.distNm, 0), dir: DV.compass(n.brgDeg), kn: DV.num(n.sogKn == null ? 0 : n.sogKn, 1) });
+      }
+      if (n.solid) txt += " " + _t("Solid thicker line: her track from our own AIS.");
+      if (n.thin) txt += " " + _t("Thin line: great-circle line between her AIS fixes, not a recorded track.");
+      if (d) txt += " " + _t("Dots: her estimated track since the last fix.");
       el.textContent = txt;
       el.classList.remove("hidden");
     }
     function clearLts() {
-      [ltsMarker, ltsLine, ltsDrLine, ltsDrMarker].forEach((l) => { if (l) map.removeLayer(l); });
-      ltsMarker = ltsLine = ltsDrLine = ltsDrMarker = null;
+      [ltsMarker, ltsThin, ltsHalo, ltsSolid, ltsDrLine, ltsDrMarker].forEach((l) => { if (l) map.removeLayer(l); });
+      ltsMarker = ltsThin = ltsHalo = ltsSolid = ltsDrLine = ltsDrMarker = null;
       ltsDots.forEach((d) => map.removeLayer(d)); ltsDots = [];
     }
     function updateLtsLayers(data) {
@@ -1305,15 +1324,24 @@
       const n = ltsOf(data);
       if (!n) { clearLts(); scheduleTagPlacement(); return; }
       const tr = (n.track || []).slice().sort((a, b) => a[0] - b[0]);
-      const pts = n.line && n.line.length > 1 ? n.line : tr.map((p) => [p[1], p[2]]);
-      // Faint line through the fixes (great-circle legs from the publisher) (not a recorded track), like FREYA's reconstructed line.
-      if (pts.length > 1) {
-        if (ltsLine) ltsLine.setLatLngs(pts);
-        else ltsLine = L.polyline(pts, { color: LTS_COLOR, weight: 2, opacity: 0.7, lineJoin: "round", lineCap: "round" }).addTo(map);
-        ltsLine.bindPopup("<b>" + _t("Her AIS fixes") + "</b><br>" + _t("Great-circle lines between her AIS fixes. Not a recorded track."), { maxWidth: 230 });
-      } else if (ltsLine) { map.removeLayer(ltsLine); ltsLine = null; }
+      // Thin connector legs (satellite fixes): not a recorded track.
+      if (n.thin && n.thin.length) {
+        if (ltsThin) ltsThin.setLatLngs(n.thin);
+        else ltsThin = L.polyline(n.thin, { color: LTS_COLOR, weight: 1.8, opacity: 0.95, lineJoin: "round", lineCap: "round" }).addTo(map);
+        ltsThin.bindPopup("<b>" + _t("Her AIS fixes") + "</b><br>" + _t("Great-circle lines between her AIS fixes. Not a recorded track."), { maxWidth: 230 });
+      } else if (ltsThin) { map.removeLayer(ltsThin); ltsThin = null; }
+      // Full-weight track: only what our own AIS recorded.
+      if (n.solid && n.solid.length) {
+        if (ltsSolid) { ltsHalo.setLatLngs(n.solid); ltsSolid.setLatLngs(n.solid); }
+        else {
+          ltsHalo = L.polyline(n.solid, { color: PRE_TRACK_HALO, weight: 6.5, opacity: 0.5, lineJoin: "round", lineCap: "round", interactive: false }).addTo(map);
+          ltsSolid = L.polyline(n.solid, { color: LTS_COLOR, weight: 3.5, opacity: 1, lineJoin: "round", lineCap: "round" }).addTo(map);
+        }
+        ltsSolid.bindPopup(ltsPopup(n));
+      } else if (ltsSolid) { map.removeLayer(ltsHalo); map.removeLayer(ltsSolid); ltsHalo = ltsSolid = null; }
       ltsDots.forEach((d) => map.removeLayer(d)); ltsDots = [];
-      tr.slice(0, -1).forEach((p) => {
+      tr.filter((p) => p[3] !== "ais").forEach((p, i, a) => {
+        if (n.status === "sat" && i === a.length - 1) return;   // the latest fix is the marker itself
         ltsDots.push(L.circleMarker([p[1], p[2]], { radius: 3, color: "#fff", weight: 1, fillColor: LTS_COLOR, fillOpacity: 1 })
           .addTo(map).bindPopup(p[3] === "terrestrial"
             ? _t("AIS fix {when} (MarineTraffic, in terrestrial range)", { when: DV.when(new Date(p[0] * 1000).toISOString(), "full") })
@@ -1333,7 +1361,7 @@
         [ltsDrLine, ltsDrMarker].forEach((l) => { if (l) map.removeLayer(l); });
         ltsDrLine = ltsDrMarker = null;
       }
-      [ltsLine, ltsDrLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+      [ltsHalo, ltsSolid, ltsThin, ltsDrLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
       bindRivalZoom();
       scheduleTagPlacement();
     }
