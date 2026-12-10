@@ -340,6 +340,7 @@ DV.register("za", {
  "Bruce Farr (1981–2012)": "Bruce Farr (1981–2012)",
  "The New Zealand designer whose Annapolis studio drew the Nauta 70: dinghies and ton-cup racers, Whitbread winners including Steinlager 2, and the hull lines of Discovolante.": "The New Zealand designer whose Annapolis studio drew the Nauta 70: dinghies and ton-cup racers, Whitbread winners including Steinlager 2, and the hull lines of Discovolante.",
  "catamaran": "catamaran",
+  "cat": "cat",
  "Earlier fix": "Earlier fix",
  "Position from VesselFinder (roaming AIS).": "Position from VesselFinder (roaming AIS).",
  "{name} ({kind}): {nm} nm {dir} of us · {kn} kn · as of {when}.": "{name} ({kind}): {nm} nm {dir} of us · {kn} kn · as of {when}.",

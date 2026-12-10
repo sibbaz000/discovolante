@@ -383,6 +383,7 @@ DV.register("it", {
     "Il progettista neozelandese il cui studio di Annapolis ha disegnato il Nauta 70: derive e barche dei ton-cup, vincitrici della Whitbread tra cui Steinlager 2, e le linee dello scafo di Discovolante.",
   /* SV TOP SECRET catamaran neighbour (9 Dec 2026) */
   "catamaran": "catamarano",
+  "cat": "cat",
   "Earlier fix": "Punto nave precedente",
   "Position from VesselFinder (roaming AIS).": "Posizione da VesselFinder (AIS roaming).",
   "{name} ({kind}): {nm} nm {dir} of us · {kn} kn · as of {when}.": "{name} ({kind}): {nm} miglia a {dir} da noi · {kn} nodi · alle {when}.",

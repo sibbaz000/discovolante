@@ -345,6 +345,7 @@ DV.register("es", {
   "The New Zealand designer whose Annapolis studio drew the Nauta 70: dinghies and ton-cup racers, Whitbread winners including Steinlager 2, and the hull lines of Discovolante.": "El proyectista neozelandés cuyo estudio de Annapolis dibujó el Nauta 70: veleros ligeros y barcos de los ton-cup, ganadores de la Whitbread entre ellos Steinlager 2, y las líneas del casco de Discovolante.",
   /* SV TOP SECRET catamaran neighbour (9 Dec 2026) */
   "catamaran": "catamarán",
+  "cat": "cat",
   "Earlier fix": "Posición anterior",
   "Position from VesselFinder (roaming AIS).": "Posición de VesselFinder (AIS roaming).",
   "{name} ({kind}): {nm} nm {dir} of us · {kn} kn · as of {when}.": "{name} ({kind}): a {nm} millas al {dir} de nosotros · {kn} nudos · a las {when}.",
