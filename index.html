@@ -306,6 +306,7 @@
         <span class="live" id="strip-live" data-i18n>Live position</span>
         <span class="rival-line hidden" id="rival-line"></span>
         <span class="neighbour-line hidden" id="neighbour-line"></span>
+        <span class="lts-line hidden" id="lts-line"></span>
       </div>
       <p class="map-caption" id="map-caption" data-i18n>Planned route (dashed), Vinaròs → La Palma (beige) and track so far (yellow), waypoints WP0–WP13. Not for navigation.</p>
     </section>
@@ -1244,6 +1245,96 @@
       scheduleTagPlacement();
     }
 
+    // ---- LOVE THE SEA (Oyster 82, UK, pleasure craft): satellite-AIS vessel, hull colour #4DA9D8 (Sebi, 10 Dec 2026) ----
+    // data.neighbours entry id "lovethesea": satellite fixes only (read from the MarineTraffic app), never interpolated.
+    // Mirrors FREYA's satellite mode: marker with a UTC-only tag, faint line through the satellite fixes, and a dotted
+    // dead-reckoned estimate from the latest fix (no tag on the estimate).
+    const LTS_COLOR = "#4DA9D8";
+    let ltsMarker, ltsLine, ltsDrLine, ltsDrMarker, ltsDots = [];
+    function ltsOf(data) {
+      const list = (data && data.neighbours) || [];
+      return list.find((n) => n && n.id === "lovethesea" && n.lat != null) || null;
+    }
+    function ltsTitle(n) { return String(n.name) + " · " + String(n.kind); }
+    function ltsIcon(n) {
+      return L.divIcon({ className: "", iconSize: [14, 14], iconAnchor: [7, 7],
+        html: '<div class="rival-dot lts-dot"><i></i><span class="rival-tag">' + _t("LOVE THE SEA · Oyster 82 · sat AIS {when}", { when: utcClock(n.utc) }) + '</span></div>' });
+    }
+    function ltsPopup(n) {
+      const lines = ["<b>" + ltsTitle(n) + "</b>", _t("Satellite AIS fix {when}", { when: DV.when(n.utc, "full") })];
+      if (n.sogKn != null) lines.push(_t("{kn} kn on course {deg}°", { kn: DV.num(n.sogKn, 1), deg: Math.round(n.cogDeg || 0) }));
+      if (n.distNm != null) lines.push(_t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(n.distNm, 0), dir: DV.compass(n.brgDeg) }));
+      lines.push(_t("Position from satellite AIS (MarineTraffic), not from our own receiver."));
+      return lines.join("<br>");
+    }
+    function ltsDrIcon() {
+      return L.divIcon({ className: "", iconSize: [16, 16], iconAnchor: [8, 8], html: '<div class="rival-dot lts-dot is-dr"><i></i></div>' });
+    }
+    function ltsDrPopup(n) {
+      const d = n.estimate;
+      return ["<b>" + _t("LOVE THE SEA · Oyster 82 (est.)") + "</b>",
+        _t("Estimated position, not a fix."),
+        _t("Dead-reckoned from her last satellite fix at {when} ({h} h ago), {kn} kn on {deg}°.", { when: DV.when(d.fromUtc, "clock"), h: DV.num(d.ageH, 1), kn: DV.num(d.sogKn, 1), deg: d.cogDeg }),
+        d.distNm != null ? _t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(d.distNm, 0), dir: DV.compass(d.brgDeg) }) : "",
+        _t("Reset by each new satellite fix; hidden after {h} h.", { h: d.maxAgeH || 36 }),
+      ].filter(Boolean).join("<br>");
+    }
+    function renderLtsLine(data) {
+      const n = ltsOf(data), el = $("lts-line");
+      if (!el) return;
+      if (!n) { el.textContent = ""; el.classList.add("hidden"); return; }
+      const d = n.estimate;
+      let txt = d && d.distNm != null
+        ? _t("LOVE THE SEA (Oyster 82): estimated {nm} nm {dir} of us, dead-reckoned from her satellite AIS fix at {when} on {deg}° at {kn} kn.", {
+            nm: DV.num(d.distNm, 0), dir: DV.compass(d.brgDeg), when: DV.when(n.utc, "clock"), deg: d.cogDeg, kn: DV.num(d.sogKn, 0) })
+        : _t("LOVE THE SEA (Oyster 82): satellite AIS fix at {when}, {nm} nm {dir} of us · {kn} kn.", {
+            when: DV.when(n.utc, "clock"), nm: DV.num(n.distNm == null ? 0 : n.distNm, 0), dir: DV.compass(n.brgDeg), kn: DV.num(n.sogKn == null ? 0 : n.sogKn, 1) });
+      if (d) txt += " " + _t("Dots: her estimated track since the satellite fix.");
+      el.textContent = txt;
+      el.classList.remove("hidden");
+    }
+    function clearLts() {
+      [ltsMarker, ltsLine, ltsDrLine, ltsDrMarker].forEach((l) => { if (l) map.removeLayer(l); });
+      ltsMarker = ltsLine = ltsDrLine = ltsDrMarker = null;
+      ltsDots.forEach((d) => map.removeLayer(d)); ltsDots = [];
+    }
+    function updateLtsLayers(data) {
+      renderLtsLine(data);
+      if (!map) return;
+      const n = ltsOf(data);
+      if (!n) { clearLts(); scheduleTagPlacement(); return; }
+      const tr = (n.track || []).slice().sort((a, b) => a[0] - b[0]);
+      const pts = tr.map((p) => [p[1], p[2]]);
+      // Faint line through the satellite fixes (not a recorded track), like FREYA's reconstructed line.
+      if (pts.length > 1) {
+        if (ltsLine) ltsLine.setLatLngs(pts);
+        else ltsLine = L.polyline(pts, { color: LTS_COLOR, weight: 2, opacity: 0.7, lineJoin: "round", lineCap: "round" }).addTo(map);
+        ltsLine.bindPopup("<b>" + _t("Satellite fixes") + "</b><br>" + _t("Straight lines between her satellite AIS fixes. Not a recorded track."), { maxWidth: 230 });
+      } else if (ltsLine) { map.removeLayer(ltsLine); ltsLine = null; }
+      ltsDots.forEach((d) => map.removeLayer(d)); ltsDots = [];
+      tr.slice(0, -1).forEach((p) => {
+        ltsDots.push(L.circleMarker([p[1], p[2]], { radius: 3, color: "#fff", weight: 1, fillColor: LTS_COLOR, fillOpacity: 1 })
+          .addTo(map).bindPopup(_t("Satellite AIS fix {when}", { when: DV.when(new Date(p[0] * 1000).toISOString(), "full") }), { maxWidth: 220 }));
+      });
+      const ll = [n.lat, n.lon], icon = ltsIcon(n), pop = ltsPopup(n);
+      if (ltsMarker) { ltsMarker.setLatLng(ll); ltsMarker.setIcon(icon); ltsMarker.setPopupContent(pop); }
+      else ltsMarker = L.marker(ll, { zIndexOffset: 490, icon }).addTo(map).bindPopup(pop, { maxWidth: 230 });
+      const d = n.estimate;
+      if (d && d.path && d.path.length > 1) {
+        const dp = d.path.map((p) => [p[1], p[2]]);
+        const dot = { color: LTS_COLOR, weight: 2.4, opacity: 0.9, dashArray: "1 6", lineCap: "round", interactive: false };
+        if (ltsDrLine) ltsDrLine.setLatLngs(dp); else ltsDrLine = L.polyline(dp, dot).addTo(map);
+        if (ltsDrMarker) { ltsDrMarker.setLatLng([d.lat, d.lon]); ltsDrMarker.setIcon(ltsDrIcon()); ltsDrMarker.setPopupContent(ltsDrPopup(n)); }
+        else ltsDrMarker = L.marker([d.lat, d.lon], { zIndexOffset: 470, icon: ltsDrIcon() }).addTo(map).bindPopup(ltsDrPopup(n), { maxWidth: 230, autoPanPadding: [16, 16] });
+      } else {
+        [ltsDrLine, ltsDrMarker].forEach((l) => { if (l) map.removeLayer(l); });
+        ltsDrLine = ltsDrMarker = null;
+      }
+      [ltsLine, ltsDrLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+      bindRivalZoom();
+      scheduleTagPlacement();
+    }
+
     function bindRivalZoom() {
       if (!map.__rivalZoomBound) {
         map.__rivalZoomBound = true;
@@ -1687,7 +1778,7 @@
       }
 
       updateRivalLayers(data);
-      updateNeighbourLayers(data);
+      updateNeighbourLayers(data); updateLtsLayers(data);
       updateStaleProjection(data);
 
       routeBounds = route.length ? L.latLngBounds(route).pad(0.06) : (boat ? L.latLngBounds([boat, boat]).pad(0.4) : null);
@@ -1937,7 +2028,7 @@
           if (trackLatLngs.length > 1) boatBounds.extend(L.latLngBounds(trackLatLngs).pad(0.3));
         }
         updateRivalLayers(data);
-        updateNeighbourLayers(data);
+        updateNeighbourLayers(data); updateLtsLayers(data);
         updateStaleProjection(data);
         // Keep the visitor's view; just re-project overlays so they match the tiles.
         try { if (trackLine) trackLine.redraw(); } catch (e) {}

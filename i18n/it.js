@@ -395,5 +395,13 @@ DV.register("it", {
   "Dotted purple line: estimate from her last AIS fix at {when} at her last speed and course ({kn} kn on {deg}°).": "Linea viola punteggiata: stima dal suo ultimo punto AIS delle {when}, alla sua ultima velocità e rotta ({kn} nodi su {deg}°).",
   "Dotted purple line: estimate from her last fix at {when} at her last speed and course ({kn} kn on {deg}°).": "Linea viola punteggiata: stima dal suo ultimo punto nave delle {when}, alla sua ultima velocità e rotta ({kn} nodi su {deg}°).",
   "Dead-reckoned from her last fix at {when} ({h} h ago), {kn} kn on {deg}°.": "Stimata a partire dal suo ultimo punto nave delle {when} ({h} h fa), {kn} nodi su {deg}°.",
-  "Reset by each new fix; hidden when she is back on our AIS or after {h} h.": "Si azzera a ogni nuovo punto nave; non viene più mostrata quando torna sul nostro AIS o dopo {h} h."
+  "Reset by each new fix; hidden when she is back on our AIS or after {h} h.": "Si azzera a ogni nuovo punto nave; non viene più mostrata quando torna sul nostro AIS o dopo {h} h.",
+  /* LOVE THE SEA Oyster 82 (10 Dec 2026) */
+  "LOVE THE SEA · Oyster 82 · sat AIS {when}": "LOVE THE SEA · Oyster 82 · AIS sat {when}",
+  "LOVE THE SEA · Oyster 82 (est.)": "LOVE THE SEA · Oyster 82 (stim.)",
+  "LOVE THE SEA (Oyster 82): estimated {nm} nm {dir} of us, dead-reckoned from her satellite AIS fix at {when} on {deg}° at {kn} kn.": "LOVE THE SEA (Oyster 82): stimata a {nm} miglia a {dir} da noi, calcolata dal suo punto AIS satellitare delle {when} su {deg}° a {kn} nodi.",
+  "LOVE THE SEA (Oyster 82): satellite AIS fix at {when}, {nm} nm {dir} of us · {kn} kn.": "LOVE THE SEA (Oyster 82): punto AIS satellitare delle {when}, {nm} miglia a {dir} da noi · {kn} nodi.",
+  "Dots: her estimated track since the satellite fix.": "Puntini: la sua rotta stimata dal punto satellitare.",
+  "Satellite fixes": "Punti satellitari",
+  "Straight lines between her satellite AIS fixes. Not a recorded track.": "Linee rette tra i suoi punti AIS satellitari. Non è una rotta registrata."
 });

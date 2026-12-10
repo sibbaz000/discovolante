@@ -357,5 +357,13 @@ DV.register("es", {
   "Dotted purple line: estimate from her last AIS fix at {when} at her last speed and course ({kn} kn on {deg}°).": "Línea morada de puntos: estimación desde su última posición AIS de las {when}, a su última velocidad y rumbo ({kn} nudos a {deg}°).",
   "Dotted purple line: estimate from her last fix at {when} at her last speed and course ({kn} kn on {deg}°).": "Línea morada de puntos: estimación desde su última posición de las {when}, a su última velocidad y rumbo ({kn} nudos a {deg}°).",
   "Dead-reckoned from her last fix at {when} ({h} h ago), {kn} kn on {deg}°.": "Estimada a partir de su última posición de las {when} (hace {h} h), {kn} nudos a {deg}°.",
-  "Reset by each new fix; hidden when she is back on our AIS or after {h} h.": "Se reinicia con cada nueva posición; se oculta cuando vuelve a nuestro AIS o pasadas {h} h."
+  "Reset by each new fix; hidden when she is back on our AIS or after {h} h.": "Se reinicia con cada nueva posición; se oculta cuando vuelve a nuestro AIS o pasadas {h} h.",
+  /* LOVE THE SEA Oyster 82 (10 Dec 2026) */
+  "LOVE THE SEA · Oyster 82 · sat AIS {when}": "LOVE THE SEA · Oyster 82 · AIS sat {when}",
+  "LOVE THE SEA · Oyster 82 (est.)": "LOVE THE SEA · Oyster 82 (est.)",
+  "LOVE THE SEA (Oyster 82): estimated {nm} nm {dir} of us, dead-reckoned from her satellite AIS fix at {when} on {deg}° at {kn} kn.": "LOVE THE SEA (Oyster 82): estimada a {nm} millas al {dir} de nosotros, calculada desde su posición AIS satelital de las {when} a {deg}° y {kn} nudos.",
+  "LOVE THE SEA (Oyster 82): satellite AIS fix at {when}, {nm} nm {dir} of us · {kn} kn.": "LOVE THE SEA (Oyster 82): posición AIS satelital de las {when}, a {nm} millas al {dir} de nosotros · {kn} nudos.",
+  "Dots: her estimated track since the satellite fix.": "Puntos: su recorrido estimado desde la posición satelital.",
+  "Satellite fixes": "Posiciones satelitales",
+  "Straight lines between her satellite AIS fixes. Not a recorded track.": "Líneas rectas entre sus posiciones AIS satelitales. No es un recorrido registrado."
 });
