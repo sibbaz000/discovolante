@@ -20,7 +20,7 @@
   function fmt(n) { return DV.num(Math.round(n), 0); }
 
   function card(name, t, th) {
-    var pct = Math.max(0, Math.min(100, Number(t.pct)));
+    var pct = Math.max(0, Math.min(100, (Number(t.capacity_l) > 0 ? 100 * Number(t.remaining_l) / Number(t.capacity_l) : Number(t.pct))));
     var lvl = pct <= th.red_pct ? "red" : pct <= th.amber_pct ? "amber" : "ok";
     var c = el("div", "fuel-card" + (lvl === "ok" ? "" : " is-" + lvl));
     c.setAttribute("role", "img");
