@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-10T06:19:40Z",
+  "generatedUtc": "2026-12-10T06:40:43Z",
   "route": [
     {
       "name": "WP0",
@@ -87,24 +87,24 @@
     }
   ],
   "live": {
-    "lat": 20.011292,
-    "lon": -37.427038,
-    "positionText": "20°00.68'N 37°25.62'W",
-    "sogKn": 7.1,
-    "sogText": "7.1 kn",
-    "cogTrueDeg": 228.3,
-    "cogText": "228° (southwest)",
-    "twsKn": 16.3,
-    "twsText": "16.3 kn from the E (087°)",
-    "twdTrueDeg": 86.9,
-    "twdText": "087°",
-    "runNm": 1420.0,
-    "runText": "1,420.0 nm",
-    "dtgNm": 2178,
-    "dtgText": "2,178 nm",
+    "lat": 19.986197,
+    "lon": -37.458723,
+    "positionText": "19°59.17'N 37°27.52'W",
+    "sogKn": 7.78,
+    "sogText": "7.8 kn",
+    "cogTrueDeg": 209.5,
+    "cogText": "210° (south-southwest)",
+    "twsKn": 14.2,
+    "twsText": "14.2 kn from the ENE (071°)",
+    "twdTrueDeg": 71.2,
+    "twdText": "071°",
+    "runNm": 1422.3,
+    "runText": "1,422.3 nm",
+    "dtgNm": 2176,
+    "dtgText": "2,176 nm",
     "nextWp": "WP6",
-    "dtwNm": 486,
-    "dtwText": "486 nm",
+    "dtwNm": 484,
+    "dtwText": "484 nm",
     "dtwBrgDeg": 279,
     "avgKn": 7.5,
     "avgText": "7.5 kn",
@@ -185,24 +185,24 @@
     ],
     "etaSpeedKn": 7.0,
     "etaSpeedKind": "recent average speed",
-    "etaText": "ETA 23 Dec 2026 04:14 UTC. Estimate based on her recent average speed of 7.0 kn, not a schedule.",
+    "etaText": "ETA 23 Dec 2026 04:41 UTC. Estimate based on her recent average speed of 7.0 kn, not a schedule.",
     "etaShortText": "23 Dec",
-    "etaUtc": "2026-12-23T04:14:39Z",
-    "etaUtcLabel": "23 Dec 2026 04:14 UTC",
+    "etaUtc": "2026-12-23T04:41:17Z",
+    "etaUtcLabel": "23 Dec 2026 04:41 UTC",
     "dayCount": 8,
     "dayText": "Day 8",
-    "fetchedUtc": "2026-12-10T06:19:40Z",
-    "fetchedUtcLabel": "10 Dec 2026 06:19 UTC",
-    "dataUtc": "2026-12-10T06:19:43Z",
-    "dataUtcLabel": "10 Dec 2026 06:19 UTC",
-    "updatedText": "10 Dec 2026 06:19 UTC",
+    "fetchedUtc": "2026-12-10T06:40:43Z",
+    "fetchedUtcLabel": "10 Dec 2026 06:40 UTC",
+    "dataUtc": "2026-12-10T06:40:45Z",
+    "dataUtcLabel": "10 Dec 2026 06:40 UTC",
+    "updatedText": "10 Dec 2026 06:40 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-10T06:19:35Z",
+    "positionUtc": "2026-12-10T06:40:37Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 35.79,
+    "progressPct": 35.84,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "George Town, Exumas · about 3,392 nm"
@@ -1384,9 +1384,9 @@
       "lon": -37.384068
     },
     {
-      "t": "2026-12-10T06:19:43Z",
-      "lat": 20.011292,
-      "lon": -37.427038
+      "t": "2026-12-10T06:40:45Z",
+      "lat": 19.986197,
+      "lon": -37.458723
     }
   ],
   "rival": {
@@ -1565,8 +1565,8 @@
         "cogDeg": 207.0,
         "source": "satellite",
         "errorNm": 161.1,
-        "distNm": 32.0,
-        "brgDeg": 181
+        "distNm": 30.5,
+        "brgDeg": 178
       },
       "approxGybes": [
         {
@@ -2477,11 +2477,11 @@
         ]
       },
       "dr": {
-        "lat": 17.6357,
-        "lon": -38.4219,
+        "lat": 17.6176,
+        "lon": -38.4315,
         "fromUtc": "2026-12-09T16:47:00Z",
-        "atUtc": "2026-12-10T06:33:36Z",
-        "ageH": 13.8,
+        "atUtc": "2026-12-10T06:41:42Z",
+        "ageH": 13.9,
         "sogKn": 9.0,
         "cogDeg": 207,
         "maxAgeH": 36,
@@ -2492,13 +2492,13 @@
             -37.4383
           ],
           [
-            1796884416,
-            17.6357,
-            -38.4219
+            1796884902,
+            17.6176,
+            -38.4315
           ]
         ],
-        "distNm": 153.4,
-        "brgDeg": 202
+        "distNm": 152.6,
+        "brgDeg": 201
       },
       "source": "satellite AIS via the MarineTraffic app"
     },
@@ -2811,8 +2811,8 @@
           "signalk-ais"
         ]
       ],
-      "distNm": 32.6,
-      "brgDeg": 360
+      "distNm": 34.1,
+      "brgDeg": 3
     }
   ]
 }
