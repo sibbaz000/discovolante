@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-10T06:40:43Z",
+  "generatedUtc": "2026-12-10T06:54:37Z",
   "route": [
     {
       "name": "WP0",
@@ -87,24 +87,24 @@
     }
   ],
   "live": {
-    "lat": 19.986197,
-    "lon": -37.458723,
-    "positionText": "19°59.17'N 37°27.52'W",
-    "sogKn": 7.78,
-    "sogText": "7.8 kn",
-    "cogTrueDeg": 209.5,
-    "cogText": "210° (south-southwest)",
+    "lat": 19.968947,
+    "lon": -37.477928,
+    "positionText": "19°58.14'N 37°28.68'W",
+    "sogKn": 6.32,
+    "sogText": "6.3 kn",
+    "cogTrueDeg": 224.8,
+    "cogText": "225° (southwest)",
     "twsKn": 14.2,
-    "twsText": "14.2 kn from the ENE (071°)",
-    "twdTrueDeg": 71.2,
-    "twdText": "071°",
-    "runNm": 1422.3,
-    "runText": "1,422.3 nm",
+    "twsText": "14.2 kn from the ENE (075°)",
+    "twdTrueDeg": 75.3,
+    "twdText": "075°",
+    "runNm": 1423.8,
+    "runText": "1,423.8 nm",
     "dtgNm": 2176,
     "dtgText": "2,176 nm",
     "nextWp": "WP6",
-    "dtwNm": 484,
-    "dtwText": "484 nm",
+    "dtwNm": 483,
+    "dtwText": "483 nm",
     "dtwBrgDeg": 279,
     "avgKn": 7.5,
     "avgText": "7.5 kn",
@@ -185,24 +185,24 @@
     ],
     "etaSpeedKn": 7.0,
     "etaSpeedKind": "recent average speed",
-    "etaText": "ETA 23 Dec 2026 04:41 UTC. Estimate based on her recent average speed of 7.0 kn, not a schedule.",
+    "etaText": "ETA 23 Dec 2026 04:54 UTC. Estimate based on her recent average speed of 7.0 kn, not a schedule.",
     "etaShortText": "23 Dec",
-    "etaUtc": "2026-12-23T04:41:17Z",
-    "etaUtcLabel": "23 Dec 2026 04:41 UTC",
+    "etaUtc": "2026-12-23T04:54:25Z",
+    "etaUtcLabel": "23 Dec 2026 04:54 UTC",
     "dayCount": 8,
     "dayText": "Day 8",
-    "fetchedUtc": "2026-12-10T06:40:43Z",
-    "fetchedUtcLabel": "10 Dec 2026 06:40 UTC",
-    "dataUtc": "2026-12-10T06:40:45Z",
-    "dataUtcLabel": "10 Dec 2026 06:40 UTC",
-    "updatedText": "10 Dec 2026 06:40 UTC",
+    "fetchedUtc": "2026-12-10T06:54:37Z",
+    "fetchedUtcLabel": "10 Dec 2026 06:54 UTC",
+    "dataUtc": "2026-12-10T06:54:38Z",
+    "dataUtcLabel": "10 Dec 2026 06:54 UTC",
+    "updatedText": "10 Dec 2026 06:54 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-10T06:40:37Z",
+    "positionUtc": "2026-12-10T06:54:38Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 35.84,
+    "progressPct": 35.86,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "George Town, Exumas · about 3,392 nm"
@@ -1387,6 +1387,11 @@
       "t": "2026-12-10T06:40:45Z",
       "lat": 19.986197,
       "lon": -37.458723
+    },
+    {
+      "t": "2026-12-10T06:54:38Z",
+      "lat": 19.968947,
+      "lon": -37.477928
     }
   ],
   "rival": {
@@ -1574,7 +1579,7 @@
         "cogDeg": 224.0,
         "source": "satellite",
         "errorNm": 277.1,
-        "distNm": 151.3,
+        "distNm": 149.9,
         "brgDeg": 209
       },
       "approxGybes": [
@@ -2647,10 +2652,10 @@
         ]
       },
       "dr": {
-        "lat": 17.7684,
-        "lon": -38.7735,
+        "lat": 17.7658,
+        "lon": -38.7761,
         "fromUtc": "2026-12-10T06:44:00Z",
-        "atUtc": "2026-12-10T06:54:23Z",
+        "atUtc": "2026-12-10T06:55:59Z",
         "ageH": 0.2,
         "sogKn": 8.0,
         "cogDeg": 224,
@@ -2662,13 +2667,13 @@
             -38.7567
           ],
           [
-            1796885663,
-            17.7684,
-            -38.7735
+            1796885759,
+            17.7658,
+            -38.7761
           ]
         ],
-        "distNm": 152.7,
-        "brgDeg": 210
+        "distNm": 151.4,
+        "brgDeg": 209
       },
       "source": "satellite AIS via the MarineTraffic app"
     },
@@ -2981,8 +2986,8 @@
           "signalk-ais"
         ]
       ],
-      "distNm": 34.1,
-      "brgDeg": 3
+      "distNm": 35.2,
+      "brgDeg": 5
     }
   ]
 }
