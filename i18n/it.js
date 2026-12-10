@@ -402,6 +402,8 @@ DV.register("it", {
   "LOVE THE SEA (Oyster 82): estimated {nm} nm {dir} of us, dead-reckoned from her satellite AIS fix at {when} on {deg}° at {kn} kn.": "LOVE THE SEA (Oyster 82): stimata a {nm} miglia a {dir} da noi, calcolata dal suo punto AIS satellitare delle {when} su {deg}° a {kn} nodi.",
   "LOVE THE SEA (Oyster 82): satellite AIS fix at {when}, {nm} nm {dir} of us · {kn} kn.": "LOVE THE SEA (Oyster 82): punto AIS satellitare delle {when}, {nm} miglia a {dir} da noi · {kn} nodi.",
   "Dots: her estimated track since the satellite fix.": "Puntini: la sua rotta stimata dal punto satellitare.",
-  "Satellite fixes": "Punti satellitari",
-  "Straight lines between her satellite AIS fixes. Not a recorded track.": "Linee rette tra i suoi punti AIS satellitari. Non è una rotta registrata."
+  "Her AIS fixes": "I suoi punti AIS",
+  "Great-circle lines between her AIS fixes. Not a recorded track.": "Linee ortodromiche tra i suoi punti AIS. Non è una rotta registrata.",
+  "AIS fix {when} (MarineTraffic, in terrestrial range)": "Punto AIS delle {when} (MarineTraffic, in portata terrestre)",
+  "Faint line: great-circle line between her AIS fixes, not a recorded track.": "Linea tenue: ortodromia tra i suoi punti AIS, non una rotta registrata."
 });

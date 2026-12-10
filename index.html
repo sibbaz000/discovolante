@@ -1289,6 +1289,7 @@
             nm: DV.num(d.distNm, 0), dir: DV.compass(d.brgDeg), when: DV.when(n.utc, "clock"), deg: d.cogDeg, kn: DV.num(d.sogKn, 0) })
         : _t("LOVE THE SEA (Oyster 82): satellite AIS fix at {when}, {nm} nm {dir} of us · {kn} kn.", {
             when: DV.when(n.utc, "clock"), nm: DV.num(n.distNm == null ? 0 : n.distNm, 0), dir: DV.compass(n.brgDeg), kn: DV.num(n.sogKn == null ? 0 : n.sogKn, 1) });
+      if (n.line) txt += " " + _t("Faint line: great-circle line between her AIS fixes, not a recorded track.");
       if (d) txt += " " + _t("Dots: her estimated track since the satellite fix.");
       el.textContent = txt;
       el.classList.remove("hidden");
@@ -1304,17 +1305,19 @@
       const n = ltsOf(data);
       if (!n) { clearLts(); scheduleTagPlacement(); return; }
       const tr = (n.track || []).slice().sort((a, b) => a[0] - b[0]);
-      const pts = tr.map((p) => [p[1], p[2]]);
-      // Faint line through the satellite fixes (not a recorded track), like FREYA's reconstructed line.
+      const pts = n.line && n.line.length > 1 ? n.line : tr.map((p) => [p[1], p[2]]);
+      // Faint line through the fixes (great-circle legs from the publisher) (not a recorded track), like FREYA's reconstructed line.
       if (pts.length > 1) {
         if (ltsLine) ltsLine.setLatLngs(pts);
         else ltsLine = L.polyline(pts, { color: LTS_COLOR, weight: 2, opacity: 0.7, lineJoin: "round", lineCap: "round" }).addTo(map);
-        ltsLine.bindPopup("<b>" + _t("Satellite fixes") + "</b><br>" + _t("Straight lines between her satellite AIS fixes. Not a recorded track."), { maxWidth: 230 });
+        ltsLine.bindPopup("<b>" + _t("Her AIS fixes") + "</b><br>" + _t("Great-circle lines between her AIS fixes. Not a recorded track."), { maxWidth: 230 });
       } else if (ltsLine) { map.removeLayer(ltsLine); ltsLine = null; }
       ltsDots.forEach((d) => map.removeLayer(d)); ltsDots = [];
       tr.slice(0, -1).forEach((p) => {
         ltsDots.push(L.circleMarker([p[1], p[2]], { radius: 3, color: "#fff", weight: 1, fillColor: LTS_COLOR, fillOpacity: 1 })
-          .addTo(map).bindPopup(_t("Satellite AIS fix {when}", { when: DV.when(new Date(p[0] * 1000).toISOString(), "full") }), { maxWidth: 220 }));
+          .addTo(map).bindPopup(p[3] === "terrestrial"
+            ? _t("AIS fix {when} (MarineTraffic, in terrestrial range)", { when: DV.when(new Date(p[0] * 1000).toISOString(), "full") })
+            : _t("Satellite AIS fix {when}", { when: DV.when(new Date(p[0] * 1000).toISOString(), "full") }), { maxWidth: 220 }));
       });
       const ll = [n.lat, n.lon], icon = ltsIcon(n), pop = ltsPopup(n);
       if (ltsMarker) { ltsMarker.setLatLng(ll); ltsMarker.setIcon(icon); ltsMarker.setPopupContent(pop); }
