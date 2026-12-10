@@ -6,7 +6,7 @@
   var REPLIES_KEY = "joTsmvEwaOFS9opgbLPj7f5Q2nZtcGiN";
   var STORE = "dv-logbook-shaka-live-1";
   var ABACUS = "https://abacus.jasoncameron.dev";
-  var TIMEOUT = 6000;
+  var TIMEOUT = 15000; /* Abacus can be slow; reads are queued anyway */
   var MAX_TEXT = 500;
   var MAX_NAME = 40;
 
@@ -47,8 +47,89 @@
   function readCount(j) {
     return (j && typeof j.value === "number" && isFinite(j.value)) ? j.value : 0;
   }
+  /* Abacus allows 30 requests per IP per 10 s. Every post reads two counters
+     (likes and un-likes), so with ~30 posts a page load fired ~60 requests at
+     once and about half came back 429, hiding those counts. All Abacus traffic
+     now goes through one queue: reads are spaced out, clicks (hits) jump to the
+     front, and a 429 / network error is retried after a pause. */
+  var AB_WINDOW = 10000;
+  var AB_MAX_READS = 10;   /* reads per window; the rest is kept for clicks */
+  var AB_MAX_TOTAL = 24;   /* all requests per window, under the 30 limit */
+  var AB_READ_GAP = 800;   /* ms between read starts: no bursts inside a window */
+  var abPauseUntil = 0;    /* set when Abacus answers 429: hold everything */
+  var abLastRead = 0;
+  var AB_TRIES = 6;
+  var abSent = [];         /* [{t, hit}] requests sent in the last window */
+  var abQueue = [];        /* {hit, run, resolve, reject} */
+  var abTimer = null;
+
+  function abPrune(now) {
+    while (abSent.length && now - abSent[0].t >= AB_WINDOW) abSent.shift();
+  }
+  function abReads(now) {
+    abPrune(now);
+    var n = 0;
+    for (var i = 0; i < abSent.length; i++) if (!abSent[i].hit) n++;
+    return n;
+  }
+  function abPump() {
+    abTimer = null;
+    if (!abQueue.length) return;
+    var now = Date.now();
+    abPrune(now);
+    var hi = -1, lo = -1;
+    for (var i = 0; i < abQueue.length; i++) {
+      if (abQueue[i].hit) { if (hi < 0) hi = i; } else if (lo < 0) lo = i;
+    }
+    var idx = -1;
+    if (now >= abPauseUntil && abSent.length < AB_MAX_TOTAL) {
+      if (hi >= 0) idx = hi;
+      else if (lo >= 0 && abReads(now) < AB_MAX_READS && now - abLastRead >= AB_READ_GAP) idx = lo;
+    }
+    if (idx < 0) {
+      var waits = [];
+      if (now < abPauseUntil) waits.push(abPauseUntil - now + 100);
+      if (abSent.length) waits.push(AB_WINDOW - (now - abSent[0].t) + 100);
+      if (lo >= 0) waits.push(AB_READ_GAP - (now - abLastRead));
+      var wait = waits.length ? Math.min.apply(null, waits.filter(function (x) { return x > 0; }).concat([500])) : 500;
+      abTimer = setTimeout(abPump, Math.max(100, wait));
+      return;
+    }
+    if (!abQueue[idx].hit) abLastRead = Date.now();
+    var job = abQueue.splice(idx, 1)[0];
+    abSent.push({ t: Date.now(), hit: job.hit });
+    Promise.resolve().then(job.run).then(job.resolve, job.reject).then(function () {
+      if (!abTimer) abTimer = setTimeout(abPump, 0);
+    });
+  }
+  function abEnqueue(hit, run) {
+    return new Promise(function (resolve, reject) {
+      abQueue.push({ hit: hit, run: run, resolve: resolve, reject: reject });
+      if (!abTimer) abTimer = setTimeout(abPump, 0);
+    });
+  }
+  function abRequest(url, hit) {
+    function attempt(n) {
+      return abEnqueue(hit, function () { return timeoutFetch(url); }).then(function (r) {
+        if (r.status === 429 && n < AB_TRIES) {
+          /* The rate-limit headers are not exposed to scripts. Hold the whole
+             queue for a window ("try again in 10s"), then retry this one. */
+          abPauseUntil = Math.max(abPauseUntil, Date.now() + AB_WINDOW + 500);
+          return new Promise(function (res) { setTimeout(res, AB_WINDOW + 600); }).then(function () { return attempt(n + 1); });
+        }
+        return r;
+      }, function (err) {
+        if (n < AB_TRIES) {
+          return new Promise(function (res) { setTimeout(res, 3000); }).then(function () { return attempt(n + 1); });
+        }
+        throw err;
+      });
+    }
+    return attempt(0);
+  }
+
   function getOne(id, down) {
-    return timeoutFetch(abacusUrl("get", id, down)).then(function (r) {
+    return abRequest(abacusUrl("get", id, down), false).then(function (r) {
       if (r.status === 404) return 0;
       if (!r.ok) throw new Error("get");
       return r.json().then(function (j) {
@@ -58,7 +139,7 @@
     });
   }
   function hitOne(id, down) {
-    return timeoutFetch(abacusUrl("hit", id, down)).then(function (r) {
+    return abRequest(abacusUrl("hit", id, down), true).then(function (r) {
       if (!r.ok) throw new Error("hit");
       return r.json().then(readCount);
     });
@@ -67,15 +148,49 @@
     if (!rec || !rec.ok) return null;
     return Math.max(0, (rec.up || 0) - (rec.dn || 0));
   }
+  /* Last good counts, kept in this browser so a reload shows numbers at once
+     while fresh values are queued. */
+  var COUNT_STORE = "dv-logbook-shaka-counts-1";
+  var likePending = Object.create(null);
+  function storedCounts() {
+    try {
+      var o = JSON.parse(w.localStorage.getItem(COUNT_STORE) || "{}");
+      return (o && typeof o === "object") ? o : {};
+    } catch (e) { return {}; }
+  }
+  function saveCount(id, rec) {
+    if (!rec || !rec.ok) return;
+    try {
+      var o = storedCounts();
+      o[id] = { up: rec.up || 0, dn: rec.dn || 0 };
+      w.localStorage.setItem(COUNT_STORE, JSON.stringify(o));
+    } catch (e) {}
+  }
+  function cachedCount(id) {
+    if (likeCache[id] && likeCache[id].ok) return likeCache[id];
+    var c = storedCounts()[id];
+    if (c && typeof c.up === "number" && typeof c.dn === "number") return { up: c.up, dn: c.dn, ok: true, stale: true };
+    return null;
+  }
   function loadLikes(id) {
-    if (likeCache[id] && likeCache[id].ok) return Promise.resolve(likeCache[id]);
-    return Promise.all([getOne(id, false), getOne(id, true)]).then(function (p) {
-      likeCache[id] = { up: p[0], dn: p[1], ok: true };
-      return likeCache[id];
-    }).catch(function () {
-      likeCache[id] = { up: 0, dn: 0, ok: false };
-      return likeCache[id];
+    if (likePending[id]) return likePending[id];
+    function side(down) {
+      return getOne(id, down).then(function (v) { return { ok: true, v: v }; }, function () { return { ok: false }; });
+    }
+    likePending[id] = Promise.all([side(false), side(true)]).then(function (p) {
+      var prev = cachedCount(id);
+      var rec = { up: 0, dn: 0, ok: true };
+      if (p[0].ok) rec.up = p[0].v; else if (prev) { rec.up = prev.up || 0; rec.stale = true; } else rec.ok = false;
+      /* Un-likes are rare: if only the down-key read failed, show the likes. */
+      if (p[1].ok) rec.dn = p[1].v; else if (prev) { rec.dn = prev.dn || 0; rec.stale = true; } else if (!p[0].ok) rec.ok = false;
+      likeCache[id] = rec;
+      if (p[0].ok && p[1].ok) saveCount(id, rec);
+      return rec;
+    }).then(function (rec) {
+      delete likePending[id];
+      return rec;
     });
+    return likePending[id];
   }
 
   function loadReplies() {
@@ -158,11 +273,13 @@
     inflightLike[id] = true;
     var down = on; /* currently liked → hit the down key */
     hitOne(id, down).then(function (val) {
-      var rec = likeCache[id] && likeCache[id].ok ? likeCache[id] : { up: 0, dn: 0, ok: true };
+      var base = cachedCount(id);
+      var rec = base ? { up: base.up || 0, dn: base.dn || 0, ok: true } : { up: 0, dn: 0, ok: true };
       if (down) rec.dn = val;
       else rec.up = val;
       rec.ok = true;
       likeCache[id] = rec;
+      saveCount(id, rec);
       if (on) set.delete(id); else set.add(id);
       saveLiked(set);
       setShakaUi(btn, id, rec);
@@ -311,13 +428,13 @@
     var count = document.createElement("span");
     count.className = "cl-shaka-count";
     btn.appendChild(count);
-    setShakaUi(btn, id, likeCache[id]);
+    setShakaUi(btn, id, cachedCount(id));
     btn.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); toggleLike(id, btn); });
     var actions = document.createElement("div");
     actions.className = "cl-actions";
     actions.appendChild(btn);
     if (foot) foot.appendChild(actions);
-    loadLikes(id).then(function (rec) { setShakaUi(btn, id, rec); });
+    loadLikes(id).then(function (rec) { if (btn.isConnected) setShakaUi(btn, id, rec); });
 
     var wrap = document.createElement("div");
     wrap.className = "cl-social";
