@@ -1103,7 +1103,7 @@
     }
     function nbTag(n) {
       return '<div class="rival-dot neighbour-dot' + (n.status === "live" ? "" : " is-lost") + '"><i></i><span class="rival-tag">'
-        + n.name + " · " + _t("cat") + " · " + utcClock(n.utc) + '</span></div>';
+        + String(n.name).replace(/^SV\s+/, "") + " · " + _t("cat") + " · " + utcClock(n.utc) + '</span></div>';
     }
     function nbIcon(n) {
       return L.divIcon({ className: "", iconSize: [14, 14], iconAnchor: [7, 7], html: nbTag(n) });
