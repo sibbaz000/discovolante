@@ -772,6 +772,8 @@ body.design-build .shot.lead.tall img {
 .map-strip .rival-line.hidden { display: none; }
 .map-strip .rival-line::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #FF2D95; margin-right: 10px; vertical-align: 0; }
 .rival-tags-off .rival-tag { display: none; }
+/* Distance/bearing tag of the click-to-measure pin stays visible at every zoom (Sebi, 10 Dec 2026). */
+.rival-tags-off .measure-pin .rival-tag { display: block; }
 /* Discovolante's own dot (20 px) carries the same tag as FREYA's, with a yellow border; same 6 px gap, vertically centred. */
 .boat-dot .rival-tag { left: auto; right: calc(100% + 6px); top: 1px; border-color: var(--yellow); }
 /* Estimated (dead-reckoned) FREYA: hollow, dashed outline, tag marked (est.). Last real fix beside it has no tag. */
