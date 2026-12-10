@@ -211,26 +211,60 @@
         labels.push({ t: fmtDM(((lon + 540) % 360) - 180, false), x: x + 4, y: 13, a: "left", lon: true });
       }
       ctx.font = font; ctx.textBaseline = "alphabetic"; ctx.lineJoin = "round";
-      /* Latitude labels sit at the left edge, where the zoom control (+/-) can cover them on phones.
-         Measure the control; a latitude label that would run under it is drawn just right of it instead. */
-      var zc = map.getContainer().querySelector(".leaflet-control-zoom"), zr = null;
-      if (zc) {
-        var cr = map.getContainer().getBoundingClientRect(), zb = zc.getBoundingClientRect();
-        if (zb.width) zr = { l: zb.left - cr.left, r: zb.right - cr.left, t: zb.top - cr.top, b: zb.bottom - cr.top };
+      /* Latitude labels sit at the left edge and longitude labels along the top edge, where the zoom
+         control (+/-) and the map buttons (Whole route, Zoom to the boat, Wind, Grid) can cover them,
+         above all on phones (Sebi, 10 Dec 2026). Measure those controls; a latitude label that would
+         run under the zoom control is drawn just right of it, and a longitude label that would run
+         under any of them drops to just below that control. */
+      var cr = map.getContainer().getBoundingClientRect(), obs = [], zr = null;
+      var obsEls = map.getContainer().querySelectorAll(".leaflet-control-zoom");
+      var tools = map.getContainer().parentNode && map.getContainer().parentNode.querySelectorAll(".map-tools button");
+      [].slice.call(obsEls).concat(tools ? [].slice.call(tools) : []).forEach(function (el) {
+        var zb = el.getBoundingClientRect();
+        if (!zb.width || !zb.height) return;
+        var o = { l: zb.left - cr.left, r: zb.right - cr.left, t: zb.top - cr.top, b: zb.bottom - cr.top };
+        if (o.b <= 0 || o.t >= h / 2) return;
+        /* The +/- zoom control only matters for the longitude row on narrow (phone) maps; on desktop the
+           top row stays where it was, and a label at the far left under it is handled as before. */
+        if (el.classList.contains("leaflet-control-zoom")) zr = o;
+        if (el.classList.contains("leaflet-control-zoom") && w >= 640) return;
+        obs.push(o);
+      });
+      /* Longitude labels share one row along the top. If any would sit under a control, the whole
+         row drops to just below the lowest control it meets, so the numbers stay in a tidy line.
+         Desktop keeps the top row unless the labels really run under a control. */
+      var rowY = 13, lonL = labels.filter(function (l) { return l.lon && l.x >= 4 && l.x <= w - 20; });
+      function hits(l, y) {
+        var tw = ctx.measureText(l.t).width, hit = null;
+        obs.forEach(function (o) {
+          if (l.x < o.r + 3 && l.x + tw > o.l - 3 && y > o.t - 3 && y - 10 < o.b + 3) {
+            if (!hit || o.b > hit.b) hit = o;
+          }
+        });
+        return hit;
+      }
+      for (var pass = 0; pass < 5; pass++) {
+        var lowest = null;
+        lonL.forEach(function (l) { var o = hits(l, rowY); if (o && (!lowest || o.b > lowest.b)) lowest = o; });
+        if (!lowest) break;
+        rowY = Math.round(lowest.b + 14);
       }
       labels.forEach(function (l) {
+        if (!l.lon && rowY > 13 && Math.abs(l.y - (rowY - 4)) < 12) return;   /* latitude label level with the dropped longitude row */
         if (!l.lon && l.y < 26) return;            /* keep clear of the top row of longitude labels */
-        if (l.lon && l.x < 48) return;             /* ... and of the zoom control */
         if (l.y > h - 4 || l.x > w - 20) return;
-        var align = l.a, lx = l.x;
-        if (!l.lon && zr) {
-          var tw = ctx.measureText(l.t).width;
-          var overlaps = lx < zr.r + 4 && lx + tw > zr.l - 4 && (l.y + 3) > zr.t - 4 && (l.y - 9) < zr.b + 4;
+        var align = l.a, lx = l.x, ly = l.lon ? rowY : l.y;
+        var tw = ctx.measureText(l.t).width;
+        if (l.lon) {
+          if (l.x < 4 || hits(l, ly) || ly > h / 2) return;
+        if (l.x < 48 && rowY === 13) return;       /* as before: top-row label under the +/- zoom control */
+        } else if (zr) {
+          var overlaps = lx < zr.r + 4 && lx + tw > zr.l - 4 && (ly + 3) > zr.t - 4 && (ly - 9) < zr.b + 4;
           if (overlaps) lx = zr.r + 6;
         }
         ctx.textAlign = align;
-        ctx.strokeStyle = "rgba(26,36,63,0.9)"; ctx.lineWidth = 3; ctx.strokeText(l.t, lx, l.y);
-        ctx.fillStyle = "#E4EAF6"; ctx.fillText(l.t, lx, l.y);
+        ctx.strokeStyle = "rgba(26,36,63,0.9)"; ctx.lineWidth = 3; ctx.strokeText(l.t, lx, ly);
+        ctx.fillStyle = "#E4EAF6"; ctx.fillText(l.t, lx, ly);
       });
     }
 
