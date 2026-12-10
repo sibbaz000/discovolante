@@ -27,12 +27,10 @@
     en: { endonym: "English", locale: "en-GB", numLocale: "en-GB", flag: "gb", label: "Language" },
     it: { endonym: "Italiano", locale: "it-IT", numLocale: "de-DE", flag: "it", label: "Lingua" },
     es: { endonym: "Español", locale: "es-ES", numLocale: "de-DE", flag: "es", label: "Idioma" },
-    /* One-off joke edition: South African English slang. Formats like English (decimal point, "kn", "nm", W). */
-    za: { endonym: "Saffa", title: "\uD83C\uDDFF\uD83C\uDDE6 Saffa", locale: "en-ZA", numLocale: "en-GB", flag: "za", label: "Language", english: true }
   };
   var DEFAULT = "en";
-  /* html lang attribute for an optional one-off edition, e.g. the Saffa edition */
-  var HTML_LANG = { za: "en-ZA" };
+  /* html lang attribute for an optional one-off edition, e.g. { za: "en-ZA" } */
+  var HTML_LANG = {};
   var KEY = "dv-lang";
 
   var FLAGS = {
@@ -47,8 +45,7 @@
       '<rect width="20" height="40" fill="#009246"/><rect x="20" width="20" height="40" fill="#FFFFFF"/>' +
       '<rect x="40" width="20" height="40" fill="#CE2B37"/></svg>',
     es: '<svg viewBox="0 0 60 40" width="30" height="20" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">' +
-      '<rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/></svg>',
-    za: '<svg viewBox="0 0 60 40" width="30" height="20" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="20" fill="#E03C31"/><rect y="20" width="60" height="20" fill="#001489"/><polyline points="0,0 26,20 60,20" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/><polyline points="0,40 26,20 60,20" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linejoin="round"/><polyline points="0,0 26,20 60,20" fill="none" stroke="#007749" stroke-width="8" stroke-linejoin="round"/><polyline points="0,40 26,20 60,20" fill="none" stroke="#007749" stroke-width="8" stroke-linejoin="round"/><polygon points="0,0 0,40 24,20" fill="#FFB81C"/><polygon points="0,5.2 0,34.8 17.8,20" fill="#000000"/></svg>'
+      '<rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/></svg>'
   };
 
   function readParam() {
@@ -142,7 +139,6 @@
     en: MON_EN,
     it: ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"],
     es: ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
-    za: MON_EN
   };
   /* index 0-11 -> abbreviation in the page language */
   DV.mon = function (i) { return (MON[lang] || MON_EN)[i]; };
@@ -156,7 +152,6 @@
     en: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"],
     it: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
     es: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSO", "SO", "OSO", "O", "ONO", "NO", "NNO"],
-    za: ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"]
   };
   DV.compass = function (deg) {
     var pts = COMPASS[lang] || COMPASS.en;

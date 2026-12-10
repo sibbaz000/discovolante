@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script src="i18n.js?v=20261209-saffa2"></script>
+  <script src="i18n.js?v=20261210-noz"></script>
   <script src="logbook-social.js?v=20261206-social-live3"></script>
   <script>
     /* The Games moved to games.html: old links to them from the Tracker land there. */
@@ -1096,7 +1096,7 @@
       const list = (data && data.neighbours) || [];
       return list.find((n) => n && n.id === "topsecret" && n.lat != null) || null;
     }
-    function nbTitle(n) { return n.name + " · " + _t(n.kind || "catamaran"); }
+    function nbTitle(n) { return String(n.name).replace(/^SV\s+/, "") + " · " + _t("cat"); }  /* matches her map tag: "TOP SECRET · cat" (Sebi, 10 Dec 2026) */
     function nbSourceText(src) {
       if (src === "vesselfinder-roaming") return _t("Position from VesselFinder (roaming AIS).");
       return "";
@@ -1129,10 +1129,10 @@
       let txt;
       if (n.status === "live" && n.distNm != null) {
         txt = _t("{name} ({kind}): {nm} nm {dir} of us · {kn} kn · as of {when}.", {
-          name: n.name, kind: _t(n.kind || "catamaran"), nm: DV.num(n.distNm, 1), dir: DV.compass(n.brgDeg),
+          name: String(n.name).replace(/^SV\s+/, ""), kind: _t("cat"), nm: DV.num(n.distNm, 1), dir: DV.compass(n.brgDeg),
           kn: DV.num(n.sogKn == null ? 0 : n.sogKn, 1), when: DV.when(n.utc, "clock") });
       } else {
-        txt = _t("{name} ({kind}): out of AIS range. Last seen {when}.", { name: n.name, kind: _t(n.kind || "catamaran"), when: DV.when(n.utc, "full") });
+        txt = _t("{name} ({kind}): out of AIS range. Last seen {when}.", { name: String(n.name).replace(/^SV\s+/, ""), kind: _t("cat"), when: DV.when(n.utc, "full") });
       }
       const tr = n.track || [];
       if (tr.length) {
@@ -2238,7 +2238,7 @@
   <script src="articles.js"></script>
   <script src="site-nav.js"></script>
   <script src="noon.js?v=20261208-crewspeed" defer></script>
-  <script src="wind-overlay.js?v=20261209-saffa2" defer></script>
+  <script src="wind-overlay.js?v=20261210-noz" defer></script>
   <script src="briefing.js?v=20261209-strayan" defer></script>
   <script src="theme.js?v=20261203-darklive5" defer></script>
   <script src="milestones-icons.js?v=20261209-farland" defer></script>
