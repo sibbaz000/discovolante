@@ -1091,7 +1091,7 @@
     // stays on the map with its time, the track stops growing.
     const NB_COLOR = "#A678FF";
     const NB_GAP_S = 2 * 3600;   // fixes further apart than this are not joined (nothing recorded between)
-    let nbLine, nbHalo, nbMarker, nbEst, nbDots = [];
+    let nbLine, nbHalo, nbMarker, nbEst, nbDots = [], nbDrLine, nbDrMarker;
     function nbOf(data) {
       const list = (data && data.neighbours) || [];
       return list.find((n) => n && n.id === "topsecret" && n.lat != null) || null;
@@ -1141,8 +1141,50 @@
           ? _t("Solid thicker line: her track from our AIS. Thin line: straight-line estimate from her fix at {when} (VesselFinder, roaming AIS) to our AIS pickup.", { when: DV.when(first, "clock") })
           : _t("Track from her earliest fix at {when}.", { when: DV.when(first, "clock") }));
       }
+      const dr = nbDr(n);
+      if (dr) {
+        txt += " " + (dr.fromSource && dr.fromSource !== "signalk-ais"
+          ? _t("Dotted purple line: estimate from her last fix at {when} at her last speed and course ({kn} kn on {deg}°).", { when: utcClock(dr.fromUtc), kn: DV.num(dr.sogKn, 1), deg: dr.cogDeg })
+          : _t("Dotted purple line: estimate from her last AIS fix at {when} at her last speed and course ({kn} kn on {deg}°).", { when: utcClock(dr.fromUtc), kn: DV.num(dr.sogKn, 1), deg: dr.cogDeg }));
+      }
       el.textContent = txt;
       el.classList.remove("hidden");
+    }
+    // Dotted dead-reckoned estimate (Sebi, 10 Dec 2026: "Track her estimate with dotted line as we do with Freya"):
+    // only while she is out of our AIS range; computed at publish time from her latest stored fix.
+    function nbDr(n) {
+      const e = n && n.estimate;
+      return e && n.status !== "live" && e.path && e.path.length > 1 ? e : null;
+    }
+    function nbDrIcon() {
+      // Hollow dotted purple end point, NO tag (standing rule: estimates carry no tag).
+      return L.divIcon({ className: "", iconSize: [16, 16], iconAnchor: [8, 8],
+        html: '<div class="rival-dot neighbour-dot is-dr"><i></i></div>' });
+    }
+    function nbDrPopup(n) {
+      const d = n.estimate;
+      return ["<b>" + String(n.name).replace(/^SV\s+/, "") + " · " + _t("cat") + "</b>",
+        _t("Estimated position, not a fix."),
+        _t("Dead-reckoned from her last fix at {when} ({h} h ago), {kn} kn on {deg}°.", { when: utcClock(d.fromUtc), h: DV.num(d.ageH, 1), kn: DV.num(d.sogKn, 1), deg: d.cogDeg }),
+        d.distNm != null ? _t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(d.distNm, 1), dir: DV.compass(d.brgDeg) }) : "",
+        _t("Reset by each new fix; hidden when she is back on our AIS or after {h} h.", { h: d.maxAgeH || 36 }),
+      ].filter(Boolean).join("<br>");
+    }
+    function clearNbDr() {
+      if (nbDrLine) { map.removeLayer(nbDrLine); nbDrLine = null; }
+      if (nbDrMarker) { map.removeLayer(nbDrMarker); nbDrMarker = null; }
+    }
+    function updateNbDr(n) {
+      const dr = nbDr(n);
+      if (!dr) { clearNbDr(); return; }
+      const pts = dr.path.map((p) => [p[1], p[2]]);
+      // Same dotted style as FREYA's dead-reckoned estimate (round dots, dashArray "1 6", weight 2.4).
+      const dot = { color: NB_COLOR, weight: 2.4, opacity: 0.9, dashArray: "1 6", lineCap: "round", interactive: false };
+      if (nbDrLine) nbDrLine.setLatLngs(pts); else nbDrLine = L.polyline(pts, dot).addTo(map);
+      const ll = [dr.lat, dr.lon], pop = nbDrPopup(n);
+      if (nbDrMarker) { nbDrMarker.setLatLng(ll); nbDrMarker.setIcon(nbDrIcon()); nbDrMarker.setPopupContent(pop); }
+      else nbDrMarker = L.marker(ll, { zIndexOffset: 470, icon: nbDrIcon(), interactive: true }).addTo(map)
+        .bindPopup(pop, { maxWidth: 230, autoPanPadding: [16, 16] });
     }
     function updateNeighbourLayers(data) {
       renderNeighbourLine(data);
@@ -1152,6 +1194,7 @@
       if (!n) {
         [nbHalo, nbLine, nbMarker, nbEst].forEach((l) => { if (l) map.removeLayer(l); });
         nbHalo = nbLine = nbMarker = nbEst = null;
+        clearNbDr();
         return;
       }
       const tr = (n.track || []).slice().sort((a, b) => a[0] - b[0]);
@@ -1195,7 +1238,8 @@
       const ll = [n.lat, n.lon], icon = nbIcon(n), pop = nbPopup(n);
       if (nbMarker) { nbMarker.setLatLng(ll); nbMarker.setIcon(icon); nbMarker.setPopupContent(pop); }
       else nbMarker = L.marker(ll, { zIndexOffset: 480, icon }).addTo(map).bindPopup(pop, { maxWidth: 230 });
-      [nbHalo, nbLine, nbEst].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+      updateNbDr(n);
+      [nbHalo, nbLine, nbEst, nbDrLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
       bindRivalZoom();
       scheduleTagPlacement();
     }

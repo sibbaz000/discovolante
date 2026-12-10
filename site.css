@@ -819,4 +819,7 @@ body.design-build .shot.lead.tall img {
 .rival-dot.neighbour-dot .rival-tag { border-color: #A678FF; color: #1A243F; }
 .map-strip .neighbour-line { flex: 1 0 100%; text-transform: none; letter-spacing: .04em; font-size: 11px; line-height: 1.5; color: rgba(243,241,236,.78); }
 .map-strip .neighbour-line.hidden { display: none; }
+/* TOP SECRET dotted dead-reckoned estimate end point (Sebi, 10 Dec 2026): hollow dotted purple ring, no tag. */
+.rival-dot.neighbour-dot.is-dr { width: 16px; height: 16px; }
+.rival-dot.neighbour-dot.is-dr i { inset: 1px; background: rgba(166,120,255,.28); box-shadow: none; border: 2px dotted #A678FF; border-radius: 50%; box-sizing: border-box; }
 .map-strip .neighbour-line::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #A678FF; margin-right: 10px; vertical-align: 0; }

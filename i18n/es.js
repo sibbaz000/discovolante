@@ -354,4 +354,8 @@ DV.register("es", {
   "Track from her earliest fix at {when}.": "Recorrido desde su primera posición a las {when}.",
   "Solid thicker line: her track from our AIS. Thin line: straight-line estimate from her fix at {when} (VesselFinder, roaming AIS) to our AIS pickup.": "Línea continua más gruesa: su recorrido desde nuestro AIS. Línea fina: estimación en línea recta desde su posición de las {when} (VesselFinder, AIS roaming) hasta que la captó nuestro AIS.",
   "Straight-line estimate, not a recorded track: from her fix at {from} to our AIS pickup at {to}.": "Estimación en línea recta, no un recorrido registrado: desde su posición de las {from} hasta que la captó nuestro AIS a las {to}.",
+  "Dotted purple line: estimate from her last AIS fix at {when} at her last speed and course ({kn} kn on {deg}°).": "Línea morada de puntos: estimación desde su última posición AIS de las {when}, a su última velocidad y rumbo ({kn} nudos a {deg}°).",
+  "Dotted purple line: estimate from her last fix at {when} at her last speed and course ({kn} kn on {deg}°).": "Línea morada de puntos: estimación desde su última posición de las {when}, a su última velocidad y rumbo ({kn} nudos a {deg}°).",
+  "Dead-reckoned from her last fix at {when} ({h} h ago), {kn} kn on {deg}°.": "Estimada a partir de su última posición de las {when} (hace {h} h), {kn} nudos a {deg}°.",
+  "Reset by each new fix; hidden when she is back on our AIS or after {h} h.": "Se reinicia con cada nueva posición; se oculta cuando vuelve a nuestro AIS o pasadas {h} h."
 });

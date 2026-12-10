@@ -348,5 +348,9 @@ DV.register("za", {
  "Track from her earliest fix at {when} (VesselFinder, roaming AIS).": "Track from her earliest fix at {when} (VesselFinder, roaming AIS).",
  "Track from her earliest fix at {when}.": "Track from her earliest fix at {when}.",
  "Solid thicker line: her track from our AIS. Thin line: straight-line estimate from her fix at {when} (VesselFinder, roaming AIS) to our AIS pickup.": "Thick solid line: her track from our AIS, lekker. Thin line: straight-line guesstimate from her fix at {when} (VesselFinder, roaming AIS) to when our AIS picked her up.",
- "Straight-line estimate, not a recorded track: from her fix at {from} to our AIS pickup at {to}.": "Straight-line guesstimate, not a recorded track: from her fix at {from} to when our AIS picked her up at {to}."
+ "Straight-line estimate, not a recorded track: from her fix at {from} to our AIS pickup at {to}.": "Straight-line guesstimate, not a recorded track: from her fix at {from} to when our AIS picked her up at {to}.",
+  "Dotted purple line: estimate from her last AIS fix at {when} at her last speed and course ({kn} kn on {deg}°).": "Dotted purple line: guesstimate from her last AIS fix at {when} at her last speed and course ({kn} kn on {deg}°), lekker.",
+  "Dotted purple line: estimate from her last fix at {when} at her last speed and course ({kn} kn on {deg}°).": "Dotted purple line: guesstimate from her last fix at {when} at her last speed and course ({kn} kn on {deg}°), lekker.",
+  "Dead-reckoned from her last fix at {when} ({h} h ago), {kn} kn on {deg}°.": "Dead-reckoned from her last fix at {when} ({h} h ago), {kn} kn on {deg}°.",
+  "Reset by each new fix; hidden when she is back on our AIS or after {h} h.": "Resets with each new fix; hidden when she is back on our AIS or after {h} h."
 });
