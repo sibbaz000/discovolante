@@ -1,15 +1,15 @@
 {
  "version": 2,
- "generatedUtc": "2026-12-11T23:39:23Z",
+ "generatedUtc": "2026-12-11T23:56:27Z",
  "bannerHours": 24,
  "confettiSeconds": 10,
  "departureUtc": "2026-12-02T08:30:00Z",
  "basis": {
   "totalNm": 3392.0,
   "note": "Total is the planned route length used by the progress bar; halfway = progress 50%.",
-  "runNm": 1742.2,
-  "dtgNm": 1919,
-  "progressPct": 43.42,
+  "runNm": 1744.6,
+  "dtgNm": 1917,
+  "progressPct": 43.49,
   "speedKn": 8.6,
   "zoneRule": "Ship's clock stays on UTC+0 for the whole crossing. Nautical zone meridians (standard 15° zones from Greenwich: UTC-2 from 22.5°W, UTC-3 from 37.5°W, UTC-4 from 52.5°W, UTC-5 from 67.5°W) are geographic markers only; the clocks on board do not change."
  },
@@ -17,9 +17,9 @@
   "source": "Victron VRM 15-min battery voltage (alternator signature); Signal K has no propulsion paths",
   "criterion": "battery max >= 27.3 V = engine running (solar-explained charge excluded); gaps > 45 min never counted",
   "state": "off",
-  "offSinceUtc": "2026-12-11T20:16:26Z",
-  "offHours": 3.38,
-  "lastSampleUtc": "2026-12-11T23:15:00Z",
+  "offSinceUtc": "2026-12-11T23:41:47Z",
+  "offHours": 0.24,
+  "lastSampleUtc": "2026-12-11T23:45:00Z",
   "stale": false
  },
  "items": [
@@ -113,11 +113,11 @@
    "progressPct": null,
    "reached": false,
    "engineState": "off",
-   "offHours": 3.38,
-   "offSinceUtc": "2026-12-11T20:16:26Z",
+   "offHours": 0.24,
+   "offSinceUtc": "2026-12-11T23:41:47Z",
    "stale": false,
-   "etaUtc": "2026-12-14T20:16:26Z",
-   "hoursLeft": 68.6
+   "etaUtc": "2026-12-14T23:41:47Z",
+   "hoursLeft": 71.8
   },
   {
    "id": "zone-2",
@@ -156,8 +156,8 @@
    "thresholdNm": 1696.0,
    "progressPct": 50.0,
    "reached": false,
-   "etaUtc": "2026-12-13T01:41:49Z",
-   "toGoNm": 223,
+   "etaUtc": "2026-12-13T01:41:37Z",
+   "toGoNm": 221,
    "plannedPositionText": "21°00.20'N 45°56.05'W"
   },
   {
@@ -197,8 +197,8 @@
    "thresholdNm": 1000.0,
    "progressPct": 70.52,
    "reached": false,
-   "etaUtc": "2026-12-16T10:52:40Z",
-   "toGoNm": 919,
+   "etaUtc": "2026-12-16T10:50:18Z",
+   "toGoNm": 917,
    "plannedPositionText": "21°47.63'N 58°21.03'W"
   },
   {
@@ -211,8 +211,8 @@
    "west": 52.5,
    "progressPct": 60.85,
    "reached": false,
-   "etaUtc": "2026-12-14T20:36:23Z",
-   "toGoNm": 591,
+   "etaUtc": "2026-12-14T20:35:02Z",
+   "toGoNm": 589,
    "plannedPositionText": "21°19.50'N 52°30.00'W"
   },
   {
@@ -224,11 +224,11 @@
    "progressPct": null,
    "reached": false,
    "engineState": "off",
-   "offHours": 3.38,
-   "offSinceUtc": "2026-12-11T20:16:26Z",
+   "offHours": 0.24,
+   "offSinceUtc": "2026-12-11T23:41:47Z",
    "stale": false,
-   "etaUtc": "2026-12-18T20:16:26Z",
-   "hoursLeft": 164.6
+   "etaUtc": "2026-12-18T23:41:47Z",
+   "hoursLeft": 167.8
   },
   {
    "id": "sail14d",
@@ -239,11 +239,11 @@
    "progressPct": null,
    "reached": false,
    "engineState": "off",
-   "offHours": 3.38,
-   "offSinceUtc": "2026-12-11T20:16:26Z",
+   "offHours": 0.24,
+   "offSinceUtc": "2026-12-11T23:41:47Z",
    "stale": false,
-   "etaUtc": "2026-12-25T20:16:26Z",
-   "hoursLeft": 332.6
+   "etaUtc": "2026-12-25T23:41:47Z",
+   "hoursLeft": 335.8
   },
   {
    "id": "zone-5",
@@ -255,8 +255,8 @@
    "west": 67.5,
    "progressPct": 85.64,
    "reached": false,
-   "etaUtc": "2026-12-18T22:43:02Z",
-   "toGoNm": 1432,
+   "etaUtc": "2026-12-18T22:39:04Z",
+   "toGoNm": 1430,
    "plannedPositionText": "22°59.17'N 67°30.00'W"
   },
   {
@@ -542,15 +542,15 @@
      "utc": "2026-12-11T22:51:22Z"
     },
     {
-     "utc": "2026-12-11T23:39:23Z",
+     "dtgNm": 1919,
      "lat": 19.529975,
      "lon": -42.287572,
-     "sogKn": 10.04,
-     "prevSogKn": 8.3,
      "nextSogKn": null,
      "peak": "single-fix",
+     "prevSogKn": 8.3,
      "runNm": 1742.2,
-     "dtgNm": 1919
+     "sogKn": 10.04,
+     "utc": "2026-12-11T23:39:23Z"
     }
    ],
    "detectedUtc": "2026-12-03T20:39:16Z",
@@ -695,8 +695,8 @@
     "lat": 13.16039,
     "lon": -59.42691
    },
-   "etaUtc": "2026-12-12T12:34:25Z",
-   "toGoNm": 111
+   "etaUtc": "2026-12-12T12:39:31Z",
+   "toGoNm": 109
   }
  ],
  "demo": {
