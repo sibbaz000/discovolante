@@ -1,7 +1,7 @@
 {
   "title": "Fish counter",
   "passage": "La Palma to George Town, Dec 2026",
-  "updated_utc": "2026-12-06T13:24:55Z",
+  "updated_utc": "2026-12-11T21:03:34Z",
   "species": [
     {
       "id": "mahi-mahi",
@@ -156,6 +156,25 @@
       "info_url": "https://www.fishbase.se/summary/Makaira-nigricans.html"
     },
     {
+      "id": "white-marlin",
+      "name": "White marlin",
+      "also": "Atlantic white marlin",
+      "it": "Marlin bianco",
+      "latin": "Kajikia albida",
+      "count": 1,
+      "released": 1,
+      "eaten": 0,
+      "last_catch": "2026-12-11T19:45:00Z",
+      "by": "Marcin",
+      "release_only": false,
+      "rarity": 8,
+      "fight": 8,
+      "smarts": 7,
+      "flavour": 3,
+      "points": 144,
+      "info_url": "https://www.fishbase.se/summary/Kajikia-albida.html"
+    },
+    {
       "id": "sailfish",
       "name": "Sailfish",
       "also": "Atlantic sailfish",
@@ -308,7 +327,7 @@
       "info_url": "https://www.fishbase.se/summary/Lampris-guttatus.html"
     }
   ],
-  "total": 8,
+  "total": 9,
   "log": [
     {
       "ts": "2026-12-04T17:35:00Z",
@@ -414,6 +433,21 @@
       "op": "eat",
       "species": "mahi-mahi",
       "n": 1
+    },
+    {
+      "ts": "2026-12-11T21:03:34Z",
+      "op": "add",
+      "species": "white-marlin",
+      "n": 1,
+      "date": "2026-12-11T19:45:00Z",
+      "at": "2026-12-11T19:45:00Z",
+      "by": "Marcin"
+    },
+    {
+      "ts": "2026-12-11T21:03:34Z",
+      "op": "release",
+      "species": "white-marlin",
+      "n": 1
     }
   ],
   "trait_labels": {
@@ -428,8 +462,8 @@
     "smarts",
     "flavour"
   ],
-  "points_scored": 312,
-  "released_total": 0,
+  "points_scored": 456,
+  "released_total": 1,
   "eaten_total": 8,
   "display_order": [
     "yellowfin",
@@ -441,6 +475,7 @@
     "opah",
     "barracuda",
     "blue-marlin",
+    "white-marlin",
     "sailfish",
     "swordfish",
     "longbill-spearfish",
