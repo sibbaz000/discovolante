@@ -1,7 +1,7 @@
 {
   "title": "Sea Watch",
   "passage": "La Palma to George Town, Dec 2026",
-  "updated_utc": "2026-12-10T09:52:31Z",
+  "updated_utc": "2026-12-11T11:03:07Z",
   "species": [
     {
       "id": "flying-fish",
@@ -102,6 +102,20 @@
       "strength": 6,
       "points": 6,
       "info_url": "https://en.wikipedia.org/wiki/Common_bottlenose_dolphin"
+    },
+    {
+      "id": "clymene-dolphin",
+      "name": "Clymene dolphin",
+      "it": "Stenella clymene",
+      "latin": "Stenella clymene",
+      "seen": 1,
+      "last_seen": "2026-12-11T10:48:13Z",
+      "by": "Ali",
+      "rarity": 7,
+      "smarts": 8,
+      "strength": 5,
+      "points": 15,
+      "info_url": "https://en.wikipedia.org/wiki/Clymene_dolphin"
     },
     {
       "id": "loggerhead",
@@ -223,6 +237,16 @@
       "at": "2026-12-10T09:50:24Z",
       "by": "Ali",
       "source": "logbook:93a38a8bb9"
+    },
+    {
+      "ts": "2026-12-11T11:03:07Z",
+      "op": "sight",
+      "species": "clymene-dolphin",
+      "n": 1,
+      "date": "2026-12-11T10:48:13Z",
+      "at": "2026-12-11T10:48:13Z",
+      "by": "Ali",
+      "source": "logbook:3ffab8b097"
     }
   ],
   "trait_labels": {
@@ -243,13 +267,14 @@
     "common-dolphin",
     "spotted-dolphin",
     "bottlenose-dolphin",
+    "clymene-dolphin",
     "loggerhead",
     "pilot-whale",
     "humpback",
     "sperm-whale",
     "orca"
   ],
-  "seen_total": 16,
-  "seen_points": 54,
+  "seen_total": 17,
+  "seen_points": 69,
   "caught_points": 312
 }
