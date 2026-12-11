@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-11T21:06:00Z",
+  "generated_utc": "2026-12-11T21:10:05Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
   "data_through_utc": "2026-12-11T21:05:00Z",
@@ -30,10 +30,10 @@
       "rank_label": "1",
       "name": "Andrea",
       "role": "captain",
-      "total": 860.8,
+      "total": 887.8,
       "nm": 670.8,
       "fish_points": 42,
-      "sight_points": 48,
+      "sight_points": 75,
       "tilt_points": 30,
       "fish": [
         {
@@ -46,6 +46,11 @@
           "id": "tropicbird",
           "n": 2,
           "all_crew": 2
+        },
+        {
+          "id": "minke-whale",
+          "n": 1,
+          "all_crew": 1
         }
       ],
       "behind_leader": 0.0,
@@ -74,10 +79,10 @@
       "rank_label": "2",
       "name": "Marcin",
       "role": "watchman",
-      "total": 824.7,
+      "total": 851.7,
       "nm": 556.7,
       "fish_points": 220,
-      "sight_points": 48,
+      "sight_points": 75,
       "tilt_points": 30,
       "fish": [
         {
@@ -94,6 +99,11 @@
           "id": "tropicbird",
           "n": 2,
           "all_crew": 2
+        },
+        {
+          "id": "minke-whale",
+          "n": 1,
+          "all_crew": 1
         }
       ],
       "behind_leader": 36.0,
@@ -109,10 +119,10 @@
       "rank_label": "3",
       "name": "Ali",
       "role": "watchman",
-      "total": 729.0,
+      "total": 756.0,
       "nm": 587.5,
       "fish_points": 38,
-      "sight_points": 103.5,
+      "sight_points": 130.5,
       "tilt_points": 30,
       "fish": [
         {
@@ -137,6 +147,11 @@
         {
           "id": "clymene-dolphin",
           "n": 1
+        },
+        {
+          "id": "minke-whale",
+          "n": 1,
+          "all_crew": 1
         }
       ],
       "behind_leader": 131.7,
@@ -152,10 +167,10 @@
       "rank_label": "4",
       "name": "Martino",
       "role": "captain",
-      "total": 692.2,
+      "total": 719.2,
       "nm": 564.2,
       "fish_points": 80,
-      "sight_points": 48,
+      "sight_points": 75,
       "tilt_points": 30,
       "fish": [
         {
@@ -172,6 +187,11 @@
           "id": "tropicbird",
           "n": 2,
           "all_crew": 2
+        },
+        {
+          "id": "minke-whale",
+          "n": 1,
+          "all_crew": 1
         }
       ],
       "behind_leader": 168.6,
@@ -187,10 +207,10 @@
       "rank_label": "5",
       "name": "Chris",
       "role": "watchman",
-      "total": 671.9,
+      "total": 698.9,
       "nm": 585.9,
       "fish_points": 38,
-      "sight_points": 48,
+      "sight_points": 75,
       "tilt_points": 30,
       "fish": [
         {
@@ -203,6 +223,11 @@
           "id": "tropicbird",
           "n": 2,
           "all_crew": 2
+        },
+        {
+          "id": "minke-whale",
+          "n": 1,
+          "all_crew": 1
         }
       ],
       "behind_leader": 188.9,
@@ -218,10 +243,10 @@
       "rank_label": "6",
       "name": "Olli",
       "role": "captain",
-      "total": 652.3,
+      "total": 679.3,
       "nm": 566.3,
       "fish_points": 38,
-      "sight_points": 48,
+      "sight_points": 75,
       "tilt_points": 30,
       "fish": [
         {
@@ -234,6 +259,11 @@
           "id": "tropicbird",
           "n": 2,
           "all_crew": 2
+        },
+        {
+          "id": "minke-whale",
+          "n": 1,
+          "all_crew": 1
         }
       ],
       "behind_leader": 208.4,
@@ -256,7 +286,7 @@
       "tilt_points": 0,
       "fish": [],
       "sightings": [],
-      "behind_leader": 389.0,
+      "behind_leader": 416.0,
       "watches": 0,
       "hours": 0.0,
       "best_watch_nm": null,
@@ -464,12 +494,12 @@
     "fixes_used": 854,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 1,
+    "stale_minutes": 5,
     "check_sum_of_people_nm": 3531.5,
     "check_points": {
       "fish_assigned": 456,
       "fish_unassigned": 0,
-      "sightings_assigned": 163.5,
+      "sightings_assigned": 325.5,
       "tilt_award_each": 30,
       "sightings_unassigned": 0
     },
