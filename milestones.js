@@ -2,7 +2,7 @@
  * recorded track). The client never detects anything: it shows the banner for 24 h,
  * the timeline, rings on the map and ticks on the progress bar.
  * Test overrides (preview):
- *   ?milestone=zone-1|run1000|sail24|sail72|halfway|zone-3|dtg1000|sail7d|sail14d|speed10|speed11|speed11_5 ...
+ *   ?milestone=zone-2|run1000|sail24|sail72|halfway|zone-3|dtg1000|sail7d|sail14d|speed10|speed11|speed11_5 ...
  *     one id, several comma-separated ids at once (?milestone=halfway,sail72 stacks two
  *     banners, one confetti), all (the whole list reached, spread over the passage) or none
  *   &ago=HOURS (default 2; try 30 to see it after the banner has expired)
@@ -356,7 +356,7 @@
     var note = $("ms-note");
     if (note) {
       note.textContent = (state.items.some(function (i) { return i.demo; }) ? T("Preview: milestones marked reached are a test override, positions are on the planned route. ") : "") +
-        T("ETAs use her recent average speed and will move. The ship\u2019s clock stays on UTC for the crossing. Nautical time-zone meridians (one hour per 15\u00b0 of longitude west) are marked, but the clocks on board do not change. ") +
+        T("ETAs use her recent average speed and will move. The ship\u2019s clock stays on UTC for the crossing. Nautical time-zone meridians (standard zones, every 15\u00b0 from Greenwich: UTC-2 from 22.5\u00b0W, UTC-3 from 37.5\u00b0W, UTC-4 from 52.5\u00b0W, UTC-5 from 67.5\u00b0W) are marked, but the clocks on board do not change. ") +
         T("Pure-sailing streaks need a continuous engine-off period from the engine logger (Signal K and Victron), cross-checked against the captain\u2019s engine-hour reports. After a full charge, alternator float can look like the engine is off, so a streak is only awarded when both the logger and the hour counter agree. The clock starts again whenever the engine runs. ") +
         T("Top speed is the first recorded fix at each target, then the target rises (10, 11, 11.5, 12 kn ...).");
     }

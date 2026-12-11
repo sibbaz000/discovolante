@@ -424,6 +424,6 @@
   /* Load the dictionary before anything else runs (parser-blocking on purpose). */
   if (lang !== DEFAULT) {
     var base = (document.currentScript && document.currentScript.src) ? document.currentScript.src.replace(/[^\/]*$/, "") : "";
-    document.write('<script src="' + base + "i18n/" + lang + '.js?v=20261209-saffa"><\/script>');
+    document.write('<script src="' + base + "i18n/" + lang + '.js?v=20261211-zonefix"><\/script>');
   }
 })(window);
