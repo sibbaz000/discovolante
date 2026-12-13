@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-13T02:36:14Z",
+  "generatedUtc": "2026-12-13T02:53:13Z",
   "route": [
     {
       "name": "WP0",
@@ -87,24 +87,24 @@
     }
   ],
   "live": {
-    "lat": 18.674207,
-    "lon": -45.314043,
-    "positionText": "18°40.45'N 45°18.84'W",
-    "sogKn": 8.4,
-    "sogText": "8.4 kn",
-    "cogTrueDeg": 211.8,
+    "lat": 18.639017,
+    "lon": -45.336017,
+    "positionText": "18°38.34'N 45°20.16'W",
+    "sogKn": 8.59,
+    "sogText": "8.6 kn",
+    "cogTrueDeg": 211.5,
     "cogText": "212° (south-southwest)",
-    "twsKn": 19.2,
-    "twsText": "19.2 kn from the NE (044°)",
-    "twdTrueDeg": 43.9,
-    "twdText": "044°",
-    "runNm": 1967.6,
-    "runText": "1,967.6 nm",
-    "dtgNm": 1837,
-    "dtgText": "1,837 nm",
+    "twsKn": 16.9,
+    "twsText": "16.9 kn from the NE (053°)",
+    "twdTrueDeg": 53.1,
+    "twdText": "053°",
+    "runNm": 1970.1,
+    "runText": "1,970.1 nm",
+    "dtgNm": 1839,
+    "dtgText": "1,839 nm",
     "nextWp": "WP6",
-    "dtwNm": 145,
-    "dtwText": "145 nm",
+    "dtwNm": 147,
+    "dtwText": "147 nm",
     "dtwBrgDeg": 345,
     "avgKn": 7.6,
     "avgText": "7.6 kn",
@@ -209,24 +209,24 @@
     ],
     "etaSpeedKn": 8.4,
     "etaSpeedKind": "recent average speed",
-    "etaText": "ETA 22 Dec 2026 06:28 UTC. Estimate based on her recent average speed of 8.4 kn, not a schedule.",
+    "etaText": "ETA 22 Dec 2026 06:39 UTC. Estimate based on her recent average speed of 8.4 kn, not a schedule.",
     "etaShortText": "22 Dec",
-    "etaUtc": "2026-12-22T06:28:23Z",
-    "etaUtcLabel": "22 Dec 2026 06:28 UTC",
+    "etaUtc": "2026-12-22T06:39:07Z",
+    "etaUtcLabel": "22 Dec 2026 06:39 UTC",
     "dayCount": 11,
     "dayText": "Day 11",
-    "fetchedUtc": "2026-12-13T02:36:14Z",
-    "fetchedUtcLabel": "13 Dec 2026 02:36 UTC",
-    "dataUtc": "2026-12-13T02:36:16Z",
-    "dataUtcLabel": "13 Dec 2026 02:36 UTC",
-    "updatedText": "13 Dec 2026 02:36 UTC",
+    "fetchedUtc": "2026-12-13T02:53:13Z",
+    "fetchedUtcLabel": "13 Dec 2026 02:53 UTC",
+    "dataUtc": "2026-12-13T02:53:15Z",
+    "dataUtcLabel": "13 Dec 2026 02:53 UTC",
+    "updatedText": "13 Dec 2026 02:53 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-13T02:36:04Z",
+    "positionUtc": "2026-12-13T02:53:15Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 45.84,
+    "progressPct": 45.79,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "George Town, Exumas · about 3,392 nm"
@@ -1858,9 +1858,9 @@
       "lon": -45.270077
     },
     {
-      "t": "2026-12-13T02:36:16Z",
-      "lat": 18.674207,
-      "lon": -45.314043
+      "t": "2026-12-13T02:53:15Z",
+      "lat": 18.639017,
+      "lon": -45.336017
     }
   ],
   "rival": {
@@ -2111,8 +2111,8 @@
         "cogDeg": 288.0,
         "source": "satellite",
         "errorNm": 154.2,
-        "distNm": 62.1,
-        "brgDeg": 263
+        "distNm": 60.6,
+        "brgDeg": 265
       },
       "approxGybes": [
         {
@@ -3897,11 +3897,11 @@
         ]
       },
       "dr": {
-        "lat": 19.3951,
-        "lon": -49.2413,
+        "lat": 19.4082,
+        "lon": -49.2868,
         "fromUtc": "2026-12-12T08:58:00Z",
-        "atUtc": "2026-12-13T02:36:44Z",
-        "ageH": 17.6,
+        "atUtc": "2026-12-13T02:53:35Z",
+        "ageH": 17.9,
         "sogKn": 9.6,
         "cogDeg": 288,
         "maxAgeH": 36,
@@ -3912,12 +3912,12 @@
             -46.3965
           ],
           [
-            1797129404,
-            19.3951,
-            -49.2413
+            1797130415,
+            19.4082,
+            -49.2868
           ]
         ],
-        "distNm": 227.1,
+        "distNm": 228.9,
         "brgDeg": 282
       },
       "source": "satellite AIS via the MarineTraffic app"
@@ -4243,15 +4243,15 @@
           "marinetraffic-roaming"
         ]
       ],
-      "distNm": 160.3,
-      "brgDeg": 50,
+      "distNm": 162.6,
+      "brgDeg": 49,
       "estimate": {
-        "lat": 20.2515,
-        "lon": -45.0583,
+        "lat": 20.2492,
+        "lon": -45.0886,
         "fromUtc": "2026-12-12T08:52:00Z",
         "fromSource": "marinetraffic-roaming",
-        "atUtc": "2026-12-13T02:36:44Z",
-        "ageH": 17.7,
+        "atUtc": "2026-12-13T02:53:35Z",
+        "ageH": 18.0,
         "sogKn": 6.1,
         "cogDeg": 266,
         "windowH": 6,
@@ -4264,13 +4264,13 @@
             -43.1412
           ],
           [
-            1797129404,
-            20.2515,
-            -45.0583
+            1797130415,
+            20.2492,
+            -45.0886
           ]
         ],
-        "distNm": 95.8,
-        "brgDeg": 9
+        "distNm": 97.7,
+        "brgDeg": 8
       }
     },
     {
@@ -4487,14 +4487,14 @@
           ]
         ]
       ],
-      "distNm": 150.0,
-      "brgDeg": 166,
+      "distNm": 148.3,
+      "brgDeg": 165,
       "estimate": {
-        "lat": 15.7598,
-        "lon": -47.7542,
+        "lat": 15.7517,
+        "lon": -47.8025,
         "fromUtc": "2026-12-12T08:44:00Z",
-        "atUtc": "2026-12-13T02:36:44Z",
-        "ageH": 17.9,
+        "atUtc": "2026-12-13T02:53:35Z",
+        "ageH": 18.2,
         "sogKn": 10.1,
         "cogDeg": 261,
         "maxAgeH": 36,
@@ -4505,13 +4505,13 @@
             -44.6675
           ],
           [
-            1797129404,
-            15.7598,
-            -47.7542
+            1797130415,
+            15.7517,
+            -47.8025
           ]
         ],
-        "distNm": 224.0,
-        "brgDeg": 219
+        "distNm": 223.7,
+        "brgDeg": 220
       }
     }
   ]
