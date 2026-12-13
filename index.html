@@ -655,7 +655,7 @@
       const stats = [];
       if (L_.sogKn != null) stats.push({ v: fmtNum(L_.sogKn, 1), u: _t("kn"), c: _t("Current speed"), c2: staleNote || _t("Speed over ground") });
       if (L_.dtgNm != null) {
-        const dtg = { v: fmtNum(L_.dtgNm, 0), u: _t("nm"), c: _t("Distance to go"), c2: _t("Along the planned route") };
+        const dtg = { v: fmtNum(L_.dtgNm, 0), u: _t("nm"), c: _t("Distance to go"), c2: _t(L_.routeBasis === "briefing" ? "Along the latest briefing route" : "Along the planned route") };
         if (L_.dtwNm != null && L_.nextWp) {
           const brg = L_.dtwBrgDeg;
           const brgText = (brg != null && isFinite(Number(brg)))

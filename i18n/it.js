@@ -94,6 +94,7 @@ DV.register("it", {
   "Speed over ground": "Velocità sul fondo",
   "Distance to go": "Miglia mancanti",
   "Along the planned route": "Lungo la rotta prevista",
+  "Along the latest briefing route": "Lungo la rotta dell’ultimo bollettino",
   "DTW": "DTW",
   "Distance run": "Miglia percorse",
   "Since leaving La Palma": "Dalla partenza da La Palma",
