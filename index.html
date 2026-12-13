@@ -661,11 +661,15 @@
           const brgText = (brg != null && isFinite(Number(brg)))
             ? String(((Math.round(Number(brg)) % 360) + 360) % 360).padStart(3, "0") + "°T"
             : "";
+          // 13 Dec 2026 (Sebi asked): when the next point is a briefing-route waypoint with a name
+          // (Storm Gate SG), the figure reads "DTW - Storm Gate SG"; its coordinates go in the tooltip.
+          const sg = briefingPointFor(data, L_.nextWp);
           dtg.split = {
             v: fmtNum(L_.dtwNm, 0),
             u: _t("nm"),
-            c: _t("DTW") + " · " + L_.nextWp,
-            c2: brgText
+            c: sg ? _t("DTW") + " - " + [sg.label, sg.abbr].filter(Boolean).join(" ") : _t("DTW") + " · " + L_.nextWp,
+            c2: brgText,
+            title: sg ? (sg.name || L_.nextWp) : ""
           };
         }
         stats.push(dtg);
@@ -684,6 +688,7 @@
           parts[j].querySelector(".unit").textContent = b.u;
           parts[j].querySelector(".cap").textContent = b.c;
           parts[j].querySelector(".cap2").textContent = b.c2 || "";
+          if (b.title) parts[j].title = b.title; else parts[j].removeAttribute("title");
         });
       });
       const asOfIso = isPositionStale(L_) ? positionFixIso(L_) : (L_.fetchedUtc || L_.dataUtc);
@@ -1375,6 +1380,97 @@
       }
     }
 
+    // ---- Briefing-route waypoint: Storm Gate SG (13 Dec 2026, Sebi asked) ----
+    // data.briefingRoute comes from route_override.json at publish time: [] means no marker.
+    function briefingRoutePoints(data) {
+      const list = (data && Array.isArray(data.briefingRoute)) ? data.briefingRoute : [];
+      return list.filter((w) => w && w.lat != null && w.lon != null && isFinite(Number(w.lat)) && isFinite(Number(w.lon)));
+    }
+    function briefingPointFor(data, nextWp) {
+      if (!nextWp || !data || !data.live || data.live.routeBasis !== "briefing") return null;
+      return briefingRoutePoints(data).find((w) => w.name && w.name === nextWp && (w.label || w.abbr)) || null;
+    }
+    function sgTagText(w, short) {
+      const abbr = w.abbr || "", label = w.label || "";
+      // Phones: the whole-route view is small, so the tag shows just the abbreviation ("SG").
+      if (short && abbr) return abbr;
+      if (abbr && label) return abbr + " · " + label;
+      return abbr || label || w.name || "";
+    }
+    function sgPopupText(w) {
+      return [sgTagText(w), w.name].filter(Boolean).join(" · ") + " · " + _t("waypoint from the latest briefing");
+    }
+    const SG_CAPTION_BASE = "Planned route (dashed), Vinaròs → La Palma (beige) and track so far (yellow), waypoints WP0–WP13. Not for navigation.";
+    function updateStormGateCaption(points) {
+      const el = $("map-caption");
+      if (!el) return;
+      const named = points.find((w) => w.abbr || w.label);
+      el.textContent = _t(SG_CAPTION_BASE) + (named ? " " + _t("SG · Storm Gate: waypoint from the latest briefing") + "." : "");
+    }
+    function sgShortTags() { return window.matchMedia("(max-width: 600px)").matches; }
+    let sgLayers = [], sgKey = null;
+    function updateStormGateLeaflet(data) {
+      if (!map) return;
+      window.__dvLastData = data;
+      const points = briefingRoutePoints(data);
+      updateStormGateCaption(points);
+      const short = sgShortTags();
+      const key = JSON.stringify([points, short]);
+      if (key === sgKey) return;
+      sgKey = key;
+      sgLayers.forEach((l) => map.removeLayer(l));
+      sgLayers = [];
+      points.forEach((w) => {
+        const ll = [Number(w.lat), Number(w.lon)];
+        // Thin dark halo under the white dotted ring, so the ring stays visible on any background.
+        const halo = L.circleMarker(ll, { radius: 6, color: "#0B0F18", weight: 4, opacity: 0.55, fill: false, dashArray: "1.5 3", interactive: false }).addTo(map);
+        const ring = L.circleMarker(ll, { radius: 6, color: "#FFFFFF", weight: 2, opacity: 1, fillColor: "#FFFFFF", fillOpacity: 0.08, dashArray: "1.5 3", className: "sg-marker" }).addTo(map);
+        ring.bindPopup(sgPopupText(w));
+        const tag = sgTagText(w, short);
+        if (tag) ring.bindTooltip(tag, { permanent: true, direction: "right", offset: [7, 0], className: "wp-label sg-label", opacity: 1 });
+        sgLayers.push(halo, ring);
+      });
+      if (!map.__sgResizeBound) {
+        map.__sgResizeBound = true;
+        map.on("resize", () => { if (window.__dvLastData) { sgKey = null; updateStormGateLeaflet(window.__dvLastData); } });
+      }
+      scheduleTagPlacement();
+    }
+    function updateStormGateSvg(data) {
+      const svg = $("svg-map");
+      if (!svg) return;
+      const points = briefingRoutePoints(data);
+      updateStormGateCaption(points);
+      const ns = "http://www.w3.org/2000/svg";
+      let g = $("svg-storm-gate");
+      if (g) g.parentNode.removeChild(g);
+      if (!points.length) return;
+      const bounds = { west: -83, east: -11, south: 16.5, north: 32.5 };
+      const box = { x: 44, y: 22, w: 740, h: 300 };
+      g = document.createElementNS(ns, "g");
+      g.setAttribute("id", "svg-storm-gate");
+      points.forEach((w) => {
+        const q = project(Number(w.lon), Number(w.lat), bounds, box);
+        [["#0B0F18", "4", "0.55"], ["#FFFFFF", "2", "1"]].forEach(([stroke, sw, op]) => {
+          const c = document.createElementNS(ns, "circle");
+          c.setAttribute("cx", q.x.toFixed(1)); c.setAttribute("cy", q.y.toFixed(1)); c.setAttribute("r", "5");
+          c.setAttribute("fill", "none"); c.setAttribute("stroke", stroke); c.setAttribute("stroke-width", sw);
+          c.setAttribute("stroke-opacity", op); c.setAttribute("stroke-dasharray", "1.5 2.5");
+          g.appendChild(c);
+        });
+        const tag = sgTagText(w, false);
+        if (tag) {
+          const t = document.createElementNS(ns, "text");
+          t.setAttribute("x", (q.x + 9).toFixed(1)); t.setAttribute("y", (q.y - 6).toFixed(1));
+          t.setAttribute("fill", "#F3F1EC"); t.setAttribute("font-size", "11");
+          t.setAttribute("font-family", "IBM Plex Mono, monospace"); t.setAttribute("font-weight", "650");
+          t.textContent = tag;
+          g.appendChild(t);
+        }
+      });
+      svg.appendChild(g);
+    }
+
     function isDest(wp) { return !!wp.destination || wp.id === "GEORGETOWN" || wp.label === "George Town"; }
 
     function addWaypointLayer(map, waypoints) {
@@ -1798,6 +1894,7 @@
       }
       syncGapDotLines(data);
       addWaypointLayer(map, wps);
+      updateStormGateLeaflet(data);
       placeLabel(map, [29.6, -46], _t("Atlantic Ocean"), "ocean");
       placeLabel(map, [29.35, -17.9], _t("La Palma"), "", "-50%,-100%");
       placeLabel(map, [26.2, -76.4], _t("Exumas"), "", "-50%,-100%");
@@ -2022,6 +2119,7 @@
         poly.setAttribute("stroke-width", "1.4");
         g.appendChild(poly);
       }
+      updateStormGateSvg(data);
     }
 
 
@@ -2061,6 +2159,7 @@
         updateRivalLayers(data);
         updateNeighbourLayers(data); updateLtsLayers(data);
         updateStaleProjection(data);
+        updateStormGateLeaflet(data);
         // Keep the visitor's view; just re-project overlays so they match the tiles.
         try { if (trackLine) trackLine.redraw(); } catch (e) {}
         if (window.__dvMapSync) window.__dvMapSync("data");
@@ -2113,6 +2212,7 @@
         svg.appendChild(g);
       }
       updateStaleProjection(data);
+      updateStormGateSvg(data);
     }
 
     // Logbook section toggle: same triangle button as Milestones / Daily.

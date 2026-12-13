@@ -40,6 +40,8 @@ DV.register("es", {
  "The boat's navigation data was unavailable; this dotted line joins the last good fix to the next one.": "Los datos de navegación del barco no estaban disponibles; esta línea de puntos une la última posición buena con la siguiente.",
  "Estimated track, not recorded.": "Derrota estimada, no registrada.",
  "Projected from the last known position at {when}, {kn} kn on {deg}°.": "Proyectada desde la última posición conocida a las {when}, {kn} kn a {deg}°.",
+  "SG · Storm Gate: waypoint from the latest briefing": "SG · Storm Gate: waypoint del último boletín",
+  "waypoint from the latest briefing": "waypoint del último boletín",
  "Planned route (dashed), Vinaròs → La Palma (beige) and track so far (yellow), waypoints WP0–WP13. Not for navigation.": "Ruta prevista (línea discontinua), Vinaròs → La Palma (beige) y recorrido hecho hasta ahora (amarillo), waypoints WP0–WP13. No sirve para navegar.",
  "The journey in numbers": "El viaje en cifras",
  "Milestones": "Hitos",
