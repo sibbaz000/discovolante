@@ -1,7 +1,7 @@
 {
   "title": "Fish counter",
   "passage": "La Palma to George Town, Dec 2026",
-  "updated_utc": "2026-12-11T21:03:34Z",
+  "updated_utc": "2026-12-13T20:22:57Z",
   "species": [
     {
       "id": "mahi-mahi",
@@ -9,8 +9,8 @@
       "also": "Dorado",
       "it": "Lampuga",
       "latin": "Coryphaena hippurus",
-      "count": 6,
-      "last_catch": "2026-12-06T12:00:00Z",
+      "count": 8,
+      "last_catch": "2026-12-13T18:14:05Z",
       "by": "Marcin",
       "rarity": 2,
       "fight": 6,
@@ -327,7 +327,7 @@
       "info_url": "https://www.fishbase.se/summary/Lampris-guttatus.html"
     }
   ],
-  "total": 9,
+  "total": 11,
   "log": [
     {
       "ts": "2026-12-04T17:35:00Z",
@@ -448,6 +448,15 @@
       "op": "release",
       "species": "white-marlin",
       "n": 1
+    },
+    {
+      "ts": "2026-12-13T20:22:57Z",
+      "op": "add",
+      "species": "mahi-mahi",
+      "n": 2,
+      "date": "2026-12-13T18:14:05Z",
+      "at": "2026-12-13T18:14:05Z",
+      "source": "logbook:ef727f6e27"
     }
   ],
   "trait_labels": {
@@ -462,7 +471,7 @@
     "smarts",
     "flavour"
   ],
-  "points_scored": 456,
+  "points_scored": 532,
   "released_total": 1,
   "eaten_total": 8,
   "display_order": [

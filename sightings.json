@@ -1,7 +1,7 @@
 {
   "title": "Sea Watch",
   "passage": "La Palma to George Town, Dec 2026",
-  "updated_utc": "2026-12-11T21:22:10Z",
+  "updated_utc": "2026-12-13T20:22:57Z",
   "species": [
     {
       "id": "flying-fish",
@@ -46,6 +46,20 @@
       "strength": 3,
       "points": 4,
       "info_url": "https://en.wikipedia.org/wiki/Cory%27s_shearwater"
+    },
+    {
+      "id": "band-rumped-storm-petrel",
+      "name": "Band-rumped storm-petrel",
+      "it": "Uccello delle tempeste di Castro",
+      "latin": "Hydrobates castro",
+      "seen": 1,
+      "last_seen": "2026-12-13T18:14:05Z",
+      "by": "Ali",
+      "rarity": 4,
+      "smarts": 3,
+      "strength": 2,
+      "points": 5,
+      "info_url": "https://en.wikipedia.org/wiki/Band-rumped_storm_petrel"
     },
     {
       "id": "tropicbird",
@@ -271,6 +285,16 @@
       "at": "2026-12-11T19:49:11Z",
       "by": "all-crew",
       "source": "logbook:ca0b108925"
+    },
+    {
+      "ts": "2026-12-13T20:22:53Z",
+      "op": "sight",
+      "species": "band-rumped-storm-petrel",
+      "n": 1,
+      "date": "2026-12-13T18:14:05Z",
+      "at": "2026-12-13T18:14:05Z",
+      "by": "Ali",
+      "source": "logbook:ef727f6e27"
     }
   ],
   "trait_labels": {
@@ -287,6 +311,7 @@
     "flying-fish",
     "man-o-war",
     "corys-shearwater",
+    "band-rumped-storm-petrel",
     "tropicbird",
     "common-dolphin",
     "spotted-dolphin",
@@ -299,7 +324,7 @@
     "sperm-whale",
     "orca"
   ],
-  "seen_total": 18,
-  "seen_points": 87,
-  "caught_points": 456
+  "seen_total": 19,
+  "seen_points": 92,
+  "caught_points": 532
 }
