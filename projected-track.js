@@ -42,8 +42,9 @@
   function dm(lat, lon) {
     function f(v, pos, neg) {
       var h = v >= 0 ? pos : neg, a = Math.abs(v), d = Math.floor(a), m = (a - d) * 60;
-      if (m >= 59.95) { d += 1; m = 0; }
-      return d + "\u00b0" + (m < 10 ? "0" : "") + m.toFixed(1) + "'" + h;
+      var ms = m.toFixed(1);
+      if (parseFloat(ms) >= 60) { d += 1; ms = "0.0"; }
+      return d + "\u00b0" + (parseFloat(ms) < 10 ? "0" : "") + ms + "'" + h;
     }
     return f(lat, "N", "S") + " " + f(lon, "E", "W");
   }
@@ -80,6 +81,14 @@
       pane.style.zIndex = 380;          /* overlay pane (tracks) is 400, markers 600 */
     }
     var renderer = L.svg({ pane: "dvProjectedPane", padding: 0.5 });
+    /* Gybe dots sit just above the waypoint circles (overlay pane, 400) so a tap on a dot
+       opens its popup even next to WP8/WP10, but still below the boat and rival markers
+       and their tags (marker pane, 600). */
+    if (!map.getPane("dvGybePane")) {
+      var gp = map.createPane("dvGybePane");
+      gp.style.zIndex = 420;
+    }
+    var gybeRenderer = L.svg({ pane: "dvGybePane", padding: 0.5 });
     var group = L.layerGroup();
     var on = readPref();
     var doc = null;
@@ -100,7 +109,7 @@
         opacity: 0.7, dashArray: "1 5", lineCap: "round", lineJoin: "round", interactive: false }).addTo(group);
       (doc.gybes || []).forEach(function (g) {
         if (boat && Math.abs(g.lat - boat[0]) < 0.05 && Math.abs(g.lon - boat[1]) < 0.05) return;
-        var m = L.circleMarker([g.lat, g.lon], { pane: "dvProjectedPane", renderer: renderer, radius: 3.2,
+        var m = L.circleMarker([g.lat, g.lon], { pane: "dvGybePane", renderer: gybeRenderer, radius: 3.6,
           color: "#F3F1EC", weight: 1.1, opacity: 0.9, fillColor: "#1A243F", fillOpacity: 0.85,
           className: "dv-gybe-dot", interactive: true });
         m.bindPopup(gybePopup(g), { maxWidth: 240, className: "dv-gybe-popup" });
