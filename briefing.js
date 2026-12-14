@@ -597,7 +597,176 @@
     table.appendChild(tb);
     scroll.appendChild(table);
     wrap.appendChild(scroll);
+    try { if (typeof document !== "undefined" && document.body) makeExpandable(wrap); } catch (e) {}
     return wrap;
+  }
+
+  /* Expandable tables (from 14 Dec 2026): every briefing table can be opened full-screen,
+     so it can be read whole, e.g. on a phone turned sideways. Rendering only; the
+     briefing JSON is unchanged. */
+  var EXPAND_STR = {
+    en: { tap: "Tap to expand", click: "Click to expand", rotate: "Turn your phone sideways to see it in full", close: "Close", title: "Table" },
+    it: { tap: "Tocca per ingrandire", click: "Clicca per ingrandire", rotate: "Ruota il telefono in orizzontale per vederla tutta", close: "Chiudi", title: "Tabella" },
+    es: { tap: "Toca para ampliar", click: "Haz clic para ampliar", rotate: "Gira el tel\u00e9fono en horizontal para verla completa", close: "Cerrar", title: "Tabla" }
+  };
+  function XS(k) {
+    var d = EXPAND_STR[LANG()] || EXPAND_STR.en;
+    return d[k] || EXPAND_STR.en[k];
+  }
+  var EXPAND_ICON = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg>';
+
+  var lb = null;          /* overlay elements */
+  var lbOpener = null;    /* the table wrapper that opened it */
+  var lbPushed = false;   /* we added a history entry, so Back closes the overlay */
+  var lbScrollY = 0;
+
+  function buildLightbox() {
+    if (lb) return lb;
+    var o = el("div", "bb-lightbox briefing");
+    o.hidden = true;
+    o.setAttribute("role", "dialog");
+    o.setAttribute("aria-modal", "true");
+    var panel = el("div", "bb-lb-panel");
+    var bar = el("div", "bb-lb-bar");
+    var cap = el("p", "bb-lb-caption");
+    cap.id = "bb-lb-title";
+    o.setAttribute("aria-labelledby", cap.id);
+    var close = document.createElement("button");
+    close.type = "button";
+    close.className = "bb-lb-close";
+    close.innerHTML = '<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg>';
+    bar.appendChild(cap);
+    bar.appendChild(close);
+    var hint = el("p", "bb-lb-rotate");
+    var body = el("div", "bb-lb-body");
+    body.setAttribute("tabindex", "0");
+    panel.appendChild(bar);
+    panel.appendChild(hint);
+    panel.appendChild(body);
+    o.appendChild(panel);
+    document.body.appendChild(o);
+    lb = { o: o, panel: panel, cap: cap, close: close, hint: hint, body: body };
+    close.addEventListener("click", function () { requestClose(); });
+    o.addEventListener("click", function (e) { if (e.target === o) requestClose(); });
+    document.addEventListener("keydown", function (e) {
+      if (!lb || lb.o.hidden) return;
+      if (e.key === "Escape" || e.key === "Esc") { e.preventDefault(); requestClose(); return; }
+      if (e.key === "Tab") {
+        var f = [lb.close, lb.body];
+        var i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i + (e.shiftKey ? f.length - 1 : 1) + f.length) % f.length].focus();
+      }
+    });
+    window.addEventListener("popstate", function () {
+      if (lb && !lb.o.hidden && lbPushed) { lbPushed = false; hideLightbox(); }
+    });
+    document.addEventListener("fullscreenchange", function () {
+      if (!document.fullscreenElement) { try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {} }
+    });
+    return lb;
+  }
+
+  function tryLandscape() {
+    /* Best effort on touch screens: fullscreen, then lock landscape. Fails silently. */
+    try {
+      if (!window.matchMedia || !matchMedia("(pointer: coarse)").matches) return;
+      var root = document.documentElement;
+      var req = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (!req || !(document.fullscreenEnabled || document.webkitFullscreenEnabled)) return;
+      var p = req.call(root, { navigationUI: "hide" });
+      if (p && p.then) p.then(function () {
+        try { if (screen.orientation && screen.orientation.lock) { var q = screen.orientation.lock("landscape"); if (q && q.catch) q.catch(function () {}); } } catch (e) {}
+      }, function () {});
+    } catch (e) {}
+  }
+  function exitFs() {
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) { var p = document.exitFullscreen(); if (p && p.catch) p.catch(function () {}); }
+      if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock();
+    } catch (e) {}
+  }
+
+  function openLightbox(wrap) {
+    var src = wrap.querySelector("table.bb-table");
+    if (!src) return;
+    var L = buildLightbox();
+    var capEl = wrap.querySelector(".bb-caption");
+    L.cap.textContent = capEl ? capEl.textContent : XS("title");
+    L.close.setAttribute("aria-label", XS("close"));
+    L.close.setAttribute("title", XS("close"));
+    L.hint.textContent = XS("rotate");
+    L.body.setAttribute("aria-label", L.cap.textContent);
+    L.body.textContent = "";
+    var clone = src.cloneNode(true);
+    clone.classList.add("bb-table-full");
+    clone.removeAttribute("id");
+    if (wrap.classList.contains("bb-decision")) clone.classList.add("bb-decision-table");
+    L.body.appendChild(clone);
+    lbOpener = wrap;
+    lbScrollY = window.pageYOffset || 0;
+    L.o.hidden = false;
+    document.documentElement.classList.add("bb-lb-open");
+    document.body.classList.add("bb-lb-open");
+    try { history.pushState({ bbLightbox: 1 }, ""); lbPushed = true; } catch (e) { lbPushed = false; }
+    tryLandscape();
+    setTimeout(function () { try { L.close.focus({ preventScroll: true }); } catch (e) { L.close.focus(); } }, 0);
+  }
+
+  function hideLightbox() {
+    if (!lb || lb.o.hidden) return;
+    lb.o.hidden = true;
+    lb.body.textContent = "";
+    document.documentElement.classList.remove("bb-lb-open");
+    document.body.classList.remove("bb-lb-open");
+    exitFs();
+    var opener = lbOpener;
+    lbOpener = null;
+    if (opener && document.contains(opener)) {
+      var btn = opener.querySelector(".bb-expand");
+      try { (btn || opener).focus({ preventScroll: true }); } catch (e) {}
+    }
+  }
+  function requestClose() {
+    if (!lb || lb.o.hidden) return;
+    if (lbPushed) { lbPushed = false; hideLightbox(); try { history.back(); } catch (e) {} }
+    else hideLightbox();
+  }
+
+  function makeExpandable(wrap) {
+    var fine = false;
+    try { fine = !!(window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches); } catch (e) {}
+    var label = XS(fine ? "click" : "tap");
+    var hint = el("span", "bb-expand-hint");
+    hint.setAttribute("aria-hidden", "true");
+    hint.innerHTML = EXPAND_ICON;
+    hint.appendChild(el("span", "bb-expand-text", label));
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "bb-expand";
+    btn.setAttribute("aria-haspopup", "dialog");
+    var capEl = wrap.querySelector(".bb-caption");
+    btn.setAttribute("aria-label", label + (capEl ? ": " + capEl.textContent : ""));
+    btn.appendChild(hint);
+    if (capEl && capEl.nextSibling) wrap.insertBefore(btn, capEl.nextSibling);
+    else if (capEl) wrap.appendChild(btn);
+    else wrap.insertBefore(btn, wrap.firstChild);
+    wrap.classList.add("bb-expandable");
+    btn.addEventListener("click", function (e) { e.stopPropagation(); openLightbox(wrap); });
+    var scroll = wrap.querySelector(".bb-scroll");
+    var downX = 0, downY = 0, moved = false;
+    if (scroll) {
+      scroll.addEventListener("pointerdown", function (e) { downX = e.clientX; downY = e.clientY; moved = false; });
+      scroll.addEventListener("pointermove", function (e) {
+        if (Math.abs(e.clientX - downX) > 8 || Math.abs(e.clientY - downY) > 8) moved = true;
+      });
+      scroll.addEventListener("click", function () {
+        if (moved) return; /* a sideways swipe to scroll is not a tap */
+        var sel = window.getSelection && window.getSelection();
+        if (sel && String(sel).length) return; /* selecting text is not a tap */
+        openLightbox(wrap);
+      });
+    }
   }
 
   function renderCallout(b, doc) {
