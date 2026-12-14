@@ -1,80 +1,591 @@
 {
  "version": 1,
  "lang": "it",
- "fp": "ea1b4435",
+ "fp": "70666844",
  "doc": {
-  "title": "Bollettino del mattino.",
-  "header": "☀️ Bollettino del mattino — lunedì 14 dicembre 2026",
-  "timeLine": "06:55 UTC",
-  "updatedText": "Aggiornato il 14 dic 2026 06:55 UTC",
-  "advisory": "Nulla oltre 25 nodi / 33 nodi / 3 m nei modelli sulla rotta fino al 16 dic, ma a bordo siete già oltre i vostri limiti: la barca ha registrato medie orarie di 25–30 nodi in 5 delle ultime 8 ore e raffiche nei groppi di 34,6 e 37,7 nodi, mentre GFS e IFS danno 18–19 nodi; corretto per questo scarto ~22–23 nodi oggi e stanotte, quindi aspettatevi altri groppi da 30–38 nodi. Il 16 dic il picco corretto è ~24–25 nodi (raffiche ~30 nodi) e il mare supera 3 m dalle 14 UTC circa del 16 dic fino al 18 dic (3,6–3,7 m). È a 15°17'N diretta a SSO: strambate mure a dritta e fate circa 280° vera verso 16°30'N 056°O. Solo consiglio — vengono prima il giudizio dello skipper, il plotter di bordo e le previsioni ufficiali",
+  "title": "Bollettino serale.",
+  "header": "🌙 Bollettino serale — lunedì 14 dicembre 2026",
+  "timeLine": "20:22 UTC",
+  "updatedText": "Aggiornato il 14 dic 2026 20:22 UTC",
+  "advisory": "Niente oltre 25 kn / 33 kn / 3 m in nessuno dei due modelli nella fascia fino all'onda residua del 17–18 dic (WAM 3.1–3.2 m), ma a bordo aspettatevi 20–22 kn calibrati stanotte e martedì con raffiche nei groppi di 30–35 kn. Solo a titolo consultivo: decidono lo skipper, il plotter di bordo e i bollettini ufficiali",
   "sections": [
+   {
+    "id": "decision",
+    "title": "Decisione",
+    "bullets": [
+     "Raccomandazione: scendere nella fascia 14°00'–14°40'N stanotte e seguire E-A, decidendo la sosta a Rodney Bay entro il bollettino serale del 17 dic e Windward Passage o Mona entro il bollettino del mattino del 21 dic (le ore oltre i limiti sono tutte onda residua di 3.1–3.2 m il 17–18 dic, nulla durante la sventolata)."
+    ],
+    "blocks": [
+     {
+      "type": "table",
+      "style": "decision",
+      "caption": "Opzioni di rotta da 15°13'N 049°20'W · comfort contro velocità · GFS / IFS 12 UTC 14 dic, GFS-Wave / WAM 12 UTC 14 dic · calibrate per anticipo (+1.9 / +2.2 / +3.3 kn) · intervalli: motore sotto 15 kn / vela fino a 10 kn",
+      "head": [
+       "Opzione",
+       "Vento / raffiche / Hs di picco (calibrati)",
+       "Ore oltre i limiti",
+       "ETA George Town",
+       "Distanza / motore",
+       "Giudizio"
+      ],
+      "rows": [
+       {
+        "hl": false,
+        "cells": [
+         {
+          "text": "A: piano del comandante come tracciato, St Vincent Passage, senza sosta",
+          "red": false
+         },
+         {
+          "text": "25.5–26.2 kn / 31 kn / 3.2 m",
+          "red": true
+         },
+         {
+          "text": "26–28 h (0 nella sventolata)",
+          "red": false
+         },
+         {
+          "text": "27 dic ~10–17 UTC",
+          "red": false
+         },
+         {
+          "text": "2,256–2,335 nm / 690–1,166 nm",
+          "red": false
+         },
+         {
+          "text": "Il gasolio non basta se non si va a vela fino a 10 kn",
+          "red": false
+         }
+        ]
+       },
+       {
+        "hl": true,
+        "cells": [
+         {
+          "text": "E-A: piano del comandante per il vero St Lucia Channel + sosta di 12 h a Rodney Bay per il gasolio",
+          "red": false
+         },
+         {
+          "text": "24.6–25.4 kn / 31 kn / 3.2 m",
+          "red": true
+         },
+         {
+          "text": "18–23 h (0 nella sventolata)",
+          "red": false
+         },
+         {
+          "text": "27 dic ~07–15 UTC",
+          "red": false
+         },
+         {
+          "text": "2,137–2,217 nm / 844–1,180 nm, ~290 nm prima del rifornimento",
+          "red": false
+         },
+         {
+          "text": "Consigliata: la più comoda, il gasolio basta",
+          "red": false
+         }
+        ]
+       },
+       {
+        "hl": false,
+        "cells": [
+         {
+          "text": "E-C2: come E-A, poi fuori dal Mona Passage",
+          "red": false
+         },
+         {
+          "text": "25.5 kn / 33.4 kn / 3.2 m",
+          "red": true
+         },
+         {
+          "text": "36–37 h",
+          "red": false
+         },
+         {
+          "text": "26 dic ~06 UTC",
+          "red": false
+         },
+         {
+          "text": "1,994–1,999 nm / 777–924 nm",
+          "red": false
+         },
+         {
+          "text": "Circa 1 giorno prima, il doppio delle ore oltre i limiti",
+          "red": false
+         }
+        ]
+       },
+       {
+        "hl": false,
+        "cells": [
+         {
+          "text": "E-B: fascia fino a 056°W, poi WNW a nord delle isole, sosta per gasolio ad Antigua",
+          "red": false
+         },
+         {
+          "text": "24.5–24.9 kn / 31 kn / 3.3 m",
+          "red": true
+         },
+         {
+          "text": "50–52 h",
+          "red": false
+         },
+         {
+          "text": "25 dic ~13–15 UTC",
+          "red": false
+         },
+         {
+          "text": "1,886–1,889 nm / 578–857 nm",
+          "red": false
+         },
+         {
+          "text": "La più veloce, la più lunga nell'onda atlantica",
+          "red": false
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
    {
     "id": "position",
     "title": "Posizione",
     "bullets": [
-     "Posizione: Signal K in diretta alle 06:33 UTC, 15°16,6'N 047°35,8'O, VSF 8,5–9,1 nodi, RSF 204–222° vera, prua 183–196° vera, velocità sull'acqua 8,5–8,9 nodi, vento reale a bordo 15,2–31,9 nodi da 033–058° vera (tre letture in 38 s, sotto un groppo). L'inReach continua a non trasmettere (MapShare: nessun punto in 24 h), quindi la fonte in diretta è Signal K. È rimasta mure a sinistra tutta la notte con RSF 202–214° vera: scesa da 16°38'N alle 20:06 UTC a 15°17'N, passando 16°00'N verso le 01 UTC. Percorso giornaliero dalle 06:33 UTC di ieri: 207 miglia navigate a una VSF media di 8,7 nodi, 208 miglia in linea retta, ma solo 51 miglia guadagnate verso George Town. 1.838 miglia per arco di cerchio massimo da Santa Cruz de La Palma.",
-     "Distanza da percorrere fino a George Town (WP13 al largo di Conch Cay Cut), misurata lungo la rotta consigliata stamattina (diretta verso la Storm Gate a 16°30'N 056°O, poi WP8 22°30'N 064°O e WP9–WP13, come sul sito): 1.752 miglia. Con la misura di ieri sera (via 17°30'N 056°O) sono 1.727 miglia contro 1.754 miglia alle 20:06 UTC: 27 miglia guadagnate durante la notte, circa 2,6 nodi contro 8,7 nodi di VSF, perché la rotta a SSO spreca gran parte della velocità. La Storm Gate è a 491 miglia per 280° vera. ETA alla velocità calibrata di 7,6 nodi (piano 7,0 nodi × 1,09) ~mer 23 dic 21 UTC (ieri sera ~mer 23 dic 10 UTC: circa 7 h perse per la rotta a SSO della notte e 3 h per il passaggio più a sud); a 8,0 nodi ~mer 23 dic 09 UTC; a 7,0 nodi ~gio 24 dic 16 UTC; a 6,5 nodi ~ven 25 dic 12 UTC. Presuppone che navighi a vela o a motore durante la calma dal 17 dic (vedi Oltre le 72 h)."
+     "Posizione (Signal K, 20:22 UTC): 15°13.3'N 049°19.5'W, SOG 9.1 kn, COG 278°T, mure a dritta (strambata) da circa le 10 UTC; tramonto a bordo alle 20:49 UTC.",
+     "Percorso del giorno dalle 20:06 UTC del 13 dic: 208 nm navigate, 168 nm in linea retta e 168 nm guadagnate lungo la rotta suggerita (piano 168 nm a 7.0 kn, 182 nm ai 7.6 kn calibrati); dalle 06:25 UTC 116 nm navigate, 93 nm guadagnate.",
+     "DTG 2,047 nm a George Town (WP13) lungo la rotta suggerita (E-A, come sul sito), 83 nm al Band entry per 235°T; ETA circa 26 dic 13 UTC ai 7.6 kn calibrati con la sosta di 12 h, ma 27 dic 07–15 UTC nella simulazione meteo che va a motore nella bonaccia, quindi prevedete l'arrivo con la luce il 27 dic (confidenza bassa)."
     ]
    },
    {
     "id": "next72",
     "title": "Prossime 72 h",
     "bullets": [
-     "A bordo, ultime 12 h (18:25–06:25 UTC, 48 campioni, registro Signal K): vento reale medio orario 19,3–30,0 nodi (media complessiva 23,1 nodi), massimo 37,7 nodi in una singola lettura nell'ora delle 06 UTC (un groppo; quell'ora ha solo 2 campioni), con 34,6 nodi nell'ora delle 00 UTC e 31,5 nodi nell'ora delle 02 UTC. In rinforzo durante la notte: 19–21 nodi la sera, 25–27 nodi dalle 00 alle 02 UTC, 20–22 nodi alle 03–04 UTC, poi 25–30 nodi alle 05–06 UTC. Direzione ENE, medie orarie 052–066° vera (media 059° vera), nessuna rotazione costante. VSF media 8,7 nodi (oraria 7,8–9,3 nodi), RSF 202–221° vera.",
-     "Modelli contro barca, ultime 12 h (modello meno barca): GFS 4,4 nodi sotto (18,7 contro 23,1 nodi, errore medio 5,1 nodi), direzione 8° troppo a est (067° contro 059°); ECMWF 4,5 nodi sotto (18,6 contro 23,1 nodi, errore medio 5,3 nodi), 12° troppo a est (071° contro 059°). Su 24 h (96 campioni) entrambi sono 3,2 nodi sotto, GFS 9° ed ECMWF 11° troppo a est. In questo momento la barca registra 22–38 nodi nei groppi da circa 060–075° vera, mentre GFS 18 UTC dà 19,2 nodi da 066° vera e IFS 18 UTC 18,7 nodi da 068° vera alle 06 UTC: i modelli non vedono i groppi e leggono circa 4–5 nodi in meno, quindi vince la barca. Per 0–24 h ogni modello è corretto del proprio scarto misurato su 12 h (GFS +4,4 nodi, ECMWF +4,5 nodi, direzione circa 10° più da nord); oltre le 24 h al massimo della metà (GFS +2,2, ECMWF +2,25 nodi).",
-     "Modelli: GFS 18 UTC 13 dic, ECMWF IFS 18 UTC 13 dic (GFS e IFS delle 00 UTC non erano ancora su Open-Meteo alle 06:35 UTC), ARPEGE 00 UTC 14 dic (fino al 18 dic), GFS Wave 00 UTC 14 dic ed ECMWF WAM 18 UTC 13 dic; ensemble GEFS 00 UTC 14 dic (31 membri) ed ECMWF ENS 18 UTC 13 dic (51 membri). Le posizioni sotto presuppongono che strambi ora e faccia circa 280° vera verso 16°30'N 056°O a 7,6 nodi. Calibrazione rieseguita stamattina, numeri invariati (gli script si fermano ancora ai bollettini dell'8 dic): ECMWF resta il modello preferito (errore medio 2,6 nodi, 69% entro ±3 nodi; GFS 3,0 nodi, 51%), scarto per anticipo +1,9 / +2,2 / +3,3 nodi a 0–24 / 24–48 / 48–72 h, direzione circa 14° più da nord, velocità della barca 1,09 × piano.",
-     "Oggi lun 14 dic (06–18 UTC, 047°39'–048°57'O): grezzo ENE 16–20 nodi (media GFS 17,9, IFS 18,1, ARPEGE 18,5 nodi), raffiche GFS 21, IFS 25, ARPEGE 26 nodi, da 064–078° vera. Corretto per lo scarto della barca ~22–23 nodi (GFS 22,3, IFS 22,6) da circa 062° vera, raffiche ~29–30 nodi. Probabilità di 15 nodi o più su questa base corretta: 100% in entrambi gli ensemble (grezzo GEFS 94%, ECMWF ENS 99%); 25 nodi o più 3–10%. Groppi: i modelli ne mostrano pochi (CAPE 75–230 J/kg), ma la barca ha trovato 30–38 nodi nelle celle stanotte, quindi aspettatevene altri. Stanotte lun 14 – mar 15 dic (18–06 UTC, 049°05'–050°31'O): grezzo GFS 16,8, IFS 17,4, ARPEGE 16,8 nodi, raffiche IFS 24, ARPEGE 23 nodi, da 057–074° vera; corretto ~21–22 nodi (GFS 21,2, IFS 21,9) da circa 058° vera, raffiche ~28 nodi; probabilità 100% (grezzo GEFS 82%, ECMWF ENS 99%).",
-     "Mar 15 dic (06–18 UTC, 050°39'–052°05'O): grezzo GFS 17,2, IFS 17,5, ARPEGE 16,9 nodi, raffiche IFS 24 nodi, ENE 061–072° vera; ~19–20 nodi con metà dello scarto (GFS 19,4, IFS 19,8); CAPE 270–680 J/kg, a groppi; probabilità 100% in entrambi (grezzo GEFS 90%, ECMWF ENS 94%). Notte di mar – mer 16 dic 06 UTC (052°13'–053°38'O): grezzo GFS 17,1, IFS 15,7, ARPEGE 17,1 nodi, raffiche IFS 22, ARPEGE 24 nodi, ruotando a 051–072° vera; ~18–19 nodi con metà dello scarto (GFS 19,3, IFS 18,0); CAPE 490–900 J/kg, la notte con più groppi; probabilità GEFS 97%, ECMWF ENS 91% (grezzo 77% e 61%).",
-     "Mer 16 dic (06–18 UTC, 053°46'–055°12'O), il picco del rinforzo: grezzo GFS 20,1 (max 22,6), IFS 19,5 (max 21,1), ARPEGE 19,4 nodi (max 20,9), raffiche GFS 25, IFS 28, ARPEGE 28 nodi, ruotando a NE 039–059° vera; con metà dello scarto ~22 nodi (GFS 22,3, max 24,8; IFS 21,8, max 23,4), raffiche ~30 nodi. Probabilità di 25 nodi o più mercoledì: GEFS fino al 13%, ECMWF ENS fino al 16% con metà dello scarto (grezzo 3% e 2%); 15 nodi o più 100% e 98%. Notte di mer (055°20'–056°37'O): in calo a 11–19 nodi grezzi (media GFS 16,1, IFS 15,9 nodi) da 030–052° vera.",
-     "Mare: 2,1–2,3 m oggi (GFS Wave 2,1 m, WAM 2,3 m, un'onda di vento da est di 7–8 s con una piccola onda lunga da NNO di 9–15 s), 2,2–2,5 m stanotte con l'arrivo di un'onda lunga da NO di 12–14 s e 0,7–1,0 m, 2,1–2,5 m martedì e la notte di martedì, poi 2,3–3,2 m mercoledì 16 dic, 3 m o più dalle 14 UTC circa (054°53'O), e 3,1–3,2 m la notte di mercoledì. Oltre i vostri limiti: a bordo adesso, non nei modelli — la barca ha registrato medie orarie di 25,1–30,0 nodi in 5 delle ultime 8 ore e raffiche nei groppi di 34,6 e 37,7 nodi, sopra i vostri limiti di 25 nodi e 33 nodi. Nei modelli sulla rotta: vento medio corretto massimo ~25 nodi (GFS, 12 UTC del 16 dic), raffiche corrette ~30 nodi, mare oltre 3 m da mercoledì pomeriggio. Dove i modelli non concordano: poco; GFS è circa 1 nodo più forte al picco, le raffiche di IFS e ARPEGE superano GFS di 3–5 nodi. Cambiato da ieri sera: il rinforzo è circa uguale alla stessa latitudine, ma lo scarto della barca è raddoppiato (da circa 2 a 4,5 nodi). Affidabilità: media oggi e stanotte (i modelli non vedono i groppi), media per martedì e mercoledì.",
-     "Bilancio delle ultime 24 h: il bollettino di ieri mattina (GFS 00 UTC 13 dic e IFS 18 UTC 12 dic, corretti per lo scarto di bordo) dava ~20 nodi da circa 059° vera per il giorno e ~20–21 nodi da circa 056° vera per la notte, circa 20–21 nodi da 058° vera sulle 24 h (grezzo GFS 18,1, IFS 18,8 nodi); la barca ha registrato 21,7 nodi di media (orari 15,3–30,0 nodi, max 37,7 nodi) da 061° vera (Signal K, 96 campioni, dalle 06:25 UTC del 13 dic alle 06:25 UTC del 14 dic): +1,2 nodi sulla previsione corretta, +3,2 nodi su GFS e IFS grezzi; direzione 3° a est della previsione corretta e circa 10° più a nord dei modelli grezzi. La previsione notturna di ieri sera (~20 nodi da circa 061° vera) contro 23,1 nodi da 059° vera registrati. Percorso: 51 miglia guadagnate contro 168 miglia al piano di 7,0 nodi (−70%) e 182 miglia ai 7,6 nodi calibrati (−72%), anche se ha navigato 207 miglia a una VSF media di 8,7 nodi (+23% sul piano): la differenza viene dalla rotta a SSO, non dalla velocità della barca."
+     "A bordo, ultime 12 h (08:22–20:22 UTC, 48 campioni): TWS media oraria 17.4–25.9 kn (media 21.4 kn), massimo 30.1 kn in un groppo alle 13 UTC, da 042–064°T senza rotazione costante né a destra né a sinistra, in calo a 17–20 kn dalle 17 UTC; SOG media 8.4 kn (orarie 7.5–9.5 kn).",
+     "Modelli contro barca, ultime 12 h: GFS legge 3.9 kn in meno (MAE 4.2 kn) e IFS 2.9 kn in meno (MAE 3.4 kn), entrambi circa 18° troppo a est (24 h: 4.3 e 3.9 kn in meno), quindi per l'adesso vale la barca e la tabella aggiunge +3.9 / +2.9 kn per 0–24 h, poi al massimo la metà ma mai meno del bias di calibrazione per anticipo (+2.2 / +3.3 kn), e nulla sotto i 14 kn grezzi.",
+     "Da stamattina: la previsione per il giorno (~22–23 kn da ~062°T) è stata confermata con 22.4 kn da 053°T (06:55–18:00 UTC, massimo in groppo 35.6 kn alle 07 UTC), ma quella per stanotte (~21–22 kn) finora è alta di circa 3 kn, con 18.5 kn da 055°T registrati 18:00–20:22 UTC.",
+     "Cambiato da stamattina: la fascia del comandante sostituisce il cancello di stamattina a 16°30'N, e nelle corse delle 12 UTC la sventolata nella fascia arriva prima e più debole (15 dic ~12 UTC, 17–18 kn grezzi) che al cancello (22 kn); GFS legge 2–4 kn sopra IFS il 16 dic mentre le raffiche IFS sono 3–4 kn sopra GFS; confidenza media."
+    ],
+    "blocks": [
+     {
+      "type": "table",
+      "style": "data",
+      "caption": "Lungo la traccia nella fascia (simulazione E-A): intervalli grezzi per periodo · GFS / IFS 12 UTC 14 dic, GFS-Wave / WAM 12 UTC 14 dic · probabilità di 15 kn o più su base corretta da GEFS 12 UTC / ECMWF ENS 06 UTC 14 dic",
+      "head": [
+       "Periodo (UTC)",
+       "Vento GFS / IFS (grezzo)",
+       "Vento calibrato",
+       "Raffiche GFS / IFS (grezze)",
+       "Hs GFS-Wave / WAM",
+       "Prob. 15 kn+ GEFS / ENS"
+      ],
+      "rows": [
+       {
+        "hl": false,
+        "cells": [
+         {
+          "text": "Stanotte 14–15 dic 21–09",
+          "red": false
+         },
+         {
+          "text": "16.0–17.9 / 16.9–17.9 kn",
+          "red": false
+         },
+         {
+          "text": "~21–22 kn",
+          "red": false
+         },
+         {
+          "text": "19 / 24 kn",
+          "red": false
+         },
+         {
+          "text": "2.1–2.2 / 2.3–2.4 m",
+          "red": false
+         },
+         {
+          "text": "100 / 100%",
+          "red": false
+         }
+        ]
+       },
+       {
+        "hl": true,
+        "cells": [
+         {
+          "text": "Mar 15 dic 09–21 (picco della sventolata nella fascia)",
+          "red": false
+         },
+         {
+          "text": "14.3–17.7 / 14.6–17.8 kn",
+          "red": false
+         },
+         {
+          "text": "~21–22 kn",
+          "red": false
+         },
+         {
+          "text": "20 / 23 kn",
+          "red": false
+         },
+         {
+          "text": "2.0–2.2 / 2.3–2.5 m",
+          "red": false
+         },
+         {
+          "text": "98 / 97%",
+          "red": false
+         }
+        ]
+       },
+       {
+        "hl": false,
+        "cells": [
+         {
+          "text": "Notte di mar 21–09",
+          "red": false
+         },
+         {
+          "text": "14.1–16.3 / 13.0–14.9 kn",
+          "red": false
+         },
+         {
+          "text": "~17–19 kn",
+          "red": false
+         },
+         {
+          "text": "17 / 20 kn",
+          "red": false
+         },
+         {
+          "text": "1.9–2.0 / 2.2–2.3 m",
+          "red": false
+         },
+         {
+          "text": "91 / 75%",
+          "red": false
+         }
+        ]
+       },
+       {
+        "hl": false,
+        "cells": [
+         {
+          "text": "Mer 16 dic 09–21",
+          "red": false
+         },
+         {
+          "text": "15.3–16.7 / 11.7–15.1 kn",
+          "red": false
+         },
+         {
+          "text": "~18–20 kn",
+          "red": false
+         },
+         {
+          "text": "18 / 20 kn",
+          "red": false
+         },
+         {
+          "text": "2.0–2.5 / 2.2–2.5 m",
+          "red": false
+         },
+         {
+          "text": "87 / 70%",
+          "red": false
+         }
+        ]
+       },
+       {
+        "hl": false,
+        "cells": [
+         {
+          "text": "Notte di mer 21–09",
+          "red": false
+         },
+         {
+          "text": "12.7–17.6 / 11.3–14.8 kn",
+          "red": false
+         },
+         {
+          "text": "~18–21 kn",
+          "red": false
+         },
+         {
+          "text": "17 / 20 kn",
+          "red": false
+         },
+         {
+          "text": "2.5–2.8 / 2.5–2.7 m",
+          "red": false
+         },
+         {
+          "text": "80 / 49%",
+          "red": false
+         }
+        ]
+       },
+       {
+        "hl": false,
+        "cells": [
+         {
+          "text": "Gio 17 dic 09–21 (bonaccia)",
+          "red": false
+         },
+         {
+          "text": "5.1–13.4 / 4.2–11.0 kn",
+          "red": false
+         },
+         {
+          "text": "5–13 kn (nulla aggiunto)",
+          "red": false
+         },
+         {
+          "text": "13 / 15 kn",
+          "red": false
+         },
+         {
+          "text": "2.8–2.9 / 2.7–3.1 m",
+          "red": true
+         },
+         {
+          "text": "11 / 3%",
+          "red": false
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "callout",
+      "lead": "Aspettatevi più dei valori grezzi.",
+      "text": "La barca registra da due giorni 3–4 kn di vento in più di GFS e IFS, da circa 18° più a nord, con groppi di 30 kn oggi e 35–38 kn la notte scorsa; la colonna calibrata include questo bias, ma le raffiche di 30–35 kn nei groppi non sono in nessun modello, quindi di notte riducete per tempo."
+     },
+     {
+      "type": "timeline",
+      "caption": "Tempi (UTC), simulazione E-A",
+      "steps": [
+       {
+        "tone": "lime",
+        "when": "14 dic 21 – 15 dic 06",
+        "text": "Scendere a SW nella fascia, Band entry 14°25'N 050°30'W, strambando invece di andare in poppa piena"
+       },
+       {
+        "tone": "red",
+        "when": "15 dic 09–21",
+        "text": "Picco della sventolata a bordo: ~21–22 kn calibrati, groppi 30–35 kn"
+       },
+       {
+        "tone": "lime",
+        "when": "15 dic 21 – 17 dic 04",
+        "text": "A ovest lungo la fascia oltre 054°W (16 dic ~14 UTC), 17–21 kn calibrati"
+       },
+       {
+        "tone": "red",
+        "when": "17 dic 12 – 18 dic 06",
+        "text": "Bonaccia sotto 15 kn con onda residua da N di 2.8–3.2 m: motore e rollio"
+       },
+       {
+        "tone": "neutral",
+        "when": "18 dic ~22",
+        "text": "Rodney Bay col buio: ancorare, gasolio alle prime luci"
+       },
+       {
+        "tone": "neutral",
+        "when": "19–22 dic",
+        "text": "A motore sottovento alle isole, Hs 0.4–1.5 m"
+       },
+       {
+        "tone": "neutral",
+        "when": "23–27 dic",
+        "text": "Gli alisei si ricompongono; Windward Passage il 25 dic; George Town il 27 dic"
+       }
+      ]
+     }
     ]
    },
    {
     "id": "beyond",
     "title": "Oltre le 72 h",
     "bullets": [
-     "Oltre le 72 h (a 7,6 nodi sulla rotta via 16°30'N 056°O e WP8): 050°O ~mar 15 dic 01 UTC, 054°O ~mer 16 dic 08 UTC, 056°O ~mer 16 dic 23 UTC, 060°O ~ven 18 dic 13 UTC, 063°O ~sab 19 dic 18 UTC; a 8,3 nodi 056°O ~mer 16 dic 18 UTC.",
-     "Il rinforzo da NE del 16–17 dic (GFS 18 UTC e IFS 18 UTC 13 dic): sulla vostra rotta prevista picco grezzo GFS 22,5–22,9 nodi e IFS 20,9–21,6 nodi, il peggio verso le 10–17 UTC del 16 dic vicino a 054°–055°30'O; raffiche GFS 24–25 nodi, IFS 28 nodi; mare GFS Wave 3,6–3,7 m, WAM 3,7 m. Corretto con metà dello scarto ~24–25 nodi, raffiche ~30 nodi: al vostro limite di 25 nodi, sotto il limite di 33 nodi di raffica salvo nei groppi, e oltre il limite di 3 m di mare. Il mare resta a 3 m o più fino alle 13–14 UTC circa del 18 dic (060°O). Dettagli nell'Addendum. Affidabilità media.",
-     "Dopo, la calma: il vento ruota a N e cala in fretta dietro il rinforzo. Sulla rotta (7,6 nodi) GFS 5–16 nodi (media 9 nodi) e IFS 5–16 nodi (media 10 nodi) il 17 dic, 2–7 nodi (GFS) e 6–11 nodi (IFS) il 18 dic, 4–13 nodi da SE–SO il 19 dic, 8–14 nodi il 20 dic e 1–10 nodi il 21 dic vicino a 070°O. Ensemble: probabilità di 15 nodi o più il 17 dic 06–18 UTC 24% con metà dello scarto (grezzo 11–14%). Sono quattro giorni o più sotto il vostro minimo di 15 nodi, con un'onda lunga residua da NE di 3–3,5 m il 17–18 dic. Affidabilità bassa sui dettagli, alta sul vento leggero."
+     "Bonaccia 17–22 dic: GFS / IFS 12 UTC grezzi 4–14 kn da E a SE lungo la rotta, onda residua da N di 2.8–3.2 m a est di Barbados il 17–18 dic, poi 0.4–1.5 m sottovento alle isole dal 19 dic; circa 5 giorni a motore con ogni opzione (confidenza media sulla bonaccia, bassa sulla direzione del vento).",
+     "Ripresa 23–27 dic: grezzi 13–20 kn a sud di Hispaniola (Hs 1.4–2.2 m) e 17 kn con raffiche IFS fino a 27 kn nel Windward Passage il 25 dic, contro 20–23.5 kn e Hs 2.6–3.1 m a nord di Hispaniola sull'opzione Mona il 23–24 dic (confidenza bassa, giorni 9–13)."
     ]
    },
    {
     "id": "official",
     "title": "Previsioni ufficiali",
     "bullets": [
-     "Ufficiali: NOAA/NHC alto mare (emissione 04:30 UTC 14 dic, analisi 00 UTC): nessuna area di avviso sulla vostra posizione. Siete dentro l'area di onda lunga da NE dell'avviso di burrasca atlantico (vento 20 nodi o meno, mare 2,5–3,5 m in onda lunga da N–NE), entro 31°N 036°O – 19°N 063°O – 07°N 056°O – 07°N 035°O – 18°N 046°O; a 24 h (00 UTC mar 15 dic) lo stesso, mare 2,5–3,0 m. A 48 h (00 UTC mer 16 dic) l'area di burrasca ha NE–E 20–30 nodi e 3,0–5,5 m entro 31°N 035°O – 30°N 057°O – 19°N 061°O – 20°N 049°O, con NE–E 30–35 nodi e 5,0–7,0 m vicino a 23°–31°N 035°–047°O; il suo bordo sud va da 20°N 049°O a 19°N 061°O, circa 3°–4° a nord della vostra rotta. Il testo ufficiale dà 20 nodi o meno dove siete; la barca ha registrato di più. Avvisi di burrasca anche al largo della Colombia, sui tratti esposti delle Bahamas e nel Golfo d'America, molto prima del vostro arrivo. NHC: stagione delle previsioni chiusa. Météo-France METAREA II e NOAA OPC (a nord di 31°N) non vi coprono."
+     "NHC alto mare (FZNT02, 1630 UTC 14 dic): la fascia e la rotta verso le isole sono nell'area \"20 kt o meno, mare 2.5–3.0 m in onda da NE–E\" (2.5–3.5 m entro il 15 dic 12 UTC), mentre entro il 16 dic 12 UTC NE–E 20–30 kt e mare 3.5–6.5 m scendono fino a circa 18°–19°30'N a 054°–058°W sotto una burrasca da NE di 30–40 kt verso 24°–30°N, il che conferma la fascia meridionale.",
+     "Il Caribe centrale (15°–18°N 069°–078°W, il tratto a sud di Hispaniola verso il 22–24 dic) ha ora E 20–30 kt e mare fino a 4.5–5.0 m, da tenere d'occhio; outlook NHC: fuori stagione, nessun outlook speciale; OPC (FZNT01): avvisi solo a nord di 31°N; Météo-France Antilles non ancora consultato (circa 680 nm a est della Martinica)."
     ]
    },
    {
     "id": "power",
     "title": "Energia",
     "bullets": [
-     "Energia (VRM 06:31 UTC): SOC banco servizi 96,9% (i279) e 95,5% (i289), 25,16 V, monitor batteria −5,3 A e −6,5 A (sistema −5,3 A, −133 W); Multi in modalità inverter a 24,49 V e −4,8 A, carico AC 74 W; nessun ingresso da banchina o generatore (scollegato). Solare: MPPT 100/50 0 W ora (prima dell'alba), 0,00 kWh finora oggi, 1,38 kWh ieri. Nessun allarme, nessun errore VE.Bus o MPPT. Durante la notte il banco è passato da 99,8% e 98,9% alle 20:00 UTC a 96,9% e 95,5%, quindi ampio margine. Il monitor Centaur (i288) indica 100% con 0 A ed è ignorato. MPPT 100/30 ancora muto da ~19 nov."
+     "VRM 20:16 UTC: SOC servizi 100% (i279 e i289), 27.8 V, +17.1 A e +16.2 A (+475 W) da una sorgente DC senza ingresso AC, quindi molto probabilmente l'alternatore del motore, solare 2.33 kWh oggi sull'MPPT 100/50 (1.38 kWh ieri), carichi AC 2 W, Multi in inverter, nessun ingresso da generatore o banchina, nessun allarme e nessun errore VE.Bus o MPPT.",
+     "Il banco è pieno e resterà ben sopra il 40% stanotte (la notte scorsa da 99.8% a 96.9%), quindi la carica col motore si può fermare per risparmiare gasolio; il monitor allo 0% (i288) è ignorato e l'MPPT 100/30 è ancora muto da circa il 19 nov."
     ]
    },
    {
     "id": "routing",
     "title": "Consigli di rotta",
     "bullets": [
-     "Rotta: solo un consiglio, decide lo skipper. È rimasta mure a sinistra tutta la notte con RSF 202–214° vera ed è a 15°17'N, sotto la fascia 17°00'–17°30'N consigliata ieri sera, guadagnando solo circa 2,6 nodi verso la destinazione; altre 12 h a questa rotta la porterebbero vicino a 13°50'N. I modelli di stamattina favoriscono ancora il sud per il rinforzo del 16 dic, quindi non serve risalire a 17°30'N. Sulla rotta fino a 056°O a 7,6 nodi, picco grezzo GFS 18 UTC / IFS 18 UTC: a 16°30'N 22,5 / 21,2 nodi, raffiche 24,5 / 27,8 nodi, 20 nodi o più per 7 h / 5 h; a 17°30'N 24,4 / 23,1 nodi, raffiche 26,0 / 30,5 nodi, 13 h / 8 h; a 19°30'N 25,1 / 23,1 nodi, raffiche 25,3 / 31,2 nodi, 17 h / 14 h; a 16°00'N 22,3 / 20,3 nodi. Il mare arriva a 3,6–3,8 m su ogni rotta, nel tratto verso NO dopo 056°O. Scendere a 16°00'–15°30'N fa guadagnare al massimo 1–2 nodi e aggiunge 17–36 miglia. Consiglio di strambare ora mure a dritta e fare circa 280° vera verso la Storm Gate a 16°30'N 056°O (491 miglia), tra 16°00' e 17°00'N lì, poi verso NO a WP8 22°30'N 064°O quando il rinforzo è passato. Rispetto al passaggio a 17°30'N sono 25 miglia (circa 3 h) in più, con circa 2 nodi di vento in meno, fino a 3 nodi di raffica in meno e circa metà delle ore a 20 nodi o più al picco. Con mure a sinistra la RSF è stata 15–25° a destra della prua (204–222° vera contro 183–196° vera stamattina), quindi con mure a dritta governate a circa 270° vera e controllate la RSF; con circa 22 nodi da 060° vera è un angolo al vento reale di circa 150°. Terzaroli per i groppi adesso, senza aspettare il 15 dic: la barca ha registrato 34,6 nodi alle 00 UTC e 37,7 nodi alle 06 UTC. Niente motore fino alla calma; gasolio sulla carta circa 925 L (controllate gli indicatori). Via di fuga a SO con vento e mare al giardinetto. Prossima decisione: modelli delle 00 UTC e 06 UTC, stasera."
+     "Rotta suggerita (E-A): Band entry 14°25'N 050°30'W, lungo 14°25'N fino a 057°30'W, N di Barbados 14°20'N 059°36'W, St Lucia Channel 14°15'N 060°36'W, Rodney Bay 14°05'N 060°58'W, poi sottovento a Martinica, Guadalupa e Saba, a sud di St Croix, Porto Rico, Repubblica Dominicana e Haiti, il Windward Passage 20°18'N 073°48'W, il Crooked Island Passage e a nord di Rum Cay fino a WP12–WP13 (sul sito).",
+     "I waypoint \"St Lucia Channel\" del piano a 13°33'N sono in realtà il St Vincent Passage; il vero canale a 14°15'N è più corto, e ogni tratto va verificato sul plotter, soprattutto vicino alle isole e nel Windward Passage."
     ]
    },
    {
     "id": "addendum",
-    "title": "Addendum, 14 dic, 06:55 UTC: fronte del 16–17 dic",
+    "title": "Addendum, 14 dic, 20:22 UTC: fronte del 15–17 dic",
     "bullets": [
-     "Addendum, 14 dic, 06:55 UTC: fronte del 16–17 dic. In sintesi: arriva ancora, con gli stessi tempi, e sulla rotta a sud è un po' più debole che sulla rotta di ieri sera, ma stamattina la barca ha 4–5 nodi più dei modelli, quindi preparatevi a più dei numeri grezzi. Sulla vostra rotta prevista via 16°30'N 056°O il vento grezzo arriva a 21–23 nodi (GFS 18 UTC 22,5–22,9 nodi, IFS 18 UTC 20,9–21,6 nodi), raffiche 24–28 nodi e mare 3,6–3,7 m, il peggio tra le 10 e le 17 UTC circa del 16 dic vicino a 054°–055°30'O. Corretto con metà dello scarto misurato a bordo (GFS +2,2, ECMWF +2,25 nodi) sono circa 23–25 nodi, raffiche circa 30 nodi; con l'intero scarto della notte (+4,4–4,5 nodi) 25–27 nodi. Quindi al limite di 25 nodi di vento o appena sopra per qualche ora, sotto il limite di 33 nodi di raffica salvo nei groppi, e oltre il limite di 3 m di mare per circa 2 giorni. Mettete in conto 25–28 nodi nel peggio, groppi fino a 35–38 nodi come registrato stanotte, e mare di 3,5–4 m. Dal 17 dic segue vento leggero. Solo un consiglio, decide lo skipper.",
-     "Dove siete e la rotta: Signal K in diretta alle 06:33 UTC 15°16,6'N 047°35,8'O, VSF 8,5–9,1 nodi, RSF 204–222° vera. Rotta usata per i campioni dei modelli: strambare ora, diretti a 16°30'N 056°O, poi verso WP8 22°30'N 064°O. A 7,0–8,3 nodi arrivate a 052°O tra le 13:00 e le 19:00 UTC del 15 dic, a 054°O tra le 04:00 e le 12:00 UTC del 16 dic, a 056°O dalle 18:00 UTC del 16 dic (8,3 nodi) alle 05:00 UTC del 17 dic (7,0 nodi) e a 060°O tra le 04:00 e le 22:00 UTC del 18 dic.",
-     "Modelli usati (vento grezzo a 10 m, nulla aggiunto): GFS 18 UTC 13 dic (Open-Meteo, orario, con raffiche); ECMWF IFS 18 UTC 13 dic (Open-Meteo); ARPEGE 00 UTC 14 dic; GFS Wave 00 UTC 14 dic ed ECMWF WAM 18 UTC 13 dic per il mare; ensemble GEFS 00 UTC 14 dic (31 membri) ed ECMWF ENS 18 UTC 13 dic (51 membri) a 16°–18°N 054°–056°O.",
-     "Quando arriva il fronte (a 16°N 054°–056°O): ENE 16–22 nodi per tutto il 15 dic. Picco verso le 12 UTC del 16 dic: GFS 21,3–22,7 nodi, raffiche 24–25 nodi; IFS 20,6–20,8 nodi, raffiche 27 nodi (a 17°N 056°O GFS 24,1 nodi e IFS 23,6 nodi, raffiche 30,7 nodi). Entrambi ruotano il vento da ENE (070° vera) a NE (043–057° vera). Scende sotto 20 nodi verso le 18 UTC del 16 dic (GFS 18,0–18,3 nodi, IFS 16,8–16,9 nodi), poi il vento muore e gira: 9–12 nodi da NNE alle 06 UTC del 17 dic, 3–5 nodi alle 12 UTC, poi S–SSO 4–10 nodi entro le 18 UTC del 17 dic in entrambi i modelli, il salto di vento che segna il fronte. Lungo la vostra rotta a 7,0–8,3 nodi: GFS dà 20 nodi o più per 6–9 h, dalle 10–11 UTC circa del 16 dic (053°57'–054°59'O) alle 16–21 UTC (054°33'–056°27'O); IFS 3–6 h, dalle 10–11 UTC circa alle 13–15 UTC del 16 dic.",
-     "Picco alla barca (a qualsiasi velocità tra 7,0 e 8,3 nodi): vento medio grezzo GFS 22,5–22,9 nodi, IFS 20,9–21,6 nodi; raffiche grezze GFS 24,4–24,8 nodi, IFS 27,6–28,4 nodi; mare GFS Wave 3,6–3,7 m, ECMWF WAM 3,7 m, con il mare al massimo un giorno dopo il vento (17–18 dic, 057°30'–059°30'O, nell'onda lunga residua da NE di 11–12 s). Corretto con metà dello scarto: circa 23–25 nodi (GFS 24,7–25,1, IFS 23,2–23,9 nodi) di vento medio, raffiche circa 27–31 nodi; nessuno scarto applicato al mare. Mare di 3 m o più sulla vostra rotta dalle 13–15 UTC circa del 16 dic (054°26'–055°33'O) per 45–51 h, fino a circa 059°–061°30'O alle 11–16 UTC del 18 dic.",
-     "Probabilità (ensemble, vento grezzo a 10 m, 00–18 UTC del 16 dic): 25 nodi o più a 16°N 054°–056°O in ECMWF ENS 18 UTC 0–1% e in GEFS 00 UTC 0–3%; a 17°N 056°O 0–13% e 0–16%; a 18°N 056°O 0–39% e 0–22%. 20 nodi o più a 16°N: ECMWF ENS 5–74%, GEFS 3–61%, contro 49–100% e 45–96% a 18°N. Mediane a 16°N: ECMWF ENS 17–21 nodi, GEFS 16–21 nodi.",
-     "Affidabilità: media. GFS e IFS concordano sui tempi (picco alle 10–14 UTC del 16 dic alla barca) e entro circa 1–2 nodi sul picco; GFS è il più forte sul vento medio, IFS sulle raffiche (3–4 nodi sopra GFS). Il bordo sud del rinforzo è coerente con i modelli di ieri sera: ogni grado di latitudine più a nord aggiunge circa 1 nodo e diverse ore a 20 nodi o più. I modelli delle 00 UTC non erano ancora disponibili; a due giorni il picco può ancora spostarsi di 3 nodi o 12 h, e da quattro giorni la barca ha più vento di ogni modello.",
-     "Rotta ed esposizione (solo un consiglio, decide lo skipper): i modelli di stamattina mantengono la fascia migliore a 16°00'–17°00'N a 056°O (numeri in Consigli di rotta). La fascia originale del piano a 19°30'–20°00'N è la peggiore tra quelle provate (GFS 25,1 nodi, 17 h a 20 nodi o più). Quindi basta rotta a SSO: strambate e fate circa 280° vera verso 16°30'N 056°O, tra 16°00' e 17°00'N lì. Non potete batterlo in velocità, e rallentare vi mette nel picco e poi nella calma. Continuate a fare miglia e attraversatelo preparati; se diventa troppo, poggiate a SO con vento e mare al giardinetto.",
-     "Gasolio e la calma dopo: gasolio sulla carta circa 925 L (1.220 L alla partenza meno circa 295 L alle ultime 2.222,2 h comunicate; controllate gli indicatori). Non andate a motore nel rinforzo. Dopo: sulla rotta GFS 5–16 nodi e IFS 5–16 nodi il 17 dic, 2–11 nodi il 18 dic, 4–13 nodi da SE–SO il 19 dic e 8–14 nodi il 20 dic. Sono quattro giorni o più quasi sempre sotto il vostro minimo di 15 nodi, con un'onda lunga residua di 3–3,5 m il 17–18 dic che la farà rollare. Tenete almeno 450 L (circa 64 h a 7 L/h) per questo e per l'arrivo; motore e vela a bassi giri nell'onda lunga la tengono stabile.",
-     "Preparazione: terzaroli per i groppi adesso (30–38 nodi registrati stanotte) e teneteli di notte; seconda mano di terzaroli entro le 18 UTC circa del 15 dic, con terza mano o fiocco da tempesta pronti; controllate borose, ritenuta del boma e sfregamenti, rizzature, osteriggi e tender; cucinate in anticipo e riempite i thermos prima delle 06 UTC del 16 dic; turni di guardia brevi e riposati per tutto il 15–16 dic; life line armate e tutti agganciati dopo il buio; con mare di 3,5–4 m al giardinetto timonate attivamente e attenti alle straorzate; aspettatevi un mare confuso e rollante il 17–18 dic mentre il vento muore e gira a S–SO e l'onda lunga da NE è ancora formata. Prossima decisione: i modelli delle 00 UTC e 06 UTC del 14 dic, stasera."
+     "Tempi: la sventolata incontra la traccia nella fascia il 15 dic 09–21 UTC verso 14°20'N 051°W (picco circa 12–13 UTC), resta a 17–21 kn calibrati fino alla notte del 16–17 dic, poi crolla il 17 dic; vale la striscia dei tempi qui sopra.",
+     "A bordo: GFS 17.9 / IFS 17.9 kn grezzi, raffiche 20 / 24 kn, Hs 2.2 / 2.5 m, calibrati ~21–22 kn con raffiche ~27 kn e groppi di 30–35 kn, quindi nulla oltre i vostri limiti nella fascia tranne l'onda residua di 3.1–3.2 m (WAM) il 17–18 dic.",
+     "Prua: fare circa 270°T nella fascia strambando tra circa 250° e 290°T con il vento da ENE 045–070°T al giardinetto, e aspettarsi l'onda da N–NNE di 11–13 s al traverso di dritta dal 17 dic, quindi rollerà.",
+     "Gasolio e preparazione: tenere almeno 450 L (circa 290 nm a motore fino a Rodney Bay più riserva, cifra sulla carta non verificata, misurate i serbatoi), e ridurre prima del buio, armare la ritenuta del boma e le life-line, fare guardia radar ai groppi e rizzare tutto sottocoperta per il rollio."
+    ],
+    "blocks": [
+     {
+      "type": "table",
+      "style": "data",
+      "caption": "Sventolata 15 dic 12 – 17 dic 12 UTC: picchi grezzi per latitudine alla longitudine della barca · GFS / IFS 12 UTC 14 dic, GFS-Wave / WAM 12 UTC 14 dic · calibrato = grezzo + bias per anticipo",
+      "head": [
+       "Latitudine",
+       "Vento di picco GFS / IFS (grezzo)",
+       "Calibrato",
+       "Raffiche di picco GFS / IFS (grezze)",
+       "Hs di picco GFS-Wave / WAM"
+      ],
+      "rows": [
+       {
+        "hl": true,
+        "cells": [
+         {
+          "text": "14°00'–14°40'N (traccia nella fascia)",
+          "red": false
+         },
+         {
+          "text": "17.7 / 17.4 kn (15 dic 12–13 UTC)",
+          "red": false
+         },
+         {
+          "text": "~20–22 kn",
+          "red": false
+         },
+         {
+          "text": "19.7 / 23.0 kn",
+          "red": false
+         },
+         {
+          "text": "2.9 / 2.8 m",
+          "red": false
+         }
+        ]
+       },
+       {
+        "hl": false,
+        "cells": [
+         {
+          "text": "14°00'N",
+          "red": false
+         },
+         {
+          "text": "17.4 / 17.5 kn",
+          "red": false
+         },
+         {
+          "text": "~20–21 kn",
+          "red": false
+         },
+         {
+          "text": "18.3 / 22.8 kn",
+          "red": false
+         },
+         {
+          "text": "2.8 / 2.7 m",
+          "red": false
+         }
+        ]
+       },
+       {
+        "hl": false,
+        "cells": [
+         {
+          "text": "15°00'N",
+          "red": false
+         },
+         {
+          "text": "19.1 / 17.2 kn",
+          "red": false
+         },
+         {
+          "text": "~20–22 kn",
+          "red": false
+         },
+         {
+          "text": "21.0 / 23.2 kn",
+          "red": false
+         },
+         {
+          "text": "3.0 / 3.0 m",
+          "red": true
+         }
+        ]
+       },
+       {
+        "hl": false,
+        "cells": [
+         {
+          "text": "16°00'N",
+          "red": false
+         },
+         {
+          "text": "22.0 / 18.2 kn",
+          "red": false
+         },
+         {
+          "text": "~25 kn",
+          "red": true
+         },
+         {
+          "text": "23.1 / 23.8 kn",
+          "red": false
+         },
+         {
+          "text": "3.1 / 3.4 m",
+          "red": true
+         }
+        ]
+       },
+       {
+        "hl": false,
+        "cells": [
+         {
+          "text": "16°30'N",
+          "red": false
+         },
+         {
+          "text": "22.1 / 19.1 kn",
+          "red": false
+         },
+         {
+          "text": "~25 kn",
+          "red": true
+         },
+         {
+          "text": "22.8 / 25.1 kn",
+          "red": false
+         },
+         {
+          "text": "3.2 / 3.5 m",
+          "red": true
+         }
+        ]
+       }
+      ]
+     }
     ]
    }
   ]
