@@ -417,8 +417,78 @@
     (doc.sections || []).forEach(function (s) {
       a.push(s.id, s.title);
       (s.bullets || []).forEach(function (b) { a.push(b); });
+      if (Array.isArray(s.blocks) && s.blocks.length) {
+        a.push("blocks");
+        blockStrings(s.blocks).forEach(function (x) { a.push(x); });
+      }
     });
     return a;
+  }
+  /* Translatable strings of a section's blocks, fixed order (same as i18n_tool.block_strings). */
+  function blockStrings(blocks) {
+    var a = [];
+    (blocks || []).forEach(function (b) {
+      if (!b || typeof b !== "object") return;
+      a.push(b.type || "");
+      if (b.type === "table") {
+        a.push(b.caption || "");
+        (b.head || []).forEach(function (h) { a.push(h); });
+        (b.rows || []).forEach(function (r) { (r.cells || []).forEach(function (c) { a.push(c && c.text || ""); }); });
+      } else if (b.type === "callout") {
+        a.push(b.lead || ""); a.push(b.text || "");
+      } else if (b.type === "timeline") {
+        a.push(b.caption || "");
+        (b.steps || []).forEach(function (st) { a.push(st.when || ""); a.push(st.text || ""); });
+      }
+    });
+    return a;
+  }
+  function str(x) { return typeof x === "string" ? x : null; }
+  /* Merge one translated block onto the English block; null if it does not fit (English is kept). */
+  function mergeBlock(en, tr) {
+    if (!tr || typeof tr !== "object" || (tr.type && tr.type !== en.type)) return null;
+    var out = JSON.parse(JSON.stringify(en));
+    if (en.type === "table") {
+      if (!Array.isArray(tr.rows) || tr.rows.length !== (en.rows || []).length) return null;
+      if (tr.caption != null && str(tr.caption) == null) return null;
+      if (en.caption && !tr.caption) return null;
+      if (tr.caption != null) out.caption = tr.caption;
+      if (tr.head != null) {
+        if (!Array.isArray(tr.head) || tr.head.length !== (en.head || []).length) return null;
+        out.head = tr.head.map(function (h) { return String(h); });
+      }
+      for (var i = 0; i < en.rows.length; i++) {
+        var tr_r = tr.rows[i];
+        var cells = tr_r && (Array.isArray(tr_r) ? tr_r : tr_r.cells);
+        if (!Array.isArray(cells) || cells.length !== en.rows[i].cells.length) return null;
+        for (var j = 0; j < cells.length; j++) {
+          var t = cells[j] && typeof cells[j] === "object" ? cells[j].text : cells[j];
+          if (typeof t !== "string" || (!t && en.rows[i].cells[j].text)) return null;
+          out.rows[i].cells[j].text = t;
+        }
+      }
+      return out;
+    }
+    if (en.type === "callout") {
+      if (typeof tr.lead !== "string" || !tr.lead) return null;
+      if (en.text && (typeof tr.text !== "string" || !tr.text)) return null;
+      out.lead = tr.lead;
+      if (typeof tr.text === "string") out.text = tr.text;
+      return out;
+    }
+    if (en.type === "timeline") {
+      if (!Array.isArray(tr.steps) || tr.steps.length !== (en.steps || []).length) return null;
+      if (en.caption && !tr.caption) return null;
+      if (typeof tr.caption === "string") out.caption = tr.caption;
+      for (var k = 0; k < en.steps.length; k++) {
+        var st = tr.steps[k];
+        if (!st || typeof st.when !== "string" || typeof st.text !== "string") return null;
+        out.steps[k].when = st.when;
+        out.steps[k].text = st.text;
+      }
+      return out;
+    }
+    return null;
   }
   /* Overlay the sidecar translation on the English doc, only if it belongs to exactly
      this English briefing (fingerprint) and has the same shape. Otherwise keep the
@@ -441,9 +511,123 @@
       if (d[k] != null) out[k] = d[k];
     });
     out.sections = doc.sections.map(function (s, i) {
-      return Object.assign({}, s, { title: d.sections[i].title, bullets: d.sections[i].bullets });
+      var o = Object.assign({}, s, { title: d.sections[i].title, bullets: d.sections[i].bullets });
+      if (Array.isArray(s.blocks) && s.blocks.length) {
+        var tb = d.sections[i].blocks;
+        o.blocks = s.blocks.map(function (b, j) {
+          var m = Array.isArray(tb) ? mergeBlock(b, tb[j]) : null;
+          return m || b; /* missing or unfit translation: English for that block */
+        });
+      }
+      return o;
     });
     return out;
+  }
+
+
+  function renderItems(sec, s, blocks, doc) {
+    var bullets = s.bullets || [];
+    var items = Array.isArray(s.items) && s.items.length ? s.items : null;
+    if (!items) {
+      items = bullets.map(function (_b, i) { return { t: "b", i: i }; })
+        .concat(blocks.map(function (_b, i) { return { t: "k", i: i }; }));
+    }
+    var ul = null;
+    var seenB = {}, seenK = {};
+    function li(i) {
+      if (seenB[i] || bullets[i] == null) return;
+      seenB[i] = true;
+      if (!ul) { ul = document.createElement("ul"); sec.appendChild(ul); }
+      ul.appendChild(el("li", "", DV.rewriteTimes(bullets[i], doc.utc), true));
+    }
+    items.forEach(function (it) {
+      if (!it) return;
+      if (it.t === "b") { li(it.i); return; }
+      var b = blocks[it.i];
+      if (!b || seenK[it.i]) return;
+      seenK[it.i] = true;
+      ul = null;
+      var n = renderBlock(b, doc);
+      if (n) sec.appendChild(n);
+    });
+    bullets.forEach(function (_b, i) { li(i); });
+  }
+
+  function captionNode(text, doc) {
+    if (!text) return null;
+    return el("p", "bb-caption", DV.rewriteTimes(text, doc.utc));
+  }
+
+  function renderBlock(b, doc) {
+    try {
+      if (b.type === "table") return renderTable(b, doc);
+      if (b.type === "callout") return renderCallout(b, doc);
+      if (b.type === "timeline") return renderTimeline(b, doc);
+    } catch (e) { /* a broken block is skipped, never the briefing */ }
+    return null;
+  }
+
+  function renderTable(b, doc) {
+    var wrap = el("div", "bb bb-table-wrap" + (b.style === "decision" ? " bb-decision" : ""));
+    var cap = captionNode(b.caption, doc);
+    if (cap) wrap.appendChild(cap);
+    var scroll = el("div", "bb-scroll");
+    var table = el("table", "bb-table");
+    if (Array.isArray(b.head) && b.head.length) {
+      var thead = document.createElement("thead");
+      var hr = document.createElement("tr");
+      b.head.forEach(function (h) {
+        var th = el("th", "", DV.rewriteTimes(String(h), doc.utc));
+        th.setAttribute("scope", "col");
+        hr.appendChild(th);
+      });
+      thead.appendChild(hr);
+      table.appendChild(thead);
+    }
+    var tb = document.createElement("tbody");
+    (b.rows || []).forEach(function (r) {
+      var tr = document.createElement("tr");
+      if (r.hl) tr.className = "bb-hl";
+      (r.cells || []).forEach(function (c) {
+        var td = el("td", c && c.red ? "bb-red" : "", DV.rewriteTimes(String((c && c.text) || ""), doc.utc));
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+    table.appendChild(tb);
+    scroll.appendChild(table);
+    wrap.appendChild(scroll);
+    return wrap;
+  }
+
+  function renderCallout(b, doc) {
+    var n = el("div", "bb bb-callout");
+    var p = document.createElement("p");
+    if (b.lead) p.appendChild(el("b", "bb-lead", DV.rewriteTimes(b.lead, doc.utc)));
+    if (b.text) {
+      if (b.lead) p.appendChild(document.createTextNode(" "));
+      var span = document.createElement("span");
+      appendHighlighted(span, DV.rewriteTimes(b.text, doc.utc));
+      p.appendChild(span);
+    }
+    n.appendChild(p);
+    return n;
+  }
+
+  function renderTimeline(b, doc) {
+    var wrap = el("div", "bb bb-timeline-wrap");
+    var cap = captionNode(b.caption, doc);
+    if (cap) wrap.appendChild(cap);
+    var strip = el("div", "bb-timeline");
+    (b.steps || []).forEach(function (st) {
+      var tone = st.tone === "lime" || st.tone === "red" ? st.tone : "neutral";
+      var step = el("div", "bb-step bb-" + tone);
+      step.appendChild(el("span", "bb-when", DV.rewriteTimes(String(st.when || ""), doc.utc)));
+      step.appendChild(el("span", "bb-text", DV.rewriteTimes(String(st.text || ""), doc.utc)));
+      strip.appendChild(step);
+    });
+    wrap.appendChild(strip);
+    return wrap;
   }
 
   function render(doc) {
@@ -470,11 +654,16 @@
       if (s.emoji) h.appendChild(el("span", "briefing-ico", s.emoji));
       h.appendChild(el("span", "briefing-sec-title", s.title || ""));
       sec.appendChild(h);
-      var ul = document.createElement("ul");
-      (s.bullets || []).forEach(function (b) {
-        ul.appendChild(el("li", "", DV.rewriteTimes(b, doc.utc), true));
-      });
-      if (ul.childNodes.length) sec.appendChild(ul);
+      var blocks = Array.isArray(s.blocks) ? s.blocks : [];
+      if (!blocks.length) {
+        var ul = document.createElement("ul");
+        (s.bullets || []).forEach(function (b) {
+          ul.appendChild(el("li", "", DV.rewriteTimes(b, doc.utc), true));
+        });
+        if (ul.childNodes.length) sec.appendChild(ul);
+      } else {
+        renderItems(sec, s, blocks, doc);
+      }
       node.appendChild(sec);
     });
     if (doc.advisory) {

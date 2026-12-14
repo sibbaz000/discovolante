@@ -176,3 +176,120 @@ html.theme-dark .briefing-sec-addendum .briefing-sec-title {
   background: #FF2226;
   color: #fff;
 }
+
+
+/* Rich blocks (from 14 Dec 2026): data / decision tables, callout, timing strip.
+   Look follows the 14 Dec surge-plan report. Text on lime is always navy #1A243F. */
+.briefing .bb { margin: 12px 0 14px; }
+.briefing .bb-caption {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.briefing .bb-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  border: 1px solid #C9D0DD;
+}
+.briefing .bb-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.briefing .bb-table th {
+  background: #1A243F;
+  color: #fff;
+  text-align: left;
+  font-weight: 600;
+  padding: 8px 10px;
+  vertical-align: bottom;
+}
+.briefing .bb-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #C9D0DD;
+  vertical-align: top;
+}
+.briefing .bb-table tbody tr:last-child td { border-bottom: 0; }
+.briefing .bb-table td:first-child { font-weight: 600; }
+.briefing .bb-table tr.bb-hl td,
+.briefing .bb-table tr.bb-hl td:first-child {
+  background: #D9F03C;
+  color: #1A243F;
+  font-weight: 600;
+}
+.briefing .bb-table td.bb-red { color: #C8432F; font-weight: 700; }
+.briefing .bb-table tr.bb-hl td.bb-red { color: #B3261E; font-weight: 700; }
+html.theme-dark .briefing .bb-scroll { border-color: #3A4668; }
+html.theme-dark .briefing .bb-table td { border-bottom-color: #3A4668; }
+html.theme-dark .briefing .bb-table th { background: #1A243F; color: #fff; box-shadow: inset 0 -1px 0 #3A4668; }
+html.theme-dark .briefing .bb-table td.bb-red { color: #FF7A66; }
+html.theme-dark .briefing .bb-table tr.bb-hl td,
+html.theme-dark .briefing .bb-table tr.bb-hl td:first-child { background: #D9F03C; color: #1A243F; }
+html.theme-dark .briefing .bb-table tr.bb-hl td.bb-red { color: #B3261E; }
+
+.briefing .bb-callout {
+  border-left: 4px solid #C8432F;
+  background: #FBEDEA;
+  color: #1A243F;
+  padding: 10px 14px;
+}
+.briefing .bb-callout p {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.5;
+  color: #1A243F;
+}
+.briefing .bb-callout .bb-lead { color: #C8432F; font-weight: 700; }
+html.theme-dark .briefing .bb-callout { background: #FBEDEA; color: #1A243F; }
+html.theme-dark .briefing .bb-callout p { color: #1A243F; }
+
+.briefing .bb-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid #C9D0DD;
+}
+.briefing .bb-step {
+  flex: 1 1 150px;
+  min-width: 0;
+  padding: 9px 11px;
+  border-right: 1px solid #C9D0DD;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.4;
+  background: #fff;
+  color: #1A243F;
+}
+.briefing .bb-step:last-child { border-right: 0; }
+.briefing .bb-step .bb-when {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+.briefing .bb-step.bb-lime { background: #D9F03C; color: #1A243F; }
+.briefing .bb-step.bb-red { background: #C8432F; color: #fff; }
+.briefing .bb-step.bb-neutral { background: #fff; color: #1A243F; }
+html.theme-dark .briefing .bb-timeline { border-color: #3A4668; }
+html.theme-dark .briefing .bb-step { border-right-color: #3A4668; }
+html.theme-dark .briefing .bb-step.bb-lime { background: #D9F03C; color: #1A243F; }
+html.theme-dark .briefing .bb-step.bb-red { background: #C8432F; color: #fff; }
+html.theme-dark .briefing .bb-step.bb-neutral { background: #fff; color: #1A243F; }
+@media (max-width: 640px) {
+  /* keep columns readable; the wrapper scrolls sideways instead of crushing words */
+  .briefing .bb-table { font-size: 13.5px; width: max-content; min-width: 100%; }
+  .briefing .bb-table th, .briefing .bb-table td { min-width: 5.5em; max-width: 13em; }
+  .briefing .bb-table td:first-child, .briefing .bb-table th:first-child { min-width: 7em; }
+  .briefing .bb-decision .bb-table td:first-child { min-width: 9em; }
+  .briefing .bb-table th, .briefing .bb-table td { padding: 6px 8px; }
+  .briefing .bb-timeline { flex-direction: column; }
+  .briefing .bb-step { flex: 1 1 auto; border-right: 0; border-bottom: 1px solid #C9D0DD; }
+  .briefing .bb-step:last-child { border-bottom: 0; }
+}
