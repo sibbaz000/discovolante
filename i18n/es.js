@@ -218,6 +218,7 @@ DV.register("es", {
  "Estimate: engine hours reported by the captain × {r} L/h. Main tank first, then reserve.": "Estimación: horas de motor comunicadas por el capitán × {r} L/h. Se gasta primero el depósito principal y después la reserva.",
  "Range at {v} kn motoring, calm conditions.": "Autonomía a {v} nudos a motor, con la mar en calma.",
  "1,000 nm sailed": "1.000 millas navegadas",
+ "{n} nm on {d}": "{n} millas el {d}",
  "24 hours of pure sailing (no engine)": "24 horas a vela pura (sin motor)",
  "72 hours of pure sailing (no engine)": "72 horas a vela pura (sin motor)",
  "1 week of pure sailing (no engine)": "1 semana a vela pura (sin motor)",

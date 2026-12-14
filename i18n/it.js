@@ -240,6 +240,7 @@ DV.register("it", {
 
   /* ---- milestones ---- */
   "1,000 nm sailed": "1.000 miglia percorse",
+  "{n} nm on {d}": "{n} miglia il {d}",
   "24 hours of pure sailing (no engine)": "24 ore di sola vela (motore spento)",
   "72 hours of pure sailing (no engine)": "72 ore di sola vela (motore spento)",
   "1 week of pure sailing (no engine)": "1 settimana di sola vela (motore spento)",

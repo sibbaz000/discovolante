@@ -60,12 +60,24 @@
    "thresholdNm": 1000.0,
    "progressPct": 24.87,
    "reached": true,
-   "breakCount": 1,
+   "breakCount": 2,
    "breaks": [
     {
      "lat": 22.985436,
      "lon": -31.758506,
      "utc": "2026-12-07T23:57:15Z"
+    },
+    {
+     "bracketUtc": [
+      "2026-12-13T06:10:29Z",
+      "2026-12-13T06:20:09Z"
+     ],
+     "detectedUtc": "2026-12-14T14:12:56Z",
+     "dtgNm": 1866,
+     "lat": 18.208132,
+     "lon": -45.598532,
+     "runNm": 2000.0,
+     "utc": "2026-12-13T06:19:50Z"
     }
    ],
    "detectedUtc": "2026-12-08T00:07:39Z",
@@ -713,15 +725,15 @@
      "utc": "2026-12-14T12:35:18Z"
     },
     {
-     "utc": "2026-12-14T14:12:56Z",
+     "dtgNm": 1705,
      "lat": 15.021422,
      "lon": -48.477613,
-     "sogKn": 10.3,
-     "prevSogKn": 9.56,
      "nextSogKn": null,
      "peak": "single-fix",
+     "prevSogKn": 9.56,
      "runNm": 2277.5,
-     "dtgNm": 1705
+     "sogKn": 10.3,
+     "utc": "2026-12-14T14:12:56Z"
     }
    ],
    "detectedUtc": "2026-12-03T20:39:16Z",

@@ -267,12 +267,34 @@
       dots.setAttribute("aria-label", label);
       dots.title = label;
       // one dot per extra break; the badge itself is the first time
-      for (var d = 0; d < breakCount - 1; d++) dots.appendChild(el("span", "ms-break-dot"));
+      // one dot per extra break; the badge itself is the first time.
+      // Each dot carries its own time (UTC plus the visitor's local time) as a tooltip (14 Dec 2026).
+      var extraBreaks = (it.breaks || []).slice(1);
+      for (var d = 0; d < breakCount - 1; d++) {
+        var dot = el("span", "ms-break-dot");
+        var br = extraBreaks[d];
+        if (br && br.utc) {
+          var tip = (it.kind === "run" && br.runNm != null ? nm(Math.round(br.runNm)) + " nm · " : "") + DV.when(br.utc, "full");
+          dot.title = tip;
+          dot.setAttribute("aria-label", tip);
+        }
+        dots.appendChild(dot);
+      }
       icoCell.appendChild(dots);
     }
     li.appendChild(icoCell);
     var main = el("div", "ms-main");
-    main.appendChild(el("p", "ms-name", title(it)));
+    var nameText = title(it);
+    // 1,000 nm sailed repeats every further 1,000 nm (14 Dec 2026): "1,000 nm sailed · 2,000 nm on 13 Dec"
+    if (it.reached && it.kind === "run" && it.breaks && it.breaks.length > 1) {
+      it.breaks.slice(1).forEach(function (br) {
+        if (!br || !br.utc || br.runNm == null) return;
+        var bd = new Date(br.utc);
+        if (isNaN(bd.getTime())) return;
+        nameText += " · " + T("{n} nm on {d}", { n: nm(Math.round(br.runNm)), d: bd.getUTCDate() + " " + DV.mon(bd.getUTCMonth()) });
+      });
+    }
+    main.appendChild(el("p", "ms-name", nameText));
     var meta = [];
     var when = el("div", "ms-when");
     var bar = null;
