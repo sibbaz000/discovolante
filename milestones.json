@@ -6,10 +6,11 @@
  "departureUtc": "2026-12-02T08:30:00Z",
  "basis": {
   "totalNm": 3392.0,
-  "note": "Total is the planned route length used by the progress bar; halfway = progress 50%.",
+  "note": "Progress = distance made good from La Palma / (made good + DTG); halfway = progress 50%. Total is the planned route length.",
+  "madeGoodNm": 1886.8,
   "runNm": 2273.6,
   "dtgNm": 1709,
-  "progressPct": 49.63,
+  "progressPct": 52.48,
   "speedKn": 8.7,
   "zoneRule": "Ship's clock stays on UTC+0 for the whole crossing. Nautical zone meridians (standard 15° zones from Greenwich: UTC-2 from 22.5°W, UTC-3 from 37.5°W, UTC-4 from 52.5°W, UTC-5 from 67.5°W) are geographic markers only; the clocks on board do not change."
  },
@@ -29,7 +30,7 @@
    "title": "Tropic of Cancer (23°26′N)",
    "short": "Tropic of Cancer",
    "lat": 23.4358,
-   "progressPct": 13.53,
+   "progressPct": 13.63,
    "reached": true,
    "bracketUtc": [
     "2026-12-05T06:17:23Z",
@@ -57,7 +58,7 @@
    "title": "1,000 nm sailed",
    "short": "1,000 nm",
    "thresholdNm": 1000.0,
-   "progressPct": 29.48,
+   "progressPct": 24.87,
    "reached": true,
    "breakCount": 1,
    "breaks": [
@@ -82,7 +83,7 @@
    "title": "24 hours of pure sailing (no engine)",
    "short": "24 h no engine",
    "thresholdHours": 24.0,
-   "progressPct": 18.25,
+   "progressPct": 17.81,
    "reached": true,
    "breakCount": 2,
    "breaks": [
@@ -134,7 +135,7 @@
    "zoneLabel": "UTC-2",
    "zoneOffset": -2,
    "west": 22.5,
-   "progressPct": 9.82,
+   "progressPct": 10.98,
    "reached": true,
    "breakCount": 1,
    "breaks": [
@@ -162,10 +163,30 @@
    "short": "Halfway",
    "thresholdNm": 1696.0,
    "progressPct": 50.0,
-   "reached": false,
-   "etaUtc": "2026-12-14T15:14:10Z",
-   "toGoNm": 13,
-   "plannedPositionText": "21°00.20'N 45°56.05'W"
+   "reached": true,
+   "utc": "2026-12-13T16:53:48Z",
+   "lat": 17.009048,
+   "lon": -46.565462,
+   "runNm": 2091.3,
+   "dtgNm": 1734,
+   "madeGoodNm": 1734.4,
+   "bracketUtc": [
+    "2026-12-13T16:46:54Z",
+    "2026-12-13T17:07:13Z"
+   ],
+   "basis": "progress = made good from La Palma / (made good + DTG); DTG along the route in use at the time (planned route before 13 Dec 2026 06:50 UTC, then the briefing route via the Storm Gate)",
+   "retroactive": true,
+   "detectedUtc": "2026-12-14T13:47:04Z",
+   "breaks": [
+    {
+     "utc": "2026-12-13T16:53:48Z",
+     "lat": 17.009048,
+     "lon": -46.565462
+    }
+   ],
+   "breakCount": 1,
+   "positionText": "17°00.54'N 46°33.93'W",
+   "shipOffsetHours": 0
   },
   {
    "id": "zone-3",
@@ -175,7 +196,7 @@
    "zoneLabel": "UTC-3",
    "zoneOffset": -3,
    "west": 37.5,
-   "progressPct": 36.07,
+   "progressPct": 35.52,
    "reached": true,
    "breakCount": 1,
    "breaks": [
@@ -202,9 +223,9 @@
    "title": "1,000 nm to go",
    "short": "1,000 to go",
    "thresholdNm": 1000.0,
-   "progressPct": 70.52,
+   "progressPct": 70.17,
    "reached": false,
-   "etaUtc": "2026-12-17T23:18:46Z",
+   "etaUtc": "2026-12-17T23:32:56Z",
    "toGoNm": 709,
    "plannedPositionText": "21°47.63'N 58°21.03'W"
   },
@@ -216,9 +237,9 @@
    "zoneLabel": "UTC-4",
    "zoneOffset": -4,
    "west": 52.5,
-   "progressPct": 60.85,
+   "progressPct": 58.52,
    "reached": false,
-   "etaUtc": "2026-12-16T09:33:43Z",
+   "etaUtc": "2026-12-16T09:41:19Z",
    "toGoNm": 381,
    "plannedPositionText": "21°19.50'N 52°30.00'W"
   },
@@ -260,9 +281,9 @@
    "zoneLabel": "UTC-5",
    "zoneOffset": -5,
    "west": 67.5,
-   "progressPct": 85.64,
+   "progressPct": 84.69,
    "reached": false,
-   "etaUtc": "2026-12-20T10:20:17Z",
+   "etaUtc": "2026-12-20T10:44:43Z",
    "toGoNm": 1222,
    "plannedPositionText": "22°59.17'N 67°30.00'W"
   },
@@ -273,7 +294,7 @@
    "short": "10 kn",
    "thresholdKn": 10.0,
    "ladder": true,
-   "progressPct": 5.04,
+   "progressPct": 5.47,
    "reached": true,
    "breakCount": 38,
    "breaks": [
@@ -712,7 +733,7 @@
    "short": "11.5 kn",
    "thresholdKn": 11.5,
    "ladder": true,
-   "progressPct": 20.43,
+   "progressPct": 19.82,
    "reached": true,
    "breakCount": 3,
    "breaks": [
@@ -768,7 +789,7 @@
    "short": "14 kn",
    "thresholdKn": 14.0,
    "ladder": true,
-   "progressPct": 23.7,
+   "progressPct": 22.38,
    "reached": true,
    "breakCount": 2,
    "breaks": [
@@ -872,7 +893,7 @@
    },
    "positionText": "19°49.53'N 43°04.67'W",
    "shipOffsetHours": 0,
-   "progressPct": 44.84
+   "progressPct": 44.16
   }
  ],
  "demo": {
