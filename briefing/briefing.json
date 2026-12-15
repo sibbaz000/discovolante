@@ -1,62 +1,61 @@
 {
   "version": 1,
-  "kind": "evening",
-  "title": "Evening briefing.",
-  "header": "🌙 Evening briefing — Monday 14 December 2026",
-  "emoji": "🌙",
-  "context": "underway, day 13 of crossing",
-  "utc": "2026-12-14T20:22:00Z",
-  "utcLabel": "14 Dec 2026 20:22 UTC",
-  "timeLine": "20:22 UTC",
-  "updatedText": "Updated 14 Dec 2026 20:22 UTC",
-  "advisory": "Nothing over 25 kn / 33 kn / 3 m in either model in the band until the leftover swell of 17–18 Dec (WAM 3.1–3.2 m), but on board expect a calibrated 20–22 kn tonight and on Tue with squall gusts of 30–35 kn. Advisory only: defer to the skipper, the onboard plotter and official forecasts",
+  "kind": "morning",
+  "title": "Morning briefing.",
+  "header": "☀️ Morning briefing — Tuesday 15 December 2026",
+  "emoji": "☀️",
+  "context": "underway, day 14 of crossing",
+  "utc": "2026-12-15T06:45:00Z",
+  "utcLabel": "15 Dec 2026 06:45 UTC",
+  "timeLine": "06:45 UTC",
+  "updatedText": "Updated 15 Dec 2026 06:45 UTC",
+  "advisory": "Nothing over 25 kn / 33 kn / 3 m in either model in the band until the leftover swell of 17–18 Dec (WAM 3.1–3.2 m), but on board expect a calibrated 20–22 kn today with squall gusts of 28–35 kn. Advisory only: defer to the skipper, the onboard plotter and official forecasts",
   "sections": [
     {
       "id": "decision",
       "emoji": "⚖️",
       "title": "Decision",
       "bullets": [
-        "Recommendation: ease into the 14°00'–14°40'N band tonight and follow E-A, deciding on the Rodney Bay stop by the 17 Dec evening briefing and on Windward Passage vs Mona by the 21 Dec morning briefing (hours over limits are all leftover swell of 3.1–3.2 m on 17–18 Dec, nothing in the surge)."
+        "Fuel is the binding constraint: about 850 L left on the last estimate (unverified, no engine report since 10 Dec, please dip the tanks) gives about 600–700 nm of motoring, against 612–1,257 nm needed, so only the fuel-stop options close.",
+        "Comfort pick E-A (nothing over the wind limits in the surge, 20 h of leftover swell over 3 m on 17–18 Dec); best hybrid E-C2, about 1 day sooner (26 Dec) for about 13 h more over limits north of Hispaniola on 23–25 Dec.",
+        "Outside the band: she is at 15°35'N, 55 nm north of the band top, so bear away onto about 245°T (gybing 230–260°T) to rejoin at about 14°35'N 053°00'W by 16 Dec ~01 UTC.",
+        "Forks: band rejoin today; 056°W, north (E-B) or on to the islands, by the 16 Dec evening briefing; Rodney Bay stop by the 17 Dec evening briefing; Windward Passage or Mona by the 21 Dec morning briefing; plan A's \"St Lucia Channel\" waypoints at 13°33'N are really the St Vincent Passage.",
+        "Recommendation: rejoin the band today and follow E-A, the most comfortable option that closes on fuel."
       ],
       "blocks": [
         {
           "type": "table",
           "style": "decision",
-          "caption": "Route options from 15°13'N 049°20'W · comfort vs speed · GFS / IFS 12 UTC 14 Dec, GFS-Wave / WAM 12 UTC 14 Dec · calibrated by lead (+1.9 / +2.2 / +3.3 kn) · ranges: motor below 15 kn / sail down to 10 kn",
+          "caption": "Route options from 15°35'N 050°39'W · GFS 00 UTC 15 Dec / IFS 18 UTC 14 Dec, GFS-Wave 00 UTC 15 Dec / WAM 18 UTC 14 Dec · ranges: motor below 15 kn / sail down to 10 kn",
           "head": [
             "Option",
-            "Peak wind / gusts / Hs (calibrated)",
+            "Route",
+            "Arrival (daylight)",
             "Hours over limits",
-            "ETA George Town",
-            "Distance / motoring",
-            "Verdict"
+            "Fuel"
           ],
           "rows": [
             {
               "hl": false,
               "cells": [
                 {
-                  "text": "A: captain's plan as drawn, St Vincent Passage, no stop",
+                  "text": "A: captain's plan as drawn",
                   "red": false
                 },
                 {
-                  "text": "25.5–26.2 kn / 31 kn / 3.2 m",
-                  "red": true
-                },
-                {
-                  "text": "26–28 h (0 in the surge)",
+                  "text": "Band, St Vincent Passage, lee of the islands, Windward Passage, no stop · 2,154–2,256 nm",
                   "red": false
                 },
                 {
-                  "text": "27 Dec ~10–17 UTC",
+                  "text": "27 Dec ~12–22 UTC",
                   "red": false
                 },
                 {
-                  "text": "2,256–2,335 nm / 690–1,166 nm",
+                  "text": "20–22 h",
                   "red": false
                 },
                 {
-                  "text": "Fuel does not close unless sailing down to 10 kn",
+                  "text": "❌",
                   "red": false
                 }
               ]
@@ -65,27 +64,23 @@
               "hl": true,
               "cells": [
                 {
-                  "text": "E-A: captain's plan via the real St Lucia Channel + 12 h Rodney Bay fuel stop",
+                  "text": "E-A: A + 12 h Rodney Bay fuel stop",
                   "red": false
                 },
                 {
-                  "text": "24.6–25.4 kn / 31 kn / 3.2 m",
-                  "red": true
-                },
-                {
-                  "text": "18–23 h (0 in the surge)",
+                  "text": "Band, real St Lucia Channel, Rodney Bay, lee of the islands, Windward Passage · 2,064–2,101 nm",
                   "red": false
                 },
                 {
-                  "text": "27 Dec ~07–15 UTC",
+                  "text": "27 Dec ~14–18 UTC",
                   "red": false
                 },
                 {
-                  "text": "2,137–2,217 nm / 844–1,180 nm, ~290 nm before fuel",
+                  "text": "20–24 h",
                   "red": false
                 },
                 {
-                  "text": "Recommended: most comfortable, fuel closes",
+                  "text": "✅",
                   "red": false
                 }
               ]
@@ -94,27 +89,48 @@
               "hl": false,
               "cells": [
                 {
-                  "text": "E-C2: as E-A, then out through the Mona Passage",
+                  "text": "E-C2: E-A, then out via Mona",
                   "red": false
                 },
                 {
-                  "text": "25.5 kn / 33.4 kn / 3.2 m",
-                  "red": true
+                  "text": "As E-A to south of Puerto Rico, then the Mona Passage · 1,869–1,871 nm",
+                  "red": false
+                },
+                {
+                  "text": "26 Dec ~12 UTC",
+                  "red": false
+                },
+                {
+                  "text": "33–34 h",
+                  "red": false
+                },
+                {
+                  "text": "✅",
+                  "red": false
+                }
+              ]
+            },
+            {
+              "hl": false,
+              "cells": [
+                {
+                  "text": "E-B: band to 056°W, Antigua stop",
+                  "red": false
+                },
+                {
+                  "text": "Band to 056°W, WNW north of the islands, Antigua fuel stop · 1,737–1,752 nm",
+                  "red": false
+                },
+                {
+                  "text": "25 Dec ~12–13 UTC",
+                  "red": false
                 },
                 {
                   "text": "36–37 h",
                   "red": false
                 },
                 {
-                  "text": "26 Dec ~06 UTC",
-                  "red": false
-                },
-                {
-                  "text": "1,994–1,999 nm / 777–924 nm",
-                  "red": false
-                },
-                {
-                  "text": "About 1 day faster, twice the hours over limits",
+                  "text": "✅",
                   "red": false
                 }
               ]
@@ -123,27 +139,48 @@
               "hl": false,
               "cells": [
                 {
-                  "text": "E-B: band to 056°W, then WNW north of the islands, Antigua fuel stop",
+                  "text": "B: band to 056°W, no stop",
                   "red": false
                 },
                 {
-                  "text": "24.5–24.9 kn / 31 kn / 3.3 m",
+                  "text": "As E-B without the stop · 1,717–1,732 nm",
+                  "red": false
+                },
+                {
+                  "text": "24 Dec ~21 UTC",
+                  "red": false
+                },
+                {
+                  "text": "39 h",
+                  "red": false
+                },
+                {
+                  "text": "marginal",
+                  "red": false
+                }
+              ]
+            },
+            {
+              "hl": false,
+              "cells": [
+                {
+                  "text": "D: northern track",
+                  "red": false
+                },
+                {
+                  "text": "Storm Gate 16°30'N 056°W, WP8–WP13 · 1,648 nm",
+                  "red": false
+                },
+                {
+                  "text": "24 Dec ~12 UTC",
+                  "red": false
+                },
+                {
+                  "text": "58–59 h",
                   "red": true
                 },
                 {
-                  "text": "50–52 h",
-                  "red": false
-                },
-                {
-                  "text": "25 Dec ~13–15 UTC",
-                  "red": false
-                },
-                {
-                  "text": "1,886–1,889 nm / 578–857 nm",
-                  "red": false
-                },
-                {
-                  "text": "Fastest, longest in Atlantic swell",
+                  "text": "marginal",
                   "red": false
                 }
               ]
@@ -159,6 +196,22 @@
         {
           "t": "b",
           "i": 0
+        },
+        {
+          "t": "b",
+          "i": 1
+        },
+        {
+          "t": "b",
+          "i": 2
+        },
+        {
+          "t": "b",
+          "i": 3
+        },
+        {
+          "t": "b",
+          "i": 4
         }
       ]
     },
@@ -167,9 +220,9 @@
       "emoji": "📍",
       "title": "Position",
       "bullets": [
-        "Position (Signal K, 20:22 UTC): 15°13.3'N 049°19.5'W, SOG 9.1 kn, COG 278°T, on the starboard gybe since about 10 UTC; sunset at the boat 20:49 UTC.",
-        "Day's run since 20:06 UTC 13 Dec: 208 nm sailed, 168 nm in a straight line and 168 nm made good along the suggested route (plan 168 nm at 7.0 kn, 182 nm at the calibrated 7.6 kn); since 06:25 UTC 116 nm sailed, 93 nm made good.",
-        "DTG 2,047 nm to George Town (WP13) along the suggested route (E-A, as on the site), 83 nm to Band entry on 235°T; ETA about 26 Dec 13 UTC at the calibrated 7.6 kn with the 12 h stop, but 27 Dec 07–15 UTC in the weather simulation that motors through the lull, so plan on arriving in daylight on 27 Dec (confidence low)."
+        "Position (Signal K, 06:25 UTC): 15°35.4'N 050°39.1'W, SOG 6.3 kn, COG 271°T, wind 16.3 kn from 068°T, 55 nm north of the band top (14°40'N).",
+        "Day's run (06:25 UTC 14 Dec to 06:25 UTC 15 Dec): 197 nm sailed, 178 nm in a straight line and 170 nm made good along this morning's route (plan 168 nm at 7.0 kn, 183 nm at the calibrated 7.6 kn).",
+        "DTG 1,968 nm to George Town (WP13) along the suggested route (E-A via the band rejoin, as on the site), 149 nm to the rejoin on 246°T; ETA 26 Dec ~12 UTC at the calibrated 7.6 kn with the 12 h stop, but 27 Dec 14–18 UTC in the weather simulation that motors through the lull, so plan on 27 Dec in daylight (confidence low)."
       ]
     },
     {
@@ -177,16 +230,16 @@
       "emoji": "🌬",
       "title": "Next 72 h",
       "bullets": [
-        "On board, last 12 h (08:22–20:22 UTC, 48 samples): hourly-mean TWS 17.4–25.9 kn (mean 21.4 kn), max 30.1 kn in a 13 UTC squall, from 042–064°T with no steady veer or back, easing to 17–20 kn since 17 UTC; SOG 8.4 kn mean (hourly 7.5–9.5 kn).",
-        "Models vs boat, last 12 h: GFS reads 3.9 kn low (MAE 4.2 kn) and IFS 2.9 kn low (MAE 3.4 kn), both about 18° too far east (24 h: 4.3 and 3.9 kn low), so the boat wins on now and the table adds +3.9 / +2.9 kn for 0–24 h, then at most half that but never less than the calibration lead bias (+2.2 / +3.3 kn), with nothing added below 14 kn raw.",
-        "Since this morning: the day call (~22–23 kn from ~062°T) verified at 22.4 kn from 053°T (06:55–18:00 UTC, squall max 35.6 kn at 07 UTC), but the call for tonight (~21–22 kn) is about 3 kn high so far, with 18.5 kn from 055°T logged 18:00–20:22 UTC.",
-        "Changed since this morning: the captain's band replaces the morning's 16°30'N gate, and on the 12 UTC runs the surge in the band peaks earlier and lighter (15 Dec ~12 UTC, raw 17–18 kn) than at the gate (22 kn); GFS reads 2–4 kn above IFS on 16 Dec while IFS gusts run 3–4 kn above GFS; confidence medium."
+        "On board, last 12 h (18:25–06:25 UTC, 48 samples): hourly-mean TWS 18.3–22.6 kn (mean 19.8 kn), max 27.6 kn at 20 UTC, from 042–068°T with no steady veer or back, SOG 7.9 kn mean (hourly 6.5–9.7 kn).",
+        "Models vs boat, last 12 h: GFS reads 3.0 kn low (MAE 3.6 kn) and IFS 2.9 kn low (MAE 3.4 kn), both about 18–19° too far east (24 h: 3.6 and 3.1 kn low), so the boat wins on now and the table adds +3.0 / +2.9 kn for 0–24 h and half that beyond, nothing below 14 kn raw.",
+        "Last 24 h scorecard: yesterday morning's call (~22–23 kn by day, ~21–22 kn at night) against 22.4 kn from 053°T by day and 19.6 kn from 055°T overnight (95 samples, max 35.6 kn), so right by day and about 2 kn high at night, with 170 nm made good against 168 nm on plan.",
+        "Changed since last evening: she held about 15°30'N overnight instead of easing SW, and this morning's runs put a second pulse north of 15°30'N on 16 Dec 12–15 UTC (16°N raw 21.8 / 19.2 kn, Hs 3.1–3.4 m on 17 Dec), which is the reason to get south today; confidence medium."
       ],
       "blocks": [
         {
           "type": "table",
           "style": "data",
-          "caption": "Along the band track (E-A simulation): raw ranges by period · GFS / IFS 12 UTC 14 Dec, GFS-Wave / WAM 12 UTC 14 Dec · odds of 15 kn or more on the corrected basis from GEFS 12 UTC / ECMWF ENS 06 UTC 14 Dec",
+          "caption": "Along the E-A track: raw ranges by period · GFS 00 UTC 15 Dec / IFS 18 UTC 14 Dec, GFS-Wave 00 UTC 15 Dec / WAM 18 UTC 14 Dec · odds of 15 kn or more on the corrected basis from GEFS 00 UTC 15 Dec / ECMWF ENS 18 UTC 14 Dec",
           "head": [
             "Period (UTC)",
             "Wind GFS / IFS (raw)",
@@ -197,59 +250,30 @@
           ],
           "rows": [
             {
-              "hl": false,
-              "cells": [
-                {
-                  "text": "Tonight 14–15 Dec 21–09",
-                  "red": false
-                },
-                {
-                  "text": "16.0–17.9 / 16.9–17.9 kn",
-                  "red": false
-                },
-                {
-                  "text": "~21–22 kn",
-                  "red": false
-                },
-                {
-                  "text": "19 / 24 kn",
-                  "red": false
-                },
-                {
-                  "text": "2.1–2.2 / 2.3–2.4 m",
-                  "red": false
-                },
-                {
-                  "text": "100 / 100%",
-                  "red": false
-                }
-              ]
-            },
-            {
               "hl": true,
               "cells": [
                 {
-                  "text": "Tue 15 Dec 09–21 (surge peak in the band)",
+                  "text": "Tue 15 Dec 07–19 (surge peak ~12 UTC)",
                   "red": false
                 },
                 {
-                  "text": "14.3–17.7 / 14.6–17.8 kn",
+                  "text": "16.5–19.2 / 14.9–16.9 kn",
                   "red": false
                 },
                 {
-                  "text": "~21–22 kn",
+                  "text": "~20–22 kn",
                   "red": false
                 },
                 {
-                  "text": "20 / 23 kn",
+                  "text": "21 / 22 kn",
                   "red": false
                 },
                 {
-                  "text": "2.0–2.2 / 2.3–2.5 m",
+                  "text": "2.2 / 2.3–2.4 m",
                   "red": false
                 },
                 {
-                  "text": "98 / 97%",
+                  "text": "99 / 95%",
                   "red": false
                 }
               ]
@@ -258,11 +282,11 @@
               "hl": false,
               "cells": [
                 {
-                  "text": "Tue night 21–09",
+                  "text": "Tue night 19–07",
                   "red": false
                 },
                 {
-                  "text": "14.1–16.3 / 13.0–14.9 kn",
+                  "text": "15.0–16.3 / 14.5–15.2 kn",
                   "red": false
                 },
                 {
@@ -274,11 +298,11 @@
                   "red": false
                 },
                 {
-                  "text": "1.9–2.0 / 2.2–2.3 m",
+                  "text": "2.1–2.2 / 2.2–2.3 m",
                   "red": false
                 },
                 {
-                  "text": "91 / 75%",
+                  "text": "78 / 75%",
                   "red": false
                 }
               ]
@@ -287,15 +311,44 @@
               "hl": false,
               "cells": [
                 {
-                  "text": "Wed 16 Dec 09–21",
+                  "text": "Wed 16 Dec 07–19",
                   "red": false
                 },
                 {
-                  "text": "15.3–16.7 / 11.7–15.1 kn",
+                  "text": "14.3–15.9 / 12.8–15.0 kn",
                   "red": false
                 },
                 {
-                  "text": "~18–20 kn",
+                  "text": "~13–17 kn",
+                  "red": false
+                },
+                {
+                  "text": "17 / 21 kn",
+                  "red": false
+                },
+                {
+                  "text": "2.1–2.5 / 2.2–2.5 m",
+                  "red": false
+                },
+                {
+                  "text": "64 / 61%",
+                  "red": false
+                }
+              ]
+            },
+            {
+              "hl": false,
+              "cells": [
+                {
+                  "text": "Wed night 19–07",
+                  "red": false
+                },
+                {
+                  "text": "13.3–18.1 / 13.1–14.9 kn",
+                  "red": false
+                },
+                {
+                  "text": "~13–20 kn",
                   "red": false
                 },
                 {
@@ -303,11 +356,11 @@
                   "red": false
                 },
                 {
-                  "text": "2.0–2.5 / 2.2–2.5 m",
+                  "text": "2.6–2.8 / 2.5–2.8 m",
                   "red": false
                 },
                 {
-                  "text": "87 / 70%",
+                  "text": "74 / 50%",
                   "red": false
                 }
               ]
@@ -316,56 +369,56 @@
               "hl": false,
               "cells": [
                 {
-                  "text": "Wed night 21–09",
+                  "text": "Thu 17 Dec 07–19 (lull)",
                   "red": false
                 },
                 {
-                  "text": "12.7–17.6 / 11.3–14.8 kn",
+                  "text": "5.1–12.4 / 4.4–12.6 kn",
                   "red": false
                 },
                 {
-                  "text": "~18–21 kn",
+                  "text": "4–13 kn (nothing added)",
                   "red": false
                 },
                 {
-                  "text": "17 / 20 kn",
+                  "text": "12 / 17 kn",
                   "red": false
                 },
                 {
-                  "text": "2.5–2.8 / 2.5–2.7 m",
-                  "red": false
-                },
-                {
-                  "text": "80 / 49%",
-                  "red": false
-                }
-              ]
-            },
-            {
-              "hl": false,
-              "cells": [
-                {
-                  "text": "Thu 17 Dec 09–21 (lull)",
-                  "red": false
-                },
-                {
-                  "text": "5.1–13.4 / 4.2–11.0 kn",
-                  "red": false
-                },
-                {
-                  "text": "5–13 kn (nothing added)",
-                  "red": false
-                },
-                {
-                  "text": "13 / 15 kn",
-                  "red": false
-                },
-                {
-                  "text": "2.8–2.9 / 2.7–3.1 m",
+                  "text": "2.8–2.9 / 2.8–3.1 m",
                   "red": true
                 },
                 {
-                  "text": "11 / 3%",
+                  "text": "11 / 7%",
+                  "red": false
+                }
+              ]
+            },
+            {
+              "hl": false,
+              "cells": [
+                {
+                  "text": "Thu night 19–07",
+                  "red": false
+                },
+                {
+                  "text": "3.6–5.9 / 4.1–8.1 kn",
+                  "red": false
+                },
+                {
+                  "text": "4–8 kn (nothing added)",
+                  "red": false
+                },
+                {
+                  "text": "6 / 12 kn",
+                  "red": false
+                },
+                {
+                  "text": "2.6–2.9 / 3.1–3.2 m",
+                  "red": true
+                },
+                {
+                  "text": "0 / 0%",
                   "red": false
                 }
               ]
@@ -374,47 +427,47 @@
         },
         {
           "type": "callout",
-          "lead": "Expect more than the raw figures.",
-          "text": "The boat has logged 3–4 kn more wind than GFS and IFS for two days, from about 18° further north, with squalls of 30 kn today and 35–38 kn last night; the calibrated column includes that bias, but squall gusts of 30–35 kn are in no model, so reef for them at night."
+          "lead": "Expect a little more than the raw figures.",
+          "text": "The boat has logged about 3 kn more wind than GFS and IFS for three days, from about 18° further north, with squalls to 27.6 kn overnight and 35.6 kn yesterday morning; the calibrated column includes that bias, but squall gusts of 28–35 kn are in no model, so keep reefing for them at night."
         },
         {
           "type": "timeline",
           "caption": "Timing (UTC), E-A simulation",
           "steps": [
             {
-              "tone": "lime",
-              "when": "14 Dec 21 – 15 Dec 06",
-              "text": "Ease SW into the band, Band entry 14°25'N 050°30'W, gybing rather than running dead downwind"
-            },
-            {
               "tone": "red",
-              "when": "15 Dec 09–21",
-              "text": "Surge peak at the boat: calibrated ~21–22 kn, squalls 30–35 kn"
+              "when": "15 Dec 07–19",
+              "text": "Surge peak at the boat ~12 UTC: calibrated ~20–22 kn, squalls 28–35 kn; slant SW on about 245°T"
             },
             {
               "tone": "lime",
-              "when": "15 Dec 21 – 17 Dec 04",
-              "text": "West along the band past 054°W (16 Dec ~14 UTC), 17–21 kn calibrated"
+              "when": "15 Dec 19 – 16 Dec 01",
+              "text": "Back in the band at about 14°35'N 053°W"
+            },
+            {
+              "tone": "lime",
+              "when": "16 Dec 01 – 17 Dec 05",
+              "text": "West along the band past 054°W (16 Dec ~09 UTC), 13–20 kn calibrated"
             },
             {
               "tone": "red",
-              "when": "17 Dec 12 – 18 Dec 06",
+              "when": "17 Dec 05 – 18 Dec 07",
               "text": "Lull under 15 kn with leftover N swell 2.8–3.2 m: motoring and rolling"
             },
             {
               "tone": "neutral",
-              "when": "18 Dec ~22",
-              "text": "Rodney Bay after dark: anchor, fuel at first light"
+              "when": "18 Dec ~18–19",
+              "text": "Rodney Bay in daylight: anchor, fuel, 12 h rest"
             },
             {
               "tone": "neutral",
               "when": "19–22 Dec",
-              "text": "Motoring in the lee of the islands, Hs 0.4–1.5 m"
+              "text": "Motoring in the lee of the islands, Hs 0.5–1.5 m"
             },
             {
               "tone": "neutral",
-              "when": "23–27 Dec",
-              "text": "Trades rebuild; Windward Passage 25 Dec; George Town 27 Dec"
+              "when": "22–27 Dec",
+              "text": "Trades rebuild; Windward Passage 25 Dec; George Town 27 Dec in daylight"
             }
           ]
         }
@@ -455,8 +508,8 @@
       "emoji": "🔭",
       "title": "Beyond 72 h",
       "bullets": [
-        "Lull 17–22 Dec: raw GFS / IFS 12 UTC 4–14 kn from E to SE along the route, leftover N swell 2.8–3.2 m east of Barbados on 17–18 Dec, then 0.4–1.5 m in the lee of the islands from 19 Dec; about 5 days of motoring on every option (confidence medium on the lull, low on its wind direction).",
-        "Rebuild 23–27 Dec: raw 13–20 kn south of Hispaniola (Hs 1.4–2.2 m) and 17 kn with IFS gusts to 27 kn in the Windward Passage on 25 Dec, against 20–23.5 kn and Hs 2.6–3.1 m north of Hispaniola on the Mona option on 23–24 Dec (confidence low, days 9–13)."
+        "Lull 18–22 Dec: raw GFS / IFS 3–11 kn from E to ESE along the route, leftover N swell 2.9–3.2 m (WAM) east of Barbados until 18 Dec ~07 UTC, then 0.5–1.5 m in the lee of the islands from 19 Dec, so about 5 days of motoring on every option (confidence medium on the lull, low on its direction).",
+        "Rebuild 22–25 Dec: raw 14–20 kn from the E south of Hispaniola (Hs 1.4–2.1 m), then GFS 4–8 kn but IFS 17 kn with gusts to 27 kn in the Windward Passage on 25 Dec, against GFS / IFS 20–24 kn and Hs 2.2–2.6 m north of Hispaniola on the Mona option on 23–24 Dec (confidence low, days 8–10)."
       ]
     },
     {
@@ -464,8 +517,8 @@
       "emoji": "📢",
       "title": "Official forecasts",
       "bullets": [
-        "NHC high seas (FZNT02, 1630 UTC 14 Dec): the band and the route to the islands are in the \"20 kt or less, seas 2.5–3.0 m in NE–E swell\" area (2.5–3.5 m by 15 Dec 12 UTC), while by 16 Dec 12 UTC NE–E 20–30 kt and seas 3.5–6.5 m reach down to about 18°–19°30'N at 054°–058°W under a 30–40 kt NE gale near 24°–30°N, which backs the southern band.",
-        "The central Caribbean (15°–18°N 069°–078°W, the leg south of Hispaniola around 22–24 Dec) has E 20–30 kt and seas up to 4.5–5.0 m now, so watch it; NHC outlook: off-season, no special outlook; OPC (FZNT01): warnings north of 31°N only; Météo-France Antilles not yet checked (about 680 nm east of Martinique)."
+        "NHC high seas (FZNT02, 0430 UTC 15 Dec): the boat and the band are in the \"20 kt or less, seas 2.5–3.0 m in E swell\" area (2.5–3.5 m by 16 Dec 00 UTC, 2.5–4.0 m in NE–E swell by 17 Dec 00 UTC), while a 1012 mb low forms near 22°N 051°W by 17 Dec 00 UTC with E 20–30 kt and seas 4.0–6.0 m north of about 19°–20°N, so stay south.",
+        "Caribbean gale warning: E 20–30 kt and seas 3.0–4.5 m in the central Caribbean now, shrinking to NE–E 30–35 kt off Colombia near 12°N 075°W by 17 Dec 00 UTC; OPC (FZNT01): warnings north of 31°N only; NHC outlook: off-season, none issued; Météo-France Antilles not yet checked (about 600 nm east of Martinique)."
       ]
     },
     {
@@ -473,8 +526,8 @@
       "emoji": "🔋",
       "title": "Power",
       "bullets": [
-        "VRM 20:16 UTC: house SOC 100% (i279 and i289), 27.8 V, +17.1 A and +16.2 A (+475 W) from a DC source with no AC input, so most likely the engine alternator, solar 2.33 kWh today on the MPPT 100/50 (1.38 kWh yesterday), AC loads 2 W, Multi inverting, no generator or shore input, no alarms and no VE.Bus or MPPT errors.",
-        "The bank is full and will stay far above 40% overnight (last night 99.8% to 96.9%), so the engine charge can stop to save fuel; the 0% monitor (i288) is ignored and the MPPT 100/30 is still silent since about 19 Nov."
+        "VRM 06:25 UTC: house SOC 94.4% (i279) and 92.5% (i289), 25.4 V, −4.4 A and −5.0 A (−112 W), solar 0 W before sunrise with 0.00 kWh today and 2.33 kWh yesterday on the MPPT 100/50, no generator or shore input, AC loads 2 W, Multi inverting, no alarms and no VE.Bus or MPPT errors.",
+        "The bank went from 100% last evening to about 94% overnight with no charging, so there is plenty in hand; the 0% monitor (i288) is ignored and the MPPT 100/30 is still silent since about 19 Nov."
       ]
     },
     {
@@ -482,25 +535,25 @@
       "emoji": "🧭",
       "title": "Routing",
       "bullets": [
-        "Suggested route (E-A): Band entry 14°25'N 050°30'W, along 14°25'N to 057°30'W, N of Barbados 14°20'N 059°36'W, St Lucia Channel 14°15'N 060°36'W, Rodney Bay 14°05'N 060°58'W, then the lee of Martinique, Guadeloupe and Saba, south of St Croix, Puerto Rico, the Dominican Republic and Haiti, the Windward Passage 20°18'N 073°48'W, the Crooked Island Passage and north of Rum Cay to WP12–WP13 (on the site).",
-        "The plan's \"St Lucia Channel\" waypoints at 13°33'N are in fact the St Vincent Passage; the real channel at 14°15'N is shorter, and every leg must be checked on the plotter, especially near the islands and the Windward Passage."
+        "Suggested route (E-A): about 245°T to the band rejoin at 14°35'N 053°00'W, along 14°25'N to 057°30'W, N of Barbados 14°20'N 059°36'W, St Lucia Channel 14°15'N 060°36'W, Rodney Bay 14°05'N 060°58'W (18 Dec ~18–19 UTC in the simulation), then the lee of the islands, south of Puerto Rico and Hispaniola, the Windward Passage 20°18'N 073°48'W and the Crooked Island Passage to WP12–WP13 (on the site).",
+        "Waypoints are routing sketches, not a chart, so check every leg on the plotter, especially near the islands and the Windward Passage."
       ]
     },
     {
       "id": "addendum",
       "emoji": "📋",
-      "title": "Addendum, 14 Dec, 20:22 UTC: storm front 15–17 Dec",
+      "title": "Addendum, 15 Dec, 06:45 UTC: storm front 15–17 Dec",
       "bullets": [
-        "Timing: the surge meets the band track on 15 Dec 09–21 UTC near 14°20'N 051°W (peak about 12–13 UTC), holds 17–21 kn calibrated to the night of 16–17 Dec, then collapses on 17 Dec; the timing strip above applies.",
-        "At the boat: raw GFS 17.9 / IFS 17.9 kn, gusts 20 / 24 kn, Hs 2.2 / 2.5 m, calibrated ~21–22 kn with gusts ~27 kn and squalls of 30–35 kn, so nothing over your limits in the band except the leftover swell of 3.1–3.2 m (WAM) on 17–18 Dec.",
-        "Heading: make good about 270°T in the band by gybing between about 250° and 290°T with the wind ENE 045–070°T on the quarter, and expect the N–NNE swell of 11–13 s on the starboard beam from 17 Dec, so she will roll.",
-        "Fuel and preparation: keep at least 450 L (about 290 nm of motoring to Rodney Bay plus reserve, unverified paper figure, please dip the tanks), and reef before dark, rig the preventer and jacklines, keep a radar squall watch and stow below for the rolling."
+        "Timing: the surge peaks at the boat today, 15 Dec 10–16 UTC near 15°15'N 051°15'W (raw GFS 19.2 / IFS 16.9 kn at 12 UTC), eases to 13–20 kn calibrated in the band through 16 Dec and collapses on 17 Dec from about 05 UTC, while a second pulse on 16 Dec 12–15 UTC stays mostly north of 15°30'N.",
+        "At the boat: raw gusts 21 / 22 kn and Hs 2.2 / 2.4 m, calibrated ~20–22 kn with squalls of 28–35 kn, so nothing over your limits in the band except the leftover N swell of 3.1–3.2 m (WAM) from 17 Dec ~16 UTC to 18 Dec ~07 UTC near 058°–059°W.",
+        "Heading: bear away onto about 245°T now, gybing between 230° and 260°T with the ENE wind (065–075°T) nearly dead aft and the 2.2 m wind sea on the stern, then make good 265–280°T in the band, and expect the N–NNE swell (025–035°T, 10–12 s) about 120° off the starboard bow from 17 Dec, so she will roll.",
+        "Fuel and preparation: keep at least 420 L (about 265 nm of motoring to Rodney Bay plus a 150 L reserve, unverified paper figures, please dip the tanks), and reef before dark, rig the preventer and jacklines, keep a radar squall watch and stow below for the rolling."
       ],
       "blocks": [
         {
           "type": "table",
           "style": "data",
-          "caption": "Surge 15 Dec 12 – 17 Dec 12 UTC: raw peaks by latitude at the boat's longitude · GFS / IFS 12 UTC 14 Dec, GFS-Wave / WAM 12 UTC 14 Dec · calibrated = raw + bias by lead",
+          "caption": "Surge 15 Dec 07 – 17 Dec 12 UTC: raw peaks by latitude at the track's longitudes · GFS 00 UTC 15 Dec / IFS 18 UTC 14 Dec, GFS-Wave 00 UTC 15 Dec / WAM 18 UTC 14 Dec · calibrated = raw + onboard bias (full to 24 h, half beyond)",
           "head": [
             "Latitude",
             "Peak wind GFS / IFS (raw)",
@@ -513,36 +566,11 @@
               "hl": true,
               "cells": [
                 {
-                  "text": "14°00'–14°40'N (band track)",
+                  "text": "14°25'N (band)",
                   "red": false
                 },
                 {
-                  "text": "17.7 / 17.4 kn (15 Dec 12–13 UTC)",
-                  "red": false
-                },
-                {
-                  "text": "~20–22 kn",
-                  "red": false
-                },
-                {
-                  "text": "19.7 / 23.0 kn",
-                  "red": false
-                },
-                {
-                  "text": "2.9 / 2.8 m",
-                  "red": false
-                }
-              ]
-            },
-            {
-              "hl": false,
-              "cells": [
-                {
-                  "text": "14°00'N",
-                  "red": false
-                },
-                {
-                  "text": "17.4 / 17.5 kn",
+                  "text": "18.4 / 17.4 kn (15 Dec 12 UTC)",
                   "red": false
                 },
                 {
@@ -550,11 +578,11 @@
                   "red": false
                 },
                 {
-                  "text": "18.3 / 22.8 kn",
+                  "text": "20.4 / 22.8 kn",
                   "red": false
                 },
                 {
-                  "text": "2.8 / 2.7 m",
+                  "text": "2.8 / 2.9 m",
                   "red": false
                 }
               ]
@@ -567,7 +595,7 @@
                   "red": false
                 },
                 {
-                  "text": "19.1 / 17.2 kn",
+                  "text": "19.4 / 17.1 kn (15 Dec 12 UTC)",
                   "red": false
                 },
                 {
@@ -575,11 +603,36 @@
                   "red": false
                 },
                 {
-                  "text": "21.0 / 23.2 kn",
+                  "text": "21.7 / 22.3 kn",
                   "red": false
                 },
                 {
-                  "text": "3.0 / 3.0 m",
+                  "text": "2.9 / 3.0 m",
+                  "red": true
+                }
+              ]
+            },
+            {
+              "hl": false,
+              "cells": [
+                {
+                  "text": "15°35'N (boat now)",
+                  "red": false
+                },
+                {
+                  "text": "19.5 / 17.5 kn (16 Dec 12–15 UTC)",
+                  "red": false
+                },
+                {
+                  "text": "~19–21 kn",
+                  "red": false
+                },
+                {
+                  "text": "20.8 / 24.0 kn",
+                  "red": false
+                },
+                {
+                  "text": "3.0 / 3.3 m",
                   "red": true
                 }
               ]
@@ -592,15 +645,15 @@
                   "red": false
                 },
                 {
-                  "text": "22.0 / 18.2 kn",
+                  "text": "21.8 / 19.2 kn (16 Dec 12–15 UTC)",
                   "red": false
                 },
                 {
-                  "text": "~25 kn",
-                  "red": true
+                  "text": "~21–23 kn",
+                  "red": false
                 },
                 {
-                  "text": "23.1 / 23.8 kn",
+                  "text": "22.3 / 25.4 kn",
                   "red": false
                 },
                 {
@@ -617,15 +670,15 @@
                   "red": false
                 },
                 {
-                  "text": "22.1 / 19.1 kn",
+                  "text": "21.5 / 20.3 kn (16 Dec 12–15 UTC)",
                   "red": false
                 },
                 {
-                  "text": "~25 kn",
-                  "red": true
+                  "text": "~22–23 kn",
+                  "red": false
                 },
                 {
-                  "text": "22.8 / 25.1 kn",
+                  "text": "22.2 / 26.6 kn",
                   "red": false
                 },
                 {
