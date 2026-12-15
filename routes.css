@@ -1,0 +1,35 @@
+/* Routes drop-down (routes.js), replaces the old Projected toggle.
+ * Text on yellow or lime is navy #1A243F in light and dark mode. */
+.map-tools button.dv-routes-btn[hidden] { display: none; }
+.dv-routes-btn .dv-routes-caret { margin-left: 5px; font-size: 10px; }
+.dv-routes-btn[aria-expanded="true"] .dv-routes-caret { display: inline-block; transform: rotate(180deg); }
+.map-tools button#btn-routes:focus-visible { outline: 2px solid #E8FF00; outline-offset: 2px; }
+.dv-routes-menu {
+  position: absolute; z-index: 1200; min-width: 220px; max-width: calc(100% - 12px);
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: #1A243F; color: #F3F1EC; border: 1px solid rgba(243, 241, 236, 0.35);
+  font-family: var(--mono); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.dv-routes-menu[hidden] { display: none; }
+.dv-routes-item {
+  display: flex; align-items: center; gap: 8px; padding: 9px 12px; cursor: pointer;
+  font-size: 12px; line-height: 1.3; border-bottom: 1px solid rgba(243, 241, 236, 0.12);
+  -webkit-tap-highlight-color: transparent;
+}
+.dv-routes-item:last-child { border-bottom: 0; }
+.dv-routes-item:hover { background: rgba(243, 241, 236, 0.08); }
+.dv-routes-item input { width: 16px; height: 16px; margin: 0; accent-color: #E8FF00; flex: none; cursor: pointer; }
+.dv-routes-item:has(input:checked) { background: #E8FF00; color: #1A243F; }
+.dv-routes-item:has(input:checked) .dv-routes-text { color: #1A243F; }
+.dv-routes-swatch { width: 18px; height: 3px; flex: none; display: inline-block; }
+.dv-routes-item:has(input:checked) .dv-routes-swatch { outline: 1px solid #1A243F; }
+.dv-routes-code { font-weight: 700; letter-spacing: .04em; flex: none; min-width: 38px; }
+.dv-routes-text { color: rgba(243, 241, 236, 0.85); }
+.dv-route-tag-wrap { background: none; border: 0; }
+.dv-route-tag {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+  display: inline-block; white-space: nowrap; pointer-events: none;
+  font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .05em;
+  color: #F3F1EC; background: rgba(26, 36, 63, 0.88); border: 1px solid #F3F1EC;
+  padding: 0 4px; line-height: 14px;
+}
