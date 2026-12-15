@@ -18,8 +18,8 @@
   "source": "Victron VRM 15-min battery voltage (alternator signature); Signal K has no propulsion paths",
   "criterion": "battery max >= 27.3 V = engine running (solar-explained charge excluded); gaps > 45 min never counted",
   "state": "off",
-  "offSinceUtc": "2026-12-14T21:05:08Z",
-  "offHours": 14.49,
+  "offSinceUtc": "2026-12-10T02:39:16Z",
+  "offHours": 128.92,
   "lastSampleUtc": "2026-12-15T11:15:00Z",
   "stale": false
  },
@@ -130,14 +130,26 @@
    "title": "72 hours of pure sailing (no engine)",
    "short": "72 h no engine",
    "thresholdHours": 72.0,
-   "progressPct": null,
-   "reached": false,
-   "engineState": "off",
-   "offHours": 14.49,
-   "offSinceUtc": "2026-12-14T21:05:08Z",
-   "stale": false,
-   "etaUtc": "2026-12-17T21:05:08Z",
-   "hoursLeft": 57.5
+   "progressPct": 46.93,
+   "reached": true,
+   "breakCount": 1,
+   "breaks": [
+    {
+     "lat": 18.667991,
+     "lon": -45.317925,
+     "streakStartUtc": "2026-12-10T02:39:16Z",
+     "utc": "2026-12-13T02:39:16Z"
+    }
+   ],
+   "detectedUtc": "2026-12-15T11:34:33Z",
+   "dtgNm": 2324,
+   "lat": 18.667991,
+   "lon": -45.317925,
+   "runNm": 1968.1,
+   "streakStartUtc": "2026-12-10T02:39:16Z",
+   "utc": "2026-12-13T02:39:16Z",
+   "positionText": "18°40.08'N 45°19.08'W",
+   "shipOffsetHours": 0
   },
   {
    "id": "zone-2",
@@ -264,11 +276,11 @@
    "progressPct": null,
    "reached": false,
    "engineState": "off",
-   "offHours": 14.49,
-   "offSinceUtc": "2026-12-14T21:05:08Z",
+   "offHours": 128.92,
+   "offSinceUtc": "2026-12-10T02:39:16Z",
    "stale": false,
-   "etaUtc": "2026-12-21T21:05:08Z",
-   "hoursLeft": 153.5
+   "etaUtc": "2026-12-17T02:39:16Z",
+   "hoursLeft": 39.1
   },
   {
    "id": "sail14d",
@@ -279,11 +291,11 @@
    "progressPct": null,
    "reached": false,
    "engineState": "off",
-   "offHours": 14.49,
-   "offSinceUtc": "2026-12-14T21:05:08Z",
+   "offHours": 128.92,
+   "offSinceUtc": "2026-12-10T02:39:16Z",
    "stale": false,
-   "etaUtc": "2026-12-28T21:05:08Z",
-   "hoursLeft": 321.5
+   "etaUtc": "2026-12-24T02:39:16Z",
+   "hoursLeft": 207.1
   },
   {
    "id": "zone-5",
