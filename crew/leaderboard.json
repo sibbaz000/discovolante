@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-15T14:09:03Z",
+  "generated_utc": "2026-12-15T14:13:02Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
   "data_through_utc": "2026-12-15T14:08:36Z",
@@ -79,10 +79,10 @@
       "rank_label": "2",
       "name": "Marcin",
       "role": "watchman",
-      "total": 1096.7,
+      "total": 1104.2,
       "nm": 801.7,
       "fish_points": 220,
-      "sight_points": 75,
+      "sight_points": 82.5,
       "tilt_points": 30,
       "fish": [
         {
@@ -101,12 +101,16 @@
           "all_crew": 2
         },
         {
+          "id": "brown-booby",
+          "n": 1
+        },
+        {
           "id": "minke-whale",
           "n": 1,
           "all_crew": 1
         }
       ],
-      "behind_leader": 161.3,
+      "behind_leader": 153.8,
       "watches": 36,
       "hours": 106.0,
       "best_watch_nm": 28.4,
@@ -119,10 +123,10 @@
       "rank_label": "3",
       "name": "Ali",
       "role": "watchman",
-      "total": 1003.9,
+      "total": 1011.4,
       "nm": 827.9,
       "fish_points": 38,
-      "sight_points": 138,
+      "sight_points": 145.5,
       "tilt_points": 30,
       "fish": [
         {
@@ -145,6 +149,10 @@
           "all_crew": 2
         },
         {
+          "id": "brown-booby",
+          "n": 1
+        },
+        {
           "id": "spotted-dolphin",
           "n": 1
         },
@@ -158,7 +166,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 254.0,
+      "behind_leader": 246.5,
       "watches": 36,
       "hours": 106.6,
       "best_watch_nm": 30.6,
@@ -171,10 +179,10 @@
       "rank_label": "4",
       "name": "Martino",
       "role": "captain",
-      "total": 1002.2,
+      "total": 1009.7,
       "nm": 809.2,
       "fish_points": 118,
-      "sight_points": 75,
+      "sight_points": 82.5,
       "tilt_points": 30,
       "fish": [
         {
@@ -193,12 +201,16 @@
           "all_crew": 2
         },
         {
+          "id": "brown-booby",
+          "n": 1
+        },
+        {
           "id": "minke-whale",
           "n": 1,
           "all_crew": 1
         }
       ],
-      "behind_leader": 255.8,
+      "behind_leader": 248.3,
       "watches": 36,
       "hours": 107.5,
       "best_watch_nm": 27.7,
@@ -498,12 +510,12 @@
     "fixes_used": 1212,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 0,
+    "stale_minutes": 4,
     "check_sum_of_people_nm": 5144.9,
     "check_points": {
       "fish_assigned": 532,
       "fish_unassigned": 0,
-      "sightings_assigned": 333,
+      "sightings_assigned": 355.5,
       "tilt_award_each": 30,
       "sightings_unassigned": 0
     },

@@ -1,7 +1,7 @@
 {
   "title": "Sea Watch",
   "passage": "La Palma to George Town, Dec 2026",
-  "updated_utc": "2026-12-13T20:22:57Z",
+  "updated_utc": "2026-12-15T14:12:54Z",
   "species": [
     {
       "id": "flying-fish",
@@ -74,6 +74,20 @@
       "strength": 2,
       "points": 6,
       "info_url": "https://en.wikipedia.org/wiki/White-tailed_tropicbird"
+    },
+    {
+      "id": "brown-booby",
+      "name": "Brown booby",
+      "it": "Sula fosca",
+      "latin": "Sula leucogaster",
+      "seen": 1,
+      "last_seen": "2026-12-15T12:33:01Z",
+      "by": null,
+      "rarity": 4,
+      "smarts": 3,
+      "strength": 3,
+      "points": 5,
+      "info_url": "https://en.wikipedia.org/wiki/Brown_booby"
     },
     {
       "id": "common-dolphin",
@@ -295,6 +309,15 @@
       "at": "2026-12-13T18:14:05Z",
       "by": "Ali",
       "source": "logbook:ef727f6e27"
+    },
+    {
+      "ts": "2026-12-15T14:12:54Z",
+      "op": "sight",
+      "species": "brown-booby",
+      "n": 1,
+      "date": "2026-12-15T12:33:01Z",
+      "at": "2026-12-15T12:33:01Z",
+      "source": "logbook:008ff4db0c"
     }
   ],
   "trait_labels": {
@@ -313,6 +336,7 @@
     "corys-shearwater",
     "band-rumped-storm-petrel",
     "tropicbird",
+    "brown-booby",
     "common-dolphin",
     "spotted-dolphin",
     "bottlenose-dolphin",
@@ -324,7 +348,7 @@
     "sperm-whale",
     "orca"
   ],
-  "seen_total": 19,
-  "seen_points": 92,
+  "seen_total": 20,
+  "seen_points": 97,
   "caught_points": 532
 }
