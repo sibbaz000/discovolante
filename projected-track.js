@@ -128,7 +128,9 @@
     btn.addEventListener("click", function () { on = !on; savePref(on); apply(); });
 
     fetch(URL_ + "?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      if (d && d.v === 1 && d.points) { doc = d; draw(); }
+      if (d && d.v === 1 && d.points && d.points.length >= 2) { doc = d; draw(); }
+      // Route hidden on the map (15 Dec 2026): no track, so hide the toggle too.
+      btn.hidden = !doc;
       apply();
     }).catch(function () { apply(); });
     apply();
