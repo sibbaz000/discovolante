@@ -15,12 +15,12 @@
   "zoneRule": "Ship's clock stays on UTC+0 for the whole crossing. Nautical zone meridians (standard 15° zones from Greenwich: UTC-2 from 22.5°W, UTC-3 from 37.5°W, UTC-4 from 52.5°W, UTC-5 from 67.5°W) are geographic markers only; the clocks on board do not change."
  },
  "engine": {
-  "source": "Victron VRM 15-min battery voltage (alternator signature); Signal K has no propulsion paths",
-  "criterion": "battery max >= 27.3 V = engine running (solar-explained charge excluded); gaps > 45 min never counted",
+  "source": "Manual engine-hour reports from Sebi or the captain (fuel log Engine reports). Victron VRM / Signal K charging detections are kept for information only",
+  "criterion": "From 15 Dec 2026 the engine-off streak ends only when an engine-hour report shows the hour meter increased; charging readings never reset it",
   "state": "off",
   "offSinceUtc": "2026-12-10T02:39:16Z",
   "offHours": 128.92,
-  "lastSampleUtc": "2026-12-15T11:15:00Z",
+  "lastSampleUtc": "2026-12-15T11:34:33Z",
   "stale": false
  },
  "items": [
@@ -97,7 +97,7 @@
    "thresholdHours": 24.0,
    "progressPct": 17.81,
    "reached": true,
-   "breakCount": 2,
+   "breakCount": 6,
    "breaks": [
     {
      "lat": 22.763965,
@@ -111,6 +111,38 @@
      "ownerConfirmed": true,
      "streakStartUtc": "2026-12-10T02:39:16Z",
      "utc": "2026-12-11T02:39:16Z"
+    },
+    {
+     "dtgNm": 2484,
+     "lat": 19.679092,
+     "lon": -42.70446,
+     "runNm": 1767.6,
+     "streakStartUtc": "2026-12-11T02:39:16Z",
+     "utc": "2026-12-12T02:39:16Z"
+    },
+    {
+     "dtgNm": 2324,
+     "lat": 18.667991,
+     "lon": -45.317925,
+     "runNm": 1968.1,
+     "streakStartUtc": "2026-12-12T02:39:16Z",
+     "utc": "2026-12-13T02:39:16Z"
+    },
+    {
+     "dtgNm": 2156,
+     "lat": 15.781581,
+     "lon": -47.310884,
+     "runNm": 2177.0,
+     "streakStartUtc": "2026-12-13T02:39:16Z",
+     "utc": "2026-12-14T02:39:16Z"
+    },
+    {
+     "dtgNm": 1993,
+     "lat": 15.516077,
+     "lon": -50.154214,
+     "runNm": 2379.7,
+     "streakStartUtc": "2026-12-14T02:39:16Z",
+     "utc": "2026-12-15T02:39:16Z"
     }
    ],
    "detectedUtc": "2026-12-06T20:17:31Z",
