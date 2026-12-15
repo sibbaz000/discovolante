@@ -1,17 +1,17 @@
 {
  "version": 2,
- "generatedUtc": "2026-12-15T01:21:45Z",
+ "generatedUtc": "2026-12-15T01:37:24Z",
  "bannerHours": 24,
  "confettiSeconds": 10,
  "departureUtc": "2026-12-02T08:30:00Z",
  "basis": {
   "totalNm": 3392.0,
   "note": "Progress = distance made good from La Palma / (made good + DTG); halfway = progress 50%. Total is the planned route length.",
-  "madeGoodNm": 1951.9,
-  "runNm": 2370.1,
+  "madeGoodNm": 1953.3,
+  "runNm": 2372.2,
   "dtgNm": 2033,
-  "progressPct": 48.98,
-  "speedKn": 8.4,
+  "progressPct": 49.0,
+  "speedKn": 8.3,
   "zoneRule": "Ship's clock stays on UTC+0 for the whole crossing. Nautical zone meridians (standard 15° zones from Greenwich: UTC-2 from 22.5°W, UTC-3 from 37.5°W, UTC-4 from 52.5°W, UTC-5 from 67.5°W) are geographic markers only; the clocks on board do not change."
  },
  "engine": {
@@ -19,8 +19,8 @@
   "criterion": "battery max >= 27.3 V = engine running (solar-explained charge excluded); gaps > 45 min never counted",
   "state": "off",
   "offSinceUtc": "2026-12-14T21:05:08Z",
-  "offHours": 4.28,
-  "lastSampleUtc": "2026-12-15T01:00:00Z",
+  "offHours": 4.54,
+  "lastSampleUtc": "2026-12-15T01:15:00Z",
   "stale": false
  },
  "items": [
@@ -133,11 +133,11 @@
    "progressPct": null,
    "reached": false,
    "engineState": "off",
-   "offHours": 4.28,
+   "offHours": 4.54,
    "offSinceUtc": "2026-12-14T21:05:08Z",
    "stale": false,
    "etaUtc": "2026-12-17T21:05:08Z",
-   "hoursLeft": 67.7
+   "hoursLeft": 67.5
   },
   {
    "id": "zone-2",
@@ -237,7 +237,7 @@
    "thresholdNm": 1000.0,
    "progressPct": 72.93,
    "reached": false,
-   "etaUtc": "2026-12-20T04:26:25Z",
+   "etaUtc": "2026-12-20T05:24:24Z",
    "toGoNm": 1033,
    "plannedPositionText": "21°47.63'N 58°21.03'W"
   },
@@ -251,7 +251,7 @@
    "west": 52.5,
    "progressPct": 53.32,
    "reached": false,
-   "etaUtc": "2026-12-18T13:21:09Z",
+   "etaUtc": "2026-12-18T14:05:09Z",
    "toGoNm": 705,
    "plannedPositionText": "21°19.50'N 52°30.00'W"
   },
@@ -264,11 +264,11 @@
    "progressPct": null,
    "reached": false,
    "engineState": "off",
-   "offHours": 4.28,
+   "offHours": 4.54,
    "offSinceUtc": "2026-12-14T21:05:08Z",
    "stale": false,
    "etaUtc": "2026-12-21T21:05:08Z",
-   "hoursLeft": 163.7
+   "hoursLeft": 163.5
   },
   {
    "id": "sail14d",
@@ -279,11 +279,11 @@
    "progressPct": null,
    "reached": false,
    "engineState": "off",
-   "offHours": 4.28,
+   "offHours": 4.54,
    "offSinceUtc": "2026-12-14T21:05:08Z",
    "stale": false,
    "etaUtc": "2026-12-28T21:05:08Z",
-   "hoursLeft": 331.7
+   "hoursLeft": 331.5
   },
   {
    "id": "zone-5",
@@ -295,7 +295,7 @@
    "west": 67.5,
    "progressPct": 76.23,
    "reached": false,
-   "etaUtc": "2026-12-22T17:33:22Z",
+   "etaUtc": "2026-12-22T18:53:13Z",
    "toGoNm": 1546,
    "plannedPositionText": "22°59.17'N 67°30.00'W"
   },
