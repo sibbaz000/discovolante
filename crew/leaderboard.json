@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-16T17:10:11Z",
+  "generated_utc": "2026-12-16T17:10:29Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
   "data_through_utc": "2026-12-16T17:09:41Z",
@@ -79,10 +79,10 @@
       "rank_label": "2",
       "name": "Marcin",
       "role": "watchman",
-      "total": 1173.9,
+      "total": 1181.4,
       "nm": 871.4,
       "fish_points": 220,
-      "sight_points": 82.5,
+      "sight_points": 90,
       "tilt_points": 30,
       "fish": [
         {
@@ -105,12 +105,16 @@
           "n": 1
         },
         {
+          "id": "masked-booby",
+          "n": 1
+        },
+        {
           "id": "minke-whale",
           "n": 1,
           "all_crew": 1
         }
       ],
-      "behind_leader": 186.4,
+      "behind_leader": 178.9,
       "watches": 39,
       "hours": 115.0,
       "best_watch_nm": 28.4,
@@ -123,10 +127,10 @@
       "rank_label": "3",
       "name": "Ali",
       "role": "watchman",
-      "total": 1083.0,
+      "total": 1090.5,
       "nm": 899.5,
       "fish_points": 38,
-      "sight_points": 145.5,
+      "sight_points": 153,
       "tilt_points": 30,
       "fish": [
         {
@@ -153,6 +157,10 @@
           "n": 1
         },
         {
+          "id": "masked-booby",
+          "n": 1
+        },
+        {
           "id": "spotted-dolphin",
           "n": 1
         },
@@ -166,7 +174,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 277.3,
+      "behind_leader": 269.8,
       "watches": 39,
       "hours": 115.7,
       "best_watch_nm": 30.6,
@@ -179,10 +187,10 @@
       "rank_label": "4",
       "name": "Martino",
       "role": "captain",
-      "total": 1081.9,
+      "total": 1089.4,
       "nm": 881.4,
       "fish_points": 118,
-      "sight_points": 82.5,
+      "sight_points": 90,
       "tilt_points": 30,
       "fish": [
         {
@@ -205,12 +213,16 @@
           "n": 1
         },
         {
+          "id": "masked-booby",
+          "n": 1
+        },
+        {
           "id": "minke-whale",
           "n": 1,
           "all_crew": 1
         }
       ],
-      "behind_leader": 278.4,
+      "behind_leader": 270.9,
       "watches": 39,
       "hours": 116.5,
       "best_watch_nm": 27.7,
@@ -259,10 +271,10 @@
       "rank_label": "6",
       "name": "Olli",
       "role": "captain",
-      "total": 999.8,
+      "total": 1007.3,
       "nm": 886.8,
       "fish_points": 38,
-      "sight_points": 75,
+      "sight_points": 82.5,
       "tilt_points": 30,
       "fish": [
         {
@@ -277,12 +289,16 @@
           "all_crew": 2
         },
         {
+          "id": "masked-booby",
+          "n": 1
+        },
+        {
           "id": "minke-whale",
           "n": 1,
           "all_crew": 1
         }
       ],
-      "behind_leader": 360.4,
+      "behind_leader": 352.9,
       "watches": 38,
       "hours": 114.0,
       "best_watch_nm": 28.2,
@@ -342,14 +358,9 @@
     "fish": [],
     "fish_n": 0,
     "fish_points": 0,
-    "sightings": [
-      {
-        "id": "masked-booby",
-        "n": 1
-      }
-    ],
-    "sightings_n": 1,
-    "sightings_points": 7.5
+    "sightings": [],
+    "sightings_n": 0,
+    "sightings_points": 0
   },
   "on_watch_now": {
     "crew": [
@@ -520,9 +531,9 @@
     "check_points": {
       "fish_assigned": 532,
       "fish_unassigned": 0,
-      "sightings_assigned": 355.5,
+      "sightings_assigned": 385.5,
       "tilt_award_each": 30,
-      "sightings_unassigned": 7.5
+      "sightings_unassigned": 0
     },
     "check_twice_boat_nm": 5344.8
   }
