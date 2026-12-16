@@ -249,6 +249,18 @@ html.theme-dark .briefing .bb-table tr.bb-hl td.bb-red { color: #B3261E; }
 .briefing .bb-callout .bb-lead { color: #C8432F; font-weight: 700; }
 html.theme-dark .briefing .bb-callout { background: #FBEDEA; color: #1A243F; }
 html.theme-dark .briefing .bb-callout p { color: #1A243F; }
+/* Callout figures (16 Dec 2026, Sebi: yellow numbers on the pale pink callout were unreadable).
+   The callout keeps its pale pink ground (#FBEDEA) in dark mode too, so in-limit wind and wave
+   figures inside it are bold navy #1A243F in light and dark, all languages. Over-limit (red box,
+   white bold) and near-limit (orange) figures keep their warning colours. */
+.briefing .bb-callout .wx-wind:not(.wx-over):not(.wx-near),
+.briefing .bb-callout .wx-wave:not(.wx-over):not(.wx-near),
+html.theme-dark .briefing .bb-callout .wx-wind:not(.wx-over):not(.wx-near),
+html.theme-dark .briefing .bb-callout .wx-wave:not(.wx-over):not(.wx-near) {
+  color: #1A243F;
+  font-weight: 700;
+  background: transparent;
+}
 
 .briefing .bb-timeline {
   display: flex;
