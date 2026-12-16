@@ -859,3 +859,10 @@ body.design-build .shot.lead.tall img {
 .map-strip .rival-toggle.is-off { opacity: .55; border-style: dashed; background: transparent; }
 .map-strip .rival-toggle.is-off .rival-toggle-dot { background: transparent; }
 .map-strip .rival-toggle.is-off:hover { opacity: .8; }
+
+/* Plane pill (Sebi, 16 Dec 2026): one pill for all of Sebi's flights, with the plane icon instead of the dot.
+   Icon in the UP374 green with a navy outline so it reads on the dark strip. */
+.map-strip .plane-line { flex: 1 0 100%; text-transform: none; letter-spacing: .04em; font-size: 11px; line-height: 1.5; color: rgba(243,241,236,.78); }
+.map-strip .rival-toggle-plane-icon { flex: none; display: inline-block; width: 13px; height: 13px; transform: rotate(45deg); overflow: visible; }
+.map-strip .rival-toggle-plane-icon path { fill: #3DFF8F; stroke: #1A243F; stroke-width: 1.2; stroke-linejoin: round; }
+.map-strip .rival-toggle-plane.is-off .rival-toggle-plane-icon path { fill: none; stroke: #3DFF8F; stroke-width: 1.8; }

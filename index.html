@@ -105,7 +105,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261216-rivaltoggle1">
+  <link rel="stylesheet" href="site.css?v=20261216-planepill1">
   <link rel="stylesheet" href="noon.css?v=20261208-crewspeed">
   <link rel="stylesheet" href="briefing.css?v=20261214-expand">
   <!-- theme-fouc -->
@@ -308,6 +308,7 @@
         <span class="rival-line hidden" id="rival-line"></span>
         <span class="neighbour-line hidden" id="neighbour-line"></span>
         <span class="lts-line hidden" id="lts-line"></span>
+        <span class="plane-line" id="plane-line"><button type="button" class="rival-toggle rival-toggle-plane" data-rival="plane" aria-pressed="true" title="SEBI (Shore Router)"><svg class="rival-toggle-plane-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c.9 0 1.5 1.1 1.6 2.6l.2 4.6 8.1 4.6v1.9l-8-2.4-.2 4.6 2.6 1.9v1.5l-4.3-1-4.3 1v-1.5l2.6-1.9-.2-4.6-8 2.4v-1.9l8.1-4.6.2-4.6c.1-1.5.7-2.6 1.6-2.6z"/></svg>SEBI (Shore Router)</button></span>
       </div>
       <p class="map-caption" id="map-caption" data-i18n>Planned route (dashed), Vinaròs → La Palma (beige) and track so far (yellow), waypoints WP0–WP13. Not for navigation.</p>
     </section>
@@ -851,7 +852,13 @@
     function rivalToggleState() {
       try { const s = JSON.parse(localStorage.getItem(RIVAL_TOGGLE_KEY) || "{}"); return s && typeof s === "object" ? s : {}; } catch (e) { return {}; }
     }
-    function rivalIsHidden(id) { return rivalToggleState()[id] === false; }
+    // FREYA (Sebi, 16 Dec 2026): hidden on EVERY page load or refresh, whatever was saved before. Tapping her pill
+    // shows her only for the current visit; her state is never read from or written to localStorage.
+    let freyaShownThisVisit = false;
+    function rivalIsHidden(id) {
+      if (id === "freya") return !freyaShownThisVisit;
+      return rivalToggleState()[id] === false;
+    }
     function rivalToggleLayers(id) {
       if (id === "freya") return [rivalHalo, rivalLine, rivalMarker, estMarker, estLine, estFuture].concat(estGybes || [], [satRecon], satGybeMarkers || [], [satLastAis, drLine, drMarker]);
       if (id === "topsecret") return [nbHalo, nbLine, nbMarker, nbEst].concat(nbDots || [], [nbDrLine, nbDrMarker]);
@@ -888,6 +895,7 @@
       });
     }
     function setRivalShown(id, shown) {
+      if (id === "freya") { freyaShownThisVisit = !!shown; applyRivalToggles(); return; }
       const s = rivalToggleState();
       if (shown) delete s[id]; else s[id] = false;
       try { localStorage.setItem(RIVAL_TOGGLE_KEY, JSON.stringify(s)); } catch (e) {}
@@ -921,6 +929,29 @@
       b.classList.toggle("is-off", !on);
     }
     window.addEventListener("storage", (e) => { if (e.key === RIVAL_TOGGLE_KEY) applyRivalToggles(); });
+
+    // ---- One flight pill for all of Sebi's flights (Sebi, 16 Dec 2026: "add us to the toggle-able list with the
+    // other vessels. Use the plane icon there too.") ----
+    // Hides or shows both legs (Boeing 777 and UP374), their plane icons and tags. State in the same
+    // localStorage key as the rival pills (plane:false), on by default, synced across tabs.
+    (function () {
+      const b = document.querySelector("#plane-line .rival-toggle-plane");
+      if (!b) return;
+      function sync() {
+        const on = !rivalIsHidden("plane");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.classList.toggle("is-off", !on);
+      }
+      b.addEventListener("click", () => {
+        const s = rivalToggleState();
+        if (rivalIsHidden("plane")) delete s.plane; else s.plane = false;
+        try { localStorage.setItem(RIVAL_TOGGLE_KEY, JSON.stringify(s)); } catch (e) {}
+        sync();
+        document.dispatchEvent(new CustomEvent("dv-plane-toggle"));
+      });
+      window.addEventListener("storage", (e) => { if (e.key === RIVAL_TOGGLE_KEY || e.key === null) sync(); });
+      sync();
+    })();
 
     // ---- FREYA (Swan 90): the gentlemen's-race rival --------------------------
     // Positions are real AIS fixes received by Discovolante (data.rival). The track starts at our
@@ -2556,7 +2587,7 @@
   <script src="noon.js?v=20261208-crewspeed" defer></script>
   <script src="wind-overlay.js?v=20261210-lonrow5" defer></script>
   <script src="routes.js?v=20261215-routes1" defer></script>
-  <script src="plane-track.js?v=20261216-ba253" defer></script>
+  <script src="plane-track.js?v=20261216-up374" defer></script>
   <script src="briefing.js?v=20261214-expand" defer></script>
   <script src="theme.js?v=20261203-darklive5" defer></script>
   <script src="milestones-icons.js?v=20261209-farland" defer></script>
