@@ -40,7 +40,7 @@
     ".plane-dot{width:26px;height:26px;position:relative;}" +
     ".plane-dot svg{position:absolute;left:1px;top:1px;width:24px;height:24px;overflow:visible;filter:drop-shadow(0 0 1.5px rgba(11,15,24,.9));}" +
     ".plane-dot .rival-tag{border-color:" + COLOR + ";color:#1A243F;}" +
-    ".plane-dot .plane-rot{transform-origin:12px 12px;}" +
+    /* No CSS transform-origin here: the SVG rotate(h 12 12) already turns about the centre; a CSS origin of 12px 12px was applied on top and shifted the icon off the track end (16 Dec 2026). */
     /* Sebi asked for the tag; keep it readable when zoomed out to see the Atlantic (boat tags hide below zoom 6). */
     ".rival-tags-off .plane-dot .rival-tag{display:block;}";
 
