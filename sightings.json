@@ -1,7 +1,7 @@
 {
   "title": "Sea Watch",
   "passage": "La Palma to George Town, Dec 2026",
-  "updated_utc": "2026-12-15T14:12:54Z",
+  "updated_utc": "2026-12-16T17:10:09Z",
   "species": [
     {
       "id": "flying-fish",
@@ -88,6 +88,20 @@
       "strength": 3,
       "points": 5,
       "info_url": "https://en.wikipedia.org/wiki/Brown_booby"
+    },
+    {
+      "id": "masked-booby",
+      "name": "Masked booby",
+      "it": "Sula mascherata",
+      "latin": "Sula dactylatra",
+      "seen": 1,
+      "last_seen": "2026-12-16T16:37:13Z",
+      "by": null,
+      "rarity": 4,
+      "smarts": 3,
+      "strength": 3,
+      "points": 5,
+      "info_url": "https://en.wikipedia.org/wiki/Masked_booby"
     },
     {
       "id": "common-dolphin",
@@ -318,6 +332,15 @@
       "date": "2026-12-15T12:33:01Z",
       "at": "2026-12-15T12:33:01Z",
       "source": "logbook:008ff4db0c"
+    },
+    {
+      "ts": "2026-12-16T17:10:09Z",
+      "op": "sight",
+      "species": "masked-booby",
+      "n": 1,
+      "date": "2026-12-16T16:37:13Z",
+      "at": "2026-12-16T16:37:13Z",
+      "source": "logbook:b478223482"
     }
   ],
   "trait_labels": {
@@ -337,6 +360,7 @@
     "band-rumped-storm-petrel",
     "tropicbird",
     "brown-booby",
+    "masked-booby",
     "common-dolphin",
     "spotted-dolphin",
     "bottlenose-dolphin",
@@ -348,7 +372,7 @@
     "sperm-whale",
     "orca"
   ],
-  "seen_total": 20,
-  "seen_points": 97,
+  "seen_total": 21,
+  "seen_points": 102,
   "caught_points": 532
 }
