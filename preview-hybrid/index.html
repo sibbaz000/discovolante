@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script src="i18n.js?v=20261211-zonefix"></script>
+  <script src="logbook-social.js?v=20261210-likes-queue1"></script>
+  <script>
+    /* The Games moved to games.html: old links to them from the Tracker land there. */
+    (function () {
+      var map = { "#noble-protein-counter": 1, "#sea-watch": 1, "#games": 1 };
+      function go() {
+        if (!map[location.hash]) return false;
+        location.replace("games.html" + location.search + location.hash);
+        return true;
+      }
+      if (!go()) window.addEventListener("hashchange", go);
+    })();
+  </script>
+  <script>
+    /* When the URL has a hash, pin scroll to that target after async layout
+       (briefing, fuel, logbook, map, fish cards, images, fonts) has settled.
+       Honour scroll-margin-top. Do nothing on ordinary visits with no hash. */
+    (function () {
+      var hash = location.hash;
+      if (!hash || hash.length < 2) return;
+      try { history.scrollRestoration = "manual"; } catch (err) {}
+
+      var cancelled = false;
+      function onUser(ev) {
+        if (ev.type === "keydown") {
+          var k = ev.key;
+          if (k !== " " && k !== "PageUp" && k !== "PageDown" &&
+              k !== "ArrowUp" && k !== "ArrowDown" && k !== "Home" && k !== "End") return;
+        }
+        cancelled = true;
+        detach();
+      }
+      var types = ["wheel", "touchstart", "pointerdown", "keydown"];
+      var opts = { capture: true, passive: true };
+      function detach() {
+        for (var i = 0; i < types.length; i++) {
+          window.removeEventListener(types[i], onUser, opts);
+        }
+      }
+      for (var i = 0; i < types.length; i++) {
+        window.addEventListener(types[i], onUser, opts);
+      }
+
+      function targetEl() {
+        var id = hash.slice(1);
+        try { id = decodeURIComponent(id); } catch (err) {}
+        if (!id) return null;
+        var el = document.getElementById(id);
+        if (el) return el;
+        try { return document.querySelector(hash); } catch (err) { return null; }
+      }
+
+      function align() {
+        var el = targetEl();
+        if (!el) return false;
+        el.scrollIntoView({ block: "start", behavior: "auto" });
+        return true;
+      }
+
+      var started = 0;
+      var lastH = -1;
+      var lastTop = NaN;
+      var stableAt = 0;
+
+      function tick(now) {
+        if (cancelled) return;
+        var el = targetEl();
+        if (!el) {
+          requestAnimationFrame(tick);
+          return;
+        }
+        if (!started) started = now;
+        var hgt = document.documentElement.scrollHeight;
+        var top = el.getBoundingClientRect().top;
+        var same = (hgt === lastH) && Math.abs(top - lastTop) < 0.5;
+        if (!same) {
+          lastH = hgt;
+          stableAt = 0;
+          align();
+          lastTop = el.getBoundingClientRect().top;
+        } else if (!stableAt) {
+          stableAt = now;
+        }
+        if ((stableAt && (now - stableAt) >= 300) || (now - started) >= 3000) {
+          if (!cancelled) align();
+          detach();
+          return;
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F3F1EC">
+  <meta name="description" data-i18n-attr="content" content="Follow the Nauta 70 Discovolante from La Palma to George Town, Exumas. Position, wind, speed and the arrival estimate update whenever you open this page.">
+  <title data-i18n>Atlantic Crossing</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23E8FF00'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="site.css?v=20261209-measure2">
+  <link rel="stylesheet" href="noon.css?v=20261208-crewspeed">
+  <link rel="stylesheet" href="briefing.css?v=20261214-expand">
+  <!-- theme-fouc -->
+  <script>
+    (function () {
+      try {
+        localStorage.removeItem("dv-theme");
+        localStorage.removeItem("dv-theme-effective");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="dark.css?v=20261206-dtw1">
+  <link rel="stylesheet" href="milestones.css?v=20261204-msclick2">
+  <link rel="stylesheet" href="fuel.css?v=20261204-fuel4">
+  <link rel="stylesheet" href="i18n.css?v=20261206-i18n5-games">
+  <link rel="stylesheet" href="logbook-social.css?v=20261206-social-live3">
+  <link rel="stylesheet" href="wind-overlay.css?v=20261208-wind4">
+  <link rel="stylesheet" href="routes.css?v=20261215-routes1">
+</head>
+<body class="tracker">
+  <header id="site-nav">
+    <div class="topbar"><div class="container topbar-inner">
+      <a class="wordmark" href="index.html">Discovolante</a>
+      <nav class="navlinks" aria-label="Site" data-i18n-attr="aria-label">
+        <a href="index.html" aria-current="page">Tracker</a>
+        <details class="nav-drop"><summary>History</summary>
+          <ul><li><a href="history.html"><span class="n">—</span><span>All articles</span></a></li><li><a href="history-nauta70-story.html"><span class="n">01</span><span>The Nauta 70 Story (1988–1992)</span></a></li><li><a href="history-design-build.html"><span class="n">02</span><span>Design &amp; Build (1991)</span></a></li><li><a href="history-drug-bust.html"><span class="n">03</span><span>Drug Bust (2015)</span></a></li><li><a href="history-orca-attack.html"><span class="n">04</span><span>The Orca Attack (2024)</span></a></li></ul>
+        </details>
+        <a href="games.html">Games</a>
+      </nav>
+      <button class="burger" type="button" aria-label="Menu" data-i18n-attr="aria-label" aria-expanded="false"><span></span><span></span></button>
+    </div></div>
+  </header>
+  <main>
+    <section class="container ms-banner-wrap" id="ms-banner" aria-label="Milestone" data-i18n-attr="aria-label" aria-live="polite" hidden></section>
+    <section class="t-hero">
+      <div class="container">
+        <div class="ics-line">
+          <svg class="ics-flags" viewBox="0 0 642 55" width="100%" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Discovolante in signal flags" data-i18n-attr="aria-label" focusable="false" xmlns="http://www.w3.org/2000/svg">
+            <title data-i18n>Discovolante in signal flags</title>
+            <defs>
+              <linearGradient id="ics-shade" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
+                <stop offset=".4" stop-color="#fff" stop-opacity="0"/>
+                <stop offset="1" stop-color="#000" stop-opacity=".1"/>
+              </linearGradient>
+              <style>
+                .ics-outline {
+                  stroke: currentColor;
+                  stroke-width: 1;
+                  stroke-opacity: .28;
+                  vector-effect: non-scaling-stroke;
+                }
+              </style>
+              <clipPath id="ics-clip-5"><rect x="270" y="3.5" width="48" height="48"/></clipPath>
+            </defs>
+            <g class="ics-bunting" aria-hidden="true">
+              <g class="ics-flag" data-letter="D">
+              <rect x="0" y="3.5" width="48" height="48" fill="#FFD100"/>
+              <rect x="0" y="15.5" width="48" height="24" fill="#012169"/>
+              <path d="M0,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M0,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="I">
+              <rect x="54" y="3.5" width="48" height="48" fill="#FFD100"/>
+              <circle cx="78" cy="27.5" r="12" fill="#111111"/>
+              <path d="M54,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M54,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="S">
+              <rect x="108" y="3.5" width="48" height="48" fill="#FFFFFF"/>
+              <rect x="124" y="19.5" width="16" height="16" fill="#012169"/>
+              <path d="M108,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M108,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="C">
+              <rect x="162" y="3.5" width="48" height="9.6" fill="#012169"/>
+              <rect x="162" y="13.1" width="48" height="9.6" fill="#FFFFFF"/>
+              <rect x="162" y="22.7" width="48" height="9.6" fill="#C8102E"/>
+              <rect x="162" y="32.3" width="48" height="9.6" fill="#FFFFFF"/>
+              <rect x="162" y="41.9" width="48" height="9.6" fill="#012169"/>
+              <path d="M162,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M162,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="O">
+              <rect x="216" y="3.5" width="48" height="48" fill="#C8102E"/>
+              <path d="M216,3.5v48h48z" fill="#FFD100"/>
+              <path d="M216,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M216,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="V">
+              <rect x="270" y="3.5" width="48" height="48" fill="#FFFFFF"/>
+              <g clip-path="url(#ics-clip-5)">
+                <path d="M270,3.5L318,51.5M318,3.5L270,51.5" fill="none" stroke="#C8102E" stroke-width="8.4" stroke-linecap="square"/>
+              </g>
+              <path d="M270,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M270,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="O">
+              <rect x="324" y="3.5" width="48" height="48" fill="#C8102E"/>
+              <path d="M324,3.5v48h48z" fill="#FFD100"/>
+              <path d="M324,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M324,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="L">
+              <rect x="378" y="3.5" width="24" height="24" fill="#FFD100"/>
+              <rect x="402" y="3.5" width="24" height="24" fill="#111111"/>
+              <rect x="378" y="27.5" width="24" height="24" fill="#111111"/>
+              <rect x="402" y="27.5" width="24" height="24" fill="#FFD100"/>
+              <path d="M378,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M378,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="A">
+              <path d="M432,3.5h48l-12,24l12,24h-48z" fill="#FFFFFF"/>
+              <path d="M456,3.5h24l-12,24l12,24h-24z" fill="#012169"/>
+              <path d="M432,3.5h48l-12,24l12,24h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M432,3.5h48l-12,24l12,24h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="N">
+              <rect x="486" y="3.5" width="12" height="12" fill="#012169"/>
+              <rect x="498" y="3.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="510" y="3.5" width="12" height="12" fill="#012169"/>
+              <rect x="522" y="3.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="486" y="15.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="498" y="15.5" width="12" height="12" fill="#012169"/>
+              <rect x="510" y="15.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="522" y="15.5" width="12" height="12" fill="#012169"/>
+              <rect x="486" y="27.5" width="12" height="12" fill="#012169"/>
+              <rect x="498" y="27.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="510" y="27.5" width="12" height="12" fill="#012169"/>
+              <rect x="522" y="27.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="486" y="39.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="498" y="39.5" width="12" height="12" fill="#012169"/>
+              <rect x="510" y="39.5" width="12" height="12" fill="#FFFFFF"/>
+              <rect x="522" y="39.5" width="12" height="12" fill="#012169"/>
+              <path d="M486,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M486,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="T">
+              <rect x="540" y="3.5" width="16" height="48" fill="#C8102E"/>
+              <rect x="556" y="3.5" width="16" height="48" fill="#FFFFFF"/>
+              <rect x="572" y="3.5" width="16" height="48" fill="#012169"/>
+              <path d="M540,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M540,3.5h48v48h-48z" fill="none"/>
+              </g>
+              <g class="ics-flag" data-letter="E">
+              <rect x="594" y="3.5" width="48" height="24" fill="#012169"/>
+              <rect x="594" y="27.5" width="48" height="24" fill="#C8102E"/>
+              <path d="M594,3.5h48v48h-48z" fill="url(#ics-shade)"/>
+              <path class="ics-outline" d="M594,3.5h48v48h-48z" fill="none"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="container grid12">
+        <p class="label">001<span class="sep">/</span><span data-i18n>The Atlantic crossing</span></p>
+        <h1 class="display h-huge" data-i18n-html>Atlantic<br>Crossing.</h1>
+        <div class="route-meta">
+          <p class="label"><span data-i18n>La Palma</span> <span class="arrow">→</span> <span data-i18n>Exumas</span></p>
+          <p class="label" id="date-range" style="color:var(--muted)"></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="error hidden" id="error"></div>
+
+    <section class="container" aria-label="Time at sea and arrival" data-i18n-attr="aria-label">
+      <div class="blocks">
+        <div class="block block-ocean">
+          <p class="label" data-i18n>Time at sea</p>
+          <div>
+            <div class="num" id="day-big">—</div>
+            <p class="sub" id="departed"></p>
+          </div>
+        </div>
+        <div class="block block-tangerine">
+          <p class="label" data-i18n>Estimated arrival</p>
+          <div>
+            <div class="num" id="eta-big">—</div>
+            <p class="sub" data-i18n>George Town, Bahamas</p>
+            <p class="sub2" id="eta-basis"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container map-sec" aria-label="Map" data-i18n-attr="aria-label" style="margin-top:24px">
+      <div class="map-frame">
+        <div class="map-tools">
+          <button type="button" id="btn-route" data-i18n>Whole route</button>
+          <button type="button" id="btn-boat" data-i18n>Zoom to the boat</button>
+        </div>
+        <div id="map" role="img" aria-label="Map of Discovolante's Atlantic crossing" data-i18n-attr="aria-label"></div>
+        <svg id="svg-map" viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of Discovolante's Atlantic crossing" data-i18n-attr="aria-label"></svg>
+      </div>
+      <div class="map-strip">
+        <span id="strip-pos">—</span>
+        <span class="live" id="strip-live" data-i18n>Live position</span>
+        <span class="rival-line hidden" id="rival-line"></span>
+        <span class="neighbour-line hidden" id="neighbour-line"></span>
+        <span class="lts-line hidden" id="lts-line"></span>
+      </div>
+      <p class="map-caption" id="map-caption" data-i18n>Planned route (dashed), Vinaròs → La Palma (beige) and track so far (yellow), waypoints WP0–WP13. Not for navigation.</p>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="numbers-head">
+          <p class="label" data-i18n>The journey in numbers</p>
+          <p class="label" id="as-of-short" style="color:var(--muted)"></p>
+        </div>
+        <div class="stats" id="stats"></div>
+        <p class="label stale-note" id="stale-note" hidden></p>
+        <div class="progress" id="progress">
+          <div class="track"><div class="fill" id="p-fill"></div><div class="dot" id="p-dot"></div></div>
+          <div class="ends"><span class="label" data-i18n>La Palma</span><span class="label pct" id="p-pct"></span><span class="label" data-i18n>George Town</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ms-sec" id="milestones" aria-label="Milestones" data-i18n-attr="aria-label" hidden>
+      <div class="container">
+        <h2 class="ms-h"><button type="button" class="ms-toggle" id="ms-toggle" aria-expanded="false" aria-controls="ms-panel">
+          <span class="daily-word" data-i18n>Milestones</span><span class="daily-chev" aria-hidden="true"></span>
+        </button></h2>
+        <div id="ms-panel" hidden>
+          <ol class="ms-list" id="ms-list"></ol>
+          <p class="ms-note" id="ms-note"></p>
+        </div>
+      </div>
+    </section>
+    <hr class="rule">
+
+    <section class="section">
+      <div class="container">
+        <div class="conditions">
+          <p class="label" data-i18n>Sailing conditions</p>
+          <dl id="facts"></dl>
+          <p class="asof" id="as-of"></p>
+          <p class="eta" id="eta"></p>
+        </div>
+        <div class="logbook" id="logbook">
+          <button type="button" class="ms-toggle" id="lb-toggle" aria-expanded="true" aria-controls="lb-panel">
+            <span class="daily-word" data-i18n>Logbook</span><span class="daily-chev" aria-hidden="true"></span>
+          </button>
+          <div id="lb-panel">
+            <div>
+              <h2 class="display" data-i18n-html>News from<br>the boat.</h2>
+            </div>
+            <div class="crew-log hidden" id="crew-log" aria-label="Crew notes" data-i18n-attr="aria-label">
+              <p class="label" id="cl-count" data-i18n>Crew notes</p>
+              <div class="cl-box" id="cl-box">
+                <div class="cl-list" id="cl-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="noon" id="noon-report" aria-label="Noon report" data-i18n-attr="aria-label" hidden></div>
+        <div class="briefing" id="briefing" aria-label="Weather briefing" data-i18n-attr="aria-label" hidden></div>
+        <div class="fuel" id="fuel" aria-label="Fuel gauges" data-i18n-attr="aria-label" hidden></div>
+      </div>
+    </section>
+
+    <section class="visitors-sec" aria-label="Visitors" data-i18n-attr="aria-label">
+      <div class="container">
+      <div class="visitors-head">
+        <p class="label" data-i18n>Visitors</p>
+        <p class="label" id="visitor-total" style="color:var(--muted)"></p>
+      </div>
+      <ul class="visitor-list" id="visitor-list"></ul>
+      <!-- Hidden 1×1 hit pixel so Flag Counter still records visits to this page. Not shown. -->
+      <img class="counter-pixel" src="https://s05.flagcounter.com/count2/xeX9/bg_FFFFFF/txt_1B1915/border_E2DCD0/columns_6/maxflags_24/viewers_0/labels_0/pageviews_0/flags_1/percent_0/" alt="" width="1" height="1" referrerpolicy="no-referrer-when-downgrade">
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    function svgVar(name) {
+      return getComputedStyle($("svg-map")).getPropertyValue(name).trim();
+    }
+    const _t = (k, v) => DV.t(k, v);
+    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const pad2 = (n) => (n < 10 ? "0" : "") + n;
+    const fmtNum = (n, d) => DV.num(n, d);
+    function compass16(deg) {
+      return DV.compass(deg);
+    }
+    // "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC" -> {d:2, m:"Dec", y:2026, hm:"08:30"}
+    function parseDeparture(t) {
+      const m = /(\d{1,2}) (\w{3}) (\d{4}), (\d{2}:\d{2}) UTC/.exec(t || "");
+      return m ? { d: +m[1], m: DV.monEn(m[2]), y: +m[3], hm: m[4] } : null;
+    }
+    // "24 Dec 2026 10:54 UTC" -> {d, m, y, hm}
+    function parseLabel(t) {
+      const m = /(\d{1,2}) (\w{3}) (\d{4}) (\d{2}:\d{2})/.exec(t || "");
+      return m ? { d: +m[1], m: DV.monEn(m[2]), y: +m[3], hm: m[4] } : null;
+    }
+
+    async function fetchFirst(urls) {
+      let lastErr;
+      for (const url of urls) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (res.ok) return await res.json();
+          lastErr = new Error("HTTP " + res.status);
+        } catch (err) { lastErr = err; }
+      }
+      throw lastErr || new Error("Could not load");
+    }
+    async function loadData() {
+      try {
+        return await fetchFirst(["data.json?t=" + Date.now()]);
+      } catch (err) {
+        throw new Error(_t("Could not load the latest position. Try refreshing the page."));
+      }
+    }
+    async function loadWaypoints(fallbackRoute) {
+      try {
+        const data = await fetchFirst(["waypoints.json"]);
+        const list = data.waypoints || data;
+        if (Array.isArray(list) && list.length) return list;
+      } catch (err) { /* fall back to the data.json route */ }
+      return (fallbackRoute || []).map((p) => ({ id: p.name || p.id, lat: p.lat, lon: p.lon, desc: p.label || p.desc || "", label: p.name || p.label || "" }));
+    }
+    function flagImg(code) {
+      const cc = String(code || "").toLowerCase();
+      return "https://flagcdn.com/w40/" + cc + ".png";
+    }
+    let regionNames = null;
+    function countryName(r) {
+      if (!DV.en && r.code) {
+        try {
+          regionNames = regionNames || new Intl.DisplayNames([DV.lang], { type: "region" });
+          const n = regionNames.of(String(r.code).toUpperCase());
+          if (n) return n;
+        } catch (err) { /* fall through to the English name */ }
+      }
+      return r.name || r.code || "";
+    }
+    async function renderVisitors() {
+      const ul = $("visitor-list");
+      if (!ul) return;
+      let data;
+      try { data = await fetchFirst(["visitors.json?t=" + Date.now()]); }
+      catch (err) { return; }
+      const rows = (data.countries || []).slice().sort((a, b) => (b.count - a.count) || String(a.name).localeCompare(b.name));
+      if (!rows.length) return;
+      ul.innerHTML = rows.map(() => '<li><img alt=""><span class="v-name"></span><span class="v-count"></span></li>').join("");
+      Array.from(ul.children).forEach((li, i) => {
+        const r = rows[i];
+        const img = li.querySelector("img");
+        img.src = flagImg(r.code);
+        img.alt = "";
+        img.width = 20;
+        img.height = 15;
+        li.querySelector(".v-name").textContent = countryName(r);
+        li.querySelector(".v-count").textContent = String(r.count);
+      });
+      const total = data.total != null ? data.total : rows.reduce((n, r) => n + (Number(r.count) || 0), 0);
+      const tot = $("visitor-total");
+      if (tot) tot.textContent = total + " " + _t("visit|visits", { n: total });
+    }
+    function setText(id, txt) {
+      const el = $(id);
+      if (!el) return;
+      if (txt) { el.textContent = txt; el.classList.remove("hidden"); }
+      else { el.textContent = ""; el.classList.add("hidden"); }
+    }
+
+    let dailyAvgOpen = false;
+
+    // ETA speed basis (refresh_family.py wording) in the page language.
+    function etaKind(kind, short) {
+      if (DV.en) return kind;
+      if (/^a typical crossing speed of/.test(kind)) return short ? _t("typical crossing speed") : _t("a typical crossing speed");
+      return _t(kind);
+    }
+    // "ETA {when}. Estimate based on her {kind} of {n} kn, not a schedule."
+    function etaSentence(L_) {
+      const when = DV.when(L_.etaUtc || L_.etaUtcLabel, "full");
+      if (!when) return L_.etaText ? DV.rewriteTimes(L_.etaText) : "";
+      if (L_.etaSpeedKn == null) return (DV.en ? "ETA " : "") + when + ".";
+      const kind = /^a typical crossing speed of/.test(L_.etaSpeedKind || "")
+        ? _t("a typical crossing speed of {n} kn", { n: DV.num(L_.etaSpeedKn, 1) })
+        : (DV.en
+            ? "her " + (L_.etaSpeedKind || "average") + " of " + fmtNum(L_.etaSpeedKn, 1) + " kn"
+            : _t("her {kind} of {n} kn", { kind: etaKind(L_.etaSpeedKind), n: DV.num(L_.etaSpeedKn, 1) }));
+      if (DV.en) return "ETA " + when + ". Estimate based on " + kind + ", not a schedule.";
+      return _t("ETA {when}. Estimate based on {kind}, not a schedule.", { when: when, kind: kind });
+    }
+    // ---- Stale live position (lesson from the 8 Dec 2026 gateway outage) -------------------
+    // positionUtc = time of the position fix itself (navigation.position). When it is more than
+    // 20 min old the position is "last known": the strip says so, speed / DTG / ETA are marked
+    // as based on last known data, and a dotted dead-reckoned line runs on from the last fix.
+    const NAV_STALE_MIN = 20;
+    const STALE_PROJ_MAX_H = 12;
+    function positionFixIso(L_) {
+      return (L_ && (L_.positionUtc || L_.dataUtc)) || null;
+    }
+    function isPositionStale(L_) {
+      const d = DV.instant(positionFixIso(L_));
+      if (d && (Date.now() - d.getTime()) / 60000 > NAV_STALE_MIN) return true;
+      return !!(L_ && L_.positionStale);
+    }
+    // Great-circle destination, distance in nm.
+    function destPoint(lat, lon, brgDeg, distNm) {
+      const R = 3440.065, d = distNm / R, b = brgDeg * Math.PI / 180;
+      const p1 = lat * Math.PI / 180, l1 = lon * Math.PI / 180;
+      const p2 = Math.asin(Math.sin(p1) * Math.cos(d) + Math.cos(p1) * Math.sin(d) * Math.cos(b));
+      const l2 = l1 + Math.atan2(Math.sin(b) * Math.sin(d) * Math.cos(p1), Math.cos(d) - Math.sin(p1) * Math.sin(p2));
+      return [p2 * 180 / Math.PI, ((l2 * 180 / Math.PI + 540) % 360) - 180];
+    }
+    // [[lat, lon], [lat, lon]] from the last known fix along its COG at its SOG, up to now (max 12 h).
+    function staleProjection(data) {
+      const L_ = (data && data.live) || {};
+      if (!isPositionStale(L_) || L_.lat == null || L_.lon == null) return null;
+      const sog = Number(L_.sogKn), cog = Number(L_.cogTrueDeg);
+      if (!isFinite(sog) || !isFinite(cog) || sog < 0.5) return null;
+      const fix = DV.instant(positionFixIso(L_));
+      if (!fix) return null;
+      const hours = Math.min(STALE_PROJ_MAX_H, Math.max(0, (Date.now() - fix.getTime()) / 3600000));
+      if (hours < 0.1) return null;
+      const end = destPoint(Number(L_.lat), Number(L_.lon), cog, sog * hours);
+      return { path: [[Number(L_.lat), Number(L_.lon)], end], hours: hours, sogKn: sog, cogDeg: cog, fixIso: positionFixIso(L_) };
+    }
+    // Historical nav gaps (data.navGaps, from family/nav_gaps.json): the recorded track between the
+    // last good fix and the first fresh fix is drawn dotted, in the same dotted style.
+    let gapDotLines = [];
+    function trackTime(p) { const d = DV.instant(p && (p.t || p.utc)); return d ? d.getTime() : null; }
+    function splitTrackByGaps(data) {
+      const pts = (data.track || []).filter((p) => p && p.lat != null && p.lon != null)
+        .map((p) => ({ t: trackTime(p), ll: [p.lat, p.lon] }));
+      const gaps = (data.navGaps || []).filter((g) => g && g.fromLat != null && DV.instant(g.fromUtc))
+        .map((g) => ({ a: DV.instant(g.fromUtc).getTime(), b: g.toUtc && DV.instant(g.toUtc) ? DV.instant(g.toUtc).getTime() : Infinity,
+                       from: [g.fromLat, g.fromLon], to: g.toLat != null ? [g.toLat, g.toLon] : null }));
+      const solid = [], dotted = [];
+      let cur = [];
+      const flush = () => { if (cur.length > 1) solid.push(cur); cur = []; };
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        if (i > 0) {
+          const q = pts[i - 1];
+          const g = gaps.find((g) => q.t != null && p.t != null && q.t >= g.a - 1000 && p.t <= g.b + 1000 && p.t > g.a);
+          if (g && g.to) {
+            flush();
+            dotted.push([q.ll, p.ll]);
+            cur = [p.ll];
+            continue;
+          }
+        }
+        cur.push(p.ll);
+      }
+      flush();
+      if (!solid.length && pts.length > 1 && !dotted.length) solid.push(pts.map((p) => p.ll));
+      return { solid: solid, dotted: dotted };
+    }
+    function syncGapDotLines(data) {
+      if (!map || !window.L) return;
+      const segs = splitTrackByGaps(data).dotted;
+      while (gapDotLines.length > segs.length) map.removeLayer(gapDotLines.pop());
+      const style = { color: "#E8FF00", weight: 3, opacity: 0.95, dashArray: "1 6", lineCap: "round" };
+      segs.forEach((seg, i) => {
+        if (gapDotLines[i]) gapDotLines[i].setLatLngs(seg);
+        else gapDotLines[i] = L.polyline(seg, style).addTo(map)
+          .bindPopup("<b>" + _t("No recorded positions here.") + "</b><br>" + _t("The boat's navigation data was unavailable; this dotted line joins the last good fix to the next one."), { maxWidth: 240 });
+      });
+    }
+
+    let staleLine = null, staleEndMarker = null;
+    function stalePopup(pr) {
+      return "<b>" + _t("Estimated track, not recorded.") + "</b><br>" +
+        _t("Projected from the last known position at {when}, {kn} kn on {deg}°.", {
+          when: DV.when(pr.fixIso, "clock"), kn: fmtNum(pr.sogKn, 1),
+          deg: String(Math.round(pr.cogDeg) % 360).padStart(3, "0") });
+    }
+    function updateStaleProjection(data) {
+      const pr = staleProjection(data);
+      if (map && window.L) {
+        if (!pr) {
+          if (staleLine) { map.removeLayer(staleLine); staleLine = null; }
+          if (staleEndMarker) { map.removeLayer(staleEndMarker); staleEndMarker = null; }
+          return;
+        }
+        // Same dotted style as FREYA's dead-reckoned estimate (round dots, dashArray "1 6").
+        const style = { color: "#E8FF00", weight: 3, opacity: 0.95, dashArray: "1 6", lineCap: "round", interactive: true };
+        if (staleLine) staleLine.setLatLngs(pr.path); else staleLine = L.polyline(pr.path, style).addTo(map);
+        staleLine.bindPopup(stalePopup(pr), { maxWidth: 240 });
+        const endIcon = L.divIcon({ className: "", iconSize: [14, 14], iconAnchor: [7, 7],
+          html: '<div style="width:10px;height:10px;border-radius:50%;border:2px dotted #E8FF00;background:rgba(26,36,63,.35)"></div>' });
+        const end = pr.path[pr.path.length - 1];
+        if (staleEndMarker) { staleEndMarker.setLatLng(end); staleEndMarker.setPopupContent(stalePopup(pr)); }
+        else staleEndMarker = L.marker(end, { zIndexOffset: 450, icon: endIcon, interactive: true }).addTo(map).bindPopup(stalePopup(pr), { maxWidth: 240 });
+        return;
+      }
+      const svg = $("svg-map");
+      if (!svg || !document.body.classList.contains("no-leaflet")) return;
+      let el = $("svg-stale-proj");
+      if (!pr) { if (el) el.parentNode.removeChild(el); return; }
+      const bounds = { west: -83, east: -11, south: 16.5, north: 32.5 };
+      const box = { x: 44, y: 22, w: 740, h: 300 };
+      const ptsStr = pr.path.map(([la, lo]) => { const q = project(lo, la, bounds, box); return q.x.toFixed(1) + "," + q.y.toFixed(1); }).join(" ");
+      if (!el) {
+        el = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        el.setAttribute("id", "svg-stale-proj");
+        el.setAttribute("fill", "none");
+        el.setAttribute("stroke", "#E8FF00");
+        el.setAttribute("stroke-width", "2.5");
+        el.setAttribute("stroke-dasharray", "1 6");
+        el.setAttribute("stroke-linecap", "round");
+        svg.appendChild(el);
+      }
+      el.setAttribute("points", ptsStr);
+    }
+
+    function renderText(data) {
+      const L_ = data.live || {};
+      const dep = parseDeparture(L_.departureText);
+      const eta = parseLabel(L_.etaUtcLabel);
+
+      // Hero date range
+      if (dep) {
+        const end = eta ? pad2(eta.d) + " " + eta.m + " " + eta.y : "";
+        setText("date-range", pad2(dep.d) + " " + dep.m + (end ? " — " + end + " " + _t("(ETA)") : " " + dep.y));
+      } else setText("date-range", "");
+
+      // Colour blocks
+      if (L_.dayCount != null) $("day-big").innerHTML = "<small>" + _t("Day") + "</small>" + pad2(L_.dayCount);
+      else $("day-big").textContent = L_.dayText ? DV.units(L_.dayText.replace(/^Day (\d+)$/, (m, n) => _t("Day {n}", { n }))) : "—";
+      setText("departed", _t("Departed {when}", { when: DV.when(L_.departureUtc || "2026-12-02T08:30:00Z", "full") }) );
+      $("eta-big").textContent = L_.etaShortText ? DV.label(L_.etaShortText) : "—";
+      setText("eta-basis", L_.etaSpeedKn != null ? (DV.en ? _t("Estimate") + " · " + fmtNum(L_.etaSpeedKn, 1) + " " + _t("kn") + " " + etaKind(L_.etaSpeedKind || "average", true) : _t("Estimate") + " · " + etaKind(L_.etaSpeedKind || "average", true) + ": " + fmtNum(L_.etaSpeedKn, 1) + " " + _t("kn")) : "");
+      if (isPositionStale(L_) && $("eta-basis") && $("eta-basis").textContent) setText("eta-basis", $("eta-basis").textContent + " · " + _t("based on last known data"));
+
+      // Map strip
+      setText("strip-pos", DV.coords(L_.positionText || ""));
+      const stale = isPositionStale(L_);
+      const fixIso = positionFixIso(L_);
+      const stripLive = $("strip-live");
+      if (stripLive) stripLive.classList.toggle("is-stale", stale);
+      if (stale && fixIso) setText("strip-live", _t("Last known position at {when}", { when: DV.when(fixIso, "clock") }));
+      else setText("strip-live", L_.dataUtc ? _t("Live position") + " — " + DV.when(L_.dataUtc, "full") : "");
+      const staleNote = stale ? _t("Based on last known data") : "";
+
+      // Stats
+      const stats = [];
+      if (L_.sogKn != null) stats.push({ v: fmtNum(L_.sogKn, 1), u: _t("kn"), c: _t("Current speed"), c2: staleNote || _t("Speed over ground") });
+      if (L_.dtgNm != null) {
+        const dtg = { v: fmtNum(L_.dtgNm, 0), u: _t("nm"), c: _t("Distance to go"), c2: _t(L_.routeBasis === "briefing" ? "Along the latest briefing route" : "Along the planned route") };
+        if (L_.dtwNm != null && L_.nextWp) {
+          const brg = L_.dtwBrgDeg;
+          const brgText = (brg != null && isFinite(Number(brg)))
+            ? String(((Math.round(Number(brg)) % 360) + 360) % 360).padStart(3, "0") + "°T"
+            : "";
+          // 13 Dec 2026 (Sebi asked): when the next point is a briefing-route waypoint with a name
+          // (Storm Gate SG), the figure reads "DTW - Storm Gate SG"; its coordinates go in the tooltip.
+          const sg = briefingPointFor(data, L_.nextWp);
+          dtg.split = {
+            v: fmtNum(L_.dtwNm, 0),
+            u: _t("nm"),
+            c: sg ? _t("DTW") + " - " + [sg.label, sg.abbr].filter(Boolean).join(" ") : _t("DTW") + " · " + L_.nextWp,
+            c2: brgText,
+            title: sg ? (sg.name || L_.nextWp) : ""
+          };
+        }
+        stats.push(dtg);
+      }
+      if (L_.runNm != null) stats.push({ v: fmtNum(L_.runNm, 1), u: _t("nm"), c: _t("Distance run"), c2: _t("Since leaving La Palma") });
+      if (L_.cogTrueDeg != null) stats.push({ v: pad2(Math.round(L_.cogTrueDeg)).padStart(3, "0") + "°", u: compass16(L_.cogTrueDeg), c: _t("Course"), c2: _t("True, over ground") });
+      $("stats").innerHTML = stats.map((s) => s.split
+        ? '<div class="stat stat-split"><div class="stat-part"><div><span class="num"></span><span class="unit"></span></div><p class="label cap"></p><p class="cap2"></p></div><div class="stat-part"><div><span class="num"></span><span class="unit"></span></div><p class="label cap"></p><p class="cap2"></p></div></div>'
+        : '<div class="stat"><div><span class="num"></span><span class="unit"></span></div><p class="label cap"></p><p class="cap2"></p></div>').join("");
+      Array.from($("stats").children).forEach((el, i) => {
+        const s = stats[i];
+        const parts = el.classList.contains("stat-split") ? el.querySelectorAll(".stat-part") : [el];
+        const blocks = s.split ? [s, s.split] : [s];
+        blocks.forEach((b, j) => {
+          parts[j].querySelector(".num").textContent = b.v;
+          parts[j].querySelector(".unit").textContent = b.u;
+          parts[j].querySelector(".cap").textContent = b.c;
+          parts[j].querySelector(".cap2").textContent = b.c2 || "";
+          if (b.title) parts[j].title = b.title; else parts[j].removeAttribute("title");
+        });
+      });
+      const asOfIso = isPositionStale(L_) ? positionFixIso(L_) : (L_.fetchedUtc || L_.dataUtc);
+      const staleNoteEl = $("stale-note");
+      if (staleNoteEl) {
+        staleNoteEl.textContent = stale ? _t("Speed, distance to go and ETA are based on last known data.") : "";
+        staleNoteEl.hidden = !stale;
+      }
+      setText("as-of-short", asOfIso ? _t("As of {when}", { when: DV.when(asOfIso, "full") }) : "");
+
+      // Progress
+      if (L_.progressPct != null) {
+        const pct = Math.max(0, Math.min(100, Number(L_.progressPct)));
+        $("p-fill").style.width = pct + "%";
+        $("p-dot").style.left = pct + "%";
+        $("p-pct").textContent = _t("{n}% complete", { n: fmtNum(pct, 2) });
+        $("progress").classList.remove("hidden");
+      } else $("progress").classList.add("hidden");
+
+      // Conditions
+      function windFrom(L) {
+        const en = L.twsText.replace(/^[\d.]+ kn\s*/, "");
+        if (DV.en || L.twdTrueDeg == null) return DV.en ? en : DV.label(en);
+        return _t("from {dir} ({deg}°)", { dir: DV.compass(L.twdTrueDeg), deg: String(Math.round(L.twdTrueDeg) % 360).padStart(3, "0") });
+      }
+      const facts = [
+        ["True wind", L_.twsKn != null ? fmtNum(L_.twsKn, 1) + " " + _t("kn") : "", L_.twsText ? windFrom(L_) : ""],
+        ["Average speed", DV.units(L_.avgText || ""), "Since departure", L_.dailyAvgSpeeds],
+        ["Day at sea", L_.dayText ? DV.units(L_.dayText.replace(/^Day (\d+)$/, (m, n) => _t("Day {n}", { n }))) : "", ""],
+        ["Position", DV.coords(L_.positionText || ""), ""],
+      ].filter((f) => f[1]);
+      $("facts").textContent = "";
+      facts.forEach((f) => {
+        const row = document.createElement("div");
+        const days = (Array.isArray(f[3]) ? f[3].filter((d) => d && d.day != null && d.kn != null) : []).slice().sort((a, b) => (b.day || 0) - (a.day || 0));
+        if (f[0] === "Average speed" && days.length) {
+          row.className = "fact-avg";
+          const det = document.createElement("details");
+          det.id = "avg-details";
+          det.open = dailyAvgOpen;
+          const sum = document.createElement("summary");
+          const dt = document.createElement("span");
+          dt.className = "avg-dt";
+          dt.textContent = _t(f[0]);
+          const dd = document.createElement("span");
+          dd.className = "avg-dd";
+          dd.textContent = f[1];
+          const pill = document.createElement("span");
+          pill.className = "daily-pill";
+          const word = document.createElement("span");
+          word.className = "daily-word";
+          word.textContent = _t("Daily");
+          pill.appendChild(word);
+          const chev = document.createElement("i");
+          chev.className = "daily-chev";
+          chev.setAttribute("aria-hidden", "true");
+          pill.appendChild(chev);
+          sum.appendChild(dt);
+          sum.appendChild(dd);
+          sum.appendChild(pill);
+          if (f[2]) {
+            const since = document.createElement("small");
+            since.className = "avg-since";
+            since.textContent = _t(f[2]);
+            sum.appendChild(since);
+          }
+          det.appendChild(sum);
+          const list = document.createElement("ol");
+          list.className = "daily-avg-list";
+          list.id = "daily-avg-list";
+          days.forEach((d) => {
+            const li = document.createElement("li");
+            const day = document.createElement("span");
+            day.className = "d-day";
+            day.textContent = !DV.en && d.date ? (+d.date.slice(8, 10)) + " " + DV.mon(+d.date.slice(5, 7) - 1) : (d.dateLabel || _t("Day {n}", { n: d.day }));
+            const kn = document.createElement("span");
+            kn.className = "d-kn";
+            kn.textContent = !DV.en ? fmtNum(d.kn, 1) + " " + _t("kn") + (d.partial ? " " + _t("so far") : "") : (d.text || (fmtNum(d.kn, 1) + " kn" + (d.partial ? " so far" : "")));
+            li.appendChild(day);
+            li.appendChild(kn);
+            list.appendChild(li);
+          });
+          det.appendChild(list);
+          det.addEventListener("toggle", () => { dailyAvgOpen = det.open; });
+          row.appendChild(det);
+        } else {
+          const dt = document.createElement("dt");
+          dt.textContent = _t(f[0]);
+          const dd = document.createElement("dd");
+          dd.textContent = f[1];
+          if (f[2]) { const s = document.createElement("small"); s.textContent = f[2]; dd.appendChild(s); }
+          row.appendChild(dt);
+          row.appendChild(dd);
+        }
+        $("facts").appendChild(row);
+      });
+      const figIso = isPositionStale(L_) ? positionFixIso(L_) : (L_.dataUtc || L_.fetchedUtc);
+      setText("as-of", figIso ? _t("Figures as of {when}.", { when: DV.when(figIso, "full") }) : (L_.updatedText ? _t("Figures as of {when}.", { when: DV.rewriteTimes(L_.updatedText) }) : ""));
+      setText("eta", etaSentence(L_) + (stale && etaSentence(L_) ? " " + _t("Based on last known data.") : ""));
+      renderRivalLine(data);
+    }
+
+    let map, routeLine, trackLine, boatMarker, routeBounds, boatBounds, preTrackLayers, preStartPath = [];
+    const PRE_TRACK_COLOR = "#D8C3A0";
+    const PRE_TRACK_HALO = "#1A243F";
+
+    async function loadPreCrossing() {
+      try {
+        const res = await fetch("track/precrossing.json?v=20261206-vinaros1");
+        if (!res.ok) return [];
+        const doc = await res.json();
+        const start = doc.startPath && Array.isArray(doc.startPath.points) ? doc.startPath.points
+          : (Array.isArray(doc.startPath) ? doc.startPath : []);
+        preStartPath = start;
+        return Array.isArray(doc.segments) ? doc.segments : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function addPreCrossingTracks(target, segments) {
+      const layers = [];
+      const segs = [];
+      (segments || []).forEach((seg) => {
+        const pts = (seg.points || []).map((p) => [p[0], p[1]]);
+        if (pts.length < 2) return;
+        segs.push(pts);
+        const halo = L.polyline(pts, { color: PRE_TRACK_HALO, weight: 5.5, opacity: 0.65, lineJoin: "round", lineCap: "round", interactive: false }).addTo(target);
+        const line = L.polyline(pts, { color: PRE_TRACK_COLOR, weight: 3.5, opacity: 1, lineJoin: "round", lineCap: "round" }).addTo(target);
+        line.bindPopup(_t("Vinaròs → La Palma"));
+        layers.push(halo, line);
+      });
+      // Straight dotted bridges across inReach-off gaps between solid segments.
+      // Vinaròs start is a schematic water-only connector (preStartPath), not recorded fixes.
+      // No line for the 10 m marina join to the yellow track.
+      for (let i = 0; i < segs.length - 1; i++) {
+        const a = segs[i][segs[i].length - 1];
+        const b = segs[i + 1][0];
+        const dots = L.polyline([a, b], { color: PRE_TRACK_COLOR, weight: 2.5, opacity: 1, dashArray: "1 6", lineCap: "round", lineJoin: "round", interactive: false }).addTo(target);
+        layers.push(dots);
+      }
+      const start = (preStartPath || []).map((p) => [p[0], p[1]]);
+      if (start.length >= 2) {
+        const dots = L.polyline(start, { color: PRE_TRACK_COLOR, weight: 2.5, opacity: 1, dashArray: "1 6", lineCap: "round", lineJoin: "round", interactive: false }).addTo(target);
+        layers.push(dots);
+      }
+      return layers;
+    }
+
+
+    // ---- FREYA (Swan 90): the gentlemen's-race rival --------------------------
+    // Positions are real AIS fixes received by Discovolante (data.rival). The track starts at our
+    // first AIS contact; nothing is interpolated. Out of AIS range: last fix stays, track stops.
+    const RIVAL_COLOR = "#FF2D95";
+    let rivalHalo, rivalLine, rivalMarker, rivalLive = false, estMarker, estLine, estFuture, estGybes = [];
+    let satRecon, satGybeMarkers = [], satLastAis, drLine, drMarker;
+    function rivalTrackPts(r) { return (r.track || []).map((p) => [p[1], p[2]]); }
+    function rivalPopup(r) {
+      const when = DV.when(r.utc, "full");
+      const lines = ["<b>FREYA · Swan 90</b>",
+        _t(r.status === "live" ? "Last fix {when}" : "Last seen {when}", { when: when })];
+      if (r.status === "live" && r.sogKn != null) {
+        lines.push(_t("{kn} kn on course {deg}°", { kn: DV.num(r.sogKn, 1), deg: Math.round(r.cogDeg || 0) }));
+      }
+      lines.push(_t("Track recorded since our first AIS contact with her."));
+      return lines.join("<br>");
+    }
+    function estPopup(r) {
+      const e = r.estimate;
+      const where = e.distNm != null ? _t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(e.distNm, 0), dir: DV.compass(e.brgDeg) }) : "";
+      if (e.model === "gybe-antigua" || e.model === "gybe-antigua-wx") {
+        const gybeLine = e.model === "gybe-antigua-wx"
+          ? _t("Assumes she gybes downwind toward Antigua at ~{kn} kn, using the GFS and IFS wind forecast, from the last AIS fix at {when} ({h} h ago).", {
+              when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1) })
+          : _t("Assumes she gybes downwind toward Antigua at ~{kn} kn, from the last AIS fix at {when} ({h} h ago).", {
+              when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1) });
+        return ["<b>" + _t("FREYA · Swan 90 (est.)") + "</b>",
+          _t("Estimated position, not a fix."),
+          gybeLine,
+          where,
+          e.nextGybe ? _t("Next gybe about {when} (predicted).", { when: DV.when(e.nextGybe.utc, "full") }) : "",
+          _t("Solid dashes: the track so far. Lighter dashes: the next {h} h.", { h: e.futureH || 24 }),
+          _t("Uncertainty grows with time; no estimate is shown after {h} h.", { h: e.maxAgeH || 36 }),
+        ].filter(Boolean).join("<br>");
+      }
+      return ["<b>" + _t("FREYA · Swan 90 (est.)") + "</b>",
+        _t("Estimated position, not a fix."),
+        _t("Dead-reckoned from the last AIS fix at {when} ({h} h ago), ~{kn} kn on ~{deg}°.", {
+          when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1), deg: e.cogDeg }),
+        where,
+        _t("Uncertainty grows with time; no estimate is shown after {h} h.", { h: e.maxAgeH || 36 }),
+      ].filter(Boolean).join("<br>");
+    }
+    function rivalIcon(r) {
+      // With an estimate on the map, the last real fix is a plain dot; the tag belongs to the estimate.
+      const cls = r.status === "live" ? "" : (r.estimate ? " is-lost no-tag" : " is-lost");
+      return L.divIcon({
+        className: "", iconSize: [14, 14], iconAnchor: [7, 7],
+        html: '<div class="rival-dot' + cls + '"><i></i><span class="rival-tag">FREYA · Swan 90</span></div>',
+      });
+    }
+    function estIcon(r) {
+      return L.divIcon({
+        className: "", iconSize: [16, 16], iconAnchor: [8, 8],
+        html: '<div class="rival-dot is-est"><i></i><span class="rival-tag">' + _t("FREYA · Swan 90 (est.)") + '</span></div>',
+      });
+    }
+    // ---- Satellite-AIS mode: her newest position is a satellite fix (data.rival.sat), newer than our own AIS ----
+    function satMode(r) { return !!(r && r.sat && r.sat.latest && r.sat.latest.utc && Date.parse(r.sat.latest.utc) > Date.parse(r.utc)); }
+    function satPopup(r) {
+      const s = r.sat.latest;
+      const lines = ["<b>FREYA · Swan 90</b>",
+        _t("Satellite AIS fix {when}", { when: DV.when(s.utc, "full") })];
+      if (s.sogKn != null) lines.push(_t("{kn} kn on course {deg}°", { kn: DV.num(s.sogKn, 1), deg: Math.round(s.cogDeg || 0) }));
+      if (s.distNm != null) lines.push(_t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(s.distNm, 0), dir: DV.compass(s.brgDeg) }));
+      lines.push(_t("Position from satellite AIS (MarineTraffic), not from our own receiver."));
+      return lines.join("<br>");
+    }
+    // UTC clock only ("09:47 UTC"), for FREYA's sat-AIS map tag on every screen.
+    function utcClock(v) {
+      const d = DV.instant(v);
+      if (!d) return "";
+      const p2 = (n) => String(n).padStart(2, "0");
+      return p2(d.getUTCHours()) + ":" + p2(d.getUTCMinutes()) + " UTC";
+    }
+    function satIcon(r) {
+      return L.divIcon({
+        className: "", iconSize: [14, 14], iconAnchor: [7, 7],
+        html: '<div class="rival-dot"><i></i><span class="rival-tag">' + _t("FREYA · Swan 90 · sat AIS {when}", { when: utcClock(r.sat.latest.utc) }) + '</span></div>',
+      });
+    }
+    function predEndPopup(r) {
+      const p = r.sat.prediction;
+      return ["<b>" + _t("Nettuno’s prediction for {when}", { when: DV.when(p.endUtc, "clock") }) + "</b>",
+        _t("{nm} nm from her satellite fix.", { nm: DV.num(p.errorNm, 0) }),
+        _t("Predicted from her last own-AIS fix at {when}, assuming she gybes downwind toward Antigua (GFS and IFS wind forecast).", { when: DV.when(p.anchorUtc, "clock") }),
+        _t("Dashed line: the prediction, up to the time of her satellite fix."),
+      ].join("<br>");
+    }
+    function predEndIcon(r) {
+      const p = r.sat.prediction;
+      return L.divIcon({
+        className: "", iconSize: [16, 16], iconAnchor: [8, 8],
+        html: '<div class="rival-dot is-est"><i></i><span class="rival-tag">' + _t("Nettuno’s prediction for {when}, {nm} nm off", { when: DV.when(p.endUtc, "clock"), nm: DV.num(p.errorNm, 0) }) + '</span></div>',
+      });
+    }
+    function drIcon(r) {
+      const d = r.sat.dr;
+      return L.divIcon({
+        className: "", iconSize: [16, 16], iconAnchor: [8, 8],
+        html: '<div class="rival-dot is-dr"><i></i></div>',
+      });
+    }
+    function drPopup(r) {
+      const d = r.sat.dr;
+      return ["<b>" + _t("FREYA · Swan 90 (est.)") + "</b>",
+        _t("Estimated position, not a fix."),
+        _t("Dead-reckoned from her last satellite fix at {when} ({h} h ago), {kn} kn on {deg}°.", { when: DV.when(d.fromUtc, "clock"), h: DV.num(d.ageH, 1), kn: DV.num(d.sogKn, 1), deg: d.cogDeg }),
+        d.distNm != null ? _t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(d.distNm, 0), dir: DV.compass(d.brgDeg) }) : "",
+        _t("Reset by each new satellite fix; hidden after {h} h.", { h: d.maxAgeH || 36 }),
+      ].filter(Boolean).join("<br>");
+    }
+    function updateSatLayers(r) {
+      const ll2 = (a) => (a || []).map((p) => [p[1], p[2]]);
+      const s = r.sat, ell = s.prediction ? [s.prediction.endLat, s.prediction.endLon] : null;
+      // Reconstructed line (own AIS end -> approx. gybe -> satellite fix): thinner and fainter than the recorded track.
+      const recon = ll2(s.recon);
+      if (recon.length > 1) {
+        const o = { color: RIVAL_COLOR, weight: 2, opacity: 0.55, lineJoin: "round", lineCap: "round" };
+        if (satRecon) satRecon.setLatLngs(recon); else satRecon = L.polyline(recon, o).addTo(map);
+        satRecon.bindPopup("<b>" + _t("Reconstructed track") + "</b><br>" + _t("Drawn from her last own-AIS fix through the approximate gybe to her satellite fix. Not a recorded track."), { maxWidth: 230 });
+      } else if (satRecon) { map.removeLayer(satRecon); satRecon = null; }
+      satGybeMarkers.forEach((g) => map.removeLayer(g)); satGybeMarkers = [];
+      (s.approxGybes || []).forEach((g) => {
+        const m = L.circleMarker([g.lat, g.lon], { radius: 4.5, color: RIVAL_COLOR, weight: 2, dashArray: "2 2", fillColor: RIVAL_COLOR, fillOpacity: 0.3 })
+          .addTo(map).bindPopup("<b>" + _t("Approx. gybe {when}", { when: DV.when(g.utc, "clock") }) + "</b><br>" + _t("Time read from the satellite timeline; position reconstructed, not a recorded fix."), { maxWidth: 230 });
+        satGybeMarkers.push(m);
+      });
+      // Last fix from our own AIS: small dot.
+      if (satLastAis) { map.removeLayer(satLastAis); satLastAis = null; }
+      if (r.lat != null) {
+        satLastAis = L.circleMarker([r.lat, r.lon], { radius: 3, color: "#fff", weight: 1, fillColor: RIVAL_COLOR, fillOpacity: 1 })
+          .addTo(map).bindPopup(_t("Last fix received by our own AIS: {when}", { when: DV.when(r.utc, "full") }), { maxWidth: 220 });
+      }
+      // Dead reckoning from the latest satellite fix (her own COG and SOG): dotted line and a hollow dotted marker.
+      const dr = s.dr;
+      if (dr && dr.path && dr.path.length > 1) {
+        const dot = { color: RIVAL_COLOR, weight: 2.4, opacity: 0.9, dashArray: "1 6", lineCap: "round", interactive: false };
+        if (drLine) drLine.setLatLngs(ll2(dr.path)); else drLine = L.polyline(ll2(dr.path), dot).addTo(map);
+        if (drMarker) { drMarker.setLatLng([dr.lat, dr.lon]); drMarker.setIcon(drIcon(r)); drMarker.setPopupContent(drPopup(r)); }
+        else drMarker = L.marker([dr.lat, dr.lon], { zIndexOffset: 480, icon: drIcon(r) }).addTo(map).bindPopup(drPopup(r), { maxWidth: 230, autoPanPadding: [16, 16] });
+      } else { clearDr(); }
+      // Nettuno's logged prediction is no longer drawn on the map (Sebi, 8 Dec 2026). Data stays internal.
+      if (estLine) { map.removeLayer(estLine); estLine = null; }
+      if (estFuture) { map.removeLayer(estFuture); estFuture = null; }
+      estGybes.forEach((g) => map.removeLayer(g)); estGybes = [];
+      if (estMarker) { map.removeLayer(estMarker); estMarker = null; }
+    }
+    function clearDr() {
+      if (drLine) { map.removeLayer(drLine); drLine = null; }
+      if (drMarker) { map.removeLayer(drMarker); drMarker = null; }
+    }
+    function clearSatLayers() {
+      clearDr();
+      if (satRecon) { map.removeLayer(satRecon); satRecon = null; }
+      satGybeMarkers.forEach((g) => map.removeLayer(g)); satGybeMarkers = [];
+      if (satLastAis) { map.removeLayer(satLastAis); satLastAis = null; }
+    }
+    function renderRivalLine(data) {
+      const r = data.rival, el = $("rival-line");
+      if (!el) return;
+      if (!r || r.lat == null) { el.textContent = ""; el.classList.add("hidden"); return; }
+      let txt;
+      if (satMode(r)) {
+        const sl = r.sat.latest, p = r.sat.prediction, d = r.sat.dr;
+        txt = d && d.distNm != null
+          ? _t("FREYA (Swan 90): estimated {nm} nm {dir} of us, dead-reckoned from her satellite AIS fix at {when} on {deg}° at {kn} kn.", {
+              nm: DV.num(d.distNm, 0), dir: DV.compass(d.brgDeg), when: DV.when(sl.utc, "clock"), deg: d.cogDeg, kn: DV.num(d.sogKn, 0) })
+          : _t("FREYA (Swan 90): satellite AIS fix at {when}, {nm} nm {dir} of us · {kn} kn.", {
+              when: DV.when(sl.utc, "clock"), nm: DV.num(sl.distNm == null ? 0 : sl.distNm, 0), dir: DV.compass(sl.brgDeg), kn: DV.num(sl.sogKn == null ? 0 : sl.sogKn, 1) });
+        txt += " " + _t("Solid line: our own AIS. Faint line: reconstructed from the satellite fix and the approximate gybe. Dots: her estimated track since the satellite fix.");
+      } else if (r.status === "live" && r.distNm != null) {
+        txt = _t("FREYA (Swan 90): {nm} nm {dir} of us · {kn} kn · as of {when}.", {
+          nm: DV.num(r.distNm, 0), dir: DV.compass(r.brgDeg), kn: DV.num(r.sogKn == null ? 0 : r.sogKn, 1),
+          when: DV.when(r.utc, "clock") });
+      } else if (r.estimate && r.estimate.distNm != null) {
+        const e = r.estimate;
+        txt = e.model === "gybe-antigua-wx"
+          ? _t("FREYA (Swan 90): estimated position, not a fix. Assumes she gybes downwind toward Antigua, using the GFS and IFS wind forecast, from the last AIS fix at {when} ({h} h ago) at ~{kn} kn. ~{nm} nm {dir} of us.", {
+              when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1),
+              nm: DV.num(e.distNm, 0), dir: DV.compass(e.brgDeg) })
+          : e.model === "gybe-antigua"
+          ? _t("FREYA (Swan 90): estimated position, not a fix. Assumes she gybes downwind toward Antigua from the last AIS fix at {when} ({h} h ago) at ~{kn} kn. ~{nm} nm {dir} of us.", {
+              when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1),
+              nm: DV.num(e.distNm, 0), dir: DV.compass(e.brgDeg) })
+          : _t("FREYA (Swan 90): estimated position, not a fix. Dead-reckoned from the last AIS fix at {when} ({h} h ago) at ~{kn} kn on ~{deg}°. ~{nm} nm {dir} of us.", {
+              when: DV.when(r.utc, "clock"), h: DV.num(e.ageH, 1), kn: DV.num(e.sogKn, 1), deg: e.cogDeg,
+              nm: DV.num(e.distNm, 0), dir: DV.compass(e.brgDeg) });
+      } else {
+        txt = _t("FREYA (Swan 90): out of AIS range. Last seen {when}.", { when: DV.when(r.utc, "full") });
+      }
+      el.textContent = txt;
+      el.classList.remove("hidden");
+    }
+    function updateRivalLayers(data) {
+      renderRivalLine(data);
+      const r = data.rival;
+      rivalLive = !!(r && r.lat != null && r.status === "live");
+      if (!map || !r || r.lat == null) return;
+      const pts = rivalTrackPts(r);
+      if (pts.length > 1) {
+        if (rivalLine) { rivalHalo.setLatLngs(pts); rivalLine.setLatLngs(pts); }
+        else {
+          rivalHalo = L.polyline(pts, { color: PRE_TRACK_HALO, weight: 6.5, opacity: 0.5, lineJoin: "round", lineCap: "round", interactive: false }).addTo(map);
+          rivalLine = L.polyline(pts, { color: RIVAL_COLOR, weight: 3.5, opacity: 1, lineJoin: "round", lineCap: "round" }).addTo(map);
+        }
+        rivalLine.bindPopup(rivalPopup(r));
+      }
+      const sm = satMode(r);
+      const ll = sm ? [r.sat.latest.lat, r.sat.latest.lon] : [r.lat, r.lon];
+      const mIcon = sm ? satIcon(r) : rivalIcon(r), mPop = sm ? satPopup(r) : rivalPopup(r);
+      if (rivalMarker) { rivalMarker.setLatLng(ll); rivalMarker.setIcon(mIcon); rivalMarker.setPopupContent(mPop); }
+      else rivalMarker = L.marker(ll, { zIndexOffset: 500, icon: mIcon }).addTo(map).bindPopup(mPop);
+      if (sm) {
+        updateSatLayers(r);
+        [rivalHalo, rivalLine, satRecon, estLine, drLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+        bindRivalZoom();
+        return;
+      }
+      clearSatLayers();
+      // Estimate (only while she is out of AIS range): hollow dashed circle, dashed path from her last fix to
+      // "now" and a lighter dashed path for the next ~24 h. Gone as soon as a real fix is back or it expires.
+      if (false && r.estimate && r.status !== "live") {   // predicted-track lines removed from the map (Sebi, 8 Dec 2026)
+        const e = r.estimate, ell = [e.lat, e.lon];
+        const ll2 = (a) => (a || []).map((p) => [p[1], p[2]]);
+        const past = e.path && e.path.length > 1 ? ll2(e.path) : [ll, ell];
+        const fut = e.future && e.future.length > 1 ? ll2(e.future) : [];
+        const dashPast = { color: RIVAL_COLOR, weight: 2, opacity: 0.95, dashArray: "5 6", lineCap: "round", interactive: false };
+        const dashFut = { color: RIVAL_COLOR, weight: 2, opacity: 0.7, dashArray: "2 7", lineCap: "round", interactive: false };
+        if (estLine) estLine.setLatLngs(past); else estLine = L.polyline(past, dashPast).addTo(map);
+        if (fut.length) {
+          if (estFuture) estFuture.setLatLngs(fut); else estFuture = L.polyline(fut, dashFut).addTo(map);
+        } else if (estFuture) { map.removeLayer(estFuture); estFuture = null; }
+        // Predicted gybe corners still ahead (small hollow dots, popup with the time).
+        estGybes.forEach((g) => map.removeLayer(g)); estGybes = [];
+        (e.gybes || []).filter((g) => !g.past).forEach((g) => {
+          const m = L.circleMarker([g.lat, g.lon], { radius: 4, color: RIVAL_COLOR, weight: 2, fillColor: "#fff", fillOpacity: 1 })
+            .addTo(map).bindPopup("<b>" + _t("Predicted gybe") + "</b><br>" + DV.when(g.utc, "full") + "<br>" + _t("to {deg}°", { deg: g.toCogDeg }), { maxWidth: 220 });
+          estGybes.push(m);
+        });
+        if (estMarker) { estMarker.setLatLng(ell); estMarker.setIcon(estIcon(r)); estMarker.setPopupContent(estPopup(r)); }
+        else estMarker = L.marker(ell, { zIndexOffset: 450, icon: estIcon(r) }).addTo(map).bindPopup(estPopup(r), { maxWidth: 230, autoPanPadding: [16, 16] });
+      } else {
+        if (estLine) { map.removeLayer(estLine); estLine = null; }
+        if (estFuture) { map.removeLayer(estFuture); estFuture = null; }
+        estGybes.forEach((g) => map.removeLayer(g)); estGybes = [];
+        if (estMarker) { map.removeLayer(estMarker); estMarker = null; }
+      }
+      [rivalHalo, rivalLine, estLine, estFuture].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+      bindRivalZoom();
+      scheduleTagPlacement();
+    }
+    // ---- SV TOP SECRET (catamaran, MMSI 378001194): nearby vessel, purple (Sebi, 9 Dec 2026) ----
+    // Real timestamped fixes only (data.neighbours): our own Signal K AIS, plus earlier fixes from other
+    // real sources (e.g. VesselFinder "roaming"). Nothing is interpolated. Out of AIS range: last fix
+    // stays on the map with its time, the track stops growing.
+    const NB_COLOR = "#A678FF";
+    const NB_GAP_S = 2 * 3600;   // fixes further apart than this are not joined (nothing recorded between)
+    let nbLine, nbHalo, nbMarker, nbEst, nbDots = [], nbDrLine, nbDrMarker;
+    function nbOf(data) {
+      const list = (data && data.neighbours) || [];
+      return list.find((n) => n && n.id === "topsecret" && n.lat != null) || null;
+    }
+    function nbTitle(n) { return String(n.name).replace(/^SV\s+/, "") + " · " + _t("cat"); }  /* matches her map tag: "TOP SECRET · cat" (Sebi, 10 Dec 2026) */
+    function nbSourceText(src) {
+      if (src === "vesselfinder-roaming") return _t("Position from VesselFinder (roaming AIS).");
+      return "";
+    }
+    function nbTag(n) {
+      return '<div class="rival-dot neighbour-dot' + (n.status === "live" ? "" : " is-lost") + '"><i></i><span class="rival-tag">'
+        + String(n.name).replace(/^SV\s+/, "") + " · " + _t("cat") + (n.status === "live" ? "" : " · " + utcClock(n.utc)) + '</span></div>';
+    }
+    function nbIcon(n) {
+      return L.divIcon({ className: "", iconSize: [14, 14], iconAnchor: [7, 7], html: nbTag(n) });
+    }
+    function nbPopup(n) {
+      const lines = ["<b>" + nbTitle(n) + "</b>",
+        _t(n.status === "live" ? "Last fix {when}" : "Last seen {when}", { when: DV.when(n.utc, "full") })];
+      if (n.sogKn != null) lines.push(_t("{kn} kn on course {deg}°", { kn: DV.num(n.sogKn, 1), deg: Math.round(n.cogDeg || 0) }));
+      if (n.distNm != null) lines.push(_t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(n.distNm, 1), dir: DV.compass(n.brgDeg) }));
+      const src = nbSourceText(n.source); if (src) lines.push(src);
+      return lines.join("<br>");
+    }
+    function nbDotPopup(p) {
+      const t = new Date(p[0] * 1000).toISOString();
+      const lines = ["<b>" + _t("Earlier fix") + "</b>", DV.when(t, "full")];
+      const src = nbSourceText(p[3]); if (src) lines.push(src);
+      return lines.join("<br>");
+    }
+    function renderNeighbourLine(data) {
+      const n = nbOf(data), el = $("neighbour-line");
+      if (!el) return;
+      if (!n) { el.textContent = ""; el.classList.add("hidden"); return; }
+      let txt;
+      if (n.status === "live" && n.distNm != null) {
+        txt = _t("{name} ({kind}): {nm} nm {dir} of us · {kn} kn · as of {when}.", {
+          name: String(n.name).replace(/^SV\s+/, ""), kind: _t("cat"), nm: DV.num(n.distNm, 1), dir: DV.compass(n.brgDeg),
+          kn: DV.num(n.sogKn == null ? 0 : n.sogKn, 1), when: DV.when(n.utc, "clock") });
+      } else {
+        txt = _t("{name} ({kind}): out of AIS range. Last seen {when}.", { name: String(n.name).replace(/^SV\s+/, ""), kind: _t("cat"), when: DV.when(n.utc, "full") });
+      }
+      const tr = n.track || [];
+      if (tr.length) {
+        const first = new Date(tr[0][0] * 1000).toISOString();
+        txt += " " + (tr[0][3] === "vesselfinder-roaming"
+          ? _t("Solid thicker line: her track from our AIS. Thin line: straight-line estimate from her fix at {when} (VesselFinder, roaming AIS) to our AIS pickup.", { when: DV.when(first, "clock") })
+          : _t("Track from her earliest fix at {when}.", { when: DV.when(first, "clock") }));
+      }
+      const dr = nbDr(n);
+      if (dr) {
+        txt += " " + (dr.fromSource && dr.fromSource !== "signalk-ais"
+          ? _t("Dotted purple line: estimate from her last fix at {when} at her last speed and course ({kn} kn on {deg}°).", { when: utcClock(dr.fromUtc), kn: DV.num(dr.sogKn, 1), deg: dr.cogDeg })
+          : _t("Dotted purple line: estimate from her last AIS fix at {when} at her last speed and course ({kn} kn on {deg}°).", { when: utcClock(dr.fromUtc), kn: DV.num(dr.sogKn, 1), deg: dr.cogDeg }));
+      }
+      el.textContent = txt;
+      el.classList.remove("hidden");
+    }
+    // Dotted dead-reckoned estimate (Sebi, 10 Dec 2026: "Track her estimate with dotted line as we do with Freya"):
+    // only while she is out of our AIS range; computed at publish time from her latest stored fix.
+    function nbDr(n) {
+      const e = n && n.estimate;
+      return e && n.status !== "live" && e.path && e.path.length > 1 ? e : null;
+    }
+    function nbDrIcon() {
+      // Hollow dotted purple end point, NO tag (standing rule: estimates carry no tag).
+      return L.divIcon({ className: "", iconSize: [16, 16], iconAnchor: [8, 8],
+        html: '<div class="rival-dot neighbour-dot is-dr"><i></i></div>' });
+    }
+    function nbDrPopup(n) {
+      const d = n.estimate;
+      return ["<b>" + String(n.name).replace(/^SV\s+/, "") + " · " + _t("cat") + "</b>",
+        _t("Estimated position, not a fix."),
+        _t("Dead-reckoned from her last fix at {when} ({h} h ago), {kn} kn on {deg}°.", { when: utcClock(d.fromUtc), h: DV.num(d.ageH, 1), kn: DV.num(d.sogKn, 1), deg: d.cogDeg }),
+        d.distNm != null ? _t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(d.distNm, 1), dir: DV.compass(d.brgDeg) }) : "",
+        _t("Reset by each new fix; hidden when she is back on our AIS or after {h} h.", { h: d.maxAgeH || 36 }),
+      ].filter(Boolean).join("<br>");
+    }
+    function clearNbDr() {
+      if (nbDrLine) { map.removeLayer(nbDrLine); nbDrLine = null; }
+      if (nbDrMarker) { map.removeLayer(nbDrMarker); nbDrMarker = null; }
+    }
+    function updateNbDr(n) {
+      const dr = nbDr(n);
+      if (!dr) { clearNbDr(); return; }
+      const pts = dr.path.map((p) => [p[1], p[2]]);
+      // Same dotted style as FREYA's dead-reckoned estimate (round dots, dashArray "1 6", weight 2.4).
+      const dot = { color: NB_COLOR, weight: 2.4, opacity: 0.9, dashArray: "1 6", lineCap: "round", interactive: false };
+      if (nbDrLine) nbDrLine.setLatLngs(pts); else nbDrLine = L.polyline(pts, dot).addTo(map);
+      const ll = [dr.lat, dr.lon], pop = nbDrPopup(n);
+      if (nbDrMarker) { nbDrMarker.setLatLng(ll); nbDrMarker.setIcon(nbDrIcon()); nbDrMarker.setPopupContent(pop); }
+      else nbDrMarker = L.marker(ll, { zIndexOffset: 470, icon: nbDrIcon(), interactive: true }).addTo(map)
+        .bindPopup(pop, { maxWidth: 230, autoPanPadding: [16, 16] });
+    }
+    function updateNeighbourLayers(data) {
+      renderNeighbourLine(data);
+      const n = nbOf(data);
+      if (!map) return;
+      nbDots.forEach((d) => map.removeLayer(d)); nbDots = [];
+      if (!n) {
+        [nbHalo, nbLine, nbMarker, nbEst].forEach((l) => { if (l) map.removeLayer(l); });
+        nbHalo = nbLine = nbMarker = nbEst = null;
+        clearNbDr();
+        return;
+      }
+      const tr = (n.track || []).slice().sort((a, b) => a[0] - b[0]);
+      // Split into segments wherever consecutive fixes are more than NB_GAP_S apart.
+      const segs = [];
+      tr.forEach((p) => {
+        const cur = segs[segs.length - 1];
+        if (cur && p[0] - cur[cur.length - 1][0] <= NB_GAP_S) cur.push(p); else segs.push([p]);
+      });
+      const lines = segs.filter((sg) => sg.length > 1).map((sg) => sg.map((p) => [p[1], p[2]]));
+      if (lines.length) {
+        if (nbLine) { nbHalo.setLatLngs(lines); nbLine.setLatLngs(lines); }
+        else {
+          nbHalo = L.polyline(lines, { color: PRE_TRACK_HALO, weight: 6.5, opacity: 0.5, lineJoin: "round", lineCap: "round", interactive: false }).addTo(map);
+          nbLine = L.polyline(lines, { color: NB_COLOR, weight: 3.5, opacity: 1, lineJoin: "round", lineCap: "round" }).addTo(map);
+        }
+        nbLine.bindPopup(nbPopup(n));
+      } else if (nbLine) { map.removeLayer(nbHalo); map.removeLayer(nbLine); nbHalo = nbLine = null; }
+      // Straight-line estimate across each gap (Sebi, 9 Dec 2026: she sailed straight downwind, no gybe):
+      // thin SOLID purple line (weight 1.8), thinner than the solid AIS line (weight 3.5, like FREYA's).
+      // Built from the stored fixes on every render, so it stays as the refresh adds AIS fixes.
+      const est = [];
+      for (let i = 0; i < segs.length - 1; i++) {
+        const a = segs[i][segs[i].length - 1], b = segs[i + 1][0];
+        est.push([[a[1], a[2]], [b[1], b[2]]]);
+      }
+      if (est.length) {
+        const o = { color: NB_COLOR, weight: 1.8, opacity: 0.95, lineCap: "round", lineJoin: "round" };
+        if (nbEst) nbEst.setLatLngs(est); else nbEst = L.polyline(est, o).addTo(map);
+        const a = segs[0][segs[0].length - 1], b = segs[1][0];
+        nbEst.bindPopup("<b>" + nbTitle(n) + "</b><br>" + _t("Straight-line estimate, not a recorded track: from her fix at {from} to our AIS pickup at {to}.", {
+          from: DV.when(new Date(a[0] * 1000).toISOString(), "clock"), to: DV.when(new Date(b[0] * 1000).toISOString(), "clock") }), { maxWidth: 230 });
+      } else if (nbEst) { map.removeLayer(nbEst); nbEst = null; }
+      // Earlier fixes that no line joins: small purple dots with their time.
+      segs.filter((sg) => sg.length === 1).forEach((sg) => {
+        const p = sg[0];
+        if (p[0] === tr[tr.length - 1][0]) return;   // the latest fix is the marker itself
+        nbDots.push(L.circleMarker([p[1], p[2]], { radius: 4, color: "#fff", weight: 1.5, fillColor: NB_COLOR, fillOpacity: 1 })
+          .addTo(map).bindPopup(nbDotPopup(p), { maxWidth: 230 }));
+      });
+      const ll = [n.lat, n.lon], icon = nbIcon(n), pop = nbPopup(n);
+      if (nbMarker) { nbMarker.setLatLng(ll); nbMarker.setIcon(icon); nbMarker.setPopupContent(pop); }
+      else nbMarker = L.marker(ll, { zIndexOffset: 480, icon }).addTo(map).bindPopup(pop, { maxWidth: 230 });
+      updateNbDr(n);
+      [nbHalo, nbLine, nbEst, nbDrLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+      bindRivalZoom();
+      scheduleTagPlacement();
+    }
+
+    // ---- LOVE THE SEA (Oyster 82, UK, pleasure craft): hull colour #4DA9D8 (Sebi, 10 Dec 2026) ----
+    // data.neighbours entry id "lovethesea". Fixes come from Sebi's MarineTraffic screenshots (satellite / terrestrial range)
+    // and, once Discovolante's own AIS picks her up (matched by MMSI or by name), from Signal K. Nothing is interpolated.
+    //   - thin solid connector line (weight 1.8, like TOP SECRET's thin line): every leg that touches a satellite fix (n.thin, great-circle legs)
+    //   - full-weight track (weight 3.5, with halo, like TOP SECRET's and FREYA's): only stretches recorded by our own AIS (n.solid)
+    //   - dotted dead-reckoned estimate from the latest fix, no tag
+    // Tag: sat fix -> "LOVE THE SEA · Oyster 82 · sat AIS HH:MM UTC"; own AIS live -> no time; own AIS lost -> " · HH:MM UTC".
+    const LTS_COLOR = "#4DA9D8";
+    let ltsMarker, ltsThin, ltsHalo, ltsSolid, ltsDrLine, ltsDrMarker, ltsDots = [];
+    function ltsOf(data) {
+      const list = (data && data.neighbours) || [];
+      return list.find((n) => n && n.id === "lovethesea" && n.lat != null) || null;
+    }
+    function ltsTitle(n) { return String(n.name) + " · " + String(n.kind); }
+    function ltsTagText(n) {
+      if (n.status === "sat") return _t("LOVE THE SEA · Oyster 82 · sat AIS {when}", { when: utcClock(n.utc) });
+      return "LOVE THE SEA · Oyster 82" + (n.status === "live" ? "" : " · " + utcClock(n.utc));
+    }
+    function ltsIcon(n) {
+      return L.divIcon({ className: "", iconSize: [14, 14], iconAnchor: [7, 7],
+        html: '<div class="rival-dot lts-dot' + (n.status === "lost" ? " is-lost" : "") + '"><i></i><span class="rival-tag">' + ltsTagText(n) + '</span></div>' });
+    }
+    function ltsPopup(n) {
+      const lines = ["<b>" + ltsTitle(n) + "</b>"];
+      if (n.status === "sat") lines.push(_t("Satellite AIS fix {when}", { when: DV.when(n.utc, "full") }));
+      else lines.push(_t(n.status === "live" ? "Last fix {when}" : "Last seen {when}", { when: DV.when(n.utc, "full") }));
+      if (n.sogKn != null) lines.push(_t("{kn} kn on course {deg}°", { kn: DV.num(n.sogKn, 1), deg: Math.round(n.cogDeg || 0) }));
+      if (n.distNm != null) lines.push(_t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(n.distNm, 0), dir: DV.compass(n.brgDeg) }));
+      if (n.status === "sat") lines.push(_t("Position from satellite AIS (MarineTraffic), not from our own receiver."));
+      return lines.join("<br>");
+    }
+    function ltsDrIcon() {
+      return L.divIcon({ className: "", iconSize: [16, 16], iconAnchor: [8, 8], html: '<div class="rival-dot lts-dot is-dr"><i></i></div>' });
+    }
+    function ltsDrPopup(n) {
+      const d = n.estimate;
+      return ["<b>" + _t("LOVE THE SEA · Oyster 82 (est.)") + "</b>",
+        _t("Estimated position, not a fix."),
+        _t(n.status === "sat" ? "Dead-reckoned from her last satellite fix at {when} ({h} h ago), {kn} kn on {deg}°." : "Dead-reckoned from her last fix at {when} ({h} h ago), {kn} kn on {deg}°.", { when: DV.when(d.fromUtc, "clock"), h: DV.num(d.ageH, 1), kn: DV.num(d.sogKn, 1), deg: d.cogDeg }),
+        d.distNm != null ? _t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(d.distNm, 0), dir: DV.compass(d.brgDeg) }) : "",
+        _t(n.status === "sat" ? "Reset by each new satellite fix; hidden after {h} h." : "Reset by each new fix; hidden when she is back on our AIS or after {h} h.", { h: d.maxAgeH || 36 }),
+      ].filter(Boolean).join("<br>");
+    }
+    function renderLtsLine(data) {
+      const n = ltsOf(data), el = $("lts-line");
+      if (!el) return;
+      if (!n) { el.textContent = ""; el.classList.add("hidden"); return; }
+      const d = n.estimate;
+      let txt;
+      if (n.status === "live") {
+        txt = _t("{name} ({kind}): {nm} nm {dir} of us · {kn} kn · as of {when}.", {
+          name: n.name, kind: n.kind, nm: DV.num(n.distNm == null ? 0 : n.distNm, 1), dir: DV.compass(n.brgDeg),
+          kn: DV.num(n.sogKn == null ? 0 : n.sogKn, 1), when: DV.when(n.utc, "clock") });
+      } else if (n.status === "lost") {
+        txt = _t("{name} ({kind}): out of AIS range. Last seen {when}.", { name: n.name, kind: n.kind, when: DV.when(n.utc, "full") });
+      } else {
+        txt = d && d.distNm != null
+          ? _t("LOVE THE SEA (Oyster 82): estimated {nm} nm {dir} of us, dead-reckoned from her satellite AIS fix at {when} on {deg}° at {kn} kn.", {
+              nm: DV.num(d.distNm, 0), dir: DV.compass(d.brgDeg), when: DV.when(n.utc, "clock"), deg: d.cogDeg, kn: DV.num(d.sogKn, 0) })
+          : _t("LOVE THE SEA (Oyster 82): satellite AIS fix at {when}, {nm} nm {dir} of us · {kn} kn.", {
+              when: DV.when(n.utc, "clock"), nm: DV.num(n.distNm == null ? 0 : n.distNm, 0), dir: DV.compass(n.brgDeg), kn: DV.num(n.sogKn == null ? 0 : n.sogKn, 1) });
+      }
+      if (n.solid) txt += " " + _t("Solid thicker line: her track from our own AIS.");
+      if (n.thin) txt += " " + _t("Thin line: great-circle line between her AIS fixes, not a recorded track.");
+      if (d) txt += " " + _t("Dots: her estimated track since the last fix.");
+      el.textContent = txt;
+      el.classList.remove("hidden");
+    }
+    function clearLts() {
+      [ltsMarker, ltsThin, ltsHalo, ltsSolid, ltsDrLine, ltsDrMarker].forEach((l) => { if (l) map.removeLayer(l); });
+      ltsMarker = ltsThin = ltsHalo = ltsSolid = ltsDrLine = ltsDrMarker = null;
+      ltsDots.forEach((d) => map.removeLayer(d)); ltsDots = [];
+    }
+    function updateLtsLayers(data) {
+      renderLtsLine(data);
+      if (!map) return;
+      const n = ltsOf(data);
+      if (!n) { clearLts(); scheduleTagPlacement(); return; }
+      const tr = (n.track || []).slice().sort((a, b) => a[0] - b[0]);
+      // Thin connector legs (satellite fixes): not a recorded track.
+      if (n.thin && n.thin.length) {
+        if (ltsThin) ltsThin.setLatLngs(n.thin);
+        else ltsThin = L.polyline(n.thin, { color: LTS_COLOR, weight: 1.8, opacity: 0.95, lineJoin: "round", lineCap: "round" }).addTo(map);
+        ltsThin.bindPopup("<b>" + _t("Her AIS fixes") + "</b><br>" + _t("Great-circle lines between her AIS fixes. Not a recorded track."), { maxWidth: 230 });
+      } else if (ltsThin) { map.removeLayer(ltsThin); ltsThin = null; }
+      // Full-weight track: only what our own AIS recorded.
+      if (n.solid && n.solid.length) {
+        if (ltsSolid) { ltsHalo.setLatLngs(n.solid); ltsSolid.setLatLngs(n.solid); }
+        else {
+          ltsHalo = L.polyline(n.solid, { color: PRE_TRACK_HALO, weight: 6.5, opacity: 0.5, lineJoin: "round", lineCap: "round", interactive: false }).addTo(map);
+          ltsSolid = L.polyline(n.solid, { color: LTS_COLOR, weight: 3.5, opacity: 1, lineJoin: "round", lineCap: "round" }).addTo(map);
+        }
+        ltsSolid.bindPopup(ltsPopup(n));
+      } else if (ltsSolid) { map.removeLayer(ltsHalo); map.removeLayer(ltsSolid); ltsHalo = ltsSolid = null; }
+      ltsDots.forEach((d) => map.removeLayer(d)); ltsDots = [];
+      tr.filter((p) => p[3] !== "ais").forEach((p, i, a) => {
+        if (n.status === "sat" && i === a.length - 1) return;   // the latest fix is the marker itself
+        ltsDots.push(L.circleMarker([p[1], p[2]], { radius: 3, color: "#fff", weight: 1, fillColor: LTS_COLOR, fillOpacity: 1 })
+          .addTo(map).bindPopup(p[3] === "terrestrial"
+            ? _t("AIS fix {when} (MarineTraffic, in terrestrial range)", { when: DV.when(new Date(p[0] * 1000).toISOString(), "full") })
+            : _t("Satellite AIS fix {when}", { when: DV.when(new Date(p[0] * 1000).toISOString(), "full") }), { maxWidth: 220 }));
+      });
+      const ll = [n.lat, n.lon], icon = ltsIcon(n), pop = ltsPopup(n);
+      if (ltsMarker) { ltsMarker.setLatLng(ll); ltsMarker.setIcon(icon); ltsMarker.setPopupContent(pop); }
+      else ltsMarker = L.marker(ll, { zIndexOffset: 490, icon }).addTo(map).bindPopup(pop, { maxWidth: 230 });
+      const d = n.estimate;
+      if (d && d.path && d.path.length > 1) {
+        const dp = d.path.map((p) => [p[1], p[2]]);
+        const dot = { color: LTS_COLOR, weight: 2.4, opacity: 0.9, dashArray: "1 6", lineCap: "round", interactive: false };
+        if (ltsDrLine) ltsDrLine.setLatLngs(dp); else ltsDrLine = L.polyline(dp, dot).addTo(map);
+        if (ltsDrMarker) { ltsDrMarker.setLatLng([d.lat, d.lon]); ltsDrMarker.setIcon(ltsDrIcon()); ltsDrMarker.setPopupContent(ltsDrPopup(n)); }
+        else ltsDrMarker = L.marker([d.lat, d.lon], { zIndexOffset: 470, icon: ltsDrIcon() }).addTo(map).bindPopup(ltsDrPopup(n), { maxWidth: 230, autoPanPadding: [16, 16] });
+      } else {
+        [ltsDrLine, ltsDrMarker].forEach((l) => { if (l) map.removeLayer(l); });
+        ltsDrLine = ltsDrMarker = null;
+      }
+      [ltsHalo, ltsSolid, ltsThin, ltsDrLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+      bindRivalZoom();
+      scheduleTagPlacement();
+    }
+
+    function bindRivalZoom() {
+      if (!map.__rivalZoomBound) {
+        map.__rivalZoomBound = true;
+        // The label would sit on top of Discovolante and the waypoints in the whole-route view.
+        const tagZoom = () => map.getContainer().classList.toggle("rival-tags-off", map.getZoom() < 6);
+        map.on("zoomend", tagZoom); tagZoom();
+      }
+    }
+
+    // ---- Briefing-route waypoint: Storm Gate SG (13 Dec 2026, Sebi asked) ----
+    // data.briefingRoute comes from route_override.json at publish time: [] means no marker.
+    function briefingRoutePoints(data) {
+      const list = (data && Array.isArray(data.briefingRoute)) ? data.briefingRoute : [];
+      return list.filter((w) => w && w.lat != null && w.lon != null && isFinite(Number(w.lat)) && isFinite(Number(w.lon)));
+    }
+    function briefingPointFor(data, nextWp) {
+      if (!nextWp || !data || !data.live || data.live.routeBasis !== "briefing") return null;
+      return briefingRoutePoints(data).find((w) => w.name && w.name === nextWp && (w.label || w.abbr)) || null;
+    }
+    function sgTagText(w, short) {
+      const abbr = w.abbr || "", label = w.label || "";
+      // Phones: the whole-route view is small, so the tag shows just the abbreviation ("SG").
+      if (short && abbr) return abbr;
+      if (abbr && label) return abbr + " · " + label;
+      return abbr || label || w.name || "";
+    }
+    function sgPopupText(w) {
+      return [sgTagText(w), w.name].filter(Boolean).join(" · ") + " · " + _t("waypoint from the latest briefing");
+    }
+    const SG_CAPTION_BASE = "Planned route (dashed), Vinaròs → La Palma (beige) and track so far (yellow), waypoints WP0–WP13. Not for navigation.";
+    function updateStormGateCaption(points) {
+      const el = $("map-caption");
+      if (!el) return;
+      const named = points.find((w) => w.abbr || w.label);
+      el.textContent = _t(SG_CAPTION_BASE) + (named ? " " + _t("SG · Storm Gate: waypoint from the latest briefing") + "." : "");
+    }
+    function sgShortTags() { return window.matchMedia("(max-width: 600px)").matches; }
+    let sgLayers = [], sgKey = null;
+    function updateStormGateLeaflet(data) {
+      if (!map) return;
+      window.__dvLastData = data;
+      const points = briefingRoutePoints(data);
+      updateStormGateCaption(points);
+      const short = sgShortTags();
+      const key = JSON.stringify([points, short]);
+      if (key === sgKey) return;
+      sgKey = key;
+      sgLayers.forEach((l) => map.removeLayer(l));
+      sgLayers = [];
+      points.forEach((w) => {
+        const ll = [Number(w.lat), Number(w.lon)];
+        // Thin dark halo under the white dotted ring, so the ring stays visible on any background.
+        const halo = L.circleMarker(ll, { radius: 6, color: "#0B0F18", weight: 4, opacity: 0.55, fill: false, dashArray: "1.5 3", interactive: false }).addTo(map);
+        const ring = L.circleMarker(ll, { radius: 6, color: "#FFFFFF", weight: 2, opacity: 1, fillColor: "#FFFFFF", fillOpacity: 0.08, dashArray: "1.5 3", className: "sg-marker" }).addTo(map);
+        ring.bindPopup(sgPopupText(w));
+        const tag = sgTagText(w, short);
+        if (tag) ring.bindTooltip(tag, { permanent: true, direction: "right", offset: [7, 0], className: "wp-label sg-label", opacity: 1 });
+        sgLayers.push(halo, ring);
+      });
+      if (!map.__sgResizeBound) {
+        map.__sgResizeBound = true;
+        map.on("resize", () => { if (window.__dvLastData) { sgKey = null; updateStormGateLeaflet(window.__dvLastData); } });
+      }
+      scheduleTagPlacement();
+    }
+    function updateStormGateSvg(data) {
+      const svg = $("svg-map");
+      if (!svg) return;
+      const points = briefingRoutePoints(data);
+      updateStormGateCaption(points);
+      const ns = "http://www.w3.org/2000/svg";
+      let g = $("svg-storm-gate");
+      if (g) g.parentNode.removeChild(g);
+      if (!points.length) return;
+      const bounds = { west: -83, east: -11, south: 16.5, north: 32.5 };
+      const box = { x: 44, y: 22, w: 740, h: 300 };
+      g = document.createElementNS(ns, "g");
+      g.setAttribute("id", "svg-storm-gate");
+      points.forEach((w) => {
+        const q = project(Number(w.lon), Number(w.lat), bounds, box);
+        [["#0B0F18", "4", "0.55"], ["#FFFFFF", "2", "1"]].forEach(([stroke, sw, op]) => {
+          const c = document.createElementNS(ns, "circle");
+          c.setAttribute("cx", q.x.toFixed(1)); c.setAttribute("cy", q.y.toFixed(1)); c.setAttribute("r", "5");
+          c.setAttribute("fill", "none"); c.setAttribute("stroke", stroke); c.setAttribute("stroke-width", sw);
+          c.setAttribute("stroke-opacity", op); c.setAttribute("stroke-dasharray", "1.5 2.5");
+          g.appendChild(c);
+        });
+        const tag = sgTagText(w, false);
+        if (tag) {
+          const t = document.createElementNS(ns, "text");
+          t.setAttribute("x", (q.x + 9).toFixed(1)); t.setAttribute("y", (q.y - 6).toFixed(1));
+          t.setAttribute("fill", "#F3F1EC"); t.setAttribute("font-size", "11");
+          t.setAttribute("font-family", "IBM Plex Mono, monospace"); t.setAttribute("font-weight", "650");
+          t.textContent = tag;
+          g.appendChild(t);
+        }
+      });
+      svg.appendChild(g);
+    }
+
+    function isDest(wp) { return !!wp.destination || wp.id === "GEORGETOWN" || wp.label === "George Town"; }
+
+    function addWaypointLayer(map, waypoints) {
+      const items = [];
+      (waypoints || []).forEach((wp) => {
+        if (wp.lat == null || wp.lon == null) return;
+        const label = wp.label || wp.id || wp.name || "";
+        const dest = isDest(wp);
+        const start = wp.id === "WP0";
+        const marker = L.circleMarker([wp.lat, wp.lon], {
+          radius: dest || start ? 4.5 : 3, color: "#F3F1EC", weight: 1.4,
+          fillColor: dest ? "#E8FF00" : "#1A243F", fillOpacity: 1, opacity: 0.95,
+        }).addTo(map);
+        const title = [label, wp.desc ? _t(wp.desc) : ""].filter(Boolean).join(" · ");
+        if (title) marker.bindPopup(title);
+        marker.bindTooltip(dest ? label.toUpperCase() : label, {
+          permanent: true, direction: dest ? "bottom" : (start ? "left" : "right"),
+          offset: dest ? [0, 4] : (start ? [-6, 0] : [6, 0]), className: "wp-label", opacity: 1,
+        });
+        items.push({ marker, force: dest || start });
+      });
+      function refreshLabels() {
+        const placed = [];
+        items.slice().sort((a, b) => b.force - a.force).forEach((item) => {
+          const pt = map.latLngToLayerPoint(item.marker.getLatLng());
+          const clash = placed.some((q) => Math.hypot(pt.x - q.x, pt.y - q.y) < 34);
+          if (item.force || !clash) { item.marker.openTooltip(); placed.push(pt); }
+          else item.marker.closeTooltip();
+        });
+      }
+      map.on("zoomend moveend", () => { refreshLabels(); scheduleTagPlacement(); });
+      map.whenReady(refreshLabels);
+      setTimeout(refreshLabels, 0);
+    }
+
+    function placeLabel(map, latlng, text, cls, anchor) {
+      return L.marker(latlng, {
+        interactive: false, keyboard: false,
+        icon: L.divIcon({ className: "", iconSize: [0, 0], html: '<div class="place-label ' + (cls || "") + '" style="transform:translate(' + (anchor || "-50%,-50%") + ')">' + text + "</div>" }),
+      }).addTo(map);
+    }
+
+
+      function mapSeaLand() {
+        const el = document.getElementById("map") || document.documentElement;
+        const cs = getComputedStyle(el);
+        const parse = (prop, fallback) => (cs.getPropertyValue(prop) || fallback).split(",").map((s) => parseInt(s.trim(), 10));
+        return { SEA: parse("--map-sea", "26, 36, 63"), LAND: parse("--map-land", "243, 241, 236") };
+      }
+    // Base map: Esri World Ocean Base (no labels), recoloured per tile into the
+    // boat palette: sea -> Navy #1A243F, land -> Off White #F3F1EC.
+    function duotoneLayer() {
+      const URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}";
+      const Layer = L.GridLayer.extend({
+        createTile(coords, done) {
+          const tile = document.createElement("canvas");
+          tile.width = tile.height = 256;
+          const ctx = tile.getContext("2d", { willReadFrequently: true });
+          const { SEA, LAND } = mapSeaLand();
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = () => {
+            ctx.drawImage(img, 0, 0, 256, 256);
+            try {
+              const d = ctx.getImageData(0, 0, 256, 256), px = d.data;
+              for (let i = 0; i < px.length; i += 4) {
+                // sea is blue (B well above R); land is grey/green
+                const t = Math.max(0, Math.min(1, (42 - (px[i + 2] - px[i])) / 24));
+                px[i] = SEA[0] + t * (LAND[0] - SEA[0]);
+                px[i + 1] = SEA[1] + t * (LAND[1] - SEA[1]);
+                px[i + 2] = SEA[2] + t * (LAND[2] - SEA[2]);
+                px[i + 3] = 255;
+              }
+              ctx.putImageData(d, 0, 0);
+            } catch (e) { /* tainted canvas: leave the original grey tile */ }
+            done(null, tile);
+          };
+          img.onerror = () => { const c = mapSeaLand().SEA; ctx.fillStyle = "rgb("+c[0]+","+c[1]+","+c[2]+")"; ctx.fillRect(0, 0, 256, 256); done(null, tile); };
+          img.src = L.Util.template(URL, coords);
+          return tile;
+        },
+      });
+      const layer = new Layer({
+        maxZoom: 16, maxNativeZoom: 13,
+        attribution: 'Tiles &copy; Esri &mdash; Sources: GEBCO, NOAA, CHS, OSU, UNH, CSUMB, National Geographic, DeLorme, NAVTEQ, and Esri',
+      });
+      window.__dvOceanLayer = layer;
+      // theme.js fires "discovolante-theme" on every 2-minute check, not only when
+      // the theme flips. Recolour the tiles only on a real flip, and never touch
+      // the view or the map size here.
+      let lastEff = (window.__dvTheme && window.__dvTheme.effective) || null;
+      document.addEventListener("discovolante-theme", function (ev) {
+        const eff = (ev && ev.detail && ev.detail.effective) || (window.__dvTheme && window.__dvTheme.effective) || null;
+        if (eff === lastEff) return;
+        lastEff = eff;
+        try { layer.redraw(); } catch (e) {}
+        try { if (window.__dvMapSync) window.__dvMapSync("theme"); } catch (e) {}
+      });
+      return layer;
+    }
+
+    // ---- Click-to-measure (9 Dec 2026) ----
+    // Click or tap on the map: small pin at that point, thin line from Discovolante, and a tag with the
+    // great-circle distance (nm, 1 decimal) and true bearing (3 digits, °T). A second click moves the pin;
+    // clicking the pin or pressing Esc clears it. Marker clicks keep their own behaviour (they do not reach the map).
+    let measurePin = null, measureLine = null, measureAt = null;
+    function gcDistanceNm(a, b) {
+      const R = 3440.065, rad = Math.PI / 180;
+      const p1 = a.lat * rad, p2 = b.lat * rad, dp = (b.lat - a.lat) * rad, dl = (b.lng - a.lng) * rad;
+      const h = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+      return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+    }
+    function gcBearingDeg(a, b) {
+      const rad = Math.PI / 180;
+      const p1 = a.lat * rad, p2 = b.lat * rad, dl = (b.lng - a.lng) * rad;
+      const y = Math.sin(dl) * Math.cos(p2);
+      const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+      return ((Math.atan2(y, x) / rad) + 360) % 360;
+    }
+    function measureBoat() {
+      return boatMarker ? boatMarker.getLatLng() : null;
+    }
+    function measureText() {
+      const boat = measureBoat();
+      if (!boat || !measureAt) return "";
+      const nm = DV.num(gcDistanceNm(boat, measureAt), 1);
+      const brg = String(Math.round(gcBearingDeg(boat, measureAt)) % 360).padStart(3, "0");
+      return _t("{nm} nm · {brg}°T from Discovolante", { nm, brg });
+    }
+    function measureIcon() {
+      return L.divIcon({ className: "", iconSize: [12, 12], iconAnchor: [6, 6],
+        html: '<div class="measure-pin"><i></i><span class="rival-tag">' + measureText().replace(/</g, "&lt;") + "</span></div>" });
+    }
+    function updateMeasure() {
+      if (!measureAt || !measurePin) return;
+      const boat = measureBoat();
+      const tag = measurePin.getElement() && measurePin.getElement().querySelector(".rival-tag");
+      if (tag) tag.textContent = measureText(); else measurePin.setIcon(measureIcon());
+      if (boat && measureLine) measureLine.setLatLngs([boat, measureAt]);
+      scheduleTagPlacement();
+    }
+    function clearMeasure() {
+      if (measurePin) { map.removeLayer(measurePin); measurePin = null; }
+      if (measureLine) { map.removeLayer(measureLine); measureLine = null; }
+      measureAt = null;
+    }
+    function setMeasure(latlng) {
+      if (!measureBoat()) return;
+      measureAt = L.latLng(latlng.lat, latlng.lng);
+      if (measurePin) {
+        measurePin.setLatLng(measureAt);
+        updateMeasure();
+        return;
+      }
+      measureLine = L.polyline([measureBoat(), measureAt], { color: "#F3F1EC", weight: 1.2, opacity: 0.85, interactive: false }).addTo(map);
+      measurePin = L.marker(measureAt, { zIndexOffset: 700, keyboard: false, icon: measureIcon() }).addTo(map);
+      measurePin.on("click", (e) => { L.DomEvent.stopPropagation(e); clearMeasure(); });
+      scheduleTagPlacement();
+    }
+    function setupMeasure() {
+      map.on("click", (e) => {
+        // Ignore clicks on Leaflet controls (zoom buttons, attribution) and on markers.
+        const t = e.originalEvent && e.originalEvent.target;
+        if (t && t.closest && t.closest(".leaflet-control, .leaflet-marker-icon, .leaflet-popup")) return;
+        setMeasure(e.latlng);
+      });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && measurePin) clearMeasure(); });
+    }
+
+    // ---- Tag placement: no overlaps, no clipping (9 Dec 2026) ----
+    // Label tags: Discovolante, FREYA sat AIS, waypoint labels (FREYA's dotted estimate has no tag).
+    // In priority order (Discovolante, FREYA sat AIS, estimates, waypoint labels) each tag tries eight spots
+    // around its marker: left, above, below, right, and the four diagonals (6 px gap). Each spot is scored by
+    // how much it overlaps already placed tags and any other marker (heaviest), the track lines (Discovolante's
+    // tracks, FREYA's tracks, the dashed prediction, the dotted estimate) and the map edge. The lowest score
+    // wins; on a tie the spot from the previous render is kept so tags don't jump.
+    const TAG_GAP = 2, TAG_EDGE = 2;
+    // Weights: tags/markers > edge clipping > track crossings (edge raised above tracks, 9 Dec 2026).
+    // Measure tag: edge clipping is the heaviest penalty.
+    const W_MARKER = 1e6, W_TRACK = 10, W_EDGE = 5000, W_MEASURE_EDGE = 1e9;
+    let tagPlacementQueued = false;
+    function scheduleTagPlacement() {
+      if (tagPlacementQueued) return;
+      tagPlacementQueued = true;
+      requestAnimationFrame(() => {
+        tagPlacementQueued = false;
+        try { placeMapTags(); } catch (e) { console.warn("tag placement", e); }
+      });
+    }
+    function tpVisible(el) {
+      if (!el || !el.isConnected) return false;
+      const cs = getComputedStyle(el);
+      if (cs.display === "none" || cs.visibility === "hidden" || parseFloat(cs.opacity) === 0) return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0;
+    }
+    function tpRect(el, base) {
+      const r = el.getBoundingClientRect();
+      return { l: r.left - base.left, t: r.top - base.top, r: r.right - base.left, b: r.bottom - base.top };
+    }
+    function tpOverlapArea(a, b, gap) {
+      const w = Math.min(a.r, b.r + gap) - Math.max(a.l, b.l - gap);
+      const h = Math.min(a.b, b.b + gap) - Math.max(a.t, b.t - gap);
+      return w > 0 && h > 0 ? w * h : 0;
+    }
+    // Length of segment (x1,y1)-(x2,y2) inside rect r (Liang-Barsky).
+    function tpSegInRect(x1, y1, x2, y2, r) {
+      let t0 = 0, t1 = 1;
+      const dx = x2 - x1, dy = y2 - y1;
+      const clip = (p, q) => {
+        if (p === 0) return q >= 0;
+        const t = q / p;
+        if (p < 0) { if (t > t1) return false; if (t > t0) t0 = t; }
+        else { if (t < t0) return false; if (t < t1) t1 = t; }
+        return true;
+      };
+      if (!clip(-dx, x1 - r.l) || !clip(dx, r.r - x1) || !clip(-dy, y1 - r.t) || !clip(dy, r.b - y1)) return 0;
+      return Math.hypot(dx, dy) * (t1 - t0);
+    }
+    // Screen-space segments of the tracks (halos and the planned route excluded).
+    function tpTrackSegments(base) {
+      const segs = [];
+      map.eachLayer((layer) => {
+        if (!(layer instanceof L.Polyline) || layer instanceof L.Polygon) return;
+        if (layer === routeLine || layer === measureLine || !map.hasLayer(layer)) return;
+        const col = String((layer.options && layer.options.color) || "").toUpperCase();
+        if (col === String(PRE_TRACK_HALO).toUpperCase()) return;
+        const half = ((layer.options && layer.options.weight) || 3) / 2;
+        const walk = (arr) => {
+          if (!arr || !arr.length) return;
+          if (Array.isArray(arr[0]) || (arr[0] && arr[0].lat === undefined && typeof arr[0] === "object" && arr[0].length)) { arr.forEach(walk); return; }
+          let prev = null;
+          arr.forEach((ll) => {
+            const p = map.latLngToContainerPoint(ll);
+            if (prev) segs.push([prev.x, prev.y, p.x, p.y, half]);
+            prev = p;
+          });
+        };
+        walk(layer.getLatLngs());
+      });
+      return segs;
+    }
+    const TAG_POS_CLASSES = ["tag-above", "tag-below", "tag-right", "tag-ne", "tag-nw", "tag-se", "tag-sw"];
+    function placeMapTags() {
+      if (!map) return;
+      const cont = map.getContainer(), base = cont.getBoundingClientRect();
+      const size = map.getSize();
+      const view = { l: 0, t: 0, r: size.x, b: size.y };
+      // Obstacles: every marker (boat dot, FREYA markers, gybe and AIS dots, waypoint dots, milestone rings).
+      const obstacles = [];
+      cont.querySelectorAll(".leaflet-marker-pane .leaflet-marker-icon").forEach((ic) => {
+        if (ic.querySelector(".place-label") || ic.classList.contains("gb-label")) return;
+        // The temporary measure pin does not push other tags around; its own tag is placed separately.
+        if (ic.querySelector(".measure-pin")) return;
+        if (tpVisible(ic)) obstacles.push({ el: ic, rect: tpRect(ic, base) });
+      });
+      map.eachLayer((layer) => {
+        if (!(layer instanceof L.CircleMarker) || layer instanceof L.Circle) return;
+        const el = layer.getElement && layer.getElement();
+        if (el && tpVisible(el)) obstacles.push({ el, rect: tpRect(el, base) });
+      });
+      const tracks = tpTrackSegments(base);
+      // Tags.
+      const tags = [];
+      cont.querySelectorAll(".rival-tag").forEach((t) => {
+        if (!tpVisible(t)) return;
+        const icon = t.closest(".leaflet-marker-icon");
+        const host = t.parentElement;
+        let pr = 2;
+        if (host.classList.contains("boat-dot")) pr = 0;
+        else if (host.classList.contains("measure-pin")) pr = 4;
+        else if (!host.classList.contains("is-est") && !host.classList.contains("is-dr")) pr = 1;
+        tags.push({ kind: "div", el: t, icon, pr, measure: host.classList.contains("measure-pin") });
+      });
+      map.eachLayer((layer) => {
+        const tt = layer.getTooltip && layer.getTooltip();
+        if (!tt || !tt.options || !(tt.options.className || "").split(" ").includes("wp-label")) return;
+        const el = tt.getElement();
+        if (!el || !map.hasLayer(tt) || !tpVisible(el)) return;
+        const src = layer.getElement && layer.getElement();
+        tags.push({ kind: "wp", el, tt, icon: src, pr: 3, force: /^(WP0|GEORGE TOWN)/i.test(el.textContent.trim()) });
+      });
+
+      const apply = (tag, pos) => {
+        if (tag.kind === "div") {
+          TAG_POS_CLASSES.forEach((c) => tag.el.classList.toggle(c, c === "tag-" + pos));
+        } else {
+          const o = tag.tt.options;
+          if (tag.tt.__dvDefDir === undefined) { tag.tt.__dvDefDir = o.direction; tag.tt.__dvDefOff = o.offset; }
+          const g = 6;
+          const h = tag.el.offsetHeight || 12;
+          if (pos === "above") { o.direction = "top"; o.offset = [0, -g]; }
+          else if (pos === "below") { o.direction = "bottom"; o.offset = [0, g]; }
+          else if (pos === "right") { o.direction = "right"; o.offset = [g, 0]; }
+          else if (pos === "left") { o.direction = "left"; o.offset = [-g, 0]; }
+          else if (pos === "ne") { o.direction = "right"; o.offset = [g, -(h / 2 + g)]; }
+          else if (pos === "nw") { o.direction = "left"; o.offset = [-g, -(h / 2 + g)]; }
+          else if (pos === "se") { o.direction = "right"; o.offset = [g, h / 2 + g]; }
+          else if (pos === "sw") { o.direction = "left"; o.offset = [-g, h / 2 + g]; }
+          else { o.direction = tag.tt.__dvDefDir; o.offset = tag.tt.__dvDefOff; }
+          tag.tt.update();
+        }
+        tag.el.dataset.tagPos = pos;
+      };
+      const restoreWpDefault = (tag) => {
+        if (tag.kind !== "wp") return;
+        const o = tag.tt.options;
+        if (tag.tt.__dvDefDir !== undefined) { o.direction = tag.tt.__dvDefDir; o.offset = tag.tt.__dvDefOff; tag.tt.update(); }
+      };
+      // A waypoint label whose dot is off the map cannot be fixed by moving it: leave it at its default.
+      const wpOffMap = (tag) => {
+        if (tag.kind !== "wp" || !tag.icon) return false;
+        const r = tpRect(tag.icon, base);
+        return r.r < view.l || r.l > view.r || r.b < view.t || r.t > view.b;
+      };
+      const active = [];
+      tags.forEach((tag) => { if (wpOffMap(tag)) { restoreWpDefault(tag); tag.el.dataset.tagPos = "default"; } else active.push(tag); });
+      active.sort((a, b) => (a.pr - b.pr) || ((b.force ? 1 : 0) - (a.force ? 1 : 0)));
+
+      // Tie-break order only (used when no previous spot is among the tied spots).
+      const ORDER = ["left", "above", "below", "right", "ne", "nw", "se", "sw"];
+      const placed = [];
+      active.forEach((tag) => {
+        // Spot used on the previous render (for ties), or the tag's original default spot on the first render.
+        let prev = tag.el.dataset.tagPos;
+        if (!prev || prev === "default") prev = tag.kind === "wp" ? ({ left: "left", right: "right", top: "above", bottom: "below" }[tag.tt.__dvDefDir] || "right") : "left";
+        const score = {};
+        ORDER.forEach((pos) => {
+          apply(tag, pos);
+          const r = tpRect(tag.el, base);
+          let mk = 0, tr = 0;
+          placed.forEach((p) => { mk += tpOverlapArea(r, p, TAG_GAP); });
+          obstacles.forEach((o) => { if (o.el !== tag.icon) mk += tpOverlapArea(r, o.rect, TAG_GAP); });
+          const rb = { l: r.l - TAG_GAP, t: r.t - TAG_GAP, r: r.r + TAG_GAP, b: r.b + TAG_GAP };
+          tracks.forEach((s) => {
+            const box = { l: rb.l - s[4], t: rb.t - s[4], r: rb.r + s[4], b: rb.b + s[4] };
+            tr += tpSegInRect(s[0], s[1], s[2], s[3], box);
+          });
+          const vb = tag.measure ? measureBottom(base, view) : view.b;
+          const out = Math.max(0, view.l + TAG_EDGE - r.l) + Math.max(0, r.r - (view.r - TAG_EDGE))
+                    + Math.max(0, view.t + TAG_EDGE - r.t) + Math.max(0, r.b - (vb - TAG_EDGE));
+          if (tag.measure) {
+            // Measure tag: temporary and user-requested, so staying fully on screen comes first; it may cover other tags.
+            let mkTags = 0;
+            placed.forEach((p) => { mkTags += tpOverlapArea(r, p, TAG_GAP); });
+            score[pos] = out * W_MEASURE_EDGE + (mk - mkTags) * W_MARKER / 100 + mkTags * W_TRACK + tr * W_TRACK;
+          } else {
+            score[pos] = mk * W_MARKER + out * W_EDGE + tr * W_TRACK;
+          }
+        });
+        const min = Math.min(...ORDER.map((p) => score[p]));
+        const tied = ORDER.filter((p) => score[p] <= min + 1e-6);
+        const best = tied.includes(prev) ? prev : tied[0];
+        apply(tag, best);
+        if (tag.measure) clampMeasureTag(tag, base, view);
+        placed.push(tpRect(tag.el, base));
+      });
+    }
+
+    // Bottom limit for the measure tag: the map bottom, or the top of the wind legend, which is drawn over the map.
+    function measureBottom(base, view) {
+      let b = view.b;
+      document.querySelectorAll(".dv-wind-legend").forEach((lg) => {
+        const cs = getComputedStyle(lg);
+        if (cs.display === "none" || cs.visibility === "hidden") return;
+        const r = lg.getBoundingClientRect();
+        if (r.width <= 0 || r.height <= 0) return;
+        const top = r.top - base.top;
+        if (top > view.t && top < b && r.right - base.left > view.l && r.left - base.left < view.r) b = top;
+      });
+      return b;
+    }
+    // Measure tag: if no spot fits inside the map, shift the chosen spot so the tag is fully on screen.
+    function clampMeasureTag(tag, base, view) {
+      tag.el.style.removeProperty("--dv-clamp-x");
+      tag.el.style.removeProperty("--dv-clamp-y");
+      const r = tpRect(tag.el, base);
+      const pad = TAG_EDGE;
+      let dx = 0, dy = 0;
+      if (r.r - r.l <= view.r - view.l - 2 * pad) {
+        if (r.l < view.l + pad) dx = view.l + pad - r.l;
+        else if (r.r > view.r - pad) dx = view.r - pad - r.r;
+      } else dx = (view.l + view.r) / 2 - (r.l + r.r) / 2;
+      const vb = measureBottom(base, view);
+      if (r.b - r.t <= vb - view.t - 2 * pad) {
+        if (r.t < view.t + pad) dy = view.t + pad - r.t;
+        else if (r.b > vb - pad) dy = vb - pad - r.b;
+      } else dy = (view.t + vb) / 2 - (r.t + r.b) / 2;
+      if (Math.abs(dx) > 0.5) tag.el.style.setProperty("--dv-clamp-x", dx.toFixed(1) + "px");
+      if (Math.abs(dy) > 0.5) tag.el.style.setProperty("--dv-clamp-y", dy.toFixed(1) + "px");
+    }
+
+    function setupLeaflet(data, waypoints, preSegments) {
+      const wps = (waypoints && waypoints.length) ? waypoints : (data.route || []);
+      const route = wps.map((p) => [p.lat, p.lon]);
+      const track = (data.track || []).map((p) => [p.lat, p.lon]);
+      const live = data.live || {};
+      const boat = live.lat != null && live.lon != null ? [live.lat, live.lon] : (track.length ? track[track.length - 1] : null);
+
+      if (L.Control && L.Control.Zoom) {
+        L.Control.Zoom.prototype.options.zoomInTitle = _t("Zoom in");
+        L.Control.Zoom.prototype.options.zoomOutTitle = _t("Zoom out");
+      }
+      map = L.map("map", { scrollWheelZoom: false, worldCopyJump: false, zoomSnap: 0.25 });
+      window.__dvLeaflet = map;
+      document.dispatchEvent(new CustomEvent("dv-map-ready", { detail: { map: map, boat: boat } }));
+      duotoneLayer().addTo(map);
+
+      if (route.length) {
+        routeLine = L.polyline(route, { color: "#E2C79C", weight: 1.6, dashArray: "5 7", opacity: 0.9 }).addTo(map);
+        routeLine.bindPopup(_t("Planned route · La Palma to George Town"));
+      }
+      preTrackLayers = addPreCrossingTracks(map, preSegments);
+      const split0 = splitTrackByGaps(data);
+      if (split0.solid.length) {
+        trackLine = L.polyline(split0.solid, { color: "#E8FF00", weight: 3.5, opacity: 1 }).addTo(map);
+        trackLine.bindPopup(_t("Track so far"));
+      } else if (track.length > 1 && !split0.dotted.length) {
+        trackLine = L.polyline(track, { color: "#E8FF00", weight: 3.5, opacity: 1 }).addTo(map);
+        trackLine.bindPopup(_t("Track so far"));
+      }
+      syncGapDotLines(data);
+      addWaypointLayer(map, wps);
+      updateStormGateLeaflet(data);
+      placeLabel(map, [29.6, -46], _t("Atlantic Ocean"), "ocean");
+      placeLabel(map, [29.35, -17.9], _t("La Palma"), "", "-50%,-100%");
+      placeLabel(map, [26.2, -76.4], _t("Exumas"), "", "-50%,-100%");
+      if (boat) {
+        boatMarker = L.marker(boat, {
+          zIndexOffset: 600,
+          icon: L.divIcon({ className: "", iconSize: [20, 20], iconAnchor: [10, 10], html: '<div class="boat-dot"><b></b><i></i><span class="rival-tag">Discovolante · Nauta 70</span></div>' }),
+        }).addTo(map);
+      }
+
+      updateRivalLayers(data);
+      updateNeighbourLayers(data); updateLtsLayers(data);
+      updateStaleProjection(data);
+
+      routeBounds = route.length ? L.latLngBounds(route).pad(0.06) : (boat ? L.latLngBounds([boat, boat]).pad(0.4) : null);
+      if (boat) {
+        const pad = 0.45;
+        boatBounds = L.latLngBounds([boat[0] - pad, boat[1] - pad], [boat[0] + pad, boat[1] + pad]);
+        if (track.length > 1) boatBounds.extend(L.latLngBounds(track).pad(0.3));
+      }
+      // Default view on load (Sebi, 8 Dec 2026): the "Zoom to the boat" framing (zoom 8),
+      // one zoom level out (zoom 7), centred on Discovolante. Without a boat position the
+      // old whole-route view is used. The two buttons are unchanged.
+      const DEFAULT_BOAT_ZOOM = 7;
+      // Phones only: Discovolante sits ~86% across, so both left-side boat tags fit.
+      const PHONE_VIEW_OFFSET = -0.36;
+      function applyDefaultView(animate) {
+        if (boat) {
+          // Same horizontal offset as the "Zoom to the boat" button: Discovolante at ~42% across,
+          // so FREYA's name tags (usually south-south-west of her) fit on the right, also on mobile.
+          const Z = DEFAULT_BOAT_ZOOM, w = map.getSize().x;
+          // Phones: both boat tags sit left of their markers, so Discovolante is placed further right.
+          const phone = window.matchMedia("(max-width: 600px)").matches;
+          const centre = map.unproject(map.project(L.latLng(boat), Z).add([(phone ? PHONE_VIEW_OFFSET : 0.08) * w, 0]), Z);
+          map.setView(centre, Z, { animate: !!animate });
+        }
+        else if (routeBounds) map.fitBounds(routeBounds, { animate: !!animate });
+      }
+      applyDefaultView(false);
+
+      // ---- View stability --------------------------------------------------
+      // The map only changes view (a) on the first fit above, (b) when the visitor
+      // moves it, (c) via the two buttons. Nothing else may call setView/fitBounds.
+      // If the container size really changes (resize, rotation, layout shift) the
+      // current view is kept and every layer is re-projected, so the tiles, track,
+      // boat marker, waypoints and labels cannot drift apart.
+      let userMoved = false;
+      const mapEl = map.getContainer();
+      ["pointerdown", "wheel", "touchstart", "keydown"].forEach((t) =>
+        mapEl.addEventListener(t, () => { userMoved = true; }, { passive: true }));
+      ["btn-route", "btn-boat"].forEach((id) => $(id).addEventListener("click", () => { userMoved = true; }));
+
+      function reprojectOverlays() {
+        [routeLine, trackLine, rivalHalo, rivalLine].concat(preTrackLayers || []).forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
+      }
+      let syncQueued = false;
+      function syncMap(reason) {
+        if (syncQueued) return;
+        syncQueued = true;
+        requestAnimationFrame(() => {
+          syncQueued = false;
+          const w = mapEl.clientWidth, hgt = mapEl.clientHeight;
+          if (!w || !hgt) return;            // hidden: nothing to measure
+          const sz = map.getSize();
+          if (sz.x !== w || sz.y !== hgt) {
+            const center = map.getCenter(), zoom = map.getZoom();
+            map.invalidateSize({ animate: false, pan: false });
+            if (!userMoved && (boat || routeBounds)) applyDefaultView(false);
+            else map.setView(center, zoom, { animate: false, reset: true });
+          }
+          reprojectOverlays();
+        });
+      }
+      window.__dvMapSync = syncMap;
+      if (window.ResizeObserver) new ResizeObserver(() => syncMap("resize")).observe(mapEl);
+      window.addEventListener("load", () => syncMap("load"));
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncMap("fonts"));
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) syncMap("visible"); });
+      map.on("zoomend moveend", reprojectOverlays);
+
+      $("btn-route").addEventListener("click", () => { if (routeBounds) map.fitBounds(routeBounds); });
+      $("btn-boat").addEventListener("click", () => {
+        // Sebi's framing: fixed zoom 8, Discovolante at ~42% across and mid-height, so FREYA (usually
+        // a little south-south-west) lands below-left of her and both name tags fit on the right.
+        // Anchored on Discovolante whether or not FREYA has a recent fix.
+        const here = boatMarker ? boatMarker.getLatLng() : (boat ? L.latLng(boat) : null);
+        if (here) {
+          const Z = 8;
+          const w = map.getSize().x;
+          const centre = map.unproject(map.project(here, Z).add([0.08 * w, 0]), Z);
+          map.setView(centre, Z, { animate: true });
+        } else if (boatBounds) {
+          map.fitBounds(boatBounds);
+        }
+      });
+      map.on("click", () => map.scrollWheelZoom.enable());
+      setupMeasure();
+      map.on("zoomend moveend resize viewreset", scheduleTagPlacement);
+      if (window.ResizeObserver) new ResizeObserver(() => scheduleTagPlacement()).observe(mapEl);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => scheduleTagPlacement());
+      [0, 300, 1200, 3000].forEach((d) => setTimeout(scheduleTagPlacement, d));
+      scheduleTagPlacement();
+    }
+
+    function mercatorY(lat) {
+      const r = (Math.max(-85, Math.min(85, lat)) * Math.PI) / 180;
+      return Math.log(Math.tan(Math.PI / 4 + r / 2));
+    }
+    function project(lon, lat, bounds, box) {
+      const x = box.x + ((lon - bounds.west) / (bounds.east - bounds.west)) * box.w;
+      const y0 = mercatorY(bounds.north);
+      const y1 = mercatorY(bounds.south);
+      const y = box.y + ((mercatorY(lat) - y0) / (y1 - y0)) * box.h;
+      return { x, y };
+    }
+
+    function setupSvg(data, waypoints, preSegments) {
+      document.body.classList.add("no-leaflet");
+      const svg = $("svg-map");
+      const ink = svgVar("--ink");
+      const muted = svgVar("--muted");
+      const line = svgVar("--line");
+      const water = svgVar("--bg");
+      const land = svgVar("--paper");
+      const routeC = svgVar("--route");
+      const trackC = svgVar("--track");
+      const bounds = { west: -83, east: -11, south: 16.5, north: 32.5 };
+      const box = { x: 44, y: 22, w: 740, h: 300 };
+      const p = (lon, lat) => project(lon, lat, bounds, box);
+      const pts = (arr) => arr.map(([lon, lat]) => {
+        const q = p(lon, lat);
+        return q.x.toFixed(1) + "," + q.y.toFixed(1);
+      }).join(" ");
+
+      const landRings = [
+        [[-11,32.5],[-9.5,32.5],[-9.5,31],[-10.1,29.5],[-11.8,28.3],[-13.4,27.4],[-14.6,26.1],[-15.6,24.4],[-16.3,22.8],[-16.9,21],[-17.1,19.5],[-16.6,17.4],[-16.3,16.5],[-11,16.5]],
+        [[-83,32.5],[-81.4,32.5],[-81.4,30.4],[-81.4,28.6],[-80.4,25.6],[-80.15,25.15],[-81.4,24.55],[-82.2,25.3],[-82.8,27.6],[-83,29.8],[-83,32.5]],
+        [[-84.3,21.95],[-82.4,23.15],[-80.9,23.12],[-78.8,22.45],[-77.2,21.55],[-74.2,20.22],[-74.5,19.9],[-76.6,19.85],[-78.6,20.7],[-81.2,21.8],[-84.1,21.85]],
+        [[-74.45,19.9],[-72.2,19.95],[-69.9,19.65],[-68.35,18.7],[-68.65,18],[-71.15,17.5],[-72.5,18],[-74.3,18.35]],
+      ];
+
+      const wps = (waypoints && waypoints.length) ? waypoints : (data.route || []);
+      const route = wps.map((x) => [x.lon, x.lat]);
+      const track = (data.track || []).map((x) => [x.lon, x.lat]);
+      const live = data.live || {};
+      const ns = "http://www.w3.org/2000/svg";
+      const add = (tag, attrs) => {
+        const el = document.createElementNS(ns, tag);
+        for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+        svg.appendChild(el);
+        return el;
+      };
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      add("rect", { x: box.x, y: box.y, width: box.w, height: box.h, fill: water, stroke: line });
+      landRings.forEach((ring) => add("polygon", { points: pts(ring), fill: land, stroke: line, "stroke-width": "0.8" }));
+      [20, 25, 30].forEach((lat) => {
+        const a = p(bounds.west, lat), b = p(bounds.east, lat);
+        add("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: line, "stroke-width": "1" });
+        const t = add("text", { x: box.x - 6, y: a.y + 4, "text-anchor": "end", fill: muted, "font-size": "11", "font-family": "IBM Plex Mono, monospace" });
+        t.textContent = lat + "°N";
+      });
+      [-80, -70, -60, -50, -40, -30, -20].forEach((lon) => {
+        const a = p(lon, bounds.south);
+        add("line", { x1: a.x, y1: box.y, x2: a.x, y2: box.y + box.h, stroke: line, "stroke-width": "1" });
+        const t = add("text", { x: a.x, y: box.y + box.h + 14, "text-anchor": "middle", fill: muted, "font-size": "11", "font-family": "IBM Plex Mono, monospace" });
+        t.textContent = Math.abs(lon) + "°" + _t("W");
+      });
+      if (route.length) add("polyline", { points: pts(route), fill: "none", stroke: routeC, "stroke-width": "1.6", "stroke-dasharray": "6 5", "stroke-linejoin": "round", opacity: "0.75" });
+      add("clipPath", { id: "svg-map-clip" });
+      const clipRect = document.createElementNS(ns, "rect");
+      clipRect.setAttribute("x", String(box.x));
+      clipRect.setAttribute("y", String(box.y));
+      clipRect.setAttribute("width", String(box.w));
+      clipRect.setAttribute("height", String(box.h));
+      $("svg-map-clip").appendChild(clipRect);
+      const preC = svgVar("--track-pre") || "#D8C3A0";
+      const preHalo = svgVar("--track-pre-halo") || "#1A243F";
+      const preArr = [];
+      (preSegments || []).forEach((seg, i) => {
+        const arr = (seg.points || []).map((pt) => [pt[1], pt[0]]);
+        if (arr.length < 2) return;
+        preArr.push(arr);
+        add("polyline", { id: "svg-pretrack-halo-" + i, points: pts(arr), fill: "none", stroke: preHalo, "stroke-width": "5", "stroke-linejoin": "round", "stroke-linecap": "round", opacity: "0.65", "clip-path": "url(#svg-map-clip)" });
+        add("polyline", { id: "svg-pretrack-" + i, points: pts(arr), fill: "none", stroke: preC, "stroke-width": "2.8", "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#svg-map-clip)" });
+      });
+      preArr.forEach((arr, i) => {
+        if (i === preArr.length - 1) return;
+        const gap = [arr[arr.length - 1], preArr[i + 1][0]];
+        add("polyline", { id: "svg-pretrack-gap-" + i, points: pts(gap), fill: "none", stroke: preC, "stroke-width": "2.5", "stroke-dasharray": "1 6", "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#svg-map-clip)" });
+      });
+      const startPts = (preStartPath || []).map((pt) => [pt[1], pt[0]]);
+      if (startPts.length >= 2) {
+        add("polyline", { id: "svg-pretrack-start", points: pts(startPts), fill: "none", stroke: preC, "stroke-width": "2.5", "stroke-dasharray": "1 6", "stroke-linejoin": "round", "stroke-linecap": "round", "clip-path": "url(#svg-map-clip)" });
+      }
+      if (track.length > 1) add("polyline", { id: "svg-track", points: pts(track), fill: "none", stroke: trackC, "stroke-width": "2.8", "stroke-linejoin": "round" });
+      const placed = [];
+      wps.forEach((wp) => {
+        const q = p(wp.lon, wp.lat);
+        const dest = !!wp.destination || wp.id === "GEORGETOWN" || wp.label === "George Town";
+        const start = wp.id === "WP0";
+        add("circle", { cx: q.x, cy: q.y, r: dest || start ? "3.2" : "2.4", fill: land, stroke: routeC, "stroke-width": "1.2" });
+        const label = wp.label || wp.id || "";
+        const force = dest || start;
+        const clash = placed.some((s) => Math.hypot(q.x - s.x, q.y - s.y) < 22);
+        if (!label || (clash && !force)) return;
+        const anchor = dest || start ? "end" : "start";
+        const tx = dest || start ? q.x - 6 : q.x + 6;
+        const ty = q.y - 5;
+        const text = add("text", { x: tx, y: ty, "text-anchor": anchor, fill: ink, "font-size": "11", "font-family": "IBM Plex Mono, monospace", "font-weight": "650" });
+        text.textContent = label;
+        placed.push(q);
+      });
+      if (live.lat != null && live.lon != null) {
+        const b = p(live.lon, live.lat);
+        const cog = live.cogTrueDeg || 0;
+        const g = add("g", { id: "svg-boat", transform: "rotate(" + cog + " " + b.x + " " + b.y + ")" });
+        const poly = document.createElementNS(ns, "polygon");
+        const s = 8;
+        poly.setAttribute("points", b.x + "," + (b.y - s) + " " + (b.x + s * 0.72) + "," + (b.y + s * 0.7) + " " + b.x + "," + (b.y + s * 0.22) + " " + (b.x - s * 0.72) + "," + (b.y + s * 0.7));
+        poly.setAttribute("fill", trackC);
+        poly.setAttribute("stroke", land);
+        poly.setAttribute("stroke-width", "1.4");
+        g.appendChild(poly);
+      }
+      updateStormGateSvg(data);
+    }
+
+
+    const REFRESH_MS = 15 * 60 * 1000;
+    let lastFetchAt = 0;
+
+    function updateLiveMap(data) {
+      const live = data.live || {};
+      const trackLatLngs = (data.track || []).map((p) => [p.lat, p.lon]);
+      const boat = live.lat != null && live.lon != null ? [live.lat, live.lon] : (trackLatLngs.length ? trackLatLngs[trackLatLngs.length - 1] : null);
+
+      if (map) {
+        const splitU = splitTrackByGaps(data);
+        if (splitU.solid.length || trackLatLngs.length > 1) {
+          const segs = splitU.solid.length ? splitU.solid : (splitU.dotted.length ? [] : [trackLatLngs]);
+          if (trackLine) trackLine.setLatLngs(segs);
+          else if (segs.length) {
+            trackLine = L.polyline(segs, { color: "#E8FF00", weight: 3.5, opacity: 1 }).addTo(map);
+            trackLine.bindPopup(_t("Track so far"));
+          }
+        }
+        syncGapDotLines(data);
+        if (boat) {
+          if (boatMarker) {
+            boatMarker.setLatLng(boat);
+            updateMeasure();
+          } else {
+            boatMarker = L.marker(boat, {
+              zIndexOffset: 600,
+              icon: L.divIcon({ className: "", iconSize: [20, 20], iconAnchor: [10, 10], html: '<div class="boat-dot"><b></b><i></i><span class="rival-tag">Discovolante · Nauta 70</span></div>' }),
+            }).addTo(map);
+          }
+          const pad = 0.45;
+          boatBounds = L.latLngBounds([boat[0] - pad, boat[1] - pad], [boat[0] + pad, boat[1] + pad]);
+          if (trackLatLngs.length > 1) boatBounds.extend(L.latLngBounds(trackLatLngs).pad(0.3));
+        }
+        updateRivalLayers(data);
+        updateNeighbourLayers(data); updateLtsLayers(data);
+        updateStaleProjection(data);
+        updateStormGateLeaflet(data);
+        // Keep the visitor's view; just re-project overlays so they match the tiles.
+        try { if (trackLine) trackLine.redraw(); } catch (e) {}
+        if (window.__dvMapSync) window.__dvMapSync("data");
+        return;
+      }
+
+      const svg = $("svg-map");
+      if (!svg || !document.body.classList.contains("no-leaflet")) return;
+      const bounds = { west: -83, east: -11, south: 16.5, north: 32.5 };
+      const box = { x: 44, y: 22, w: 740, h: 300 };
+      const p = (lon, lat) => project(lon, lat, bounds, box);
+      const pts = (arr) => arr.map(([lon, lat]) => {
+        const q = p(lon, lat);
+        return q.x.toFixed(1) + "," + q.y.toFixed(1);
+      }).join(" ");
+      const track = (data.track || []).map((x) => [x.lon, x.lat]);
+      const trackC = svgVar("--track");
+      const land = svgVar("--paper");
+      const ns = "http://www.w3.org/2000/svg";
+      if (track.length > 1) {
+        let el = $("svg-track");
+        if (!el) {
+          el = document.createElementNS(ns, "polyline");
+          el.setAttribute("id", "svg-track");
+          el.setAttribute("fill", "none");
+          el.setAttribute("stroke", trackC);
+          el.setAttribute("stroke-width", "2.8");
+          el.setAttribute("stroke-linejoin", "round");
+          const boatEl = $("svg-boat");
+          if (boatEl) svg.insertBefore(el, boatEl);
+          else svg.appendChild(el);
+        }
+        el.setAttribute("points", pts(track));
+      }
+      if (live.lat != null && live.lon != null) {
+        const b = p(live.lon, live.lat);
+        const cog = live.cogTrueDeg || 0;
+        let g = $("svg-boat");
+        if (g) g.parentNode.removeChild(g);
+        g = document.createElementNS(ns, "g");
+        g.setAttribute("id", "svg-boat");
+        g.setAttribute("transform", "rotate(" + cog + " " + b.x + " " + b.y + ")");
+        const poly = document.createElementNS(ns, "polygon");
+        const s = 8;
+        poly.setAttribute("points", b.x + "," + (b.y - s) + " " + (b.x + s * 0.72) + "," + (b.y + s * 0.7) + " " + b.x + "," + (b.y + s * 0.22) + " " + (b.x - s * 0.72) + "," + (b.y + s * 0.7));
+        poly.setAttribute("fill", trackC);
+        poly.setAttribute("stroke", land);
+        poly.setAttribute("stroke-width", "1.4");
+        g.appendChild(poly);
+        svg.appendChild(g);
+      }
+      updateStaleProjection(data);
+      updateStormGateSvg(data);
+    }
+
+    // Logbook section toggle: same triangle button as Milestones / Daily.
+    // Default expanded. Other section toggles do not persist open/closed, so neither does this.
+    (function setupLogbookToggle() {
+      const btn = $("lb-toggle");
+      const panel = $("lb-panel");
+      const box = $("logbook");
+      if (!btn || !panel || !box) return;
+      function setOpen(open) {
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        panel.hidden = !open;
+        box.classList.toggle("is-collapsed", !open);
+      }
+      btn.addEventListener("click", function () {
+        setOpen(btn.getAttribute("aria-expanded") !== "true");
+      });
+      setOpen(btn.getAttribute("aria-expanded") !== "false");
+    })();
+
+    // ---- Crew logbook (Google Form -> logbook/logbook.json, built by fetch_logbook.py) ----
+    // Photos on (unveiled 4 Dec 2026): processed JPEGs in logbook/photos/.
+    const LOGBOOK_PHOTOS = true;
+    const DEPARTURE_MS = Date.parse("2026-12-02T08:30:00Z");
+    let logEntries = [];
+    let logLoaded = false;
+
+    function dayAtSea(utc) {
+      const t = Date.parse(utc || "");
+      if (!isFinite(t) || t < DEPARTURE_MS) return "";
+      // Same rule as refresh_family.py: Day 1 starts at departure, a new day every 24 hours.
+      return _t("Day {n}", { n: Math.max(1, Math.floor((t - DEPARTURE_MS) / 86400000) + 1) });
+    }
+    function logTime(e) {
+      return DV.when(e.utc, "clock");
+    }
+    function el(tag, cls, text) {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    function renderLogText(text) {
+      const p = el("p", "cl-text");
+      const src = text || "";
+      // Inline formatting: a same-page hash link (raw HTML, legacy notes), a web link written
+      // [label](https://...), and **bold**. Everything else stays plain text.
+      const re = /<a href="#([A-Za-z][\w:-]*)">([^<]*)<\/a>|\[([^\]\n]+)\]\((https?:\/\/[^\s()<>"]+)\)|\*\*([^*\n]+)\*\*/g;
+      let last = 0, m;
+      while ((m = re.exec(src))) {
+        if (m.index > last) p.appendChild(document.createTextNode(src.slice(last, m.index)));
+        if (m[1] !== undefined) {
+          const a = document.createElement("a");
+          a.href = "#" + m[1];
+          a.textContent = m[2];
+          a.className = "cl-inpage";
+          p.appendChild(a);
+        } else if (m[4] !== undefined) {
+          const a = document.createElement("a");
+          a.href = m[4];
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = m[3];
+          a.className = "cl-inpage cl-ext";
+          p.appendChild(a);
+        } else {
+          p.appendChild(el("strong", "cl-bold", m[5]));
+        }
+        last = re.lastIndex;
+      }
+      if (last < src.length) p.appendChild(document.createTextNode(src.slice(last)));
+      return p;
+    }
+    function renderLogbook() {
+      const wrap = $("crew-log");
+      const list = $("cl-list");
+      if (!logLoaded) { wrap.classList.add("hidden"); return; }
+      wrap.classList.remove("hidden");
+      list.textContent = "";
+      const n = logEntries.length;
+      $("cl-count").textContent = _t("Crew notes") + " \u00b7 " + n;
+      $("cl-box").classList.toggle("is-empty", n === 0);
+      logEntries.forEach((e) => {
+        const art = el("article", "cl-note");
+        if (e.id && /^[\w-]+$/.test(String(e.id))) art.id = "note-" + e.id;
+        art.appendChild(renderLogText(e.text || ""));
+        if (e._untranslated) art.appendChild(el("p", "cl-lang-note", _t("Original text in English; the Italian translation is on its way.")));
+        if (LOGBOOK_PHOTOS && Array.isArray(e.photos)) {
+          const ph = el("div", "cl-photos");
+          e.photos.forEach((p) => {
+            if (!p || !/^photos\/[\w.-]+\.jpg$/.test(p.src || "")) return;
+            const fig = document.createElement("figure");
+            fig.className = "cl-photo";
+            const a = document.createElement("a");
+            a.href = "logbook/" + p.src; a.target = "_blank"; a.rel = "noopener";
+            const img = document.createElement("img");
+            img.src = "logbook/" + p.src;
+            const alt = (p.alt && String(p.alt).trim()) || "";
+            img.alt = alt ? (DV.has(alt) ? _t(alt) : alt) : _t("Photo from {who}", { who: e.name ? (DV.has(e.name) ? _t(e.name) : e.name) : _t("the crew") });
+            img.loading = "lazy";
+            if (p.w && p.h) { img.width = p.w; img.height = p.h; }
+            a.appendChild(img);
+            fig.appendChild(a);
+            const credit = (p.credit && String(p.credit).trim()) || "";
+            if (credit) {
+              const cap = document.createElement("figcaption");
+              cap.className = "cl-photo-credit";
+              cap.textContent = DV.has(credit) ? _t(credit) : credit;
+              fig.appendChild(cap);
+            }
+            ph.appendChild(fig);
+          });
+          if (ph.childNodes.length) art.appendChild(ph);
+        }
+        const meta = el("p", "cl-meta");
+        meta.appendChild(el("strong", "cl-name", e.name ? (DV.has(e.name) ? _t(e.name) : e.name) : _t("Crew")));
+        const day = dayAtSea(e.utc);
+        if (day) { meta.appendChild(el("span", "cl-dot", "\u00b7")); meta.appendChild(el("span", "cl-day", day)); }
+        const when = logTime(e);
+        if (when) { meta.appendChild(el("span", "cl-dot", "\u00b7")); meta.appendChild(el("span", "cl-time", when)); }
+        const foot = el("div", "cl-foot");
+        foot.appendChild(meta);
+        art.appendChild(foot);
+        if (e.id && window.DVSocial) window.DVSocial.mount(art, String(e.id), foot);
+        list.appendChild(art);
+      });
+    }
+    // Italian (or other) text for each note comes from logbook/logbook.<lang>.json:
+    // { "entries": { "<id>": { "fp": "<fingerprint of the English text>", "text": "..." } } }.
+    // A translation is used only while its fingerprint matches the English note it
+    // belongs to; otherwise the note shows in English (with a small notice).
+    async function translateEntries(entries) {
+      if (DV.lang === "en") return entries;
+      let side = null;
+      try {
+        const r = await fetch("logbook/logbook." + DV.lang + ".json?t=" + Date.now(), { cache: "no-store" });
+        if (r.ok) side = await r.json();
+      } catch (err) { /* no sidecar yet */ }
+      const map = (side && side.entries) || {};
+      return entries.map((e) => {
+        const s = map[e.id];
+        if (s && typeof s.text === "string" && s.fp === DV.fp([e.text])) return Object.assign({}, e, { text: s.text });
+        return Object.assign({}, e, { _untranslated: true });
+      });
+    }
+    async function loadLogbook() {
+      try {
+        const res = await fetch("logbook/logbook.json?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const doc = await res.json();
+        logEntries = Array.isArray(doc.entries) ? doc.entries.filter((e) => e && typeof e.text === "string") : [];
+        logEntries = await translateEntries(logEntries);
+        logLoaded = true;
+        renderLogbook();
+        setupLogDrag();
+      } catch (err) { /* keep whatever is showing; stay hidden if never loaded */ }
+    }
+    // Desktop: click-and-drag scrolls the list (phones already scroll by touch).
+    // Ignore fine pointer movement so a short click can still select text.
+    function setupLogDrag() {
+      const box = $("cl-box");
+      if (!box || box.dataset.dragReady) return;
+      box.dataset.dragReady = "1";
+      let dragging = false, startY = 0, startScroll = 0, moved = false;
+      const THRESH = 6;
+      box.addEventListener("pointerdown", (ev) => {
+        if (ev.pointerType !== "mouse" || ev.button !== 0) return;
+        if (ev.target && ev.target.closest && ev.target.closest("a, button, input, textarea, select, label, .cl-social, .cl-shaka")) return;
+        dragging = true; moved = false;
+        startY = ev.clientY; startScroll = box.scrollTop;
+        box.classList.add("is-grabbing");
+      });
+      window.addEventListener("pointermove", (ev) => {
+        if (!dragging) return;
+        const dy = ev.clientY - startY;
+        if (!moved && Math.abs(dy) < THRESH) return;
+        if (!moved) {
+          moved = true;
+          try { box.setPointerCapture(ev.pointerId); } catch (err) {}
+        }
+        ev.preventDefault();
+        box.scrollTop = startScroll - dy;
+      }, { passive: false });
+      const stop = (ev) => {
+        if (!dragging) return;
+        dragging = false;
+        box.classList.remove("is-grabbing");
+        try { if (ev && ev.pointerId != null) box.releasePointerCapture(ev.pointerId); } catch (err) {}
+      };
+      window.addEventListener("pointerup", stop);
+      window.addEventListener("pointercancel", stop);
+    }
+
+    async function refreshLive() {
+      if (document.hidden) return;
+      try {
+        const data = await loadData();
+        lastFetchAt = Date.now();
+        renderText(data);
+        updateLiveMap(data);
+        await renderVisitors();
+        await loadLogbook();
+      } catch (err) { /* keep last good data */ }
+    }
+
+    function startAutoRefresh() {
+      setInterval(refreshLive, REFRESH_MS);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && lastFetchAt && (Date.now() - lastFetchAt >= REFRESH_MS)) refreshLive();
+      });
+    }
+
+    async function main() {
+      let data;
+      try { data = await loadData(); }
+      catch (err) {
+        $("error").classList.remove("hidden");
+        $("error").textContent = err.message || _t("Could not load the latest position.");
+        return;
+      }
+      lastFetchAt = Date.now();
+      const waypoints = await loadWaypoints(data.route);
+      const preSegments = await loadPreCrossing();
+      renderText(data);
+      await renderVisitors();
+      loadLogbook();
+      if (window.L && typeof L.map === "function") setupLeaflet(data, waypoints, preSegments);
+      else setupSvg(data, waypoints, preSegments);
+      $("btn-route").addEventListener("click", () => { if (!map) setupSvg(data, waypoints, preSegments); });
+      startAutoRefresh();
+    }
+    main();
+  </script>
+  <footer class="site-footer">
+    <div class="container grid12">
+      <div>
+        <p class="wm">Discovolante</p>
+        <p data-i18n>Position and conditions come from the boat. Arrival times are estimates, not a schedule. This page is for family and friends and is not for navigation.</p>
+      </div>
+      <div class="links">
+        <a href="index.html" data-i18n>Tracker</a><a href="history.html" data-i18n>History</a><a href="games.html" data-i18n>Games</a>
+      </div>
+    </div>
+  </footer>
+  <script src="articles.js"></script>
+  <script src="site-nav.js"></script>
+  <script src="noon.js?v=20261208-crewspeed" defer></script>
+  <script src="wind-overlay.js?v=20261210-lonrow5" defer></script>
+  <script src="routes.js?v=20261215-routes1" defer></script>
+  <script src="plane-track.js?v=20261216-ba253" defer></script>
+  <script src="briefing.js?v=20261214-expand" defer></script>
+  <script src="theme.js?v=20261203-darklive5" defer></script>
+  <script src="milestones-icons.js?v=20261209-farland" defer></script>
+  <script src="milestones.js?v=20261211-zonefix" defer></script>
+  <script src="sun-arc.js?v=20261203-darklive5" defer></script>
+  <script src="fuel.js?v=20261204-fuel4" defer></script>
+  <script src="map-hybrid-labels.js?v=hybrid-review" defer></script>
+</body>
+</html>

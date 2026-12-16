@@ -1,0 +1,1262 @@
+{
+ "version": 2,
+ "generatedUtc": "2026-12-16T13:02:13Z",
+ "bannerHours": 24,
+ "confettiSeconds": 10,
+ "departureUtc": "2026-12-02T08:30:00Z",
+ "basis": {
+  "totalNm": 3392.0,
+  "note": "Progress = distance made good from La Palma / (made good + DTG); halfway = progress 50%. Total is the planned route length.",
+  "madeGoodNm": 2166.9,
+  "runNm": 2638.5,
+  "dtgNm": 1474,
+  "progressPct": 59.51,
+  "speedKn": 7.7,
+  "zoneRule": "Ship's clock stays on UTC+0 for the whole crossing. Nautical zone meridians (standard 15° zones from Greenwich: UTC-2 from 22.5°W, UTC-3 from 37.5°W, UTC-4 from 52.5°W, UTC-5 from 67.5°W) are geographic markers only; the clocks on board do not change."
+ },
+ "engine": {
+  "source": "Manual engine-hour reports from Sebi or the captain (fuel log Engine reports). Victron VRM / Signal K charging detections are kept for information only",
+  "criterion": "From 15 Dec 2026 the engine-off streak ends only when an engine-hour report shows the hour meter increased; charging readings never reset it",
+  "state": "off",
+  "offSinceUtc": "2026-12-10T02:39:16Z",
+  "offHours": 154.38,
+  "lastSampleUtc": "2026-12-16T13:02:13Z",
+  "stale": false
+ },
+ "items": [
+  {
+   "id": "tropic-cancer",
+   "kind": "tropic",
+   "title": "Tropic of Cancer (23°26′N)",
+   "short": "Tropic of Cancer",
+   "lat": 23.4358,
+   "progressPct": 13.63,
+   "reached": true,
+   "bracketUtc": [
+    "2026-12-05T06:17:23Z",
+    "2026-12-05T06:39:19Z"
+   ],
+   "breakCount": 1,
+   "breaks": [
+    {
+     "lat": 23.4358,
+     "lon": -24.066455,
+     "utc": "2026-12-05T06:19:30Z"
+    }
+   ],
+   "detectedUtc": "2026-12-05T09:17:21Z",
+   "dtgNm": 2933,
+   "lon": -24.066455,
+   "runNm": 488.3,
+   "utc": "2026-12-05T06:19:30Z",
+   "positionText": "23°26.15'N 24°03.99'W",
+   "shipOffsetHours": 0
+  },
+  {
+   "id": "run1000",
+   "kind": "run",
+   "title": "1,000 nm sailed",
+   "short": "1,000 nm",
+   "thresholdNm": 1000.0,
+   "progressPct": 24.87,
+   "reached": true,
+   "breakCount": 2,
+   "breaks": [
+    {
+     "lat": 22.985436,
+     "lon": -31.758506,
+     "utc": "2026-12-07T23:57:15Z"
+    },
+    {
+     "bracketUtc": [
+      "2026-12-13T06:10:29Z",
+      "2026-12-13T06:20:09Z"
+     ],
+     "detectedUtc": "2026-12-14T14:12:56Z",
+     "dtgNm": 1866,
+     "lat": 18.208132,
+     "lon": -45.598532,
+     "runNm": 2000.0,
+     "utc": "2026-12-13T06:19:50Z"
+    }
+   ],
+   "detectedUtc": "2026-12-08T00:07:39Z",
+   "dtgNm": 2505,
+   "lat": 22.985436,
+   "lon": -31.758506,
+   "runNm": 1000.0,
+   "utc": "2026-12-07T23:57:15Z",
+   "positionText": "22°59.13'N 31°45.51'W",
+   "shipOffsetHours": 0
+  },
+  {
+   "id": "sail24",
+   "kind": "streak",
+   "title": "24 hours of pure sailing (no engine)",
+   "short": "24 h no engine",
+   "thresholdHours": 24.0,
+   "progressPct": 17.81,
+   "reached": true,
+   "breakCount": 7,
+   "breaks": [
+    {
+     "lat": 22.763965,
+     "lon": -26.735584,
+     "streakStartUtc": "2026-12-05T08:00:00Z",
+     "utc": "2026-12-06T08:00:00Z"
+    },
+    {
+     "lat": 19.042643,
+     "lon": -39.273555,
+     "ownerConfirmed": true,
+     "streakStartUtc": "2026-12-10T02:39:16Z",
+     "utc": "2026-12-11T02:39:16Z"
+    },
+    {
+     "dtgNm": 2484,
+     "lat": 19.679092,
+     "lon": -42.70446,
+     "runNm": 1767.6,
+     "streakStartUtc": "2026-12-11T02:39:16Z",
+     "utc": "2026-12-12T02:39:16Z"
+    },
+    {
+     "dtgNm": 2324,
+     "lat": 18.667991,
+     "lon": -45.317925,
+     "runNm": 1968.1,
+     "streakStartUtc": "2026-12-12T02:39:16Z",
+     "utc": "2026-12-13T02:39:16Z"
+    },
+    {
+     "dtgNm": 2156,
+     "lat": 15.781581,
+     "lon": -47.310884,
+     "runNm": 2177.0,
+     "streakStartUtc": "2026-12-13T02:39:16Z",
+     "utc": "2026-12-14T02:39:16Z"
+    },
+    {
+     "dtgNm": 1993,
+     "lat": 15.516077,
+     "lon": -50.154214,
+     "runNm": 2379.7,
+     "streakStartUtc": "2026-12-14T02:39:16Z",
+     "utc": "2026-12-15T02:39:16Z"
+    },
+    {
+     "dtgNm": 1532,
+     "lat": 14.880455,
+     "lon": -52.571568,
+     "runNm": 2558.3,
+     "streakStartUtc": "2026-12-15T02:39:16Z",
+     "utc": "2026-12-16T02:39:16Z"
+    }
+   ],
+   "detectedUtc": "2026-12-06T20:17:31Z",
+   "dtgNm": 2773,
+   "lat": 22.763965,
+   "lon": -26.735584,
+   "retroactive": true,
+   "runNm": 676.0,
+   "streakStartUtc": "2026-12-05T08:00:00Z",
+   "utc": "2026-12-06T08:00:00Z",
+   "positionText": "22°45.84'N 26°44.14'W",
+   "shipOffsetHours": 0
+  },
+  {
+   "id": "sail72",
+   "kind": "streak",
+   "title": "72 hours of pure sailing (no engine)",
+   "short": "72 h no engine",
+   "thresholdHours": 72.0,
+   "progressPct": 46.93,
+   "reached": true,
+   "breakCount": 1,
+   "breaks": [
+    {
+     "lat": 18.667991,
+     "lon": -45.317925,
+     "streakStartUtc": "2026-12-10T02:39:16Z",
+     "utc": "2026-12-13T02:39:16Z"
+    }
+   ],
+   "detectedUtc": "2026-12-15T11:34:33Z",
+   "dtgNm": 2324,
+   "lat": 18.667991,
+   "lon": -45.317925,
+   "runNm": 1968.1,
+   "streakStartUtc": "2026-12-10T02:39:16Z",
+   "utc": "2026-12-13T02:39:16Z",
+   "positionText": "18°40.08'N 45°19.08'W",
+   "shipOffsetHours": 0
+  },
+  {
+   "id": "zone-2",
+   "kind": "zone",
+   "title": "Entered nautical zone UTC-2 (22.50°W, ship stays on UTC)",
+   "short": "Nautical UTC-2",
+   "zoneLabel": "UTC-2",
+   "zoneOffset": -2,
+   "west": 22.5,
+   "progressPct": 10.98,
+   "reached": true,
+   "breakCount": 1,
+   "breaks": [
+    {
+     "lat": 24.119638,
+     "lon": -22.5,
+     "utc": "2026-12-04T16:49:14Z"
+    }
+   ],
+   "detectedUtc": "2026-12-11T12:21:12Z",
+   "dtgNm": 3028,
+   "lat": 24.119638,
+   "lon": -22.5,
+   "retroactive": true,
+   "runNm": 392.8,
+   "utc": "2026-12-04T16:49:14Z",
+   "zoneNote": "correction",
+   "positionText": "24°07.18'N 22°30.00'W",
+   "shipOffsetHours": 0
+  },
+  {
+   "id": "halfway",
+   "kind": "halfway",
+   "title": "Halfway (50% of the route)",
+   "short": "Halfway",
+   "thresholdNm": 1696.0,
+   "progressPct": 50.0,
+   "reached": true,
+   "basis": "progress = made good from La Palma / (made good + DTG); DTG along the route in use at the time (planned route before 13 Dec 2026 06:50 UTC, then the briefing route via the Storm Gate)",
+   "bracketUtc": [
+    "2026-12-13T16:46:54Z",
+    "2026-12-13T17:07:13Z"
+   ],
+   "breakCount": 1,
+   "breaks": [
+    {
+     "lat": 17.009048,
+     "lon": -46.565462,
+     "utc": "2026-12-13T16:53:48Z"
+    }
+   ],
+   "detectedUtc": "2026-12-14T13:47:04Z",
+   "dtgNm": 1734,
+   "lat": 17.009048,
+   "lon": -46.565462,
+   "madeGoodNm": 1734.4,
+   "retroactive": true,
+   "runNm": 2091.3,
+   "utc": "2026-12-13T16:53:48Z",
+   "positionText": "17°00.54'N 46°33.93'W",
+   "shipOffsetHours": 0
+  },
+  {
+   "id": "zone-3",
+   "kind": "zone",
+   "title": "Entered nautical zone UTC-3 (37.50°W, ship stays on UTC)",
+   "short": "Nautical UTC-3",
+   "zoneLabel": "UTC-3",
+   "zoneOffset": -3,
+   "west": 37.5,
+   "progressPct": 35.52,
+   "reached": true,
+   "breakCount": 1,
+   "breaks": [
+    {
+     "lat": 19.949488,
+     "lon": -37.5,
+     "utc": "2026-12-10T07:10:14Z"
+    }
+   ],
+   "detectedUtc": "2026-12-11T12:21:12Z",
+   "dtgNm": 2174,
+   "lat": 19.949488,
+   "lon": -37.5,
+   "retroactive": true,
+   "runNm": 1425.5,
+   "utc": "2026-12-10T07:10:14Z",
+   "zoneNote": "late",
+   "positionText": "19°56.97'N 37°30.00'W",
+   "shipOffsetHours": 0
+  },
+  {
+   "id": "dtg1000",
+   "kind": "dtg",
+   "title": "1,000 nm to go",
+   "short": "1,000 to go",
+   "thresholdNm": 1000.0,
+   "progressPct": 71.37,
+   "reached": false,
+   "etaUtc": "2026-12-19T02:48:14Z",
+   "toGoNm": 474,
+   "plannedPositionText": "21°47.63'N 58°21.03'W"
+  },
+  {
+   "id": "zone-4",
+   "kind": "zone",
+   "title": "Entered nautical zone UTC-4 (52.50°W, ship stays on UTC)",
+   "short": "Nautical UTC-4",
+   "zoneLabel": "UTC-4",
+   "zoneOffset": -4,
+   "west": 52.5,
+   "progressPct": 57.72,
+   "reached": true,
+   "breakCount": 1,
+   "breaks": [
+    {
+     "lat": 14.874093,
+     "lon": -52.5,
+     "utc": "2026-12-16T02:05:29Z"
+    }
+   ],
+   "detectedUtc": "2026-12-16T02:21:38Z",
+   "dtgNm": 1536,
+   "lat": 14.874093,
+   "lon": -52.5,
+   "runNm": 2554.1,
+   "utc": "2026-12-16T02:05:29Z",
+   "positionText": "14°52.45'N 52°30.00'W",
+   "shipOffsetHours": 0
+  },
+  {
+   "id": "sail7d",
+   "kind": "streak",
+   "title": "1 week of pure sailing (no engine)",
+   "short": "1 week no engine",
+   "thresholdHours": 168.0,
+   "progressPct": null,
+   "reached": false,
+   "engineState": "off",
+   "offHours": 154.38,
+   "offSinceUtc": "2026-12-10T02:39:16Z",
+   "stale": false,
+   "etaUtc": "2026-12-17T02:39:16Z",
+   "hoursLeft": 13.6
+  },
+  {
+   "id": "sail14d",
+   "kind": "streak",
+   "title": "2 weeks of pure sailing (no engine)",
+   "short": "2 weeks no engine",
+   "thresholdHours": 336.0,
+   "progressPct": null,
+   "reached": false,
+   "engineState": "off",
+   "offHours": 154.38,
+   "offSinceUtc": "2026-12-10T02:39:16Z",
+   "stale": false,
+   "etaUtc": "2026-12-24T02:39:16Z",
+   "hoursLeft": 181.6
+  },
+  {
+   "id": "zone-5",
+   "kind": "zone",
+   "title": "Entered nautical zone UTC-5 (67.50°W, ship stays on UTC)",
+   "short": "Nautical UTC-5",
+   "zoneLabel": "UTC-5",
+   "zoneOffset": -5,
+   "west": 67.5,
+   "progressPct": 84.11,
+   "reached": false,
+   "etaUtc": "2026-12-21T21:38:10Z",
+   "toGoNm": 987,
+   "plannedPositionText": "22°59.17'N 67°30.00'W"
+  },
+  {
+   "id": "speed10",
+   "kind": "speed",
+   "title": "Top speed 10 kn",
+   "short": "10 kn",
+   "thresholdKn": 10.0,
+   "ladder": true,
+   "progressPct": 5.47,
+   "reached": true,
+   "breakCount": 45,
+   "breaks": [
+    {
+     "lat": 26.042185,
+     "lon": -19.617455,
+     "nextSogKn": 7.4,
+     "peak": "single-fix",
+     "prevSogKn": 7.94,
+     "sogKn": 10.58,
+     "utc": "2026-12-03T13:22:21Z"
+    },
+    {
+     "dtgNm": 3064,
+     "lat": 24.377865,
+     "lon": -21.913568,
+     "nextSogKn": 9.4,
+     "peak": "single-fix",
+     "prevSogKn": 8.4,
+     "runNm": 357.1,
+     "sogKn": 10.0,
+     "utc": "2026-12-04T12:16:55Z"
+    },
+    {
+     "dtgNm": 3059,
+     "lat": 24.341923,
+     "lon": -21.995495,
+     "nextSogKn": 8.0,
+     "peak": "single-fix",
+     "prevSogKn": 9.4,
+     "runNm": 362.0,
+     "sogKn": 10.8,
+     "utc": "2026-12-04T12:50:05Z"
+    },
+    {
+     "dtgNm": 3055,
+     "lat": 24.31342,
+     "lon": -22.06194,
+     "nextSogKn": 8.53,
+     "peak": "single-fix",
+     "prevSogKn": 8.0,
+     "runNm": 366.0,
+     "sogKn": 10.0,
+     "utc": "2026-12-04T13:18:40Z"
+    },
+    {
+     "crewReported": true,
+     "dtgNm": 2699,
+     "lat": 22.535635,
+     "lon": -28.050901,
+     "peak": "crew-reported",
+     "runNm": 769.0,
+     "sogKn": 11.5,
+     "utc": "2026-12-06T20:00:00Z"
+    },
+    {
+     "dtgNm": 2679,
+     "lat": 22.636652,
+     "lon": -28.435348,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.4,
+     "runNm": 791.1,
+     "sogKn": 10.3,
+     "utc": "2026-12-06T22:36:10Z"
+    },
+    {
+     "dtgNm": 2665,
+     "lat": 22.718675,
+     "lon": -28.69881,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.59,
+     "runNm": 806.5,
+     "sogKn": 10.0,
+     "utc": "2026-12-07T00:20:24Z"
+    },
+    {
+     "dtgNm": 2658,
+     "lat": 22.769185,
+     "lon": -28.846268,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 7.7,
+     "runNm": 815.3,
+     "sogKn": 11.23,
+     "utc": "2026-12-07T01:18:18Z"
+    },
+    {
+     "dtgNm": 2653,
+     "lat": 22.806467,
+     "lon": -28.939225,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 9.3,
+     "runNm": 820.9,
+     "sogKn": 10.04,
+     "utc": "2026-12-07T01:55:30Z"
+    },
+    {
+     "dtgNm": 2650,
+     "lat": 22.830585,
+     "lon": -28.998113,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.69,
+     "runNm": 824.4,
+     "sogKn": 11.18,
+     "utc": "2026-12-07T02:18:20Z"
+    },
+    {
+     "dtgNm": 2644,
+     "lat": 22.878657,
+     "lon": -29.125437,
+     "nextSogKn": null,
+     "peak": "sustained",
+     "prevSogKn": 9.99,
+     "runNm": 832.0,
+     "sogKn": 10.0,
+     "utc": "2026-12-07T03:07:45Z"
+    },
+    {
+     "dtgNm": 2640,
+     "lat": 22.90724,
+     "lon": -29.199733,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.1,
+     "runNm": 836.5,
+     "sogKn": 10.3,
+     "utc": "2026-12-07T03:35:53Z"
+    },
+    {
+     "dtgNm": 2634,
+     "lat": 22.95848,
+     "lon": -29.32045,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.2,
+     "runNm": 843.9,
+     "sogKn": 10.31,
+     "utc": "2026-12-07T04:22:28Z"
+    },
+    {
+     "dtgNm": 2629,
+     "lat": 22.993922,
+     "lon": -29.412048,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 9.07,
+     "runNm": 849.3,
+     "sogKn": 10.6,
+     "utc": "2026-12-07T04:57:08Z"
+    },
+    {
+     "dtgNm": 2624,
+     "lat": 23.041352,
+     "lon": -29.534238,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.37,
+     "runNm": 856.7,
+     "sogKn": 10.2,
+     "utc": "2026-12-07T05:43:18Z"
+    },
+    {
+     "dtgNm": 2609,
+     "lat": 23.174117,
+     "lon": -29.834233,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 9.07,
+     "runNm": 875.1,
+     "sogKn": 10.31,
+     "utc": "2026-12-07T07:44:35Z"
+    },
+    {
+     "dtgNm": 2600,
+     "lat": 23.291417,
+     "lon": -30.056987,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 7.6,
+     "runNm": 889.2,
+     "sogKn": 10.0,
+     "utc": "2026-12-07T09:20:34Z"
+    },
+    {
+     "dtgNm": 2597,
+     "lat": 23.330155,
+     "lon": -30.127225,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.05,
+     "runNm": 893.8,
+     "sogKn": 10.5,
+     "utc": "2026-12-07T09:50:19Z"
+    },
+    {
+     "crewReported": true,
+     "dtgNm": 2588,
+     "lat": 23.44484,
+     "lon": -30.33128,
+     "peak": "crew-reported",
+     "runNm": 906.9,
+     "sogKn": 14.0,
+     "utc": "2026-12-07T11:18:00Z"
+    },
+    {
+     "dtgNm": 2412,
+     "lat": 22.074032,
+     "lon": -33.216262,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.91,
+     "runNm": 1097.8,
+     "sogKn": 10.5,
+     "utc": "2026-12-08T13:27:38Z"
+    },
+    {
+     "dtgNm": 2362,
+     "lat": 21.42304,
+     "lon": -34.041847,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 9.18,
+     "runNm": 1158.2,
+     "sogKn": 10.04,
+     "utc": "2026-12-08T20:50:59Z"
+    },
+    {
+     "dtgNm": 2333,
+     "lat": 20.574202,
+     "lon": -34.97087,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 7.8,
+     "runNm": 1235.1,
+     "sogKn": 10.21,
+     "utc": "2026-12-09T05:39:38Z"
+    },
+    {
+     "dtgNm": 2333,
+     "lat": 20.16783,
+     "lon": -35.924825,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 9.1,
+     "runNm": 1304.0,
+     "sogKn": 10.31,
+     "utc": "2026-12-09T14:08:48Z"
+    },
+    {
+     "dtgNm": 2003,
+     "lat": 19.13128,
+     "lon": -40.866005,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 6.0,
+     "runNm": 1657.6,
+     "sogKn": 11.0,
+     "utc": "2026-12-11T13:51:10Z"
+    },
+    {
+     "dtgNm": 1926,
+     "lat": 19.488847,
+     "lon": -42.169763,
+     "nextSogKn": null,
+     "peak": "sustained",
+     "prevSogKn": 9.7,
+     "runNm": 1735.1,
+     "sogKn": 10.1,
+     "utc": "2026-12-11T22:51:22Z"
+    },
+    {
+     "dtgNm": 1919,
+     "lat": 19.529975,
+     "lon": -42.287572,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.3,
+     "runNm": 1742.2,
+     "sogKn": 10.04,
+     "utc": "2026-12-11T23:39:23Z"
+    },
+    {
+     "dtgNm": 1813,
+     "lat": 20.14488,
+     "lon": -44.064387,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 9.3,
+     "runNm": 1854.1,
+     "sogKn": 11.2,
+     "utc": "2026-12-12T13:06:14Z"
+    },
+    {
+     "dtgNm": 1865,
+     "lat": 18.152202,
+     "lon": -45.637528,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.6,
+     "runNm": 2004.0,
+     "sogKn": 10.6,
+     "utc": "2026-12-13T06:48:10Z"
+    },
+    {
+     "dtgNm": 1770,
+     "lat": 17.96801,
+     "lon": -45.77277,
+     "nextSogKn": 7.6,
+     "peak": "single-fix",
+     "prevSogKn": 8.6,
+     "runNm": 2017.5,
+     "sogKn": 14.42,
+     "utc": "2026-12-13T08:19:56Z"
+    },
+    {
+     "dtgNm": 1882,
+     "lat": 17.840202,
+     "lon": -45.876923,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 9.18,
+     "runNm": 2027.2,
+     "sogKn": 10.2,
+     "utc": "2026-12-13T09:26:13Z"
+    },
+    {
+     "dtgNm": 1750,
+     "lat": 17.492792,
+     "lon": -46.192248,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 9.23,
+     "runNm": 2055.0,
+     "sogKn": 10.1,
+     "utc": "2026-12-13T12:36:35Z"
+    },
+    {
+     "dtgNm": 1741,
+     "lat": 17.259447,
+     "lon": -46.398087,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 7.99,
+     "runNm": 2073.5,
+     "sogKn": 10.6,
+     "utc": "2026-12-13T14:51:56Z"
+    },
+    {
+     "dtgNm": 1737,
+     "lat": 17.136687,
+     "lon": -46.489122,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 9.8,
+     "runNm": 2082.5,
+     "sogKn": 10.6,
+     "utc": "2026-12-13T15:51:32Z"
+    },
+    {
+     "dtgNm": 1745,
+     "lat": 16.34511,
+     "lon": -47.025515,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 9.5,
+     "runNm": 2139.3,
+     "sogKn": 10.3,
+     "utc": "2026-12-13T22:31:39Z"
+    },
+    {
+     "dtgNm": 1743,
+     "lat": 16.238505,
+     "lon": -47.076705,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.0,
+     "runNm": 2146.4,
+     "sogKn": 10.69,
+     "utc": "2026-12-13T23:17:41Z"
+    },
+    {
+     "dtgNm": 1745,
+     "lat": 14.983777,
+     "lon": -47.779713,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.53,
+     "runNm": 2232.3,
+     "sogKn": 10.2,
+     "utc": "2026-12-14T09:02:13Z"
+    },
+    {
+     "dtgNm": 1724,
+     "lat": 14.946017,
+     "lon": -48.148075,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.53,
+     "runNm": 2257.9,
+     "sogKn": 10.2,
+     "utc": "2026-12-14T12:04:38Z"
+    },
+    {
+     "dtgNm": 1720,
+     "lat": 14.965847,
+     "lon": -48.225782,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 9.5,
+     "runNm": 2262.6,
+     "sogKn": 10.21,
+     "utc": "2026-12-14T12:35:18Z"
+    },
+    {
+     "dtgNm": 1705,
+     "lat": 15.021422,
+     "lon": -48.477613,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 9.56,
+     "runNm": 2277.5,
+     "sogKn": 10.3,
+     "utc": "2026-12-14T14:12:56Z"
+    },
+    {
+     "dtgNm": 2036,
+     "lat": 15.303845,
+     "lon": -49.638013,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.75,
+     "runNm": 2347.0,
+     "sogKn": 10.04,
+     "utc": "2026-12-14T22:36:50Z"
+    },
+    {
+     "dtgNm": 1961,
+     "lat": 15.6035,
+     "lon": -50.796842,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 7.4,
+     "runNm": 2417.4,
+     "sogKn": 10.0,
+     "utc": "2026-12-15T07:32:20Z"
+    },
+    {
+     "dtgNm": 1955,
+     "lat": 15.613187,
+     "lon": -50.901002,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 7.34,
+     "runNm": 2423.4,
+     "sogKn": 11.1,
+     "utc": "2026-12-15T08:16:53Z"
+    },
+    {
+     "dtgNm": 1951,
+     "lat": 15.61359,
+     "lon": -50.99328,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.53,
+     "runNm": 2428.8,
+     "sogKn": 10.96,
+     "utc": "2026-12-15T08:52:48Z"
+    },
+    {
+     "dtgNm": 1915,
+     "lat": 15.217897,
+     "lon": -51.48481,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.2,
+     "runNm": 2476.9,
+     "sogKn": 10.5,
+     "utc": "2026-12-15T15:48:52Z"
+    },
+    {
+     "dtgNm": 1480,
+     "lat": 14.934912,
+     "lon": -53.640473,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "prevSogKn": 8.2,
+     "runNm": 2620.5,
+     "sogKn": 10.0,
+     "utc": "2026-12-16T10:23:15Z"
+    }
+   ],
+   "detectedUtc": "2026-12-03T20:39:16Z",
+   "dtgNm": 3221,
+   "lat": 26.042185,
+   "lon": -19.617455,
+   "nextSogKn": 7.4,
+   "peak": "single-fix",
+   "prevSogKn": 7.94,
+   "runNm": 192.3,
+   "sogKn": 10.58,
+   "utc": "2026-12-03T13:22:21Z",
+   "positionText": "26°02.53'N 19°37.05'W",
+   "shipOffsetHours": 0
+  },
+  {
+   "id": "speed11_5",
+   "kind": "speed",
+   "title": "Top speed 11.5 kn",
+   "short": "11.5 kn",
+   "thresholdKn": 11.5,
+   "ladder": true,
+   "progressPct": 19.82,
+   "reached": true,
+   "breakCount": 3,
+   "breaks": [
+    {
+     "lat": 22.535635,
+     "lon": -28.050901,
+     "peak": "crew-reported",
+     "sogKn": 11.5,
+     "utc": "2026-12-06T20:00:00Z"
+    },
+    {
+     "crewReported": true,
+     "dtgNm": 2588,
+     "lat": 23.44484,
+     "lon": -30.33128,
+     "peak": "crew-reported",
+     "runNm": 906.9,
+     "sogKn": 14.0,
+     "utc": "2026-12-07T11:18:00Z"
+    },
+    {
+     "dtgNm": 1770,
+     "lat": 17.96801,
+     "lon": -45.77277,
+     "nextSogKn": 7.6,
+     "peak": "single-fix",
+     "prevSogKn": 8.6,
+     "runNm": 2017.5,
+     "sogKn": 14.42,
+     "utc": "2026-12-13T08:19:56Z"
+    }
+   ],
+   "crewReported": true,
+   "detectedUtc": "2026-12-06T20:05:06Z",
+   "dtgNm": 2699,
+   "lat": 22.535635,
+   "lon": -28.050901,
+   "noPost": true,
+   "peak": "crew-reported",
+   "runNm": 769.0,
+   "skippedSteps": [
+    11.0
+   ],
+   "sogKn": 11.5,
+   "utc": "2026-12-06T20:00:00Z",
+   "positionText": "22°32.14'N 28°03.05'W",
+   "shipOffsetHours": 0
+  },
+  {
+   "id": "speed14",
+   "kind": "speed",
+   "title": "Top speed 14 kn",
+   "short": "14 kn",
+   "thresholdKn": 14.0,
+   "ladder": true,
+   "progressPct": 22.38,
+   "reached": true,
+   "breakCount": 2,
+   "breaks": [
+    {
+     "lat": 23.44484,
+     "lon": -30.33128,
+     "peak": "crew-reported",
+     "sogKn": 14.0,
+     "utc": "2026-12-07T11:18:00Z"
+    },
+    {
+     "dtgNm": 1770,
+     "lat": 17.96801,
+     "lon": -45.77277,
+     "nextSogKn": 7.6,
+     "peak": "single-fix",
+     "prevSogKn": 8.6,
+     "runNm": 2017.5,
+     "sogKn": 14.42,
+     "utc": "2026-12-13T08:19:56Z"
+    }
+   ],
+   "crewReported": true,
+   "detectedUtc": "2026-12-07T11:23:57Z",
+   "dtgNm": 2588,
+   "lat": 23.44484,
+   "lon": -30.33128,
+   "peak": "crew-reported",
+   "runNm": 906.9,
+   "skippedSteps": [
+    12.0,
+    12.5,
+    13.0,
+    13.5
+   ],
+   "sogKn": 14.0,
+   "utc": "2026-12-07T11:18:00Z",
+   "positionText": "23°26.69'N 30°19.88'W",
+   "shipOffsetHours": 0
+  },
+  {
+   "id": "orcas-dodged",
+   "kind": "manual",
+   "title": "Orcas dodged in the Strait",
+   "short": "Orcas dodged",
+   "oneOff": true,
+   "retroactive": true,
+   "reached": true,
+   "progressPct": null,
+   "utc": "2026-11-24T12:04:30Z",
+   "lat": 35.879061,
+   "lon": -5.962206,
+   "detectedUtc": "2026-12-06T10:22:33Z",
+   "breakCount": 1,
+   "breaks": [
+    {
+     "lat": 35.879061,
+     "lon": -5.962206,
+     "utc": "2026-11-24T12:04:30Z"
+    }
+   ],
+   "positionText": "35°52.74'N 5°57.73'W",
+   "shipOffsetHours": 0
+  },
+  {
+   "id": "furthest-land",
+   "kind": "furthest-land",
+   "title": "Furthest point from land",
+   "short": "Furthest from land",
+   "reached": true,
+   "basis": "recorded track maximum of the distance to the nearest land (Natural Earth 10 m), awarded once the distance had dropped 10 nm below it",
+   "breakCount": 1,
+   "breaks": [
+    {
+     "lat": 19.825576,
+     "lon": -43.077791,
+     "utc": "2026-12-12T05:27:50Z"
+    }
+   ],
+   "detectedUtc": "2026-12-12T07:26:35Z",
+   "dtgNm": 1871,
+   "eastLand": {
+    "distNm": 1021.5,
+    "lat": 17.05524,
+    "lon": -25.36042,
+    "name": "Santo Antão, Cape Verde"
+   },
+   "landDistNm": 1021.2,
+   "lat": 19.825576,
+   "lon": -43.077791,
+   "plannedLandDistNm": 1042.5,
+   "plannedLat": 21.137377,
+   "plannedLon": -43.252453,
+   "runNm": 1790.6,
+   "utc": "2026-12-12T05:27:50Z",
+   "westLand": {
+    "distNm": 1021.2,
+    "lat": 13.16039,
+    "lon": -59.42691,
+    "name": "Barbados"
+   },
+   "positionText": "19°49.53'N 43°04.67'W",
+   "shipOffsetHours": 0,
+   "progressPct": 44.16
+  }
+ ],
+ "demo": {
+  "run1000": {
+   "lat": 21.74902,
+   "lon": -33.5098,
+   "shipOffsetHours": 0,
+   "positionText": "21°44.94'N 33°30.59'W",
+   "progressPct": 29.48,
+   "runNm": 1000.0,
+   "dtgNm": 2392
+  },
+  "sail24": {
+   "lat": 23.56166,
+   "lon": -24.58538,
+   "shipOffsetHours": 0,
+   "positionText": "23°33.70'N 24°35.12'W",
+   "progressPct": 14.15,
+   "runNm": 480.0,
+   "dtgNm": 2912
+  },
+  "sail72": {
+   "lat": 22.03483,
+   "lon": -30.65166,
+   "shipOffsetHours": 0,
+   "positionText": "22°02.09'N 30°39.10'W",
+   "progressPct": 24.76,
+   "runNm": 840.0,
+   "dtgNm": 2552
+  },
+  "zone-2": {
+   "lat": 25.12673,
+   "lon": -22.5,
+   "shipOffsetHours": 0,
+   "positionText": "25°07.60'N 22°30.00'W",
+   "progressPct": 9.82,
+   "runNm": 333.2,
+   "dtgNm": 3059
+  },
+  "halfway": {
+   "lat": 21.0033,
+   "lon": -45.93409,
+   "shipOffsetHours": 0,
+   "positionText": "21°00.20'N 45°56.05'W",
+   "progressPct": 50.0,
+   "runNm": 1696.0,
+   "dtgNm": 1696
+  },
+  "zone-3": {
+   "lat": 21.425,
+   "lon": -37.5,
+   "shipOffsetHours": 0,
+   "positionText": "21°25.50'N 37°30.00'W",
+   "progressPct": 36.07,
+   "runNm": 1223.4,
+   "dtgNm": 2169
+  },
+  "dtg1000": {
+   "lat": 21.79382,
+   "lon": -58.35052,
+   "shipOffsetHours": 0,
+   "positionText": "21°47.63'N 58°21.03'W",
+   "progressPct": 70.52,
+   "runNm": 2392.0,
+   "dtgNm": 1000
+  },
+  "zone-4": {
+   "lat": 21.325,
+   "lon": -52.5,
+   "shipOffsetHours": 0,
+   "positionText": "21°19.50'N 52°30.00'W",
+   "progressPct": 60.85,
+   "runNm": 2063.9,
+   "dtgNm": 1328
+  },
+  "sail7d": {
+   "lat": 21.12466,
+   "lon": -43.50677,
+   "shipOffsetHours": 0,
+   "positionText": "21°07.48'N 43°30.41'W",
+   "progressPct": 45.99,
+   "runNm": 1560.0,
+   "dtgNm": 1832
+  },
+  "sail14d": {
+   "lat": 22.77493,
+   "lon": -65.97949,
+   "shipOffsetHours": 0,
+   "positionText": "22°46.50'N 65°58.77'W",
+   "progressPct": 83.14,
+   "runNm": 2820.0,
+   "dtgNm": 572
+  },
+  "zone-5": {
+   "lat": 22.98611,
+   "lon": -67.5,
+   "shipOffsetHours": 0,
+   "positionText": "22°59.17'N 67°30.00'W",
+   "progressPct": 85.64,
+   "runNm": 2905.0,
+   "dtgNm": 487
+  },
+  "speed10": {
+   "lat": 24.20123,
+   "lon": -23.73318,
+   "shipOffsetHours": 0,
+   "positionText": "24°12.07'N 23°43.99'W",
+   "progressPct": 12.38,
+   "runNm": 420.0,
+   "dtgNm": 2972,
+   "sogKn": 10.6,
+   "peak": "single-fix"
+  },
+  "speed11": {
+   "lat": 23.72156,
+   "lon": -24.37233,
+   "shipOffsetHours": 0,
+   "positionText": "23°43.29'N 24°22.34'W",
+   "progressPct": 13.71,
+   "runNm": 465.0,
+   "dtgNm": 2927,
+   "sogKn": 11.2,
+   "peak": "single-fix"
+  },
+  "speed11_5": {
+   "lat": 23.24188,
+   "lon": -25.01148,
+   "shipOffsetHours": 0,
+   "positionText": "23°14.51'N 25°00.69'W",
+   "progressPct": 15.04,
+   "runNm": 510.0,
+   "dtgNm": 2882,
+   "sogKn": 11.7,
+   "peak": "single-fix"
+  },
+  "speed12": {
+   "lat": 22.7622,
+   "lon": -25.65063,
+   "shipOffsetHours": 0,
+   "positionText": "22°45.73'N 25°39.04'W",
+   "progressPct": 16.36,
+   "runNm": 555.0,
+   "dtgNm": 2837,
+   "sogKn": 12.2,
+   "peak": "single-fix"
+  },
+  "speed12_5": {
+   "lat": 22.46356,
+   "lon": -26.36445,
+   "shipOffsetHours": 0,
+   "positionText": "22°27.81'N 26°21.87'W",
+   "progressPct": 17.69,
+   "runNm": 600.0,
+   "dtgNm": 2792,
+   "sogKn": 12.7,
+   "peak": "single-fix"
+  },
+  "speed13": {
+   "lat": 22.38317,
+   "lon": -27.1683,
+   "shipOffsetHours": 0,
+   "positionText": "22°22.99'N 27°10.10'W",
+   "progressPct": 19.02,
+   "runNm": 645.0,
+   "dtgNm": 2747,
+   "sogKn": 13.2,
+   "peak": "single-fix"
+  },
+  "speed13_5": {
+   "lat": 22.30278,
+   "lon": -27.97215,
+   "shipOffsetHours": 0,
+   "positionText": "22°18.17'N 27°58.33'W",
+   "progressPct": 20.34,
+   "runNm": 690.0,
+   "dtgNm": 2702,
+   "sogKn": 13.7,
+   "peak": "single-fix"
+  },
+  "speed14": {
+   "lat": 22.2224,
+   "lon": -28.776,
+   "shipOffsetHours": 0,
+   "positionText": "22°13.34'N 28°46.56'W",
+   "progressPct": 21.67,
+   "runNm": 735.0,
+   "dtgNm": 2657,
+   "sogKn": 14.2,
+   "peak": "single-fix"
+  },
+  "furthest-land": {
+   "lat": 21.137377,
+   "lon": -43.252453,
+   "shipOffsetHours": 0,
+   "positionText": "21°08.24'N 43°15.15'W",
+   "progressPct": 45.57,
+   "landDistNm": 1042.5,
+   "eastLand": {
+    "name": "Santo Antão, Cape Verde",
+    "distNm": 1042.9,
+    "lat": 17.05524,
+    "lon": -25.36042
+   },
+   "westLand": {
+    "name": "Barbados",
+    "distNm": 1042.5,
+    "lat": 13.16039,
+    "lon": -59.42691
+   }
+  }
+ }
+}

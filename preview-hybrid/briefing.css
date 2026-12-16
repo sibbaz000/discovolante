@@ -1,0 +1,443 @@
+/* Current morning or evening weather briefing, below the noon report.
+ * Same header typography as .noon (eyebrow .label + .display title).
+ * Lives on the page background so light and dark both stay readable.
+ * Navy text on any lime. Wind figures and wave figures are coloured;
+ * a lime box (navy type) marks a value over 25 kn sustained, 33 kn gusts
+ * or 3 m seas.
+ */
+.briefing {
+  margin-top: clamp(28px, 4vw, 48px);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.briefing[hidden] { display: none; }
+.briefing > .label { margin: 0; color: var(--ink); }
+.briefing h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  margin: 0;
+  font-size: clamp(40px, 5vw, 76px);
+  color: var(--ink);
+}
+.briefing-updated {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.briefing-timeline {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.briefing-header {
+  font-family: var(--sans);
+  font-size: clamp(17px, 1.5vw, 20px);
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 8px 0 0;
+  color: var(--ink);
+}
+.briefing-sec { margin-top: 22px; }
+.briefing-sec-h {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 8px;
+}
+.briefing-ico {
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 18px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+.briefing-sec-title {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.briefing-sec ul {
+  margin: 0;
+  padding: 0 0 0 1.15em;
+}
+.briefing-sec li {
+  font-family: var(--sans);
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.5;
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+.briefing-sec li:last-child { margin-bottom: 0; }
+.briefing-advisory {
+  margin-top: 24px;
+  padding: 14px 16px;
+  background: var(--yellow);
+  color: #1A243F;
+}
+.briefing-advisory .briefing-sec-title,
+.briefing-advisory p {
+  color: #1A243F;
+}
+.briefing-advisory p {
+  font-family: var(--sans);
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+html.theme-dark .briefing-advisory,
+html.theme-dark .briefing-advisory .briefing-sec-title,
+html.theme-dark .briefing-advisory p {
+  color: #1A243F;
+}
+
+/* Light: wind and waves #20CC00 (navy #1A243F on the lime advisory). Dark: both use the site yellow
+   accent (--yellow / #E8FF00). Near-limit figures go orange (no box).
+   Over-limit = #FF2226 box, white bold type, no border, all themes. */
+.briefing .wx-wind {
+  color: #20CC00;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.briefing .wx-wave {
+  color: #20CC00;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.briefing .wx-near { color: #B34700; }
+.briefing .wx-over {
+  background: #FF2226;
+  color: #fff;
+  font-weight: 700;
+  padding: 0.07em 0.28em;
+  margin: 0 0.04em;
+  border: 0;
+  box-shadow: none;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+html.theme-dark .briefing .wx-wind,
+html.theme-dark .briefing .wx-wave { color: var(--yellow); }
+html.theme-dark .briefing .wx-near { color: #FF8A1A; }
+html.theme-dark .briefing .wx-over {
+  background: #FF2226;
+  color: #fff;
+  font-weight: 700;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Advisory stays lime for body type; in-limit figures keep the darker
+   colours (not yellow type on yellow). Over-limit boxes are the same
+   red + white bold as everywhere else (no navy/lime inversion). */
+.briefing-advisory .wx-wind,
+html.theme-dark .briefing-advisory .wx-wind { color: #1A243F; }
+.briefing-advisory .wx-wave,
+html.theme-dark .briefing-advisory .wx-wave { color: #1A243F; }
+.briefing-advisory .wx-near,
+html.theme-dark .briefing-advisory .wx-near { color: #B34700; }
+.briefing-advisory .wx-over,
+html.theme-dark .briefing-advisory .wx-over {
+  background: #FF2226;
+  color: #fff;
+  font-weight: 700;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Addendum section heading (e.g. "Addendum, 9 Dec, 12:05 UTC: ..."): red banner (#FF2226, the over-25 kn wind red), white IBM Plex Mono,
+   same padding as the yellow Advisory box, square corners like the other boxes. Light and dark. */
+.briefing-sec-addendum .briefing-sec-h {
+  padding: 14px 16px;
+  background: #FF2226;
+  color: #fff;
+  align-items: center;
+}
+.briefing-sec-addendum .briefing-sec-title {
+  font-family: var(--mono); /* IBM Plex Mono, the site's IBM face */
+  font-weight: 600;
+  color: #fff;
+}
+html.theme-dark .briefing-sec-addendum .briefing-sec-h,
+html.theme-dark .briefing-sec-addendum .briefing-sec-title {
+  background: #FF2226;
+  color: #fff;
+}
+
+
+/* Rich blocks (from 14 Dec 2026): data / decision tables, callout, timing strip.
+   Look follows the 14 Dec surge-plan report. Text on lime is always navy #1A243F. */
+.briefing .bb { margin: 12px 0 14px; }
+.briefing .bb-caption {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.briefing .bb-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  border: 1px solid #C9D0DD;
+}
+.briefing .bb-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.briefing .bb-table th {
+  background: #1A243F;
+  color: #fff;
+  text-align: left;
+  font-weight: 600;
+  padding: 8px 10px;
+  vertical-align: bottom;
+}
+.briefing .bb-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #C9D0DD;
+  vertical-align: top;
+}
+.briefing .bb-table tbody tr:last-child td { border-bottom: 0; }
+.briefing .bb-table td:first-child { font-weight: 600; }
+.briefing .bb-table tr.bb-hl td,
+.briefing .bb-table tr.bb-hl td:first-child {
+  background: #D9F03C;
+  color: #1A243F;
+  font-weight: 600;
+}
+.briefing .bb-table td.bb-red { color: #C8432F; font-weight: 700; }
+.briefing .bb-table tr.bb-hl td.bb-red { color: #B3261E; font-weight: 700; }
+html.theme-dark .briefing .bb-scroll { border-color: #3A4668; }
+html.theme-dark .briefing .bb-table td { border-bottom-color: #3A4668; }
+html.theme-dark .briefing .bb-table th { background: #1A243F; color: #fff; box-shadow: inset 0 -1px 0 #3A4668; }
+html.theme-dark .briefing .bb-table td.bb-red { color: #FF7A66; }
+html.theme-dark .briefing .bb-table tr.bb-hl td,
+html.theme-dark .briefing .bb-table tr.bb-hl td:first-child { background: #D9F03C; color: #1A243F; }
+html.theme-dark .briefing .bb-table tr.bb-hl td.bb-red { color: #B3261E; }
+
+.briefing .bb-callout {
+  border-left: 4px solid #C8432F;
+  background: #FBEDEA;
+  color: #1A243F;
+  padding: 10px 14px;
+}
+.briefing .bb-callout p {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(15px, 1.3vw, 17px);
+  line-height: 1.5;
+  color: #1A243F;
+}
+.briefing .bb-callout .bb-lead { color: #C8432F; font-weight: 700; }
+html.theme-dark .briefing .bb-callout { background: #FBEDEA; color: #1A243F; }
+html.theme-dark .briefing .bb-callout p { color: #1A243F; }
+
+.briefing .bb-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid #C9D0DD;
+}
+.briefing .bb-step {
+  flex: 1 1 150px;
+  min-width: 0;
+  padding: 9px 11px;
+  border-right: 1px solid #C9D0DD;
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.4;
+  background: #fff;
+  color: #1A243F;
+}
+.briefing .bb-step:last-child { border-right: 0; }
+.briefing .bb-step .bb-when {
+  display: block;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+.briefing .bb-step.bb-lime { background: #D9F03C; color: #1A243F; }
+.briefing .bb-step.bb-red { background: #C8432F; color: #fff; }
+.briefing .bb-step.bb-neutral { background: #fff; color: #1A243F; }
+html.theme-dark .briefing .bb-timeline { border-color: #3A4668; }
+html.theme-dark .briefing .bb-step { border-right-color: #3A4668; }
+html.theme-dark .briefing .bb-step.bb-lime { background: #D9F03C; color: #1A243F; }
+html.theme-dark .briefing .bb-step.bb-red { background: #C8432F; color: #fff; }
+html.theme-dark .briefing .bb-step.bb-neutral { background: #fff; color: #1A243F; }
+@media (max-width: 640px) {
+  /* keep columns readable; the wrapper scrolls sideways instead of crushing words */
+  .briefing .bb-table { font-size: 13.5px; width: max-content; min-width: 100%; }
+  .briefing .bb-table th, .briefing .bb-table td { min-width: 5.5em; max-width: 13em; }
+  .briefing .bb-table td:first-child, .briefing .bb-table th:first-child { min-width: 7em; }
+  .briefing .bb-decision .bb-table td:first-child { min-width: 9em; }
+  .briefing .bb-table th, .briefing .bb-table td { padding: 6px 8px; }
+  .briefing .bb-timeline { flex-direction: column; }
+  .briefing .bb-step { flex: 1 1 auto; border-right: 0; border-bottom: 1px solid #C9D0DD; }
+  .briefing .bb-step:last-child { border-bottom: 0; }
+}
+
+/* Expandable tables (14 Dec 2026): hint under each table, full-screen overlay. */
+.briefing .bb-expand {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 5px;
+  padding: 3px 8px 3px 6px;
+  border: 1px solid #C9D0DD;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.briefing .bb-caption + .bb-expand { margin-top: -2px; }
+.briefing .bb-expand-hint { display: inline-flex; align-items: center; gap: 5px; }
+.briefing .bb-expand:focus-visible { outline: 3px solid #1A243F; outline-offset: 2px; }
+html.theme-dark .briefing .bb-expand { border-color: #3A4668; color: var(--ink); }
+html.theme-dark .briefing .bb-expand:focus-visible { outline-color: #E8FF00; }
+.briefing .bb-expandable .bb-scroll { cursor: pointer; transition: box-shadow .15s ease, border-color .15s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .briefing .bb-expand:hover { background: rgba(26, 36, 63, 0.07); border-color: #1A243F; }
+  html.theme-dark .briefing .bb-expand:hover { background: rgba(243, 241, 236, 0.10); border-color: #9AA3B5; }
+  .briefing .bb-expandable .bb-scroll:hover { border-color: #1A243F; box-shadow: 0 0 0 2px rgba(26, 36, 63, 0.14); }
+  html.theme-dark .briefing .bb-expandable .bb-scroll:hover { border-color: #9AA3B5; box-shadow: 0 0 0 2px rgba(243, 241, 236, 0.16); }
+}
+
+html.bb-lb-open, body.bb-lb-open { overflow: hidden !important; }
+.bb-lightbox.briefing {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: rgba(10, 14, 26, 0.78);
+  color: #1A243F;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.bb-lightbox.briefing[hidden] { display: none; }
+.bb-lightbox .bb-lb-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #F3F1EC;
+  color: #1A243F;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+html.theme-dark .bb-lightbox .bb-lb-panel { background: #141A2B; color: #F3F1EC; }
+.bb-lightbox .bb-lb-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 10px 8px 14px;
+  border-bottom: 1px solid #C9D0DD;
+}
+html.theme-dark .bb-lightbox .bb-lb-bar { border-bottom-color: #3A4668; }
+.bb-lightbox .bb-lb-caption {
+  flex: 1 1 auto;
+  margin: 0;
+  padding-top: 6px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.45;
+  color: #1A243F;
+}
+html.theme-dark .bb-lightbox .bb-lb-caption { color: #F3F1EC; }
+.bb-lightbox .bb-lb-close {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #C9D0DD;
+  border-radius: 3px;
+  background: #fff;
+  color: #1A243F;
+  cursor: pointer;
+}
+html.theme-dark .bb-lightbox .bb-lb-close { background: #1A243F; color: #F3F1EC; border-color: #3A4668; }
+.bb-lightbox .bb-lb-close:focus-visible, .bb-lightbox .bb-lb-body:focus-visible { outline: 3px solid #1A243F; outline-offset: 2px; }
+html.theme-dark .bb-lightbox .bb-lb-close:focus-visible, html.theme-dark .bb-lightbox .bb-lb-body:focus-visible { outline-color: #E8FF00; }
+.bb-lightbox .bb-lb-rotate {
+  display: none;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 7px 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.4;
+  background: #D9F03C;
+  color: #1A243F;
+}
+html.theme-dark .bb-lightbox .bb-lb-rotate { background: #D9F03C; color: #1A243F; }
+.bb-lightbox .bb-lb-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 14px 16px;
+}
+.bb-lightbox .bb-table.bb-table-full {
+  width: 100%;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.45;
+  border: 1px solid #C9D0DD;
+}
+html.theme-dark .bb-lightbox .bb-table.bb-table-full { border-color: #3A4668; }
+.bb-lightbox .bb-table-full th, .bb-lightbox .bb-table-full td {
+  min-width: 0;
+  max-width: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 9px 12px;
+}
+/* Desktop: a comfortable centred panel rather than edge to edge. */
+@media (min-width: 901px) and (min-height: 501px) {
+  .bb-lightbox.briefing { padding: 4vh 4vw; }
+  .bb-lightbox .bb-lb-panel { max-width: 1400px; margin: 0 auto; width: 100%; }
+}
+/* Phone portrait: hint to turn sideways; sideways scroll stays as a fallback. */
+@media (orientation: portrait) and (max-width: 700px) {
+  .bb-lightbox .bb-lb-rotate { display: block; }
+  .bb-lightbox .bb-table.bb-table-full { width: max-content; min-width: 100%; font-size: 14.5px; }
+}
+/* Phone landscape: fit the whole table to the width. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .bb-lightbox.briefing { padding: max(4px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); }
+  .bb-lightbox .bb-lb-bar { padding: 4px 6px 4px 10px; align-items: center; }
+  .bb-lightbox .bb-lb-caption { font-size: 11.5px; padding-top: 0; }
+  .bb-lightbox .bb-lb-close { width: 32px; height: 32px; }
+  .bb-lightbox .bb-lb-body { padding: 6px 6px 8px; overflow-x: hidden; }
+  .bb-lightbox .bb-table.bb-table-full { width: 100%; min-width: 0; table-layout: auto; font-size: 12.5px; line-height: 1.3; }
+  .bb-lightbox .bb-table-full th, .bb-lightbox .bb-table-full td { padding: 4px 6px; min-width: 0; max-width: none; }
+}
