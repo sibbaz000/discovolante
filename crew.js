@@ -47,15 +47,23 @@
   }
   function iconRow(list, m, cls) {
     var row = el("span", "crew-icons" + (cls ? " " + cls : ""));
+    appendIcons(row, list, m, cls);
+    return row;
+  }
+  /* Add one badge per species (max 10, then "+N") to an existing icon container.
+     Each badge is tagged with its kind (is-fish / is-sight) so the fish and sighting icon
+     sizes survive when fish, sightings and the flying-fish badge share one container. */
+  function appendIcons(row, list, m, cls) {
     var shown = 0, MAX = 10;
     (list || []).forEach(function (it) {
       if (shown >= MAX) return;
       var s = m[it.id] || { id: it.id, name: it.id };
-      row.appendChild(iconCell(it.id, s, String(it.n)));
+      var cell = iconCell(it.id, s, String(it.n));
+      if (cls) cell.classList.add(cls);
+      row.appendChild(cell);
       shown++;
     });
     if ((list || []).length > shown) row.appendChild(el("span", "crew-more", "+" + ((list || []).length - shown)));
-    return row;
   }
 
   /* Past-tense note once the ×2 watch bonus is over (bonusStatus "done"): e.g.
@@ -188,12 +196,17 @@
       var ic = el("div", "crew-ic");
       var hasFish = r.fish && r.fish.length, hasSight = r.sightings && r.sightings.length;
       /* badge for everyone: flying fish are always in view. Caption is TILT only (not translated); no points. */
-      var fb = el("span", "crew-icons is-sight");
+      /* One shared wrapping container for fish, sightings and the flying-fish badge, so the
+         badges wrap one by one like a single row. Before (16 Dec 2026) each group was its own
+         inline-flex box: once a person's sightings needed the full card width, that whole box
+         dropped below the fish, leaving e.g. Ali's single mahi alone on the first line. */
+      var loot = el("span", "crew-icons is-loot");
       var fly = m["flying-fish"] || { id: "flying-fish", name: "Flying fish", it: "Pesce volante" };
-      fb.appendChild(iconCell("flying-fish", fly, "TILT"));
-      if (hasFish) ic.appendChild(iconRow(r.fish, m, "is-fish"));
-      if (hasSight) ic.appendChild(iconRow(r.sightings, m, "is-sight"));
-      if (!r.shore) ic.appendChild(fb);
+      var flyCell = iconCell("flying-fish", fly, "TILT");
+      flyCell.classList.add("is-sight");
+      if (hasFish) appendIcons(loot, r.fish, m, "is-fish");
+      if (hasSight) appendIcons(loot, r.sightings, m, "is-sight");
+      if (!r.shore) { loot.appendChild(flyCell); ic.appendChild(loot); }
       else ic.classList.add("is-empty");
       li.appendChild(ic);
 
