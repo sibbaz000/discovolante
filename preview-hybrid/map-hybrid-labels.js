@@ -42,6 +42,10 @@
             ctx.drawImage(img, 0, 0, 256, 256);
             var d = ctx.getImageData(0, 0, 256, 256), px = d.data;
             var pal = seaLand(), SEA = pal.SEA, LAND = pal.LAND;
+            // Dark theme: land is dim slate (46,52,74), so label ink goes to off-white instead.
+            var darkPal = (LAND[0] + LAND[1] + LAND[2]) < 384;
+            var INK_LAND = darkPal ? [243, 241, 236] : SEA;   // labels on land
+            var INK_SEA = darkPal ? [214, 212, 206] : LAND;    // labels on water
             var N = 256, water = new Uint8Array(N * N), lum = new Float32Array(N * N);
             for (var p = 0, i = 0; p < N * N; p++, i += 4) {
               var R = px[i], G = px[i + 1], B = px[i + 2];
@@ -68,7 +72,7 @@
                 var bg = px[i + 2] - px[i + 1];
                 if (bg > 25) ink = Math.max(ink, Math.min(1, (bg - 25) / 45));
               }
-              var base = wf ? SEA : LAND, tgt = wf ? LAND : SEA;
+              var base = wf ? SEA : LAND, tgt = wf ? INK_SEA : INK_LAND;
               for (var c = 0; c < 3; c++) o[i + c] = base[c] * (1 - ink) + tgt[c] * ink;
               o[i + 3] = 255;
             }
