@@ -835,3 +835,27 @@ body.design-build .shot.lead.tall img {
 .rival-dot.lts-dot.is-dr i { inset: 1px; background: rgba(77,169,216,.28); box-shadow: none; border: 2px dotted #4DA9D8; border-radius: 50%; box-sizing: border-box; }
 .map-strip .lts-line::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #4DA9D8; margin-right: 10px; vertical-align: 0; }
 .rival-dot.lts-dot.is-lost i { background: #fff; border: 2.5px solid #4DA9D8; }
+
+/* Rival track toggles (Sebi, 16 Dec 2026): the coloured dot + boat name at the start of each rival note
+   under the map is one toggle button (pill). Off: dimmed pill, hollow dot. */
+.map-strip .rival-line.has-toggle::before,
+.map-strip .neighbour-line.has-toggle::before,
+.map-strip .lts-line.has-toggle::before { display: none; }
+.map-strip .rival-toggle {
+  display: inline-flex; align-items: center; gap: 7px; vertical-align: baseline;
+  margin: -1px 0 -1px -7px; padding: 1px 8px 1px 6px;
+  font: inherit; letter-spacing: inherit; text-transform: inherit; line-height: 1.5;
+  color: var(--offwhite); background: rgba(243,241,236,.08);
+  border: 1px solid rgba(243,241,236,.38); border-radius: 999px;
+  cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  transition: background .15s, border-color .15s, opacity .15s;
+}
+.map-strip .rival-toggle:hover { background: rgba(243,241,236,.18); border-color: rgba(243,241,236,.7); }
+.map-strip .rival-toggle:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.map-strip .rival-toggle-dot { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: 50%; box-sizing: border-box; }
+.map-strip .rival-toggle-freya .rival-toggle-dot { background: #FF2D95; border: 2px solid #FF2D95; }
+.map-strip .rival-toggle-topsecret .rival-toggle-dot { background: #A678FF; border: 2px solid #A678FF; }
+.map-strip .rival-toggle-lts .rival-toggle-dot { background: #4DA9D8; border: 2px solid #4DA9D8; }
+.map-strip .rival-toggle.is-off { opacity: .55; border-style: dashed; background: transparent; }
+.map-strip .rival-toggle.is-off .rival-toggle-dot { background: transparent; }
+.map-strip .rival-toggle.is-off:hover { opacity: .8; }

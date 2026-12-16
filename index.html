@@ -105,7 +105,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@300;400;500;600&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="site.css?v=20261209-measure2">
+  <link rel="stylesheet" href="site.css?v=20261216-rivaltoggle1">
   <link rel="stylesheet" href="noon.css?v=20261208-crewspeed">
   <link rel="stylesheet" href="briefing.css?v=20261214-expand">
   <!-- theme-fouc -->
@@ -840,6 +840,88 @@
     }
 
 
+    // ---- Rival track toggles (Sebi, 16 Dec 2026: "Make these buttons to toggle their tracks" / "Dots and names") ----
+    // The coloured dot + boat name at the start of each rival note under the map becomes one toggle button.
+    // Off = everything that boat draws on the map is hidden (tracks, reconstructed/thin lines, dotted estimates,
+    // gybe and fix markers, its tag). State per boat in localStorage "dv-rival-tracks" ({freya:false,...}),
+    // so it survives the auto-refresh (which rewrites the notes) and page reloads. All shown by default.
+    const RIVAL_TOGGLE_KEY = "dv-rival-tracks";
+    const RIVAL_TOGGLE_NOTES = { "rival-line": "freya", "neighbour-line": "topsecret", "lts-line": "lts" };
+    const RIVAL_TOGGLE_NAMES = { freya: "FREYA (Swan 90)", topsecret: "TOP SECRET (cat)", lts: "LOVE THE SEA (Oyster 82)" };
+    function rivalToggleState() {
+      try { const s = JSON.parse(localStorage.getItem(RIVAL_TOGGLE_KEY) || "{}"); return s && typeof s === "object" ? s : {}; } catch (e) { return {}; }
+    }
+    function rivalIsHidden(id) { return rivalToggleState()[id] === false; }
+    function rivalToggleLayers(id) {
+      if (id === "freya") return [rivalHalo, rivalLine, rivalMarker, estMarker, estLine, estFuture].concat(estGybes || [], [satRecon], satGybeMarkers || [], [satLastAis, drLine, drMarker]);
+      if (id === "topsecret") return [nbHalo, nbLine, nbMarker, nbEst].concat(nbDots || [], [nbDrLine, nbDrMarker]);
+      if (id === "lts") return [ltsMarker, ltsThin, ltsHalo, ltsSolid, ltsDrLine, ltsDrMarker].concat(ltsDots || []);
+      return [];
+    }
+    // Hide by removing from the map but keeping the layer objects, so the refresh code keeps updating them
+    // in place (setLatLngs / setLatLng) and never re-creates or re-adds them while hidden.
+    function applyRivalToggles(only) {
+      if (!map || !window.L) return;
+      ["freya", "topsecret", "lts"].forEach((id) => {
+        if (only && only !== id) return;
+        const hide = rivalIsHidden(id);
+        rivalToggleLayers(id).forEach((l) => {
+          if (!l) return;
+          try {
+            if (hide) {
+              if (map.hasLayer(l)) { if (l.isPopupOpen && l.isPopupOpen()) l.closePopup(); map.removeLayer(l); }
+            } else if (!map.hasLayer(l)) {
+              map.addLayer(l);
+              try { if (l.redraw) l.redraw(); } catch (e) {}
+            }
+          } catch (e) {}
+        });
+      });
+      syncRivalToggleButtons();
+      scheduleTagPlacement();
+    }
+    function syncRivalToggleButtons() {
+      document.querySelectorAll(".map-strip .rival-toggle").forEach((b) => {
+        const on = !rivalIsHidden(b.dataset.rival);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.classList.toggle("is-off", !on);
+      });
+    }
+    function setRivalShown(id, shown) {
+      const s = rivalToggleState();
+      if (shown) delete s[id]; else s[id] = false;
+      try { localStorage.setItem(RIVAL_TOGGLE_KEY, JSON.stringify(s)); } catch (e) {}
+      applyRivalToggles();
+    }
+    // Called at the end of each note render, after el.textContent = txt. Wraps the leading "NAME (type)"
+    // (the text before the first ":") together with the coloured dot in a <button>; the rest of the text is untouched.
+    function decorateRivalNote(el) {
+      const id = el && RIVAL_TOGGLE_NOTES[el.id];
+      if (!id || el.classList.contains("hidden")) return;
+      const txt = el.textContent || "";
+      const k = txt.indexOf(":");
+      if (k <= 0) return;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "rival-toggle rival-toggle-" + id;
+      b.dataset.rival = id;
+      b.title = RIVAL_TOGGLE_NAMES[id];
+      const dot = document.createElement("i");
+      dot.className = "rival-toggle-dot";
+      dot.setAttribute("aria-hidden", "true");
+      b.appendChild(dot);
+      b.appendChild(document.createTextNode(txt.slice(0, k)));
+      b.addEventListener("click", () => setRivalShown(id, rivalIsHidden(id)));
+      el.textContent = "";
+      el.appendChild(b);
+      el.appendChild(document.createTextNode(txt.slice(k)));
+      el.classList.add("has-toggle");
+      const on = !rivalIsHidden(id);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.classList.toggle("is-off", !on);
+    }
+    window.addEventListener("storage", (e) => { if (e.key === RIVAL_TOGGLE_KEY) applyRivalToggles(); });
+
     // ---- FREYA (Swan 90): the gentlemen's-race rival --------------------------
     // Positions are real AIS fixes received by Discovolante (data.rival). The track starts at our
     // first AIS contact; nothing is interpolated. Out of AIS range: last fix stays, track stops.
@@ -1033,11 +1115,13 @@
       }
       el.textContent = txt;
       el.classList.remove("hidden");
+      decorateRivalNote(el);
     }
     function updateRivalLayers(data) {
       renderRivalLine(data);
       const r = data.rival;
       rivalLive = !!(r && r.lat != null && r.status === "live");
+      applyRivalToggles("freya");
       if (!map || !r || r.lat == null) return;
       const pts = rivalTrackPts(r);
       if (pts.length > 1) {
@@ -1057,6 +1141,7 @@
         updateSatLayers(r);
         [rivalHalo, rivalLine, satRecon, estLine, drLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
         bindRivalZoom();
+        applyRivalToggles("freya");
         return;
       }
       clearSatLayers();
@@ -1091,6 +1176,7 @@
       [rivalHalo, rivalLine, estLine, estFuture].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
       bindRivalZoom();
       scheduleTagPlacement();
+      applyRivalToggles("freya");
     }
     // ---- SV TOP SECRET (catamaran, MMSI 378001194): nearby vessel, purple (Sebi, 9 Dec 2026) ----
     // Real timestamped fixes only (data.neighbours): our own Signal K AIS, plus earlier fixes from other
@@ -1156,6 +1242,7 @@
       }
       el.textContent = txt;
       el.classList.remove("hidden");
+      decorateRivalNote(el);
     }
     // Dotted dead-reckoned estimate (Sebi, 10 Dec 2026: "Track her estimate with dotted line as we do with Freya"):
     // only while she is out of our AIS range; computed at publish time from her latest stored fix.
@@ -1196,12 +1283,14 @@
     function updateNeighbourLayers(data) {
       renderNeighbourLine(data);
       const n = nbOf(data);
+      applyRivalToggles("topsecret");
       if (!map) return;
       nbDots.forEach((d) => map.removeLayer(d)); nbDots = [];
       if (!n) {
         [nbHalo, nbLine, nbMarker, nbEst].forEach((l) => { if (l) map.removeLayer(l); });
         nbHalo = nbLine = nbMarker = nbEst = null;
         clearNbDr();
+        applyRivalToggles("topsecret");
         return;
       }
       const tr = (n.track || []).slice().sort((a, b) => a[0] - b[0]);
@@ -1249,6 +1338,7 @@
       [nbHalo, nbLine, nbEst, nbDrLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
       bindRivalZoom();
       scheduleTagPlacement();
+      applyRivalToggles("topsecret");
     }
 
     // ---- LOVE THE SEA (Oyster 82, UK, pleasure craft): hull colour #4DA9D8 (Sebi, 10 Dec 2026) ----
@@ -1318,6 +1408,7 @@
       if (d) txt += " " + _t("Dots: her estimated track since the last fix.");
       el.textContent = txt;
       el.classList.remove("hidden");
+      decorateRivalNote(el);
     }
     function clearLts() {
       [ltsMarker, ltsThin, ltsHalo, ltsSolid, ltsDrLine, ltsDrMarker].forEach((l) => { if (l) map.removeLayer(l); });
@@ -1326,9 +1417,10 @@
     }
     function updateLtsLayers(data) {
       renderLtsLine(data);
+      applyRivalToggles("lts");
       if (!map) return;
       const n = ltsOf(data);
-      if (!n) { clearLts(); scheduleTagPlacement(); return; }
+      if (!n) { clearLts(); scheduleTagPlacement(); applyRivalToggles("lts"); return; }
       const tr = (n.track || []).slice().sort((a, b) => a[0] - b[0]);
       // Thin connector legs (satellite fixes): not a recorded track.
       if (n.thin && n.thin.length) {
@@ -1370,6 +1462,7 @@
       [ltsHalo, ltsSolid, ltsThin, ltsDrLine].forEach((l) => { try { if (l) l.redraw(); } catch (e) {} });
       bindRivalZoom();
       scheduleTagPlacement();
+      applyRivalToggles("lts");
     }
 
     function bindRivalZoom() {
