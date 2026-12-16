@@ -4,7 +4,7 @@
  "callsign": "BHS374",
  "tag": "SEBI (Shore Router) - ATR 72",
  "show": true,
- "generatedUtc": "2026-12-16T21:18:24Z",
+ "generatedUtc": "2026-12-16T22:48:01Z",
  "origin": [
   25.039,
   -77.4662
@@ -82,14 +82,55 @@
  "schedGateDepUtc": "2026-12-16T22:30:00Z",
  "schedGateArrUtc": "2026-12-16T23:15:00Z",
  "estGateDepUtc": "2026-12-16T22:30:00Z",
- "estGateArrUtc": "2026-12-16T23:25:00Z",
+ "estGateArrUtc": "2026-12-16T23:17:00Z",
  "aircraftType": "AT72",
- "liveFixes": 0,
- "track": [],
- "phase": "parked",
+ "departedUtc": "2026-12-16T22:40:00Z",
+ "departedBy": "FlightAware actual take-off",
+ "liveFixes": 8,
+ "lastLiveUtc": "2026-12-16T22:47:29Z",
+ "track": [
+  [
+   25.039,
+   -77.4662
+  ],
+  [
+   25.0341,
+   -77.4566
+  ],
+  [
+   25.0097,
+   -77.4336
+  ],
+  [
+   24.971,
+   -77.3745
+  ],
+  [
+   24.9495,
+   -77.3404
+  ],
+  [
+   24.9228,
+   -77.298
+  ],
+  [
+   24.8863,
+   -77.2406
+  ],
+  [
+   24.8567,
+   -77.1939
+  ],
+  [
+   24.8263,
+   -77.1462
+  ]
+ ],
+ "phase": "airborne",
  "position": {
-  "lat": 25.039,
-  "lon": -77.4662
+  "lat": 24.8263,
+  "lon": -77.1462,
+  "utc": "2026-12-16T22:47:29Z"
  },
- "hdgDeg": 126
+ "hdgDeg": 125
 }
