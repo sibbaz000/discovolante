@@ -1,17 +1,17 @@
 {
  "version": 2,
- "generatedUtc": "2026-12-17T05:01:23Z",
+ "generatedUtc": "2026-12-17T05:24:57Z",
  "bannerHours": 24,
  "confettiSeconds": 10,
  "departureUtc": "2026-12-02T08:30:00Z",
  "basis": {
   "totalNm": 3392.0,
   "note": "Progress = distance made good from La Palma / (made good + DTG); halfway = progress 50%. Total is the planned route length.",
-  "madeGoodNm": 2274.3,
-  "runNm": 2769.2,
-  "dtgNm": 1301,
-  "progressPct": 63.61,
-  "speedKn": 8.2,
+  "madeGoodNm": 2275.8,
+  "runNm": 2771.1,
+  "dtgNm": 1299,
+  "progressPct": 63.66,
+  "speedKn": 8.1,
   "zoneRule": "Ship's clock stays on UTC+0 for the whole crossing. Nautical zone meridians (standard 15° zones from Greenwich: UTC-2 from 22.5°W, UTC-3 from 37.5°W, UTC-4 from 52.5°W, UTC-5 from 67.5°W) are geographic markers only; the clocks on board do not change."
  },
  "engine": {
@@ -19,8 +19,8 @@
   "criterion": "From 15 Dec 2026 the engine-off streak ends only when an engine-hour report shows the hour meter increased; charging readings never reset it",
   "state": "off",
   "offSinceUtc": "2026-12-10T02:39:16Z",
-  "offHours": 170.37,
-  "lastSampleUtc": "2026-12-17T05:01:23Z",
+  "offHours": 170.76,
+  "lastSampleUtc": "2026-12-17T05:24:57Z",
   "stale": false
  },
  "items": [
@@ -297,8 +297,8 @@
    "thresholdNm": 1000.0,
    "progressPct": 71.35,
    "reached": false,
-   "etaUtc": "2026-12-18T17:54:24Z",
-   "toGoNm": 301,
+   "etaUtc": "2026-12-18T18:31:29Z",
+   "toGoNm": 299,
    "plannedPositionText": "21°47.63'N 58°21.03'W"
   },
   {
@@ -364,11 +364,11 @@
    "progressPct": null,
    "reached": false,
    "engineState": "off",
-   "offHours": 170.37,
+   "offHours": 170.76,
    "offSinceUtc": "2026-12-10T02:39:16Z",
    "stale": false,
    "etaUtc": "2026-12-24T02:39:16Z",
-   "hoursLeft": 165.6
+   "hoursLeft": 165.2
   },
   {
    "id": "zone-5",
@@ -380,8 +380,8 @@
    "west": 67.5,
    "progressPct": 84.11,
    "reached": false,
-   "etaUtc": "2026-12-21T08:48:21Z",
-   "toGoNm": 814,
+   "etaUtc": "2026-12-21T10:12:54Z",
+   "toGoNm": 812,
    "plannedPositionText": "22°59.17'N 67°30.00'W"
   },
   {
