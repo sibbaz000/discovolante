@@ -18,6 +18,8 @@
  * its track stays). After departure: live fixes when available, otherwise an estimate along the planned route
  * from departure to the estimated arrival, moved in the browser between publishes. After landing it stops at
  * George Town. UP374 is drawn in green #3DFF8F.
+ * UP374 track dotted like LHR-NAS (Sebi, 17 Dec 2026: "make the second flight track dotted like the lhr-nas"):
+ * weight 1.5, opacity 0.95, dashArray "1 4", still green #3DFF8F.
  *
  * One flight pill (in the map strip, built by index.html) hides or shows all of Sebi's flight layers.
  */
@@ -275,13 +277,13 @@
         return L.polyline(pts, style);
       }
       if (st.phase === "parked") {
-        planned2 = setLine(planned2, doc2.planned, { weight: 1.8, opacity: 0.9, dashArray: "6 6" });
+        planned2 = setLine(planned2, doc2.planned, { weight: 1.5, opacity: 0.95, dashArray: "1 4" });
         if (flown2 && map.hasLayer(flown2)) map.removeLayer(flown2);
         if (rest2 && map.hasLayer(rest2)) map.removeLayer(rest2);
       } else {
         if (planned2 && map.hasLayer(planned2)) map.removeLayer(planned2);
-        flown2 = setLine(flown2, st.flown, { weight: 2, opacity: 0.95, dashArray: null });
-        rest2 = setLine(rest2, st.rest, { weight: 1.6, opacity: 0.8, dashArray: "6 6" });
+        flown2 = setLine(flown2, st.flown, { weight: 1.5, opacity: 0.95, dashArray: "1 4" });
+        rest2 = setLine(rest2, st.rest, { weight: 1.5, opacity: 0.95, dashArray: "1 4" });
       }
       if (st.phase === "parked") put(planned2);
       else { if (st.flown && st.flown.length >= 2) put(flown2); if (st.rest && st.rest.length >= 2) put(rest2); }
