@@ -68,15 +68,16 @@
 
   /* --- Gryffindor Seamanship badge + in-page enlarge overlay --- */
   var gbPop = null, gbBtn = null, gbPinned = false, gbHideTimer = null;
+  var GB_AWARD_UTC = "2026-12-09T14:20:00Z";
   function gryffindorCell() {
     var cell = el("span", "crew-badge is-gryffindor");
     var btn = el("button", "crew-gb-btn");
     btn.type = "button";
-    btn.setAttribute("aria-label", T("Gryffindor Seamanship") + " \u00b7 " + T("Enlarge"));
+    btn.setAttribute("aria-label", T("Gryffindor Seamanship Award") + " \u00b7 " + T("Enlarge"));
     btn.setAttribute("aria-expanded", "false");
     var img = el("img", "crew-gb-ico");
     img.src = "games/art/gryffindor-seamanship.png";
-    img.alt = T("Gryffindor Seamanship");
+    img.alt = T("Gryffindor Seamanship Award");
     img.width = 54; img.height = 54; img.decoding = "async";
     btn.appendChild(img);
     btn.addEventListener("pointerenter", function (e) {
@@ -104,9 +105,18 @@
     var img = el("img", "crew-gbpop-img");
     img.src = "games/art/gryffindor-seamanship.png";
     img.alt = "";
-    var title = el("p", "crew-gbpop-title", T("Gryffindor Seamanship"));
+    /* Text below the badge (17 Dec 2026, Sebi: "write Gryffindor Seamanship award. Date and why it was granted").
+       Date and reason come from the award record: logbook post seed-gryffindor, 9 Dec 2026 14:20 UTC, and
+       crew/awards.json reason "Successfully patched the mainsail". */
+    var txt = el("div", "crew-gbpop-text");
+    var title = el("p", "crew-gbpop-title", T("Gryffindor Seamanship Award"));
+    var when = el("p", "crew-gbpop-date", DV.when(GB_AWARD_UTC, "full"));
+    var why = el("p", "crew-gbpop-why", T("Successfully patched the mainsail"));
+    txt.appendChild(title);
+    txt.appendChild(when);
+    txt.appendChild(why);
     panel.appendChild(img);
-    panel.appendChild(title);
+    panel.appendChild(txt);
     o.appendChild(panel);
     document.body.appendChild(o);
     gbPop = o;
@@ -121,18 +131,11 @@
     window.addEventListener("scroll", function () { if (gbPop && !gbPop.hidden && gbBtn) placeGb(gbBtn); }, { passive: true });
     return o;
   }
+  /* Centred on the page, horizontally and vertically (17 Dec 2026, Sebi: "Make sure it open aligned
+     centrally on the page"). Centring is done in CSS (fixed, left/top 50%, translate -50%/-50%). */
   function placeGb(btn) {
-    var r = btn.getBoundingClientRect();
-    var o = gbPop;
-    var w = o.offsetWidth, h = o.offsetHeight;
-    var vw = window.innerWidth, vh = window.innerHeight, m = 8;
-    var left = r.left + r.width / 2 - w / 2;
-    left = Math.max(m, Math.min(left, vw - w - m));
-    var top = r.bottom + 10;
-    if (top + h > vh - m) top = r.top - h - 10;
-    if (top < m) top = Math.max(m, (vh - h) / 2);
-    o.style.left = Math.round(left) + "px";
-    o.style.top = Math.round(top) + "px";
+    gbPop.style.left = "";
+    gbPop.style.top = "";
   }
   function showGb(btn, pin) {
     var o = buildGb();

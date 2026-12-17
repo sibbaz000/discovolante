@@ -57,4 +57,5 @@ DV.register("it", {
  "Gryffindor Seamanship Award": "Premio Gryffindor di Marineria",
  "+{n} revoked (patch failed)": "+{n} revocati (toppa ceduta)",
  "miles ×{f} until {t}": "miglia ×{f} fino al {t}",
+ "Successfully patched the mainsail": "Ha messo una toppa alla randa con successo",
 });

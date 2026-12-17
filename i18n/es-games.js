@@ -57,4 +57,5 @@ DV.register("es", {
  "Gryffindor Seamanship Award": "Premio Gryffindor de Marinería",
  "+{n} revoked (patch failed)": "+{n} revocados (parche cedido)",
  "miles ×{f} until {t}": "millas ×{f} hasta el {t}",
+ "Successfully patched the mainsail": "Puso un parche a la mayor con éxito",
 });
