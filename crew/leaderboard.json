@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-17T22:02:07Z",
+  "generated_utc": "2026-12-17T22:23:47Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
   "data_through_utc": "2026-12-17T22:01:26Z",
@@ -519,14 +519,14 @@
   "note": "Watches are 3 h on / 6 h off, two groups staggered by 90 min: watch captains change on the hour, watchmen on the half hour. Always one captain and one watchman. Each person gets the miles the boat sailed while they were on. Times are UTC. The site adds the visitor's local time.",
   "data": {
     "sources": [
-      "track.csv (+480 new fixes)",
+      "track.csv (+481 new fixes)",
       "samples.jsonl (+952 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 1434,
+    "fixes_used": 1435,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 1,
+    "stale_minutes": 22,
     "check_sum_of_people_nm": 6030.7,
     "check_points": {
       "fish_assigned": 532,

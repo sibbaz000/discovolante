@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-17T22:01:24Z",
+  "generatedUtc": "2026-12-17T22:22:47Z",
   "route": [
     {
       "name": "WP0",
@@ -248,15 +248,15 @@
     "etaUtcLabel": "24 Dec 2026 22:07 UTC",
     "dayCount": 16,
     "dayText": "Day 16",
-    "fetchedUtc": "2026-12-17T22:01:24Z",
-    "fetchedUtcLabel": "17 Dec 2026 22:01 UTC",
+    "fetchedUtc": "2026-12-17T22:22:47Z",
+    "fetchedUtcLabel": "17 Dec 2026 22:22 UTC",
     "dataUtc": "2026-12-17T22:01:26Z",
     "dataUtcLabel": "17 Dec 2026 22:01 UTC",
     "updatedText": "17 Dec 2026 22:01 UTC",
-    "sourceNote": "Position and conditions from the boat.",
+    "sourceNote": "Last known position; the live feed was briefly unavailable.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
     "positionUtc": "2026-12-17T22:01:24Z",
-    "positionStale": false,
+    "positionStale": true,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
     "progressPct": 66.73,
@@ -2659,6 +2659,11 @@
       "t": "2026-12-17T21:32:38Z",
       "lat": 15.561818,
       "lon": -58.150717
+    },
+    {
+      "t": "2026-12-17T22:01:24Z",
+      "lat": 15.576697,
+      "lon": -58.204997
     },
     {
       "t": "2026-12-17T22:01:26Z",
@@ -6592,6 +6597,14 @@
       "toUtc": "2026-12-16T04:08:59Z",
       "toLat": 14.873235,
       "toLon": -52.772942
+    },
+    {
+      "fromUtc": "2026-12-17T22:01:24Z",
+      "fromLat": 15.576697,
+      "fromLon": -58.204997,
+      "toUtc": null,
+      "toLat": null,
+      "toLon": null
     }
   ],
   "neighbours": [
