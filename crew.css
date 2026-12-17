@@ -236,3 +236,46 @@ html.theme-dark .crew-card { box-shadow: inset 0 0 0 1px rgba(243, 241, 236, 0.1
   line-height: 1.35;
 }
 .crew-award .crew-award-name { font-weight: 700; }
+
+/* Gryffindor Seamanship badge (17 Dec 2026): first item in Andrea's loot row, 54 x 54 px, centred on the other loot icons. */
+.crew-badge.is-gryffindor { align-self: center; margin-right: 4px; }
+.crew-gb-btn {
+  display: block; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; border-radius: 50%;
+  -webkit-tap-highlight-color: transparent; line-height: 0;
+}
+.crew-gb-ico {
+  display: block; width: 54px; height: 54px; object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+  transition: transform 0.15s ease;
+}
+.crew-gb-btn:hover .crew-gb-ico { transform: scale(1.05); }
+.crew-gb-btn:focus-visible { outline: 3px solid #1A243F; outline-offset: 3px; }
+html.theme-dark .crew-gb-btn:focus-visible { outline-color: #E8FF00; }
+
+/* In-page floating enlarge overlay (hover on desktop, tap toggle on touch); never a separate page. */
+.crew-gbpop {
+  position: fixed; z-index: 100000; left: 0; top: 0;
+  opacity: 0; transform: translateY(4px) scale(0.96);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.crew-gbpop[hidden] { display: none; }
+.crew-gbpop.is-open { opacity: 1; transform: none; }
+.crew-gbpop-panel {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  box-sizing: border-box; padding: 16px 16px 14px;
+  width: min(86vw, 380px);
+  background: #F3F1EC; color: #1A243F;
+  border: 1px solid #C9D0DD; border-radius: 8px;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.38);
+}
+html.theme-dark .crew-gbpop-panel { background: #141A2B; color: #F3F1EC; border-color: #3A4668; }
+.crew-gbpop-img { display: block; width: min(72vw, 320px, 56vh); height: auto; aspect-ratio: 1 / 1; }
+.crew-gbpop-title {
+  margin: 0; text-align: center;
+  font-family: var(--display, inherit); font-weight: 400; font-size: clamp(18px, 5vw, 24px);
+  letter-spacing: 0.02em; line-height: 1.2; color: #1A243F;
+}
+html.theme-dark .crew-gbpop-title { color: #F3F1EC; }
+@media (prefers-reduced-motion: reduce) {
+  .crew-gbpop { transition: none; }
+}

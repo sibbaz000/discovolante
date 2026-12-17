@@ -66,6 +66,91 @@
     if ((list || []).length > shown) row.appendChild(el("span", "crew-more", "+" + ((list || []).length - shown)));
   }
 
+  /* --- Gryffindor Seamanship badge + in-page enlarge overlay --- */
+  var gbPop = null, gbBtn = null, gbPinned = false, gbHideTimer = null;
+  function gryffindorCell() {
+    var cell = el("span", "crew-badge is-gryffindor");
+    var btn = el("button", "crew-gb-btn");
+    btn.type = "button";
+    btn.setAttribute("aria-label", T("Gryffindor Seamanship") + " \u00b7 " + T("Enlarge"));
+    btn.setAttribute("aria-expanded", "false");
+    var img = el("img", "crew-gb-ico");
+    img.src = "games/art/gryffindor-seamanship.png";
+    img.alt = T("Gryffindor Seamanship");
+    img.width = 54; img.height = 54; img.decoding = "async";
+    btn.appendChild(img);
+    btn.addEventListener("pointerenter", function (e) {
+      if (e.pointerType === "mouse") { clearTimeout(gbHideTimer); showGb(btn, false); }
+    });
+    btn.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "mouse" && !gbPinned) gbHideTimer = setTimeout(hideGb, 120);
+    });
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      clearTimeout(gbHideTimer);
+      if (gbPop && !gbPop.hidden && gbPinned) { hideGb(); return; }
+      showGb(btn, true);
+    });
+    cell.appendChild(btn);
+    return cell;
+  }
+  function buildGb() {
+    if (gbPop) return gbPop;
+    var o = el("div", "crew-gbpop");
+    o.hidden = true;
+    o.setAttribute("role", "tooltip");
+    var panel = el("div", "crew-gbpop-panel");
+    var img = el("img", "crew-gbpop-img");
+    img.src = "games/art/gryffindor-seamanship.png";
+    img.alt = "";
+    var title = el("p", "crew-gbpop-title", T("Gryffindor Seamanship"));
+    panel.appendChild(img);
+    panel.appendChild(title);
+    o.appendChild(panel);
+    document.body.appendChild(o);
+    gbPop = o;
+    o.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") clearTimeout(gbHideTimer); });
+    o.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && !gbPinned) gbHideTimer = setTimeout(hideGb, 120); });
+    o.addEventListener("click", function (e) { e.stopPropagation(); hideGb(); });
+    document.addEventListener("click", function () { if (gbPop && !gbPop.hidden) hideGb(); });
+    document.addEventListener("keydown", function (e) {
+      if (gbPop && !gbPop.hidden && (e.key === "Escape" || e.key === "Esc")) { e.preventDefault(); hideGb(); }
+    });
+    window.addEventListener("resize", function () { if (gbPop && !gbPop.hidden && gbBtn) placeGb(gbBtn); });
+    window.addEventListener("scroll", function () { if (gbPop && !gbPop.hidden && gbBtn) placeGb(gbBtn); }, { passive: true });
+    return o;
+  }
+  function placeGb(btn) {
+    var r = btn.getBoundingClientRect();
+    var o = gbPop;
+    var w = o.offsetWidth, h = o.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight, m = 8;
+    var left = r.left + r.width / 2 - w / 2;
+    left = Math.max(m, Math.min(left, vw - w - m));
+    var top = r.bottom + 10;
+    if (top + h > vh - m) top = r.top - h - 10;
+    if (top < m) top = Math.max(m, (vh - h) / 2);
+    o.style.left = Math.round(left) + "px";
+    o.style.top = Math.round(top) + "px";
+  }
+  function showGb(btn, pin) {
+    var o = buildGb();
+    gbBtn = btn;
+    gbPinned = !!pin;
+    o.hidden = false;
+    placeGb(btn);
+    requestAnimationFrame(function () { o.classList.add("is-open"); });
+    btn.setAttribute("aria-expanded", "true");
+  }
+  function hideGb() {
+    if (!gbPop || gbPop.hidden) return;
+    gbPop.hidden = true;
+    gbPop.classList.remove("is-open");
+    gbPinned = false;
+    if (gbBtn) gbBtn.setAttribute("aria-expanded", "false");
+  }
+
   /* Past-tense note once the ×2 watch bonus is over (bonusStatus "done"): e.g.
      "Andrea and Chris had their miles counted ×2 on their watch together, 03:30–05:00 UTC on 8 Dec (+10.8 each)."
      The window is UTC plus the visitor's local time (DV.whenRange). Returns null when the data is
@@ -191,6 +276,12 @@
       flyCell.classList.add("is-sight");
       if (hasFish) appendIcons(loot, r.fish, m, "is-fish");
       if (hasSight) appendIcons(loot, r.sightings, m, "is-sight");
+      /* Gryffindor Seamanship badge: first (leftmost) item in Andrea's loot row, 54 px. Hover (desktop) or tap
+         (touch) shows it enlarged in an in-page floating overlay, never a separate page
+         (added 17 Dec 2026, Sebi approved v3: "Put it as the first badge in her list", "Make sure the enlarge is a hover not a separate page"). */
+      if (!r.shore && r.name === "Andrea" && (r.awards || []).some(function (a) { return a && a.id === "gryffindor-2026-12-09"; })) {
+        loot.insertBefore(gryffindorCell(), loot.firstChild);
+      }
       if (!r.shore) { loot.appendChild(flyCell); ic.appendChild(loot); }
       else ic.classList.add("is-empty");
       li.appendChild(ic);
