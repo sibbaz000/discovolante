@@ -174,23 +174,8 @@
         : roleLabel(d, r.role) + " · " +
           T("{n} watch|{n} watches", { n: r.watches }) + " · " + DV.num(r.hours, 1) + " h";
       who.appendChild(el("span", "crew-sub", sub));
-      /* Crew bonuses (crew/awards.json via leaderboard.json): e.g. Gryffindor Seamanship Award. */
-      (r.awards || []).forEach(function (aw) {
-        var bits = [];
-        var hasFlat = aw.flat_points != null && Number(aw.flat_points) !== 0;
-        if (hasFlat) {
-          bits.push(aw.flat_revoked
-            ? T("+{n} revoked (patch failed)", { n: pts(aw.flat_points) })
-            : "+" + pts(aw.flat_points));
-        }
-        if (aw.miles_factor && Number(aw.miles_factor) !== 1 && aw.miles_end_utc) {
-          bits.push(T("miles ×{f} until {t}", { f: DV.num(Number(aw.miles_factor), 1), t: DV.when(aw.miles_end_utc, "dayclock") }));
-        }
-        var line = el("span", "crew-award");
-        line.appendChild(el("b", "crew-award-name", T(aw.name || "Award")));
-        if (bits.length) line.appendChild(document.createTextNode(" " + bits.join(" · ")));
-        who.appendChild(line);
-      });
+      /* The lime award pill (e.g. Gryffindor Seamanship Award) was removed on 17 Dec 2026 at Sebi's request
+         ("remove the yellow explanatory box from the leaderboard"). Award points still count in the totals. */
       li.appendChild(who);
 
       var ic = el("div", "crew-ic");
