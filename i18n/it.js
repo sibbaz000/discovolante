@@ -234,6 +234,10 @@ DV.register("it", {
   "Range": "Autonomia",
   "{name}: {l} litres, {p} percent of {c} litres": "{name}: {l} litri, il {p} per cento di {c} litri",
   "As of {when} · captain's report, {h} h": "Aggiornato al {when} · rapporto del comandante, {h} ore motore",
+  "Estimate as of {when} · engine on since {since} · est. {h} h": "Stima al {when} · motore acceso dalle {since} · circa {h} ore motore",
+  "Estimate as of {when} · engine off · est. {h} h": "Stima al {when} · motore spento · circa {h} ore motore",
+  "Estimate: last reported engine hours plus reported engine running time × {r} L/h, updated hourly. A new engine-hour report resets it. Main tank first, then reserve.":
+    "Stima: ultime ore motore comunicate più il tempo di funzionamento del motore comunicato × {r} L/h, aggiornata ogni ora. Un nuovo rapporto delle ore motore la riallinea. Si consuma prima il serbatoio principale, poi la riserva.",
   "Estimate: engine hours reported by the captain × {r} L/h. Main tank first, then reserve.":
     "Stima: ore motore comunicate dal comandante × {r} L/h. Si consuma prima il serbatoio principale, poi la riserva.",
   "Range at {v} kn motoring, calm conditions.": "Autonomia a {v} nodi a motore, con mare calmo.",

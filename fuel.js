@@ -64,15 +64,32 @@
     var th = d.thresholds || { amber_pct: 35, red_pct: 15 };
     var head = el("div", "fuel-head");
     head.appendChild(el("p", "label", T("Fuel")));
-    head.appendChild(el("p", "fuel-asof", T("As of {when} · captain's report, {h} h", {
-      when: DV.label(d.basis.report_label), h: DV.num(Number(d.basis.engine_hours)) })));
+    var b = d.basis;
+    if (b.as_of_utc && b.estimated) {
+      var asof = DV.when ? DV.when(b.as_of_utc, "full") : DV.label(b.as_of_label);
+      var txt;
+      if (b.engine_state === "on" && b.engine_on_since_utc) {
+        txt = T("Estimate as of {when} · engine on since {since} · est. {h} h", {
+          when: asof, since: DV.when ? DV.when(b.engine_on_since_utc, "clock") : "",
+          h: DV.num(Number(b.estimated_engine_hours)) });
+      } else {
+        txt = T("Estimate as of {when} · engine off · est. {h} h", {
+          when: asof, h: DV.num(Number(b.estimated_engine_hours)) });
+      }
+      head.appendChild(el("p", "fuel-asof", txt));
+    } else {
+      head.appendChild(el("p", "fuel-asof", T("As of {when} · captain's report, {h} h", {
+        when: DV.label(b.report_label), h: DV.num(Number(b.engine_hours)) })));
+    }
     root.appendChild(head);
     var row = el("div", "fuel-row");
     row.appendChild(card(T("Main fuel"), d.main, th));
     row.appendChild(card(T("Reserve fuel"), d.reserve, th));
     root.appendChild(row);
     var a = d.assumptions || {};
-    var note = T("Estimate: engine hours reported by the captain × {r} L/h. Main tank first, then reserve.", { r: DV.dec(a.burn_rate_lph) });
+    var note = (d.basis.as_of_utc && d.basis.estimated)
+      ? T("Estimate: last reported engine hours plus reported engine running time × {r} L/h, updated hourly. A new engine-hour report resets it. Main tank first, then reserve.", { r: DV.dec(a.burn_rate_lph) })
+      : T("Estimate: engine hours reported by the captain × {r} L/h. Main tank first, then reserve.", { r: DV.dec(a.burn_rate_lph) });
     if (a.motoring_speed_kn) {
       note += " " + T("Range at {v} kn motoring, calm conditions.", { v: DV.dec(a.motoring_speed_kn) });
     }
