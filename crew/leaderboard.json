@@ -1,11 +1,11 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-17T17:39:37Z",
+  "generated_utc": "2026-12-17T17:54:39Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
-  "data_through_utc": "2026-12-17T17:39:17Z",
-  "data_through_label": "17 Dec 17:39 UTC",
+  "data_through_utc": "2026-12-17T17:54:12Z",
+  "data_through_label": "17 Dec 17:54 UTC",
   "ship_zone_label": "UTC+0",
   "watch_hours": 3.0,
   "role_labels": {
@@ -13,7 +13,7 @@
     "watchman": "Watchman",
     "shore": "Shore desk"
   },
-  "boat_total_nm": 2860.1,
+  "boat_total_nm": 2861.9,
   "scoring": {
     "formula": "miles on watch + fish points + sighting points (sighting points include the flying-fish TILT award; sightings logged from the TILT start count x the TILT factor)",
     "miles_per_point": 1,
@@ -79,8 +79,8 @@
       "rank_label": "2",
       "name": "Marcin",
       "role": "watchman",
-      "total": 1247.0,
-      "nm": 937.0,
+      "total": 1248.7,
+      "nm": 938.7,
       "fish_points": 220,
       "sight_points": 90,
       "tilt_points": 30,
@@ -114,9 +114,9 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 179.0,
+      "behind_leader": 177.3,
       "watches": 42,
-      "hours": 123.2,
+      "hours": 123.4,
       "best_watch_nm": 28.4,
       "best_watch_start": "2026-12-07T03:30:00Z",
       "best_watch_label": "03:30\u201306:30 UTC",
@@ -187,8 +187,8 @@
       "rank_label": "4",
       "name": "Martino",
       "role": "captain",
-      "total": 1143.5,
-      "nm": 935.5,
+      "total": 1145.2,
+      "nm": 937.2,
       "fish_points": 118,
       "sight_points": 90,
       "tilt_points": 30,
@@ -222,9 +222,9 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 282.5,
+      "behind_leader": 280.7,
       "watches": 42,
-      "hours": 123.2,
+      "hours": 123.4,
       "best_watch_nm": 27.7,
       "best_watch_start": "2026-12-13T23:00:00Z",
       "best_watch_label": "23:00\u201302:00 UTC",
@@ -372,7 +372,7 @@
         "start_ship": "17:00",
         "end_ship": "20:00",
         "label": "17:00\u201320:00 UTC",
-        "nm_so_far": 4.6
+        "nm_so_far": 6.4
       },
       {
         "name": "Marcin",
@@ -382,7 +382,7 @@
         "start_ship": "15:30",
         "end_ship": "18:30",
         "label": "15:30\u201318:30 UTC",
-        "nm_so_far": 15.1
+        "nm_so_far": 16.9
       }
     ],
     "next": {
@@ -502,8 +502,8 @@
     },
     {
       "start": "2026-12-17T17:00:00Z",
-      "end": "2026-12-17T17:39:17Z",
-      "label": "17:00\u201317:39 UTC",
+      "end": "2026-12-17T17:54:12Z",
+      "label": "17:00\u201317:54 UTC",
       "crew": [
         "Martino",
         "Marcin"
@@ -512,22 +512,22 @@
         "captain",
         "watchman"
       ],
-      "nm": 4.6,
+      "nm": 6.4,
       "in_progress": false
     }
   ],
   "note": "Watches are 3 h on / 6 h off, two groups staggered by 90 min: watch captains change on the hour, watchmen on the half hour. Always one captain and one watchman. Each person gets the miles the boat sailed while they were on. Times are UTC. The site adds the visitor's local time.",
   "data": {
     "sources": [
-      "track.csv (+474 new fixes)",
+      "track.csv (+475 new fixes)",
       "samples.jsonl (+941 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 1417,
+    "fixes_used": 1418,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
     "stale_minutes": 0,
-    "check_sum_of_people_nm": 5970.2,
+    "check_sum_of_people_nm": 5973.7,
     "check_points": {
       "fish_assigned": 532,
       "fish_unassigned": 0,
@@ -535,6 +535,6 @@
       "tilt_award_each": 30,
       "sightings_unassigned": 0
     },
-    "check_twice_boat_nm": 5720.3
+    "check_twice_boat_nm": 5723.8
   }
 }
