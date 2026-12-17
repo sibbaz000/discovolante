@@ -855,8 +855,12 @@
     // FREYA (Sebi, 16 Dec 2026): hidden on EVERY page load or refresh, whatever was saved before. Tapping her pill
     // shows her only for the current visit; her state is never read from or written to localStorage.
     let freyaShownThisVisit = false;
+    // LOVE THE SEA (Sebi, 17 Dec 2026: "She's at destination too"): same as FREYA now that she has reached
+    // St. George's, Grenada. Hidden on every page load or refresh; her pill shows her for the current visit only.
+    let ltsShownThisVisit = false;
     function rivalIsHidden(id) {
       if (id === "freya") return !freyaShownThisVisit;
+      if (id === "lts") return !ltsShownThisVisit;
       return rivalToggleState()[id] === false;
     }
     function rivalToggleLayers(id) {
@@ -896,6 +900,7 @@
     }
     function setRivalShown(id, shown) {
       if (id === "freya") { freyaShownThisVisit = !!shown; applyRivalToggles(); return; }
+      if (id === "lts") { ltsShownThisVisit = !!shown; applyRivalToggles(); return; }
       const s = rivalToggleState();
       if (shown) delete s[id]; else s[id] = false;
       try { localStorage.setItem(RIVAL_TOGGLE_KEY, JSON.stringify(s)); } catch (e) {}
