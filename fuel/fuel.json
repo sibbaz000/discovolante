@@ -1,12 +1,12 @@
 {
   "version": 2,
   "main": {
-    "remaining_l": 588.3,
+    "remaining_l": 581.4,
     "capacity_l": 1000.0,
-    "pct": 58.83,
-    "used_l": 411.7,
-    "range_nm": 630,
-    "range_h": 84.04
+    "pct": 58.14,
+    "used_l": 418.6,
+    "range_nm": 623,
+    "range_h": 83.06
   },
   "reserve": {
     "remaining_l": 220.0,
@@ -17,42 +17,37 @@
     "range_h": 31.43
   },
   "total": {
-    "remaining_l": 808.3,
+    "remaining_l": 801.4,
     "capacity_l": 1220.0,
-    "pct": 66.25,
-    "used_l": 411.7,
-    "range_nm": 866,
-    "range_h": 115.47
+    "pct": 65.69,
+    "used_l": 418.6,
+    "range_nm": 859,
+    "range_h": 114.49
   },
   "basis": {
     "source": "captain/Sebi engine-hour reports + reported engine on/off times x burn rate (not Signal K estimates)",
-    "engine_hours": 2222.2,
-    "report_utc": "2026-12-15T11:31:00Z",
-    "report_label": "15 Dec 2026 11:31 UTC",
-    "sheet_row": 130,
+    "engine_hours": 2239.8,
+    "report_utc": "2026-12-17T23:00:00Z",
+    "report_label": "17 Dec 2026 23:00 UTC",
+    "sheet_row": 149,
     "baseline_engine_hours": 2180.0,
     "baseline_utc": "2026-12-02T09:23:00Z",
-    "hours_since_baseline": 42.19999999999982,
-    "fuel_used_l": 411.7,
+    "hours_since_baseline": 59.80000000000018,
+    "fuel_used_l": 418.6,
     "estimated": true,
-    "as_of_utc": "2026-12-17T22:00:00Z",
-    "as_of_label": "17 Dec 2026 22:00 UTC",
+    "as_of_utc": "2026-12-17T23:00:00Z",
+    "as_of_label": "17 Dec 2026 23:00 UTC",
     "engine_state": "on",
     "engine_on_since_utc": "2026-12-17T05:23:00Z",
     "engine_on_since_label": "17 Dec 2026 05:23 UTC",
-    "base_engine_hours": 2222.2,
-    "base_utc": "2026-12-15T11:31:00Z",
-    "base_label": "15 Dec 2026 11:31 UTC",
+    "base_engine_hours": 2239.8,
+    "base_utc": "2026-12-17T23:00:00Z",
+    "base_label": "17 Dec 2026 23:00 UTC",
     "base_source": "captain engine-hour report",
-    "estimated_run_hours_since_base": 16.617,
-    "estimated_engine_hours": 2238.82,
-    "estimated_intervals": [
-      [
-        "2026-12-17T05:23:00Z",
-        "2026-12-17T22:00:00Z"
-      ]
-    ],
-    "estimated_burn_since_base_l": 116.3,
+    "estimated_run_hours_since_base": 0.0,
+    "estimated_engine_hours": 2239.8,
+    "estimated_intervals": [],
+    "estimated_burn_since_base_l": 0.0,
     "cadence": "recomputed on each site publish, values as of the latest whole UTC hour"
   },
   "assumptions": {
@@ -70,5 +65,5 @@
     "amber_pct": 35,
     "red_pct": 15
   },
-  "generated_utc": "2026-12-17T22:02:09Z"
+  "generated_utc": "2026-12-17T23:04:10Z"
 }
