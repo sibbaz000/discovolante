@@ -818,7 +818,8 @@
     if (doc.header) node.appendChild(el("p", "briefing-header", doc.header, true));
     if (line) node.appendChild(el("p", "briefing-timeline", line, true));
     doc.sections.forEach(function (s) {
-      var sec = el("div", "briefing-sec" + (s.id === "addendum" ? " briefing-sec-addendum" : ""));
+      var sec = el("div", "briefing-sec" + (/^addendum(-\d+)?$/.test(String(s.id || "")) ? " briefing-sec-addendum" : ""));
+      if (/refuel guide/i.test(String(s.title || "")) && !document.getElementById("antigua-refuel")) sec.id = "antigua-refuel";
       var h = el("div", "briefing-sec-h");
       if (s.emoji) h.appendChild(el("span", "briefing-ico", s.emoji));
       h.appendChild(el("span", "briefing-sec-title", s.title || ""));
