@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-19T12:09:44Z",
+  "generated_utc": "2026-12-19T12:11:47Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
   "data_through_utc": "2026-12-19T12:09:11Z",
@@ -30,7 +30,7 @@
       "rank_label": "1",
       "name": "Andrea",
       "role": "captain",
-      "total": 1619.7,
+      "total": 1719.7,
       "nm": 1302.7,
       "fish_points": 42,
       "sight_points": 75,
@@ -71,9 +71,15 @@
           "name": "Cristoforo Colombo Bonus",
           "flat_points": 100,
           "flat_revoked": false
+        },
+        {
+          "id": "style-council-2026-12-19-andrea",
+          "name": "Style Council Bonus",
+          "flat_points": 100,
+          "flat_revoked": false
         }
       ],
-      "award_points": 200,
+      "award_points": 300,
       "award_miles_extra": 228.2,
       "best_watch_nm": 40.9,
       "best_watch_start": "2026-12-14T11:00:00Z",
@@ -120,7 +126,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 85.8,
+      "behind_leader": 185.8,
       "watches": 46,
       "hours": 137.5,
       "awards": [
@@ -140,66 +146,9 @@
     {
       "rank": 3,
       "rank_label": "3",
-      "name": "Marcin",
-      "role": "watchman",
-      "total": 1427.3,
-      "nm": 1017.3,
-      "fish_points": 220,
-      "sight_points": 90,
-      "tilt_points": 30,
-      "fish": [
-        {
-          "id": "mahi-mahi",
-          "n": 2
-        },
-        {
-          "id": "white-marlin",
-          "n": 1
-        }
-      ],
-      "sightings": [
-        {
-          "id": "tropicbird",
-          "n": 2,
-          "all_crew": 2
-        },
-        {
-          "id": "brown-booby",
-          "n": 1
-        },
-        {
-          "id": "masked-booby",
-          "n": 1
-        },
-        {
-          "id": "minke-whale",
-          "n": 1,
-          "all_crew": 1
-        }
-      ],
-      "behind_leader": 192.4,
-      "watches": 46,
-      "hours": 136.0,
-      "awards": [
-        {
-          "id": "cristoforo-colombo-2026-12-18-marcin",
-          "name": "Cristoforo Colombo Bonus",
-          "flat_points": 100,
-          "flat_revoked": false
-        }
-      ],
-      "award_points": 100,
-      "best_watch_nm": 28.4,
-      "best_watch_start": "2026-12-07T03:30:00Z",
-      "best_watch_label": "03:30\u201306:30 UTC",
-      "tied": false
-    },
-    {
-      "rank": 4,
-      "rank_label": "4",
       "name": "Ali",
       "role": "watchman",
-      "total": 1341.6,
+      "total": 1441.6,
       "nm": 1050.6,
       "fish_points": 38,
       "sight_points": 153,
@@ -255,12 +204,75 @@
           "name": "Cristoforo Colombo Bonus",
           "flat_points": 100,
           "flat_revoked": false
+        },
+        {
+          "id": "style-council-2026-12-19-ali",
+          "name": "Style Council Bonus",
+          "flat_points": 100,
+          "flat_revoked": false
         }
       ],
-      "award_points": 100,
+      "award_points": 200,
       "best_watch_nm": 30.6,
       "best_watch_start": "2026-12-08T18:30:00Z",
       "best_watch_label": "18:30\u201321:30 UTC",
+      "tied": false
+    },
+    {
+      "rank": 4,
+      "rank_label": "4",
+      "name": "Marcin",
+      "role": "watchman",
+      "total": 1427.3,
+      "nm": 1017.3,
+      "fish_points": 220,
+      "sight_points": 90,
+      "tilt_points": 30,
+      "fish": [
+        {
+          "id": "mahi-mahi",
+          "n": 2
+        },
+        {
+          "id": "white-marlin",
+          "n": 1
+        }
+      ],
+      "sightings": [
+        {
+          "id": "tropicbird",
+          "n": 2,
+          "all_crew": 2
+        },
+        {
+          "id": "brown-booby",
+          "n": 1
+        },
+        {
+          "id": "masked-booby",
+          "n": 1
+        },
+        {
+          "id": "minke-whale",
+          "n": 1,
+          "all_crew": 1
+        }
+      ],
+      "behind_leader": 292.4,
+      "watches": 46,
+      "hours": 136.0,
+      "awards": [
+        {
+          "id": "cristoforo-colombo-2026-12-18-marcin",
+          "name": "Cristoforo Colombo Bonus",
+          "flat_points": 100,
+          "flat_revoked": false
+        }
+      ],
+      "award_points": 100,
+      "best_watch_nm": 28.4,
+      "best_watch_start": "2026-12-07T03:30:00Z",
+      "best_watch_label": "03:30\u201306:30 UTC",
       "tied": false
     },
     {
@@ -291,7 +303,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 302.2,
+      "behind_leader": 402.2,
       "watches": 46,
       "hours": 137.7,
       "awards": [
@@ -340,7 +352,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 365.2,
+      "behind_leader": 465.2,
       "watches": 46,
       "hours": 136.2,
       "awards": [
@@ -369,7 +381,7 @@
       "tilt_points": 0,
       "fish": [],
       "sightings": [],
-      "behind_leader": 1147.9,
+      "behind_leader": 1247.9,
       "watches": 0,
       "hours": 0.0,
       "best_watch_nm": null,
@@ -577,7 +589,7 @@
     "fixes_used": 1586,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
-    "stale_minutes": 1,
+    "stale_minutes": 3,
     "check_sum_of_people_nm": 6497.1,
     "check_points": {
       "fish_assigned": 532,
