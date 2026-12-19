@@ -1,12 +1,12 @@
 {
   "version": 2,
   "main": {
-    "remaining_l": 266.4,
+    "remaining_l": 913.1,
     "capacity_l": 1000.0,
-    "pct": 26.64,
-    "used_l": 733.6,
-    "range_nm": 285,
-    "range_h": 38.06
+    "pct": 91.31,
+    "used_l": 86.9,
+    "range_nm": 978,
+    "range_h": 130.44
   },
   "reserve": {
     "remaining_l": 220.0,
@@ -17,42 +17,50 @@
     "range_h": 31.43
   },
   "total": {
-    "remaining_l": 486.4,
+    "remaining_l": 1133.1,
     "capacity_l": 1220.0,
-    "pct": 39.87,
-    "used_l": 733.6,
-    "range_nm": 521,
-    "range_h": 69.49
+    "pct": 92.88,
+    "used_l": 86.9,
+    "range_nm": 1214,
+    "range_h": 161.87
   },
   "basis": {
     "source": "captain/Sebi engine-hour reports + reported engine on/off times x burn rate (not Signal K estimates)",
-    "engine_hours": 2239.8,
-    "report_utc": "2026-12-17T23:00:00Z",
-    "report_label": "17 Dec 2026 23:00 UTC",
-    "sheet_row": 149,
+    "engine_hours": 2277.0,
+    "report_utc": "2026-12-19T19:35:00Z",
+    "report_label": "19 Dec 2026 19:35 UTC",
+    "sheet_row": 163,
     "baseline_engine_hours": 2180.0,
     "baseline_utc": "2026-12-02T09:23:00Z",
-    "hours_since_baseline": 59.80000000000018,
-    "fuel_used_l": 733.6,
+    "hours_since_baseline": 97.0,
+    "fuel_used_l": 86.9,
+    "fuel_added_l": 602.0,
+    "refuels": [
+      {
+        "utc": "2026-12-19T19:35:00Z",
+        "litres": 602.0,
+        "place": "Antigua"
+      }
+    ],
     "estimated": true,
-    "as_of_utc": "2026-12-19T20:00:00Z",
-    "as_of_label": "19 Dec 2026 20:00 UTC",
+    "as_of_utc": "2026-12-19T21:00:00Z",
+    "as_of_label": "19 Dec 2026 21:00 UTC",
     "engine_state": "on",
     "engine_on_since_utc": "2026-12-17T05:23:00Z",
     "engine_on_since_label": "17 Dec 2026 05:23 UTC",
-    "base_engine_hours": 2239.8,
-    "base_utc": "2026-12-17T23:00:00Z",
-    "base_label": "17 Dec 2026 23:00 UTC",
+    "base_engine_hours": 2277.0,
+    "base_utc": "2026-12-19T19:35:00Z",
+    "base_label": "19 Dec 2026 19:35 UTC",
     "base_source": "captain engine-hour report",
-    "estimated_run_hours_since_base": 45.0,
-    "estimated_engine_hours": 2284.8,
+    "estimated_run_hours_since_base": 1.417,
+    "estimated_engine_hours": 2278.42,
     "estimated_intervals": [
       [
-        "2026-12-17T23:00:00Z",
-        "2026-12-19T20:00:00Z"
+        "2026-12-19T19:35:00Z",
+        "2026-12-19T21:00:00Z"
       ]
     ],
-    "estimated_burn_since_base_l": 315.0,
+    "estimated_burn_since_base_l": 9.9,
     "cadence": "recomputed on each site publish, values as of the latest whole UTC hour"
   },
   "assumptions": {
@@ -70,5 +78,5 @@
     "amber_pct": 35,
     "red_pct": 15
   },
-  "generated_utc": "2026-12-19T20:10:26Z"
+  "generated_utc": "2026-12-19T21:00:13Z"
 }
