@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-19T22:16:19Z",
+  "generatedUtc": "2026-12-19T22:32:37Z",
   "route": [
     {
       "name": "WP0",
@@ -87,25 +87,25 @@
     }
   ],
   "live": {
-    "lat": 17.094673,
-    "lon": -62.087708,
-    "positionText": "17°05.68'N 62°05.26'W",
-    "sogKn": 7.94,
-    "sogText": "7.9 kn",
-    "cogTrueDeg": 295.0,
-    "cogText": "295° (west-northwest)",
-    "twsKn": 13.8,
-    "twsText": "13.8 kn from the ESE (118°)",
-    "twdTrueDeg": 118.2,
-    "twdText": "118°",
-    "runNm": 3145.1,
-    "runText": "3,145.1 nm",
-    "dtgNm": 944,
-    "dtgText": "944 nm",
+    "lat": 17.111398,
+    "lon": -62.120042,
+    "positionText": "17°06.68'N 62°07.20'W",
+    "sogKn": 7.61,
+    "sogText": "7.6 kn",
+    "cogTrueDeg": 303.3,
+    "cogText": "303° (west-northwest)",
+    "twsKn": 14.6,
+    "twsText": "14.6 kn from the E (093°)",
+    "twdTrueDeg": 93.0,
+    "twdText": "093°",
+    "runNm": 3147.2,
+    "runText": "3,147.2 nm",
+    "dtgNm": 942,
+    "dtgText": "942 nm",
     "nextWp": "Barbuda/St Barts gap",
-    "dtwNm": 57,
-    "dtwText": "57 nm",
-    "dtwBrgDeg": 342,
+    "dtwNm": 56,
+    "dtwText": "56 nm",
+    "dtwBrgDeg": 343,
     "routeBasis": "briefing",
     "avgKn": 7.5,
     "avgText": "7.5 kn",
@@ -256,26 +256,26 @@
         "text": "6.5 kn"
       }
     ],
-    "etaSpeedKn": 6.8,
+    "etaSpeedKn": 6.9,
     "etaSpeedKind": "underway average",
-    "etaText": "ETA 25 Dec 2026 16:15 UTC. Estimate based on her underway average of 6.8 kn, not a schedule.",
+    "etaText": "ETA 25 Dec 2026 15:53 UTC. Estimate based on her underway average of 6.9 kn, not a schedule.",
     "etaShortText": "25 Dec",
-    "etaUtc": "2026-12-25T16:15:17Z",
-    "etaUtcLabel": "25 Dec 2026 16:15 UTC",
+    "etaUtc": "2026-12-25T15:53:02Z",
+    "etaUtcLabel": "25 Dec 2026 15:53 UTC",
     "dayCount": 18,
     "dayText": "Day 18",
-    "fetchedUtc": "2026-12-19T22:16:19Z",
-    "fetchedUtcLabel": "19 Dec 2026 22:16 UTC",
-    "dataUtc": "2026-12-19T22:16:21Z",
-    "dataUtcLabel": "19 Dec 2026 22:16 UTC",
-    "updatedText": "19 Dec 2026 22:16 UTC",
+    "fetchedUtc": "2026-12-19T22:32:37Z",
+    "fetchedUtcLabel": "19 Dec 2026 22:32 UTC",
+    "dataUtc": "2026-12-19T22:32:38Z",
+    "dataUtcLabel": "19 Dec 2026 22:32 UTC",
+    "updatedText": "19 Dec 2026 22:32 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-19T22:16:20Z",
+    "positionUtc": "2026-12-19T22:32:38Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 72.85,
+    "progressPct": 72.89,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "George Town, Exumas · about 3,392 nm"
@@ -2902,16 +2902,16 @@
       "lon": -62.065502
     },
     {
-      "t": "2026-12-19T22:16:21Z",
-      "lat": 17.094673,
-      "lon": -62.087708
+      "t": "2026-12-19T22:32:38Z",
+      "lat": 17.111398,
+      "lon": -62.120042
     }
   ],
   "rival": {
     "name": "FREYA",
     "type": "Swan 90",
     "mmsi": 319038700,
-    "status": "live",
+    "status": "lost",
     "lat": 17.0131,
     "lon": -61.7699,
     "utc": "2026-12-19T21:58:53Z",
@@ -2919,8 +2919,6 @@
     "cogDeg": 1.0,
     "trackStartUtc": "2026-12-06T20:24:00Z",
     "historyNote": "Track recorded from the first fix Discovolante's AIS received (6 Dec 2026, 20:24 UTC). No public source has her earlier track.",
-    "distNm": 18.9,
-    "brgDeg": 105,
     "sat": {
       "fixes": [
         {
@@ -3283,8 +3281,8 @@
         "cogDeg": 0.0,
         "source": "satellite",
         "errorNm": 39.5,
-        "distNm": 19.3,
-        "brgDeg": 105
+        "distNm": 21.4,
+        "brgDeg": 107
       },
       "approxGybes": [
         {
@@ -6738,6 +6736,325 @@
       "dr": null,
       "source": "satellite AIS via the MarineTraffic app"
     },
+    "estimate": {
+      "lat": 17.0788,
+      "lon": -61.7793,
+      "fromUtc": "2026-12-19T21:58:53Z",
+      "atUtc": "2026-12-19T22:33:00Z",
+      "ageH": 0.6,
+      "sogKn": 7.0,
+      "cogDeg": 352,
+      "windowH": 6,
+      "sogRefKn": 0.0,
+      "fixes": 12,
+      "maxAgeH": 36,
+      "model": "gybe-antigua-wx",
+      "dest": {
+        "name": "English Harbour, Antigua",
+        "lat": 17.0,
+        "lon": -61.76,
+        "distNm": 5,
+        "brgDeg": 167
+      },
+      "windDeg": 132,
+      "twsKn": 9.9,
+      "courses": [
+        347,
+        277
+      ],
+      "xtMaxNm": 80.0,
+      "wx": {
+        "available": true,
+        "source": "open-meteo",
+        "models": [
+          "gfs",
+          "ifs"
+        ],
+        "modelIds": {
+          "gfs": "gfs_seamless",
+          "ifs": "ecmwf_ifs025"
+        },
+        "fetchedUtc": "2026-12-19T22:32:40Z",
+        "startDate": "2026-12-19",
+        "endDate": "2026-12-23",
+        "cacheH": 6
+      },
+      "xtrackNm": -1.9,
+      "gybes": [],
+      "nextGybe": null,
+      "path": [
+        [
+          1797717533,
+          17.0131,
+          -61.7699
+        ],
+        [
+          1797719333,
+          17.0709,
+          -61.7782
+        ],
+        [
+          1797719580,
+          17.0788,
+          -61.7793
+        ]
+      ],
+      "future": [
+        [
+          1797719580,
+          17.0788,
+          -61.7793
+        ],
+        [
+          1797721133,
+          17.1281,
+          -61.7888
+        ],
+        [
+          1797722933,
+          17.184,
+          -61.8056
+        ],
+        [
+          1797724733,
+          17.2391,
+          -61.8256
+        ],
+        [
+          1797726533,
+          17.2954,
+          -61.8404
+        ],
+        [
+          1797728333,
+          17.352,
+          -61.8542
+        ],
+        [
+          1797730133,
+          17.4095,
+          -61.8637
+        ],
+        [
+          1797731933,
+          17.4673,
+          -61.8723
+        ],
+        [
+          1797733733,
+          17.5252,
+          -61.8796
+        ],
+        [
+          1797735533,
+          17.5832,
+          -61.8849
+        ],
+        [
+          1797737333,
+          17.6414,
+          -61.8888
+        ],
+        [
+          1797739133,
+          17.6996,
+          -61.8917
+        ],
+        [
+          1797740933,
+          17.7579,
+          -61.8935
+        ],
+        [
+          1797742733,
+          17.8162,
+          -61.8942
+        ],
+        [
+          1797744533,
+          17.8745,
+          -61.8936
+        ],
+        [
+          1797746333,
+          17.9327,
+          -61.8914
+        ],
+        [
+          1797748133,
+          17.9909,
+          -61.8878
+        ],
+        [
+          1797749933,
+          18.0491,
+          -61.8833
+        ],
+        [
+          1797751733,
+          18.1071,
+          -61.8773
+        ],
+        [
+          1797753533,
+          18.1649,
+          -61.8694
+        ],
+        [
+          1797755333,
+          18.2225,
+          -61.8601
+        ],
+        [
+          1797757133,
+          18.28,
+          -61.8503
+        ],
+        [
+          1797758933,
+          18.3374,
+          -61.8393
+        ],
+        [
+          1797760733,
+          18.3943,
+          -61.8261
+        ],
+        [
+          1797762533,
+          18.4511,
+          -61.8122
+        ],
+        [
+          1797764333,
+          18.5081,
+          -61.7991
+        ],
+        [
+          1797766133,
+          18.565,
+          -61.7861
+        ],
+        [
+          1797767933,
+          18.6217,
+          -61.7717
+        ],
+        [
+          1797769733,
+          18.6782,
+          -61.7564
+        ],
+        [
+          1797771533,
+          18.7346,
+          -61.7409
+        ],
+        [
+          1797773333,
+          18.7907,
+          -61.7242
+        ],
+        [
+          1797775133,
+          18.8461,
+          -61.7051
+        ],
+        [
+          1797776933,
+          18.9007,
+          -61.6837
+        ],
+        [
+          1797778733,
+          18.9547,
+          -61.6604
+        ],
+        [
+          1797780533,
+          19.0077,
+          -61.6347
+        ],
+        [
+          1797782333,
+          19.0593,
+          -61.6061
+        ],
+        [
+          1797784133,
+          19.1089,
+          -61.5737
+        ],
+        [
+          1797785933,
+          19.1552,
+          -61.5415
+        ],
+        [
+          1797787733,
+          19.2006,
+          -61.5802
+        ],
+        [
+          1797789533,
+          19.247,
+          -61.6176
+        ],
+        [
+          1797791333,
+          19.2938,
+          -61.6545
+        ],
+        [
+          1797793133,
+          19.3403,
+          -61.6917
+        ],
+        [
+          1797794933,
+          19.3859,
+          -61.7302
+        ],
+        [
+          1797796733,
+          19.4314,
+          -61.6915
+        ],
+        [
+          1797798533,
+          19.4788,
+          -61.6556
+        ],
+        [
+          1797800333,
+          19.5284,
+          -61.6232
+        ],
+        [
+          1797802133,
+          19.5796,
+          -61.5936
+        ],
+        [
+          1797803933,
+          19.6318,
+          -61.566
+        ],
+        [
+          1797805733,
+          19.6852,
+          -61.5413
+        ],
+        [
+          1797805980,
+          19.6927,
+          -61.5382
+        ]
+      ],
+      "futureH": 24,
+      "distNm": 19.7,
+      "brgDeg": 96
+    },
     "track": [
       [
         1796588640,
@@ -7299,15 +7616,15 @@
           "marinetraffic-roaming"
         ]
       ],
-      "distNm": 109.8,
-      "brgDeg": 27,
+      "distNm": 109.7,
+      "brgDeg": 28,
       "estimate": {
-        "lat": 18.8103,
-        "lon": -62.5343,
+        "lat": 18.8122,
+        "lon": -62.5677,
         "fromUtc": "2026-12-19T11:37:00Z",
         "fromSource": "marinetraffic-roaming",
-        "atUtc": "2026-12-19T22:16:43Z",
-        "ageH": 10.7,
+        "atUtc": "2026-12-19T22:33:00Z",
+        "ageH": 10.9,
         "sogKn": 7.0,
         "cogDeg": 274,
         "windowH": 6,
@@ -7320,12 +7637,12 @@
             -61.2243
           ],
           [
-            1797718603,
-            18.8103,
-            -62.5343
+            1797719580,
+            18.8122,
+            -62.5677
           ]
         ],
-        "distNm": 106.1,
+        "distNm": 105.3,
         "brgDeg": 346
       }
     },
@@ -7783,7 +8100,7 @@
           ]
         ]
       ],
-      "distNm": 303.7,
+      "distNm": 304.8,
       "brgDeg": 176,
       "arrived": true,
       "arrivalPort": "St. George's, Grenada",
