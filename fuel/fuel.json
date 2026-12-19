@@ -1,12 +1,12 @@
 {
   "version": 2,
   "main": {
-    "remaining_l": 913.1,
+    "remaining_l": 990.1,
     "capacity_l": 1000.0,
-    "pct": 91.31,
-    "used_l": 86.9,
-    "range_nm": 978,
-    "range_h": 130.44
+    "pct": 99.01,
+    "used_l": 9.9,
+    "range_nm": 1061,
+    "range_h": 141.44
   },
   "reserve": {
     "remaining_l": 220.0,
@@ -17,12 +17,12 @@
     "range_h": 31.43
   },
   "total": {
-    "remaining_l": 1133.1,
+    "remaining_l": 1210.1,
     "capacity_l": 1220.0,
-    "pct": 92.88,
-    "used_l": 86.9,
-    "range_nm": 1214,
-    "range_h": 161.87
+    "pct": 99.19,
+    "used_l": 9.9,
+    "range_nm": 1297,
+    "range_h": 172.87
   },
   "basis": {
     "source": "captain/Sebi engine-hour reports + reported engine on/off times x burn rate (not Signal K estimates)",
@@ -33,15 +33,40 @@
     "baseline_engine_hours": 2180.0,
     "baseline_utc": "2026-12-02T09:23:00Z",
     "hours_since_baseline": 97.0,
-    "fuel_used_l": 86.9,
+    "fuel_used_l": 9.9,
     "fuel_added_l": 602.0,
     "refuels": [
       {
         "utc": "2026-12-19T19:35:00Z",
         "litres": 602.0,
-        "place": "Antigua"
+        "place": "Antigua",
+        "filled": "main"
       }
     ],
+    "tanks_reset": {
+      "utc": "2026-12-19T19:35:00Z",
+      "reason": "refuel confirmed to fill the main tank",
+      "main_l": 1000.0,
+      "reserve_l": 220.0,
+      "total_l": 1220.0,
+      "litres_added": 602.0
+    },
+    "reconciliation": {
+      "hours_since_baseline": 97.0,
+      "baseline": "2180 h, 2 Dec 09:23 UTC",
+      "burn_to_fill_main_l": 602.0,
+      "overall_avg_lph": 6.21,
+      "prior_hours": 59.8,
+      "prior_rate_assumed_lph": 7.0,
+      "prior_burn_l": 418.6,
+      "last_interval_hours": 37.2,
+      "last_interval": "2239.8 h (17 Dec 23:00 UTC) to 2277 h (Antigua, before departure 19 Dec ~19:35 UTC)",
+      "last_interval_burn_l": 183.4,
+      "last_interval_avg_lph": 4.93,
+      "last_interval_rpm": "1650-1700",
+      "vs_7lph_estimate_l": -77.0,
+      "note": "602 L filled the main tank (Sebi). 602 L over 97.0 h since 2180 h = 6.21 L/h overall. If the prior 59.8 h burned ~7.0 L/h (418.6 L), the last 37.2 h at 1650-1700 rpm burned ~183.4 L, ~4.93 L/h, 77.0 L less than the 7 L/h estimate. Assumes the reserve (220 L) was not drawn on or refilled."
+    },
     "estimated": true,
     "as_of_utc": "2026-12-19T21:00:00Z",
     "as_of_label": "19 Dec 2026 21:00 UTC",
@@ -78,5 +103,5 @@
     "amber_pct": 35,
     "red_pct": 15
   },
-  "generated_utc": "2026-12-19T21:22:55Z"
+  "generated_utc": "2026-12-19T21:27:54Z"
 }
