@@ -626,6 +626,8 @@ body.design-build .shot.lead.tall img {
   object-position: center;
   display: block;
 }
+.cl-photos img[src$=".png"] { max-height: 300px; }
+
 .crew-log:has(.cl-photos img) { flex-shrink: 0; }
 .cl-meta {
   font-family: var(--mono);
