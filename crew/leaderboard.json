@@ -1,11 +1,11 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-19T10:09:57Z",
+  "generated_utc": "2026-12-19T10:18:44Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
-  "data_through_utc": "2026-12-19T10:09:37Z",
-  "data_through_label": "19 Dec 10:09 UTC",
+  "data_through_utc": "2026-12-19T10:18:25Z",
+  "data_through_label": "19 Dec 10:18 UTC",
   "ship_zone_label": "UTC+0",
   "watch_hours": 3.0,
   "role_labels": {
@@ -13,7 +13,7 @@
     "watchman": "Watchman",
     "shore": "Shore desk"
   },
-  "boat_total_nm": 3116.4,
+  "boat_total_nm": 3117.3,
   "scoring": {
     "formula": "miles on watch + fish points + sighting points (sighting points include the flying-fish TILT award; sightings logged from the TILT start count x the TILT factor)",
     "miles_per_point": 1,
@@ -30,8 +30,8 @@
       "rank_label": "1",
       "name": "Andrea",
       "role": "captain",
-      "total": 1615.8,
-      "nm": 1298.8,
+      "total": 1616.7,
+      "nm": 1299.7,
       "fish_points": 42,
       "sight_points": 75,
       "tilt_points": 30,
@@ -55,7 +55,7 @@
       ],
       "behind_leader": 0.0,
       "watches": 46,
-      "hours": 137.2,
+      "hours": 137.3,
       "awards": [
         {
           "id": "gryffindor-2026-12-09",
@@ -120,7 +120,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 81.9,
+      "behind_leader": 82.8,
       "watches": 46,
       "hours": 137.5,
       "awards": [
@@ -177,7 +177,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 188.5,
+      "behind_leader": 189.4,
       "watches": 46,
       "hours": 136.0,
       "awards": [
@@ -246,7 +246,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 274.2,
+      "behind_leader": 275.0,
       "watches": 46,
       "hours": 138.0,
       "awards": [
@@ -268,8 +268,8 @@
       "rank_label": "5",
       "name": "Chris",
       "role": "watchman",
-      "total": 1310.3,
-      "nm": 1059.3,
+      "total": 1311.1,
+      "nm": 1060.1,
       "fish_points": 76,
       "sight_points": 75,
       "tilt_points": 30,
@@ -293,7 +293,7 @@
       ],
       "behind_leader": 305.6,
       "watches": 46,
-      "hours": 135.7,
+      "hours": 135.8,
       "awards": [
         {
           "id": "cristoforo-colombo-2026-12-18-chris",
@@ -340,7 +340,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 364.6,
+      "behind_leader": 365.5,
       "watches": 45,
       "hours": 135.0,
       "awards": [
@@ -369,7 +369,7 @@
       "tilt_points": 0,
       "fish": [],
       "sightings": [],
-      "behind_leader": 1144.0,
+      "behind_leader": 1144.9,
       "watches": 0,
       "hours": 0.0,
       "best_watch_nm": null,
@@ -423,7 +423,7 @@
         "start_ship": "08:00",
         "end_ship": "11:00",
         "label": "08:00\u201311:00 UTC",
-        "nm_so_far": 12.4
+        "nm_so_far": 13.3
       },
       {
         "name": "Chris",
@@ -433,7 +433,7 @@
         "start_ship": "09:30",
         "end_ship": "12:30",
         "label": "09:30\u201312:30 UTC",
-        "nm_so_far": 4.1
+        "nm_so_far": 4.9
       }
     ],
     "next": {
@@ -553,8 +553,8 @@
     },
     {
       "start": "2026-12-19T09:30:00Z",
-      "end": "2026-12-19T10:09:37Z",
-      "label": "09:30\u201310:09 UTC",
+      "end": "2026-12-19T10:18:25Z",
+      "label": "09:30\u201310:18 UTC",
       "crew": [
         "Andrea",
         "Chris"
@@ -563,22 +563,22 @@
         "captain",
         "watchman"
       ],
-      "nm": 4.1,
+      "nm": 4.9,
       "in_progress": false
     }
   ],
   "note": "Watches are 3 h on / 6 h off, two groups staggered by 90 min: watch captains change on the hour, watchmen on the half hour. Always one captain and one watchman. Each person gets the miles the boat sailed while they were on. Times are UTC. The site adds the visitor's local time.",
   "data": {
     "sources": [
-      "track.csv (+518 new fixes)",
+      "track.csv (+519 new fixes)",
       "samples.jsonl (+1058 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 1578,
+    "fixes_used": 1579,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [],
     "stale_minutes": 0,
-    "check_sum_of_people_nm": 6482.7,
+    "check_sum_of_people_nm": 6484.4,
     "check_points": {
       "fish_assigned": 532,
       "fish_unassigned": 0,
@@ -586,6 +586,6 @@
       "tilt_award_each": 30,
       "sightings_unassigned": 0
     },
-    "check_twice_boat_nm": 6232.8
+    "check_twice_boat_nm": 6234.5
   }
 }
