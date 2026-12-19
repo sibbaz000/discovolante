@@ -964,7 +964,20 @@
     const RIVAL_COLOR = "#FF2D95";
     let rivalHalo, rivalLine, rivalMarker, rivalLive = false, estMarker, estLine, estFuture, estGybes = [];
     let satRecon, satGybeMarkers = [], satLastAis, drLine, drMarker;
-    function rivalTrackPts(r) { return (r.track || []).map((p) => [p[1], p[2]]); }
+    // Own-AIS track split at gaps (> 6 h, e.g. 7-19 Dec when she was out of our AIS range): the satellite/
+    // reconstructed line (sat.recon) covers the gap with her gybes, so no straight chord is drawn across it
+    // (fix 19 Dec 2026: after she was heard again at Antigua the recon line was cleared and the gap chord showed).
+    const RIVAL_GAP_S = 6 * 3600;
+    function rivalTrackPts(r) {
+      const segs = []; let cur = [], prev = null;
+      (r.track || []).forEach((p) => {
+        if (prev != null && p[0] - prev > RIVAL_GAP_S && cur.length) { segs.push(cur); cur = []; }
+        cur.push([p[1], p[2]]); prev = p[0];
+      });
+      if (cur.length) segs.push(cur);
+      return segs.length === 1 ? segs[0] : segs;
+    }
+    function rivalTrackCount(pts) { return pts.length && Array.isArray(pts[0][0]) ? pts.reduce((n, s) => n + s.length, 0) : pts.length; }
     function rivalPopup(r) {
       const when = DV.when(r.utc, "full");
       const lines = ["<b>FREYA · Swan 90</b>",
@@ -1076,7 +1089,7 @@
       // Reconstructed line (own AIS end -> approx. gybe -> satellite fix): thinner and fainter than the recorded track.
       const recon = ll2(s.recon);
       if (recon.length > 1) {
-        const o = { color: RIVAL_COLOR, weight: 2, opacity: 0.55, lineJoin: "round", lineCap: "round" };
+        const o = { color: RIVAL_COLOR, weight: 1.4, opacity: 0.9, lineJoin: "round", lineCap: "round" };   // thin line (Sebi, 19 Dec 2026)
         if (satRecon) satRecon.setLatLngs(recon); else satRecon = L.polyline(recon, o).addTo(map);
         satRecon.bindPopup("<b>" + _t("Reconstructed track") + "</b><br>" + _t("Drawn from her last own-AIS fix through the approximate gybe to her satellite fix. Not a recorded track."), { maxWidth: 230 });
       } else if (satRecon) { map.removeLayer(satRecon); satRecon = null; }
@@ -1160,11 +1173,12 @@
       applyRivalToggles("freya");
       if (!map || !r || r.lat == null) return;
       const pts = rivalTrackPts(r);
-      if (pts.length > 1) {
+      if (rivalTrackCount(pts) > 1) {
         if (rivalLine) { rivalHalo.setLatLngs(pts); rivalLine.setLatLngs(pts); }
         else {
-          rivalHalo = L.polyline(pts, { color: PRE_TRACK_HALO, weight: 6.5, opacity: 0.5, lineJoin: "round", lineCap: "round", interactive: false }).addTo(map);
-          rivalLine = L.polyline(pts, { color: RIVAL_COLOR, weight: 3.5, opacity: 1, lineJoin: "round", lineCap: "round" }).addTo(map);
+          // Thin line (Sebi, 19 Dec 2026): FREYA drawn thinner than Discovolante's 3.5 px track.
+          rivalHalo = L.polyline(pts, { color: PRE_TRACK_HALO, weight: 3, opacity: 0.35, lineJoin: "round", lineCap: "round", interactive: false }).addTo(map);
+          rivalLine = L.polyline(pts, { color: RIVAL_COLOR, weight: 1.4, opacity: 1, lineJoin: "round", lineCap: "round" }).addTo(map);
         }
         rivalLine.bindPopup(rivalPopup(r));
       }
@@ -1180,7 +1194,10 @@
         applyRivalToggles("freya");
         return;
       }
-      clearSatLayers();
+      // Heard again on our own AIS: keep her reconstructed satellite-AIS track and approx. gybe markers
+      // (they are history, not an estimate); drop only the dead-reckoning estimate and the old-fix dot.
+      if (r.sat && r.sat.recon && r.sat.recon.length > 1) { updateSatLayers(r); clearDr(); if (satLastAis) { map.removeLayer(satLastAis); satLastAis = null; } }
+      else clearSatLayers();
       // Estimate (only while she is out of AIS range): hollow dashed circle, dashed path from her last fix to
       // "now" and a lighter dashed path for the next ~24 h. Gone as soon as a real fix is back or it expires.
       if (false && r.estimate && r.status !== "live") {   // predicted-track lines removed from the map (Sebi, 8 Dec 2026)
