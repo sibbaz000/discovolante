@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-19T13:55:00Z",
+  "generatedUtc": "2026-12-19T14:04:39Z",
   "route": [
     {
       "name": "WP0",
@@ -264,8 +264,8 @@
     "etaUtcLabel": "25 Dec 2026 09:24 UTC",
     "dayCount": 18,
     "dayText": "Day 18",
-    "fetchedUtc": "2026-12-19T13:55:00Z",
-    "fetchedUtcLabel": "19 Dec 2026 13:55 UTC",
+    "fetchedUtc": "2026-12-19T14:04:39Z",
+    "fetchedUtcLabel": "19 Dec 2026 14:04 UTC",
     "dataUtc": "2026-12-19T12:59:27Z",
     "dataUtcLabel": "19 Dec 2026 12:59 UTC",
     "updatedText": "19 Dec 2026 12:59 UTC",
@@ -6712,13 +6712,13 @@
       "source": "satellite AIS via the MarineTraffic app"
     },
     "estimate": {
-      "lat": 17.121,
-      "lon": -61.7837,
+      "lat": 17.1397,
+      "lon": -61.7852,
       "fromUtc": "2026-12-19T12:59:23Z",
-      "atUtc": "2026-12-19T13:55:21Z",
-      "ageH": 0.9,
+      "atUtc": "2026-12-19T14:05:00Z",
+      "ageH": 1.1,
       "sogKn": 7.0,
-      "cogDeg": 355,
+      "cogDeg": 356,
       "windowH": 6,
       "sogRefKn": 0.0,
       "fixes": 26,
@@ -6728,14 +6728,14 @@
         "name": "English Harbour, Antigua",
         "lat": 17.0,
         "lon": -61.76,
-        "distNm": 7,
-        "brgDeg": 169
+        "distNm": 9,
+        "brgDeg": 170
       },
-      "windDeg": 135,
+      "windDeg": 136,
       "twsKn": 10.1,
       "courses": [
-        350,
-        280
+        351,
+        281
       ],
       "xtMaxNm": 80.0,
       "wx": {
@@ -6754,7 +6754,7 @@
         "endDate": "2026-12-23",
         "cacheH": 6
       },
-      "xtrackNm": -3.2,
+      "xtrackNm": -3.7,
       "gybes": [],
       "nextGybe": null,
       "path": [
@@ -6769,21 +6769,21 @@
           -61.7785
         ],
         [
-          1797688521,
-          17.121,
-          -61.7837
+          1797688763,
+          17.1288,
+          -61.7844
+        ],
+        [
+          1797689100,
+          17.1397,
+          -61.7852
         ]
       ],
       "future": [
         [
-          1797688521,
-          17.121,
-          -61.7837
-        ],
-        [
-          1797688763,
-          17.1288,
-          -61.7844
+          1797689100,
+          17.1397,
+          -61.7852
         ],
         [
           1797690563,
@@ -7021,13 +7021,18 @@
           -61.2584
         ],
         [
-          1797774921,
-          19.8307,
-          -61.2381
+          1797775163,
+          19.8379,
+          -61.2349
+        ],
+        [
+          1797775500,
+          19.848,
+          -61.2304
         ]
       ],
       "futureH": 24,
-      "distNm": 6.5,
+      "distNm": 7.6,
       "brgDeg": 353
     },
     "track": [
@@ -7534,12 +7539,12 @@
       "distNm": 107.5,
       "brgDeg": 17,
       "estimate": {
-        "lat": 18.7466,
-        "lon": -61.5075,
+        "lat": 18.7479,
+        "lon": -61.5273,
         "fromUtc": "2026-12-19T11:37:00Z",
         "fromSource": "marinetraffic-roaming",
-        "atUtc": "2026-12-19T13:55:21Z",
-        "ageH": 2.3,
+        "atUtc": "2026-12-19T14:05:00Z",
+        "ageH": 2.5,
         "sogKn": 7.0,
         "cogDeg": 274,
         "windowH": 6,
@@ -7552,12 +7557,12 @@
             -61.2243
           ],
           [
-            1797688521,
-            18.7466,
-            -61.5075
+            1797689100,
+            18.7479,
+            -61.5273
           ]
         ],
-        "distNm": 105.1,
+        "distNm": 105.0,
         "brgDeg": 8
       }
     },

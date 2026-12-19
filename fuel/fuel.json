@@ -1,12 +1,12 @@
 {
   "version": 2,
   "main": {
-    "remaining_l": 315.4,
+    "remaining_l": 308.4,
     "capacity_l": 1000.0,
-    "pct": 31.54,
-    "used_l": 684.6,
-    "range_nm": 338,
-    "range_h": 45.06
+    "pct": 30.84,
+    "used_l": 691.6,
+    "range_nm": 330,
+    "range_h": 44.06
   },
   "reserve": {
     "remaining_l": 220.0,
@@ -17,12 +17,12 @@
     "range_h": 31.43
   },
   "total": {
-    "remaining_l": 535.4,
+    "remaining_l": 528.4,
     "capacity_l": 1220.0,
-    "pct": 43.89,
-    "used_l": 684.6,
-    "range_nm": 574,
-    "range_h": 76.49
+    "pct": 43.31,
+    "used_l": 691.6,
+    "range_nm": 566,
+    "range_h": 75.49
   },
   "basis": {
     "source": "captain/Sebi engine-hour reports + reported engine on/off times x burn rate (not Signal K estimates)",
@@ -33,10 +33,10 @@
     "baseline_engine_hours": 2180.0,
     "baseline_utc": "2026-12-02T09:23:00Z",
     "hours_since_baseline": 59.80000000000018,
-    "fuel_used_l": 684.6,
+    "fuel_used_l": 691.6,
     "estimated": true,
-    "as_of_utc": "2026-12-19T13:00:00Z",
-    "as_of_label": "19 Dec 2026 13:00 UTC",
+    "as_of_utc": "2026-12-19T14:00:00Z",
+    "as_of_label": "19 Dec 2026 14:00 UTC",
     "engine_state": "on",
     "engine_on_since_utc": "2026-12-17T05:23:00Z",
     "engine_on_since_label": "17 Dec 2026 05:23 UTC",
@@ -44,15 +44,15 @@
     "base_utc": "2026-12-17T23:00:00Z",
     "base_label": "17 Dec 2026 23:00 UTC",
     "base_source": "captain engine-hour report",
-    "estimated_run_hours_since_base": 38.0,
-    "estimated_engine_hours": 2277.8,
+    "estimated_run_hours_since_base": 39.0,
+    "estimated_engine_hours": 2278.8,
     "estimated_intervals": [
       [
         "2026-12-17T23:00:00Z",
-        "2026-12-19T13:00:00Z"
+        "2026-12-19T14:00:00Z"
       ]
     ],
-    "estimated_burn_since_base_l": 266.0,
+    "estimated_burn_since_base_l": 273.0,
     "cadence": "recomputed on each site publish, values as of the latest whole UTC hour"
   },
   "assumptions": {
@@ -70,5 +70,5 @@
     "amber_pct": 35,
     "red_pct": 15
   },
-  "generated_utc": "2026-12-19T13:06:44Z"
+  "generated_utc": "2026-12-19T14:05:02Z"
 }
