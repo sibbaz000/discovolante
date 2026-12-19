@@ -33,3 +33,12 @@
   color: #F3F1EC; background: rgba(26, 36, 63, 0.88); border: 1px solid #F3F1EC;
   padding: 0 4px; line-height: 14px;
 }
+/* From 18 Dec 2026 (Sebi): E-B is the only real route; every other route is listed
+ * greyed out and cannot be selected. The menu is navy in light and dark mode. */
+.dv-routes-item.dv-routes-off,
+.dv-routes-item.dv-routes-off:hover { cursor: not-allowed; pointer-events: none; background: transparent; }
+.dv-routes-item.dv-routes-off .dv-routes-code,
+.dv-routes-item.dv-routes-off .dv-routes-text { color: #98A0B3; text-decoration: line-through; text-decoration-color: rgba(152, 160, 179, 0.7); }
+.dv-routes-item.dv-routes-off .dv-routes-swatch { background: #6C7488 !important; }
+.dv-routes-item.dv-routes-off input { cursor: not-allowed; opacity: 0.4; filter: grayscale(1); }
+.dv-routes-item.dv-routes-off:has(input:checked) { background: transparent; color: #98A0B3; }

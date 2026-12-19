@@ -1,7 +1,7 @@
 {
  "version": 1,
  "lang": "es",
- "fp": "1627b0c3",
+ "fp": "1bac7b9b",
  "doc": {
   "title": "Boletín de la tarde.",
   "header": "🌙 Boletín de la tarde — viernes 18 de diciembre de 2026",
@@ -13,99 +13,24 @@
     "id": "decision",
     "title": "Decisión",
     "bullets": [
-     "La derrota de trabajo E-B (Sebi, 15 dic ~19:49 UTC) sigue recomendada: las pasadas GFS 12 UTC / IFS 06 UTC no muestran problemas, el mar de fondo residual ya está por debajo de 3 m y el único paso de límites en todas las opciones es 1 h de rachas calibradas cerca de 33.4 kn el 23 dic junto a WP10 (racha IFS bruta 30.3 kn).",
+     "La derrota de trabajo E-B (Sebi, 15 dic ~19:49 UTC) sigue recomendada: las pasadas GFS 12 UTC / IFS 06 UTC no muestran problemas, el mar de fondo residual ya está por debajo de 3 m y el único paso de límites en E-B es 1 h de rachas calibradas cerca de 33.4 kn el 23 dic junto a WP10 (racha IFS bruta 30.3 kn).",
      "El gasóleo es el factor decisivo: la simulación navega a motor en E-B hasta el 22 dic hacia las 17 UTC (661 nm, ~95 h), que solo cierra con el repostaje en Antigua; las ~84 nm hasta Antigua son ~15.5 h a ~5.5 kn (~110 L a 7 L/h) frente a ~664 L estimados a bordo por horas de motor (~749 L a las 06:25 UTC menos ~12.2 h de marcha), aún sin verificar hasta sondar los tanques.",
      "Horario de Antigua: a ~7 kn llega hacia las 06:45 UTC del 19 dic de noche, mientras que manteniendo ~5.4–5.5 kn recala ante English Harbour/Falmouth con las primeras luces, ~10:25 UTC, y ahorra combustible.",
-     "Próximas bifurcaciones: la hora de salida de Antigua (una escala ~12 h más larga o un paso más tranquilo da una recalada diurna en George Town el 25 dic ~12–13 UTC), y después al norte de Anegada (~20 dic noche), la última antes de WP9; los waypoints llamados \"St Lucia Channel\" del plan A en 13.55°N están en realidad en el St Vincent Passage."
+     "Próximas bifurcaciones: la hora de salida de Antigua (una escala ~12 h más larga o un paso más tranquilo da una recalada diurna en George Town el 25 dic ~12–13 UTC), y después al norte de Anegada (~20 dic noche), la última antes de WP9."
     ],
     "blocks": [
      {
       "type": "table",
       "style": "decision",
-      "caption": "Opciones de derrota desde 16°20.6'N 060°29.0'W (18:50 UTC) · GFS 12 UTC / IFS 06 UTC 18 dic, GFS-Wave 12 UTC / WAM 06 UTC 18 dic · motor por debajo de 15 kn · la 1 h sobre límites en E-B, B y D es una racha calibrada de 33.4–33.6 kn el 23 dic junto a WP10 (racha IFS bruta 30.3 kn)",
+      "caption": "Derrota E-B desde 16°20.6'N 060°29.0'W (18:50 UTC) · GFS 12 UTC / IFS 06 UTC 18 dic, GFS-Wave 12 UTC / WAM 06 UTC 18 dic · motor por debajo de 15 kn · la 1 h sobre límites en E-B es una racha calibrada de 33.4–33.6 kn el 23 dic junto a WP10 (racha IFS bruta 30.3 kn)",
       "head": [
-       "Opción",
        "Derrota",
+       "Recorrido",
        "Llegada (luz diurna)",
        "Horas sobre límites",
        "Gasóleo"
       ],
       "rows": [
-       {
-        "hl": false,
-        "cells": [
-         {
-          "text": "A: Plan caribeño tal como está",
-          "red": false
-         },
-         {
-          "text": "Vuelta a la banda, St Vincent Passage, sotavento de las islas, Windward Passage, sin escala · 1,319 nm",
-          "red": false
-         },
-         {
-          "text": "25 dic ~15–22 UTC (día; ocaso ~22:30 UTC)",
-          "red": false
-         },
-         {
-          "text": "0 h",
-          "red": false
-         },
-         {
-          "text": "❌",
-          "red": false
-         }
-        ]
-       },
-       {
-        "hl": false,
-        "cells": [
-         {
-          "text": "E-A: A + escala de gasóleo 12 h en Rodney Bay",
-          "red": false
-         },
-         {
-          "text": "Banda, St Lucia Channel, Rodney Bay, sotavento de las islas, Windward Passage · 1,319 nm",
-          "red": false
-         },
-         {
-          "text": "26 dic ~03–10 UTC (noche; primeras luces ~12 UTC)",
-          "red": false
-         },
-         {
-          "text": "0 h",
-          "red": false
-         },
-         {
-          "text": "✅",
-          "red": false
-         }
-        ]
-       },
-       {
-        "hl": false,
-        "cells": [
-         {
-          "text": "E-C2: E-A, luego salida por Mona",
-          "red": false
-         },
-         {
-          "text": "Como E-A hasta el sur de Puerto Rico, luego Mona Passage · 1,097 nm",
-          "red": false
-         },
-         {
-          "text": "25 dic ~01–10 UTC (noche; primeras luces ~12 UTC)",
-          "red": false
-         },
-         {
-          "text": "0 h",
-          "red": false
-         },
-         {
-          "text": "✅",
-          "red": false
-         }
-        ]
-       },
        {
         "hl": true,
         "cells": [
@@ -127,56 +52,6 @@
          },
          {
           "text": "✅",
-          "red": false
-         }
-        ]
-       },
-       {
-        "hl": false,
-        "cells": [
-         {
-          "text": "B: como E-B, sin escala",
-          "red": false
-         },
-         {
-          "text": "NE de Barbuda, N de Anegada, WP9–WP13 · 1,079 nm",
-          "red": false
-         },
-         {
-          "text": "24 dic ~07–18 UTC",
-          "red": false
-         },
-         {
-          "text": "1 h",
-          "red": false
-         },
-         {
-          "text": "justo",
-          "red": false
-         }
-        ]
-       },
-       {
-        "hl": false,
-        "cells": [
-         {
-          "text": "D: derrota norte",
-          "red": false
-         },
-         {
-          "text": "NW hacia WP8, luego WP9–WP13 · 1,121 nm",
-          "red": false
-         },
-         {
-          "text": "24 dic ~11–22 UTC",
-          "red": false
-         },
-         {
-          "text": "1 h",
-          "red": false
-         },
-         {
-          "text": "justo",
           "red": false
          }
         ]
@@ -438,7 +313,7 @@
     "title": "Partes oficiales",
     "bullets": [
      "NHC alta mar (FZNT02, 1630 UTC 18 dic): en la zona del barco 20 kt o menos con mar de 2.5–4.0 m en mar de fondo del NE–E, bajando a 2.5–3.5 m para el 19 dic 12 UTC y a 2.5–3.0 m para el 20 dic 12 UTC.",
-     "Aviso de temporal: un frente frío trae W–NW 20–30 kt (30–40 kt al norte de 29°N) y mar de 2.5–4.0 m a las costas atlánticas de Bahamas el 19–20 dic, mucho antes de que llegue E-B; Caribe NE–E 20–25 kt frente a Colombia (para A/E-C2); OPC solo cubre al norte de 31°N, la perspectiva tropical del NHC está fuera de temporada y el parte de Météo-France Antilles no se pudo recuperar (requiere JavaScript)."
+     "Aviso de temporal: un frente frío trae W–NW 20–30 kt (30–40 kt al norte de 29°N) y mar de 2.5–4.0 m a las costas atlánticas de Bahamas el 19–20 dic, mucho antes de que llegue E-B; Caribe NE–E 20–25 kt frente a Colombia; OPC solo cubre al norte de 31°N, la perspectiva tropical del NHC está fuera de temporada y el parte de Météo-France Antilles no se pudo recuperar (requiere JavaScript)."
     ]
    },
    {

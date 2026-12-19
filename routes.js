@@ -6,6 +6,13 @@
  * localStorage "dv-routes". All routes start OFF. Each route is drawn as a thin solid line
  * in its own colour with ONE tag showing just its route code. No gybe dots, no waypoint
  * rings or per-waypoint tags. Not for navigation.
+ *
+ * From 18 Dec 2026 (Sebi, ~19:35 EST): E-B is the only real route. When routes.json carries
+ * "onlyActive": "E-B" (written by publish_github.py from family/routes_options.json), every
+ * other route is listed greyed out and disabled (checkbox disabled, aria-disabled, no pointer
+ * events, clicks ignored) and is never drawn, whatever an older localStorage "dv-routes"
+ * holds. E-B is on by default and always the active route; only the visitor's own E-B choice
+ * made after the lock (stored under "dv-routes-lock") is remembered.
  */
 (function () {
   "use strict";
@@ -21,6 +28,17 @@
     try { var v = JSON.parse(localStorage.getItem(KEY) || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; }
   }
   function savePref(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* private mode */ } }
+  var LOCK_KEY = "dv-routes-lock";
+  function readLock(code) {
+    /* E-B choice made after the lock: true/false, or null when the visitor has not chosen yet */
+    try {
+      var v = JSON.parse(localStorage.getItem(LOCK_KEY) || "null");
+      return v && typeof v === "object" && v.code === code && typeof v.on === "boolean" ? v.on : null;
+    } catch (e) { return null; }
+  }
+  function saveLock(code, on) {
+    try { localStorage.setItem(LOCK_KEY, JSON.stringify({ code: code, on: on })); } catch (e) { /* private mode */ }
+  }
 
   function boot(ev) {
     var map = ev.detail && ev.detail.map;
@@ -61,9 +79,22 @@
     var layers = {};   /* code -> {line, halo, tag} */
     var boat = ev.detail.boat;
 
-    function isOn(code) { return pref[code] === true; }
+    var only = null;   /* route code that is the only active route, or null (no lock) */
+    function flagged(code) {
+      return routes.some(function (r) { return r.code === code && r.disabled === true; });
+    }
+    function locked(code) { return (only !== null && code !== only) || flagged(code); }
+    function isOn(code) {
+      if (only !== null) {
+        if (code !== only || flagged(code)) return false;   /* locked routes are never drawn */
+        var c = readLock(only);
+        return c === null ? true : c;            /* E-B on by default */
+      }
+      return pref[code] === true && !flagged(code);
+    }
 
     function build(doc) {
+      only = (doc && typeof doc.onlyActive === "string" && doc.onlyActive) ? doc.onlyActive : null;
       routes = (doc && Array.isArray(doc.routes) ? doc.routes : []).filter(function (r) {
         return r && r.code && Array.isArray(r.points) && r.points.length >= 2;
       });
@@ -73,6 +104,15 @@
         lab.className = "dv-routes-item";
         var cb = document.createElement("input");
         cb.type = "checkbox"; cb.checked = isOn(r.code); cb.dataset.code = r.code;
+        var off = locked(r.code) || r.disabled === true;
+        if (off) {
+          lab.className += " dv-routes-off";
+          lab.setAttribute("aria-disabled", "true");
+          cb.disabled = true; cb.checked = false;
+          cb.setAttribute("aria-disabled", "true");
+          cb.tabIndex = -1;
+          lab.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); });
+        }
         var sw = document.createElement("span");
         sw.className = "dv-routes-swatch"; sw.style.background = r.color || "#F3F1EC";
         var code = document.createElement("span");
@@ -82,7 +122,10 @@
         lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(code); lab.appendChild(txt);
         menu.appendChild(lab);
         cb.addEventListener("change", function () {
-          pref[r.code] = cb.checked; savePref(pref); apply();
+          if (off || locked(r.code)) { cb.checked = false; apply(); return; }
+          if (only !== null) { saveLock(only, cb.checked); }
+          else { pref[r.code] = cb.checked; savePref(pref); }
+          apply();
         });
         var ll = r.points.map(function (p) { return [Number(p.lat), Number(p.lon)]; });
         if (boat && boat.length === 2 && Math.abs(ll[0][0] - boat[0]) < 0.5 && Math.abs(ll[0][1] - boat[1]) < 0.5) ll[0] = [boat[0], boat[1]];
@@ -196,7 +239,7 @@
       var any = false;
       routes.forEach(function (r) {
         var L_ = layers[r.code]; if (!L_) return;
-        var on = isOn(r.code);
+        var on = isOn(r.code) && !locked(r.code) && r.disabled !== true;
         [L_.halo, L_.line, L_.tag].forEach(function (ly) {
           if (on) { if (!map.hasLayer(ly)) ly.addTo(map); }
           else if (map.hasLayer(ly)) map.removeLayer(ly);
