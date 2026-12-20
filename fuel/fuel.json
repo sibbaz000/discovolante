@@ -1,12 +1,12 @@
 {
   "version": 2,
   "main": {
-    "remaining_l": 934.1,
+    "remaining_l": 927.1,
     "capacity_l": 1000.0,
-    "pct": 93.41,
-    "used_l": 65.9,
-    "range_nm": 1001,
-    "range_h": 133.44
+    "pct": 92.71,
+    "used_l": 72.9,
+    "range_nm": 993,
+    "range_h": 132.44
   },
   "reserve": {
     "remaining_l": 220.0,
@@ -17,12 +17,12 @@
     "range_h": 31.43
   },
   "total": {
-    "remaining_l": 1154.1,
+    "remaining_l": 1147.1,
     "capacity_l": 1220.0,
-    "pct": 94.6,
-    "used_l": 65.9,
-    "range_nm": 1237,
-    "range_h": 164.87
+    "pct": 94.02,
+    "used_l": 72.9,
+    "range_nm": 1229,
+    "range_h": 163.87
   },
   "basis": {
     "source": "captain/Sebi engine-hour reports + reported engine on/off times x burn rate (not Signal K estimates)",
@@ -33,7 +33,7 @@
     "baseline_engine_hours": 2180.0,
     "baseline_utc": "2026-12-02T09:23:00Z",
     "hours_since_baseline": 97.0,
-    "fuel_used_l": 65.9,
+    "fuel_used_l": 72.9,
     "fuel_added_l": 602.0,
     "refuels": [
       {
@@ -68,8 +68,8 @@
       "note": "602 L filled the main tank (Sebi). 602 L over 97.0 h since 2180 h = 6.21 L/h overall. If the prior 59.8 h burned ~7.0 L/h (418.6 L), the last 37.2 h at 1650-1700 rpm burned ~183.4 L, ~4.93 L/h, 77.0 L less than the 7 L/h estimate. Assumes the reserve (220 L) was not drawn on or refilled."
     },
     "estimated": true,
-    "as_of_utc": "2026-12-20T05:00:00Z",
-    "as_of_label": "20 Dec 2026 05:00 UTC",
+    "as_of_utc": "2026-12-20T06:00:00Z",
+    "as_of_label": "20 Dec 2026 06:00 UTC",
     "engine_state": "on",
     "engine_on_since_utc": "2026-12-17T05:23:00Z",
     "engine_on_since_label": "17 Dec 2026 05:23 UTC",
@@ -77,15 +77,15 @@
     "base_utc": "2026-12-19T19:35:00Z",
     "base_label": "19 Dec 2026 19:35 UTC",
     "base_source": "captain engine-hour report",
-    "estimated_run_hours_since_base": 9.417,
-    "estimated_engine_hours": 2286.42,
+    "estimated_run_hours_since_base": 10.417,
+    "estimated_engine_hours": 2287.42,
     "estimated_intervals": [
       [
         "2026-12-19T19:35:00Z",
-        "2026-12-20T05:00:00Z"
+        "2026-12-20T06:00:00Z"
       ]
     ],
-    "estimated_burn_since_base_l": 65.9,
+    "estimated_burn_since_base_l": 72.9,
     "cadence": "recomputed on each site publish, values as of the latest whole UTC hour"
   },
   "assumptions": {
@@ -103,5 +103,5 @@
     "amber_pct": 35,
     "red_pct": 15
   },
-  "generated_utc": "2026-12-20T05:03:59Z"
+  "generated_utc": "2026-12-20T06:04:23Z"
 }
