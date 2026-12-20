@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-20T23:39:30Z",
+  "generatedUtc": "2026-12-20T23:53:24Z",
   "route": [
     {
       "name": "WP0",
@@ -87,29 +87,29 @@
     }
   ],
   "live": {
-    "lat": 18.333133,
-    "lon": -65.170497,
-    "positionText": "18°19.99'N 65°10.23'W",
-    "sogKn": 6.97,
+    "lat": 18.35607,
+    "lon": -65.185948,
+    "positionText": "18°21.36'N 65°11.16'W",
+    "sogKn": 7.02,
     "sogText": "7.0 kn",
-    "cogTrueDeg": 325.9,
-    "cogText": "326° (northwest)",
-    "twsKn": 3.9,
-    "twsText": "3.9 kn from the SE (140°)",
-    "twdTrueDeg": 139.8,
-    "twdText": "140°",
-    "runNm": 3338.7,
-    "runText": "3,338.7 nm",
-    "dtgNm": 855,
-    "dtgText": "855 nm",
+    "cogTrueDeg": 330.6,
+    "cogText": "331° (north-northwest)",
+    "twsKn": 4.1,
+    "twsText": "4.1 kn from the SSE (155°)",
+    "twdTrueDeg": 155.4,
+    "twdText": "155°",
+    "runNm": 3340.3,
+    "runText": "3,340.3 nm",
+    "dtgNm": 854,
+    "dtgText": "854 nm",
     "nextWp": "N of San Juan",
-    "dtwNm": 58,
-    "dtwText": "58 nm",
-    "dtwBrgDeg": 294,
+    "dtwNm": 56,
+    "dtwText": "56 nm",
+    "dtwBrgDeg": 293,
     "routeBasis": "briefing",
     "avgKn": 7.5,
     "avgText": "7.5 kn",
-    "recentAvgKn": 7.6,
+    "recentAvgKn": 7.5,
     "dailyAvgSpeeds": [
       {
         "day": 19,
@@ -266,24 +266,24 @@
     ],
     "etaSpeedKn": 7.6,
     "etaSpeedKind": "underway average",
-    "etaText": "ETA 25 Dec 2026 15:48 UTC. Estimate based on her underway average of 7.6 kn, not a schedule.",
+    "etaText": "ETA 25 Dec 2026 15:53 UTC. Estimate based on her underway average of 7.6 kn, not a schedule.",
     "etaShortText": "25 Dec",
-    "etaUtc": "2026-12-25T15:48:11Z",
-    "etaUtcLabel": "25 Dec 2026 15:48 UTC",
+    "etaUtc": "2026-12-25T15:53:07Z",
+    "etaUtcLabel": "25 Dec 2026 15:53 UTC",
     "dayCount": 19,
     "dayText": "Day 19",
-    "fetchedUtc": "2026-12-20T23:39:30Z",
-    "fetchedUtcLabel": "20 Dec 2026 23:39 UTC",
-    "dataUtc": "2026-12-20T23:39:33Z",
-    "dataUtcLabel": "20 Dec 2026 23:39 UTC",
-    "updatedText": "20 Dec 2026 23:39 UTC",
+    "fetchedUtc": "2026-12-20T23:53:24Z",
+    "fetchedUtcLabel": "20 Dec 2026 23:53 UTC",
+    "dataUtc": "2026-12-20T23:53:27Z",
+    "dataUtcLabel": "20 Dec 2026 23:53 UTC",
+    "updatedText": "20 Dec 2026 23:53 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-20T23:39:32Z",
+    "positionUtc": "2026-12-20T23:53:27Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 75.71,
+    "progressPct": 75.74,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "George Town, Exumas · about 3,392 nm"
@@ -3073,6 +3073,11 @@
       "t": "2026-12-20T23:39:33Z",
       "lat": 18.333133,
       "lon": -65.170497
+    },
+    {
+      "t": "2026-12-20T23:53:27Z",
+      "lat": 18.35607,
+      "lon": -65.185948
     }
   ],
   "rival": {
@@ -3449,7 +3454,7 @@
         "cogDeg": 0.0,
         "source": "satellite",
         "errorNm": 39.5,
-        "distNm": 210.5,
+        "distNm": 211.8,
         "brgDeg": 112
       },
       "approxGybes": [
@@ -6905,11 +6910,11 @@
       "source": "satellite AIS via the MarineTraffic app"
     },
     "estimate": {
-      "lat": 19.8381,
-      "lon": -61.7687,
+      "lat": 19.8626,
+      "lon": -61.7567,
       "fromUtc": "2026-12-19T21:58:53Z",
-      "atUtc": "2026-12-20T23:39:55Z",
-      "ageH": 25.7,
+      "atUtc": "2026-12-20T23:53:47Z",
+      "ageH": 25.9,
       "sogKn": 7.0,
       "cogDeg": 25,
       "windowH": 6,
@@ -6921,11 +6926,11 @@
         "name": "English Harbour, Antigua",
         "lat": 17.0,
         "lon": -61.76,
-        "distNm": 170,
+        "distNm": 172,
         "brgDeg": 180
       },
       "windDeg": 165,
-      "twsKn": 11.8,
+      "twsKn": 11.7,
       "courses": [
         20,
         310
@@ -6947,7 +6952,7 @@
         "endDate": "2026-12-24",
         "cacheH": 6
       },
-      "xtrackNm": -99.4,
+      "xtrackNm": -100.8,
       "gybes": [],
       "nextGybe": null,
       "path": [
@@ -7212,16 +7217,16 @@
           -61.7784
         ],
         [
-          1797809995,
-          19.8381,
-          -61.7687
+          1797810827,
+          19.8626,
+          -61.7567
         ]
       ],
       "future": [
         [
-          1797809995,
-          19.8381,
-          -61.7687
+          1797810827,
+          19.8626,
+          -61.7567
         ],
         [
           1797811133,
@@ -7464,14 +7469,14 @@
           -62.2454
         ],
         [
-          1797896395,
-          22.4895,
-          -62.2556
+          1797897227,
+          22.5137,
+          -62.2685
         ]
       ],
       "futureH": 24,
-      "distNm": 213.1,
-      "brgDeg": 64
+      "distNm": 214.5,
+      "brgDeg": 65
     },
     "track": [
       [
@@ -7790,7 +7795,7 @@
       "kind": "catamaran",
       "flag": "British Virgin Islands",
       "mmsi": 378001194,
-      "status": "live",
+      "status": "lost",
       "lat": 18.38663,
       "lon": -64.70215,
       "utc": "2026-12-20T23:15:06Z",
@@ -8112,8 +8117,35 @@
           "signalk-ais"
         ]
       ],
-      "distNm": 26.9,
-      "brgDeg": 83
+      "distNm": 27.6,
+      "brgDeg": 86,
+      "estimate": {
+        "lat": 18.3858,
+        "lon": -64.7042,
+        "fromUtc": "2026-12-20T23:15:06Z",
+        "fromSource": "signalk-ais",
+        "atUtc": "2026-12-20T23:53:48Z",
+        "ageH": 0.6,
+        "sogKn": 0.2,
+        "cogDeg": 247,
+        "windowH": 6,
+        "fixes": 8,
+        "maxAgeH": 36,
+        "path": [
+          [
+            1797808506,
+            18.3866,
+            -64.7022
+          ],
+          [
+            1797810828,
+            18.3858,
+            -64.7042
+          ]
+        ],
+        "distNm": 27.5,
+        "brgDeg": 86
+      }
     },
     {
       "id": "lovethesea",
@@ -8569,7 +8601,7 @@
           ]
         ]
       ],
-      "distNm": 426.2,
+      "distNm": 427.8,
       "brgDeg": 152,
       "arrived": true,
       "arrivalPort": "St. George's, Grenada",
