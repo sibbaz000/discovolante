@@ -13,14 +13,22 @@
  * events, clicks ignored) and is never drawn, whatever an older localStorage "dv-routes"
  * holds. E-B is on by default and always the active route; only the visitor's own E-B choice
  * made after the lock (stored under "dv-routes-lock") is remembered.
+ *
+ * From 20 Dec 2026 (Sebi): Martino's Chicane ("MC") is the priority route and E-B the comparison
+ * route; all greyed-out routes are removed. When routes.json carries "priority": "MC" (and no
+ * onlyActive lock), that route is listed first and is on by default; the other listed routes
+ * (E-B, "secondary": true, drawn dashed and thinner) are off by default and freely selectable.
+ * Visitor choices are kept under "dv-routes-priority". Routes flagged disabled are not listed.
  */
 (function () {
   "use strict";
 
   var KEY = "dv-routes";
   var URL_ = "routes.json";
-  var IT = { "Routes": "Rotte", "Route options": "Opzioni di rotta", "Routes on the map": "Rotte sulla mappa" };
-  var ES = { "Routes": "Rutas", "Route options": "Opciones de ruta", "Routes on the map": "Rutas en el mapa" };
+  var IT = { "Routes": "Rotte", "Route options": "Opzioni di rotta", "Routes on the map": "Rotte sulla mappa",
+    "Martino's Chicane (priority)": "Chicane di Martino (prioritaria)", "E-B comparison: N of Anegada": "E-B confronto: N di Anegada" };
+  var ES = { "Routes": "Rutas", "Route options": "Opciones de ruta", "Routes on the map": "Rutas en el mapa",
+    "Martino's Chicane (priority)": "Chicane de Martino (prioritaria)", "E-B comparison: N of Anegada": "E-B comparación: N de Anegada" };
   if (window.DV && DV.register) { DV.register("it", IT); DV.register("es", ES); }
   function T(k) { return window.DV && DV.t ? DV.t(k) : k; }
 
@@ -28,6 +36,13 @@
     try { var v = JSON.parse(localStorage.getItem(KEY) || "{}"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; }
   }
   function savePref(p) { try { localStorage.setItem(KEY, JSON.stringify(p)); } catch (e) { /* private mode */ } }
+  var PRIO_KEY = "dv-routes-priority";
+  function readPrio() {
+    try { var v = JSON.parse(localStorage.getItem(PRIO_KEY) || "null"); return v && typeof v === "object" ? v : {}; } catch (e) { return {}; }
+  }
+  function savePrio(code, on) {
+    try { var v = readPrio(); v[code] = on; localStorage.setItem(PRIO_KEY, JSON.stringify(v)); } catch (e) { /* private mode */ }
+  }
   var LOCK_KEY = "dv-routes-lock";
   function readLock(code) {
     /* E-B choice made after the lock: true/false, or null when the visitor has not chosen yet */
@@ -80,6 +95,7 @@
     var boat = ev.detail.boat;
 
     var only = null;   /* route code that is the only active route, or null (no lock) */
+    var priority = null;   /* 20 Dec 2026: priority route code (Martino's Chicane), or null */
     function flagged(code) {
       return routes.some(function (r) { return r.code === code && r.disabled === true; });
     }
@@ -90,14 +106,26 @@
         var c = readLock(only);
         return c === null ? true : c;            /* E-B on by default */
       }
+      if (priority !== null) {
+        if (flagged(code)) return false;
+        var pc = readPrio()[code];
+        if (typeof pc === "boolean") return pc;
+        return code === priority;              /* priority route on by default, others off */
+      }
       return pref[code] === true && !flagged(code);
     }
 
     function build(doc) {
       only = (doc && typeof doc.onlyActive === "string" && doc.onlyActive) ? doc.onlyActive : null;
+      priority = (doc && typeof doc.priority === "string" && doc.priority) ? doc.priority : null;
       routes = (doc && Array.isArray(doc.routes) ? doc.routes : []).filter(function (r) {
         return r && r.code && Array.isArray(r.points) && r.points.length >= 2;
       });
+      if (priority !== null) {
+        /* 20 Dec 2026 (Sebi): greyed-out / retired routes are removed from the list entirely */
+        routes = routes.filter(function (r) { return r.disabled !== true; });
+        routes.sort(function (a, b) { return (b.code === priority) - (a.code === priority); });
+      }
       menu.innerHTML = "";
       routes.forEach(function (r) {
         var lab = document.createElement("label");
@@ -118,12 +146,13 @@
         var code = document.createElement("span");
         code.className = "dv-routes-code"; code.textContent = r.code;
         var txt = document.createElement("span");
-        txt.className = "dv-routes-text"; txt.textContent = r.label || "";
+        txt.className = "dv-routes-text"; txt.textContent = r.label ? T(r.label) : "";
         lab.appendChild(cb); lab.appendChild(sw); lab.appendChild(code); lab.appendChild(txt);
         menu.appendChild(lab);
         cb.addEventListener("change", function () {
           if (off || locked(r.code)) { cb.checked = false; apply(); return; }
           if (only !== null) { saveLock(only, cb.checked); }
+          else if (priority !== null) { savePrio(r.code, cb.checked); }
           else { pref[r.code] = cb.checked; savePref(pref); }
           apply();
         });
@@ -131,8 +160,11 @@
         if (boat && boat.length === 2 && Math.abs(ll[0][0] - boat[0]) < 0.5 && Math.abs(ll[0][1] - boat[1]) < 0.5) ll[0] = [boat[0], boat[1]];
         var halo = L.polyline(ll, { pane: "dvRoutesPane", renderer: renderer, color: "#0B0F18", weight: 3.4,
           opacity: 0.45, lineJoin: "round", lineCap: "round", interactive: false });
-        var line = L.polyline(ll, { pane: "dvRoutesPane", renderer: renderer, color: r.color || "#F3F1EC", weight: 1.7,
-          opacity: 0.95, lineJoin: "round", lineCap: "round", interactive: false });
+        var lineOpts = { pane: "dvRoutesPane", renderer: renderer, color: r.color || "#F3F1EC", weight: 1.7,
+          opacity: 0.95, lineJoin: "round", lineCap: "round", interactive: false };
+        if (r.priority === true) lineOpts.weight = 2.6;
+        if (r.secondary === true) { lineOpts.weight = 1.6; lineOpts.dashArray = "7 6"; lineOpts.opacity = 0.9; }
+        var line = L.polyline(ll, lineOpts);
         var tag = L.marker(ll[Math.floor(ll.length / 2)], { pane: "dvRouteTagPane", interactive: false, keyboard: false,
           icon: L.divIcon({ className: "dv-route-tag-wrap", html: "", iconSize: [0, 0] }) });
         layers[r.code] = { line: line, halo: halo, tag: tag, ll: ll, color: r.color || "#F3F1EC", code: r.code };
