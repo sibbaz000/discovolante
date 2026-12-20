@@ -35,11 +35,19 @@
   }
   /* One icon per species, with the person's count (or "TILT") under it. */
   function iconCell(id, s, caption) {
-    var cell = el("span", "crew-badge");
+    /* Each mini badge is a button: click/tap opens the matching full card in a floating
+       popover (20 Dec 2026, Sebi: "When clicking the badges in the leaderboard, hover the
+       corresponding card"). */
+    var cell = el("button", "crew-badge");
+    cell.type = "button";
+    cell.setAttribute("data-card-id", id);
+    cell.setAttribute("aria-haspopup", "dialog");
+    cell.setAttribute("aria-expanded", "false");
     var img = el("img", "crew-ico");
     img.src = "games/art/" + id + ".webp";
     var nm = DV.sp(s);
-    img.alt = nm; img.title = nm;
+    img.alt = ""; img.title = nm;
+    cell.setAttribute("aria-label", nm + (caption ? " \u00b7 " + caption : ""));
     img.width = 36; img.height = 18; img.loading = "lazy";
     cell.appendChild(img);
     cell.appendChild(el("span", "crew-badge-n", caption));
@@ -176,6 +184,7 @@
   }
 
   function render(d, fish, sights) {
+    closeCp(false);
     root.textContent = "";
     if (!d || !d.ranking || !d.ranking.length) { root.hidden = true; return; }
     var m = lookup(fish, sights);
@@ -351,9 +360,176 @@
     root.hidden = false;
   }
 
+  /* --- Mini-badge card popover (20 Dec 2026, Sebi: "When clicking the badges in the
+     leaderboard, hover the corresponding card"). Clicking a fish / Sea Watch / flying-fish
+     (TILT) mini badge shows that species' full card from the Fishing or Sea Watch deck,
+     cloned from the live DOM so art, names, counts, traits and the current language match.
+     Desktop/tablet: anchored beside the badge, clamped inside the viewport, follows
+     scroll/resize. Phone (<= 700 px): centred over a soft dim backdrop. Same badge again,
+     outside tap, the x button or Escape closes it; another badge switches straight over. --- */
+  var cpPop = null, cpPanel = null, cpBody = null, cpBack = null, cpBtn = null, cpBound = false;
+  var CP_PHONE = "(max-width: 700px)";
+  function isPhone() { return window.matchMedia && window.matchMedia(CP_PHONE).matches; }
+  function srcOf(img) {
+    var u = (img && img.getAttribute("src")) || "";
+    return u.split("?")[0].split("/").pop().replace(/\.(webp|png|jpe?g|gif)$/i, "");
+  }
+  function findTile(id) {
+    var grids = id === "flying-fish" ? ["#sea-watch-grid", "#fish-counter"] : ["#fish-counter", "#sea-watch-grid"];
+    for (var g = 0; g < grids.length; g++) {
+      var tiles = document.querySelectorAll(grids[g] + " .fish-tile");
+      for (var i = 0; i < tiles.length; i++) {
+        if (srcOf(tiles[i].querySelector("img.fish-art")) === id) return tiles[i];
+      }
+    }
+    return null;
+  }
+  function buildCp() {
+    if (cpPop) return cpPop;
+    cpBack = el("div", "crew-cardpop-back");
+    cpBack.hidden = true;
+    cpPop = el("div", "crew-cardpop");
+    cpPop.hidden = true;
+    cpPop.setAttribute("role", "dialog");
+    cpPop.setAttribute("aria-modal", "false");
+    cpPanel = el("div", "crew-cardpop-panel");
+    var x = el("button", "crew-cardpop-x", "\u00d7");
+    x.type = "button";
+    x.setAttribute("aria-label", T("Close"));
+    x.addEventListener("click", function (e) { e.stopPropagation(); closeCp(true); });
+    cpBody = el("div", "crew-cardpop-body");
+    cpPanel.appendChild(x);
+    cpPanel.appendChild(cpBody);
+    cpPop.appendChild(cpPanel);
+    document.body.appendChild(cpBack);
+    document.body.appendChild(cpPop);
+    cpBack.addEventListener("click", function () { closeCp(false); });
+    bindCp();
+    return cpPop;
+  }
+  function bindCp() {
+    if (!cpBound) {
+      cpBound = true;
+      document.addEventListener("click", function (e) {
+        var b = e.target && e.target.closest ? e.target.closest("button.crew-badge[data-card-id]") : null;
+        if (b && root.contains(b)) { onBadge(e, b); return; }
+        if (!cpPop || cpPop.hidden) return;
+        if (cpPop.contains(e.target)) return;
+        /* Phone backdrop (or the card itself covering a badge): a tap that lands on another
+           mini badge switches straight to that badge's card. */
+        if ((e.target === cpBack || cpBack.contains(e.target)) && typeof e.clientX === "number" && (e.clientX || e.clientY)) {
+          var pe1 = cpBack.style.pointerEvents, pe2 = cpPop.style.pointerEvents;
+          cpBack.style.pointerEvents = "none"; cpPop.style.pointerEvents = "none";
+          var under = document.elementFromPoint(e.clientX, e.clientY);
+          cpBack.style.pointerEvents = pe1; cpPop.style.pointerEvents = pe2;
+          var ub = under && under.closest ? under.closest("button.crew-badge[data-card-id]") : null;
+          if (ub && root.contains(ub)) { onBadge(e, ub); return; }
+        }
+        closeCp(false);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (cpPop && !cpPop.hidden && (e.key === "Escape" || e.key === "Esc")) { e.preventDefault(); closeCp(true); }
+      });
+      window.addEventListener("resize", function () { if (cpPop && !cpPop.hidden) placeCp(); });
+      window.addEventListener("scroll", function () { if (cpPop && !cpPop.hidden) placeCp(); }, { passive: true });
+    }
+  }
+  function onBadge(e, b) {
+    e.preventDefault();
+    e.stopPropagation();
+    buildCp();
+    if (!cpPop.hidden && cpBtn === b) { closeCp(true); return; }
+    if (typeof hideGb === "function") hideGb();
+    openCp(b);
+  }
+  function openCp(b) {
+    var id = b.getAttribute("data-card-id");
+    var tile = findTile(id);
+    cpBody.textContent = "";
+    var node;
+    if (tile) {
+      node = tile.cloneNode(true);
+      node.removeAttribute("id");
+    } else {
+      /* Deck card not on the page (data still loading): fall back to the badge art and name. */
+      node = el("div", "fish-tile has-catch crew-cardpop-fallback");
+      var im = el("img", "fish-art");
+      im.src = "games/art/" + id + ".webp"; im.alt = "";
+      node.appendChild(im);
+      var row = el("div", "fish-row");
+      var names = el("div", "fish-names");
+      names.appendChild(el("p", "fish-name", (b.getAttribute("aria-label") || id).split(" \u00b7 ")[0]));
+      row.appendChild(names);
+      var cap = b.querySelector(".crew-badge-n");
+      if (cap) row.appendChild(el("span", "fish-count", cap.textContent));
+      node.appendChild(row);
+    }
+    Array.prototype.forEach.call(node.querySelectorAll("[id]"), function (n) { n.removeAttribute("id"); });
+    Array.prototype.forEach.call(node.querySelectorAll("img"), function (n) { n.loading = "eager"; });
+    var wrap = el("div", "fish crew-cardpop-card");
+    var ul = el("div", "crew-cardpop-tile");
+    ul.appendChild(node);
+    wrap.appendChild(ul);
+    cpBody.appendChild(wrap);
+    cpPop.setAttribute("aria-label", (b.getAttribute("aria-label") || "").split(" \u00b7 ")[0]);
+    if (cpBtn && cpBtn !== b) cpBtn.setAttribute("aria-expanded", "false");
+    cpBtn = b;
+    b.setAttribute("aria-expanded", "true");
+    cpPop.hidden = false;
+    cpPop.classList.toggle("is-phone", isPhone());
+    cpBack.hidden = !isPhone();
+    placeCp();
+    cpPop.classList.remove("is-open");
+    void cpPop.offsetWidth;
+    cpPop.classList.add("is-open");
+    requestAnimationFrame(function () { cpBack.classList.add("is-open"); });
+  }
+  function placeCp() {
+    if (!cpPop || cpPop.hidden || !cpBtn) return;
+    if (!document.contains(cpBtn)) { closeCp(false); return; }
+    var phone = isPhone();
+    cpPop.classList.toggle("is-phone", phone);
+    cpBack.hidden = !phone;
+    var m = 10;
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    if (phone) {
+      cpPop.style.left = ""; cpPop.style.top = "";
+      return;
+    }
+    var r = cpBtn.getBoundingClientRect();
+    /* Badge scrolled out of view: close rather than float over unrelated content. */
+    if (r.bottom < 0 || r.top > vh) { closeCp(false); return; }
+    var pw = cpPop.offsetWidth, ph = cpPop.offsetHeight;
+    var left, top;
+    var gap = 10;
+    var below = r.bottom + gap, above = r.top - gap - ph;
+    if (below + ph <= vh - m) { top = below; left = r.left + r.width / 2 - pw / 2; }
+    else if (above >= m) { top = above; left = r.left + r.width / 2 - pw / 2; }
+    else if (r.right + gap + pw <= vw - m) { left = r.right + gap; top = r.top + r.height / 2 - ph / 2; }
+    else if (r.left - gap - pw >= m) { left = r.left - gap - pw; top = r.top + r.height / 2 - ph / 2; }
+    else { top = Math.max(m, Math.min(below, vh - ph - m)); left = r.left + r.width / 2 - pw / 2; }
+    left = Math.max(m, Math.min(left, vw - pw - m));
+    top = Math.max(m, Math.min(top, vh - ph - m));
+    cpPop.style.left = Math.round(left) + "px";
+    cpPop.style.top = Math.round(top) + "px";
+  }
+  function closeCp(refocus) {
+    if (!cpPop || cpPop.hidden) return;
+    cpPop.hidden = true;
+    cpPop.classList.remove("is-open");
+    cpBack.hidden = true;
+    cpBack.classList.remove("is-open");
+    if (cpBtn) {
+      cpBtn.setAttribute("aria-expanded", "false");
+      if (refocus && document.contains(cpBtn)) { try { cpBtn.focus({ preventScroll: true }); } catch (err) { cpBtn.focus(); } }
+    }
+    cpBtn = null;
+  }
+
   function load() {
     return Promise.all([getJSON("crew/leaderboard.json"), getJSON("fish.json"), getJSON("sightings.json")])
       .then(function (r) { render(r[0], r[1], r[2]); });
   }
+  bindCp();
   DV.ready(function () { load(); setInterval(load, 15 * 60 * 1000); });
 })();
