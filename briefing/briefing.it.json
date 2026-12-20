@@ -1,71 +1,71 @@
 {
  "version": 1,
  "lang": "it",
- "fp": "c789f846",
+ "fp": "5b362e7d",
  "doc": {
-  "title": "Bollettino del mattino.",
-  "header": "☀️ Bollettino del mattino — Domenica 20 dicembre 2026",
-  "timeLine": "06:40 UTC",
-  "updatedText": "Aggiornato 20 dic 2026 06:40 UTC",
-  "advisory": "Nulla oltre i 25 kn sostenuti, 33 kn di raffica o 3 m di mare in entrambi i modelli lungo E-B fino a George Town; aria leggera fino a martedì mattina con onda lunga da NNW di 2.3–2.8 m lunedì notte a nord di Porto Rico, poi alisei da 15–20 kn mercoledì–giovedì. Solo a titolo consultivo: fare riferimento allo skipper, al plotter di bordo e ai bollettini ufficiali.",
+  "title": "Bollettino della sera.",
+  "header": "🌙 Bollettino della sera — Domenica 20 dicembre 2026",
+  "timeLine": "19:05 UTC",
+  "updatedText": "Aggiornato 20 dic 2026 19:05 UTC",
+  "advisory": "Nulla oltre i 25 kn sostenuti, 33 kn di raffica o 3 m di mare in entrambi i modelli lungo Martino's Chicane o E-B fino a George Town; aria leggera a motore fino a martedì mattina con un breve picco di onda lunga da NNW di 2.3 m lunedì notte al largo di Cabo Engaño, poi alisei da vela da 12–18 kn mar notte–gio. Solo a titolo consultivo: fare riferimento allo skipper, al plotter di bordo e ai bollettini ufficiali.",
   "sections": [
    {
     "id": "position",
     "title": "Posizione",
     "bullets": [
-     "Posizione (Signal K, 06:16 UTC): 17°38.0'N 062°59.5'W (~9 nm a N di Sint Eustatius, ~14 nm a E di Saba), in navigazione dopo la sosta gasolio di ieri di ~6.5 h ad Antigua (rifornimento serbatoio principale 602 L, partenza ~19:35 UTC 19 dic), SOG 7.7 kn, COG 307°T (costante su 300–307°T nella notte).",
-     "Percorso del giorno (19 dic 06:04 UTC – 20 dic 06:16 UTC, 24.2 h inclusa la sosta di ~6.5 h ad Antigua): 111 nm percorse, 101 nm in linea retta a 4.6 kn complessivi (media 7.6 kn in navigazione dalla partenza da Antigua, contro piano 24 h di 168 nm a 7.0 kn, 183 nm ai 7.6 kn calibrati).",
-     "DTG 877 nm a George Town (WP13) lungo E-B (197 nm su 325°T via Anegada Passage fino a N di Anegada, poi WP9–WP13), allineata al sito; ETA 25 dic ~01 UTC ai 7.6 kn calibrati (fascia 25 dic ~01–12 UTC, contro ETA del sito 25 dic ~05 UTC alla media in navigazione di 7.4 kn), confidenza medio-alta."
+     "Posizione (Signal K, 18:47 UTC): 18°07.0'N 064°36.6'W (~17 nm a E del waypoint S di St Thomas, tra St John e St Croix), SOG 7.3 kn, COG 292°T, TWS 5.4 kn da SE (138°T); tramonto stasera alle 21:48 UTC.",
+     "Percorso del giorno (19 dic 19:35 UTC – 20 dic 18:47 UTC, 23.2 h in navigazione dalla partenza da Antigua): 178 nm percorse, 175 nm in linea retta a 7.7 kn di media in navigazione (88 nm nelle ultime 12 h a 7.8 kn; contro piano 24 h di 168 nm a 7.0 kn, 183 nm ai 7.6 kn calibrati).",
+     "DTG 900 nm a George Town (WP13) lungo Martino's Chicane (rotta prioritaria: Virgin Passage → costa N di Porto Rico → N di Puerto Plata → W di Silver Bank → WP9–WP13), allineata al sito; ETA ven 25 dic ~17 UTC ai 7.6 kn calibrati (fascia 25 dic ~16 UTC – 26 dic ~03 UTC; ETA del sito 25 dic 16:08 UTC a 7.7 kn), confidenza medio-alta; il confronto E-B è 813 nm (ETA ven 25 dic ~05 UTC, 87 nm / ~11.5 h più breve)."
     ]
    },
    {
     "id": "next72",
     "title": "Prossime 72 h",
     "bullets": [
-     "A bordo, ultime 12 h (19 dic 18:16 – 20 dic 06:16 UTC, 43 campioni): vento reale medio orario 7.3–14.7 kn (media 11.9 kn, max 17.1 kn alle 21 UTC), da E–ESE (084–123°T, media 105°T) in leggera rotazione oraria nella notte; SOG media 7.6 kn (7.4–8.1 kn in navigazione dopo la partenza da Antigua).",
-     "Modelli vs barca, ultime 12 h: GFS −1.8 kn (modello 10.2 contro barca 11.9 kn, MAE 2.8) e +12.7° più da sud (117° contro 105°); ECMWF −0.8 kn (modello 11.1 contro barca 11.9 kn, MAE 2.2) e +17.1° (122° contro 105°), entrambi bassi; sulle 24 h GFS −1.7 kn / +10.8° ed ECMWF −1.5 kn / +9.6°, quindi fino a 24 h ogni modello viene corretto per il proprio bias 24 h di bordo (GFS +1.7 kn, ECMWF +1.5 kn) e metà oltre (+0.85 / +0.75 kn).",
-     "Pagella ultime 24 h: la previsione della sera del 19 dic (10–12 kn calibrati nella notte, raffiche 16 kn) è risultata leggermente bassa sulla media rispetto alle medie orarie registrate di 7.3–14.7 kn (media 11.9 kn, max 17.1 kn alle 21 UTC lasciando Antigua).",
-     "Modelli: GFS / GFS-Wave 00 UTC 20 dic, ECMWF IFS / WAM 18 UTC 19 dic, ensemble GEFS (30 membri) e IFS (50 membri) da Open-Meteo; le probabilità calibrate di ≥15 kn restano sotto il 10% fino a martedì pomeriggio per poi salire al 59% (GEFS) / 94% (IFS) martedì notte."
+     "A bordo, ultime 12 h (20 dic 06:47 – 18:47 UTC, 50 campioni): vento reale medio orario 3.3–10.1 kn (media 6.1 kn, max 13.4 kn alle 15 UTC), da ENE–SE (063–138°T, media 098°T) in rotazione antioraria in tarda mattinata poi in rotazione verso SE nel pomeriggio; SOG media 7.7 kn (7.5–8.0 kn).",
+     "Modelli vs barca, ultime 12 h: GFS −0.6 kn (modello 5.5 contro barca 6.1 kn, MAE 2.2) e +17.2° più da sud (115° contro 098°); ECMWF +5.7 kn (modello 11.8 contro barca 6.1 kn, MAE 5.7) e +38.0° (136° contro 098°), con GFS molto vicino all'aria leggera reale mentre ECMWF ha sovrastimato di quasi 6 kn; sulle 24 h GFS −1.1 kn / +15.4° ed ECMWF +2.6 kn / +24.9°, quindi fino a 24 h ogni modello viene corretto per il proprio bias 24 h di bordo (GFS +1.1 kn, ECMWF −2.6 kn) e metà oltre (+0.6 / −1.3 kn).",
+     "Da stamattina: la previsione calibrata delle 06:40 UTC (7–13 kn, raffiche 12–15 kn) è risultata 2–3 kn alta sulla media rispetto alle medie orarie registrate di 3.3–10.1 kn (media 6.1 kn, max 13.4 kn alle 15 UTC) perché il calo di tarda mattinata è sceso a 3.3–3.7 kn mentre ECMWF manteneva 10–11 kn.",
+     "Modelli: GRIB NOMADS GFS 12 UTC 20 dic e ECMWF Open-Data IFS 00 UTC 20 dic (ripiego dopo che le API meteo/ensemble di Open-Meteo hanno raggiunto il limite giornaliero HTTP 429, quindi nessuna probabilità ensemble GEFS/IFS in questo giro), più GFS-Wave ed ECMWF WAM da Open-Meteo Marine; le probabilità calibrate di ≥15 kn restano sotto il 10% fino a martedì mattina per salire al 40–60% martedì notte–mercoledì."
     ],
     "blocks": [
      {
       "type": "table",
       "style": "data",
-      "caption": "Lungo la traccia E-B per periodo · GFS / GFS-Wave 00 UTC 20 dic, IFS / WAM 18 UTC 19 dic · calibrato = grezzo + bias 24 h di bordo (intero fino a 24 h, metà oltre)",
+      "caption": "Lungo Martino's Chicane per periodo · GFS 12 UTC 20 dic, IFS 00 UTC 20 dic, GFS-Wave / WAM · calibrato = grezzo + bias 24 h di bordo (GFS +1.1 / IFS −2.6 kn fino a 24 h, metà oltre)",
       "head": [
        "Periodo (UTC)",
        "Vento GFS / IFS (grezzo)",
        "Vento calibrato",
        "Raffiche GFS / IFS (max, grezzo)",
        "Hs GFS-Wave / WAM",
-       "Prob. 15 kn+ (GEFS / IFS)"
+       "Prob. 15 kn+ (cal.)"
       ],
       "rows": [
        {
         "hl": true,
         "cells": [
          {
-          "text": "Dom 20 dic 07–19 (Anegada Passage)",
+          "text": "Dom notte 20–07 (Virgin Passage → San Juan)",
           "red": false
          },
          {
-          "text": "5.2–7.6 / 9.5–11.0 kn",
+          "text": "5.7–9.1 / 6.2–13.1 kn",
           "red": false
          },
          {
-          "text": "7–13 kn",
+          "text": "4–11 kn",
           "red": false
          },
          {
-          "text": "12 / 15 kn",
+          "text": "10 / 18 kn",
           "red": false
          },
          {
-          "text": "0.9–1.6 / 1.5–1.8 m",
+          "text": "1.0 / 1.3–1.4 m",
           "red": false
          },
          {
-          "text": "8% / 2%",
+          "text": "<10%",
           "red": false
          }
         ]
@@ -74,27 +74,27 @@
         "hl": false,
         "cells": [
          {
-          "text": "Dom notte 20–07 (N di Anegada)",
+          "text": "Lun 21 dic 07–19 (costa N Porto Rico)",
           "red": false
          },
          {
-          "text": "4.3–9.3 / 3.0–11.0 kn",
+          "text": "5.5–9.2 / 6.5–8.1 kn",
           "red": false
          },
          {
-          "text": "5–13 kn",
+          "text": "4–10 kn",
           "red": false
          },
          {
-          "text": "12 / 15 kn",
+          "text": "10 / 11 kn",
           "red": false
          },
          {
-          "text": "1.3–1.4 / 1.5–1.7 m",
+          "text": "0.9–1.5 / 1.3–2.0 m",
           "red": false
          },
          {
-          "text": "0% / 0%",
+          "text": "<10%",
           "red": false
          }
         ]
@@ -103,27 +103,27 @@
         "hl": false,
         "cells": [
          {
-          "text": "Lun 21 dic 07–19 (N di Porto Rico)",
+          "text": "Lun notte 21–07 (Mona / N di Cabo Engaño)",
           "red": false
          },
          {
-          "text": "8.2–11.1 / 3.9–10.7 kn",
+          "text": "6.5–7.7 / 8.0–8.4 kn",
           "red": false
          },
          {
-          "text": "5–12 kn",
+          "text": "7–8 kn",
           "red": false
          },
          {
-          "text": "12 / 15 kn",
+          "text": "10 / 12 kn",
           "red": false
          },
          {
-          "text": "1.2–2.6 / 1.5–2.5 m",
+          "text": "1.9–2.3 / 1.7–2.3 m",
           "red": false
          },
          {
-          "text": "1% / 0%",
+          "text": "<10%",
           "red": false
          }
         ]
@@ -132,27 +132,27 @@
         "hl": false,
         "cells": [
          {
-          "text": "Lun notte 21–07 (verso WP9)",
+          "text": "Mar 22 dic 07–19 (N di Samaná → Puerto Plata)",
           "red": false
          },
          {
-          "text": "8.8–12.0 / 6.1–8.2 kn",
+          "text": "9.7–13.9 / 6.0–10.7 kn",
           "red": false
          },
          {
-          "text": "7–13 kn",
+          "text": "5–15 kn",
           "red": false
          },
          {
-          "text": "13 / 13 kn",
+          "text": "16 / 15 kn",
           "red": false
          },
          {
-          "text": "2.3–2.7 / 2.6–2.8 m",
+          "text": "1.6–1.7 / 1.6–1.7 m",
           "red": false
          },
          {
-          "text": "1% / 1%",
+          "text": "10–25%",
           "red": false
          }
         ]
@@ -161,27 +161,27 @@
         "hl": false,
         "cells": [
          {
-          "text": "Mar 22 dic 07–19 (presso WP9)",
+          "text": "Mar notte 22–07 (Puerto Plata → W di Silver Bank)",
           "red": false
          },
          {
-          "text": "6.1–10.0 / 1.7–19.8 kn",
+          "text": "11.8–13.7 / 17.2–17.3 kn",
           "red": false
          },
          {
-          "text": "2–21 kn",
+          "text": "12–16 kn",
           "red": false
          },
          {
-          "text": "11 / 26 kn",
+          "text": "17 / 22 kn",
           "red": false
          },
          {
-          "text": "2.1–2.2 / 2.2–2.5 m",
+          "text": "1.7–1.8 / 1.7–2.2 m",
           "red": false
          },
          {
-          "text": "2% / 5%",
+          "text": "40–60%",
           "red": false
          }
         ]
@@ -190,27 +190,27 @@
         "hl": false,
         "cells": [
          {
-          "text": "Mar notte 22–07 (oltre WP9)",
+          "text": "Mer 23 dic 07–19 (W di Silver Bank → WP9)",
           "red": false
          },
          {
-          "text": "8.0–15.7 / 17.2–21.0 kn",
+          "text": "12.3–13.4 / 12.1–17.4 kn",
           "red": false
          },
          {
-          "text": "9–22 kn",
+          "text": "11–16 kn",
           "red": false
          },
          {
-          "text": "15 / 29 kn",
+          "text": "14 / 24 kn",
           "red": false
          },
          {
-          "text": "1.9–2.1 / 2.4–2.5 m",
+          "text": "1.6–1.8 / 2.0–2.2 m",
           "red": false
          },
          {
-          "text": "59% / 94%",
+          "text": "40–60%",
           "red": false
          }
         ]
@@ -219,32 +219,32 @@
      },
      {
       "type": "callout",
-      "lead": "Aria leggera da SE–E fino a martedì mattina, onda lunga da NNW di 2.3–2.8 m lunedì notte, poi tornano alisei freschi martedì sera.",
-      "text": "Entrambi i modelli hanno sottostimato di 1–2 kn nella notte, quindi aspettatevi 7–13 kn calibrati oggi nell'Anegada Passage prima di calare a 5–12 kn stanotte–lunedì. Un'onda lunga da NNW (343°T, 11–12 s) sale a 2.3–2.8 m lunedì sera–martedì mattina (appena sotto il limite di 3 m); martedì pomeriggio IFS porta alisei da ENE di 17–21 kn con 12–18 h di anticipo rispetto a GFS, con raffiche sotto groppo vicine a 29–30 kn."
+      "lead": "Aria leggera da ESE–SE fino a martedì mattina, breve onda lunga da NNW di 2.3 m lunedì notte al largo di Cabo Engaño, poi martedì notte tornano alisei da vela da 12–16 kn da ENE–E.",
+      "text": "ECMWF ha letto quasi 6 kn troppo alto oggi mentre GFS ha seguito bene i 3–10 kn registrati a bordo, quindi conviene affidarsi alla fascia calibrata più leggera di 4–11 kn a motore fino a lunedì notte. Restare a 12–15 nm al largo di Porto Rico e della RD limita l'onda lunga da tempesta da NNW di lunedì notte (346°T, 14 s) a un breve picco di 2.3 m invece dei 2.6–2.7 m prolungati al largo su E-B; martedì notte la virata a nord oltre Silver Bank diventa un comodo traverso con alisei da 12–16 kn (raffiche fino a 22–24 kn grezzi su IFS)."
      },
      {
       "type": "timeline",
-      "caption": "Tempi lungo E-B (UTC)",
+      "caption": "Tempistica lungo Martino's Chicane (UTC)",
       "steps": [
        {
         "tone": "neutral",
-        "when": "Dom 20 dic 07–19",
-        "text": "Anegada Passage, aria leggera da SE 7–13 kn, mare calmo 0.9–1.8 m"
-       },
-       {
-        "tone": "neutral",
-        "when": "Dom notte–Lun 21",
-        "text": "N di Anegada → Porto Rico, 5–12 kn da motore"
+        "when": "Dom notte 20–Lun 21",
+        "text": "Virgin Passage → N di Porto Rico, aria leggera 4–11 kn, mare calmo 1.0–2.0 m"
        },
        {
         "tone": "red",
         "when": "Lun notte 21–07",
-        "text": "Onda lunga da NNW al picco 2.3–2.8 m (11–12 s) al mascone di dritta"
+        "text": "Onda lunga da NNW con breve picco a 2.3 m (346°T, 14 s) al largo di Mona / Cabo Engaño"
+       },
+       {
+        "tone": "neutral",
+        "when": "Mar 22 dic 07–19",
+        "text": "Costa N della RD verso Puerto Plata, onda in calo 1.6–1.7 m, vento in aumento 5–15 kn"
        },
        {
         "tone": "lime",
-        "when": "Mar notte 22–Gio 24",
-        "text": "Alisei freschi da ESE–SE 15–22 kn, andatura portante veloce verso WP11"
+        "when": "Mar notte 22–Mer 23",
+        "text": "Accostata a N oltre Silver Bank verso WP9 con alisei ENE–E 11–16 kn, al traverso"
        }
       ]
      }
@@ -252,35 +252,101 @@
    },
    {
     "id": "beyond",
-    "title": "Oltre 72 h",
+    "title": "Oltre le 72 h",
     "bullets": [
-     "Mer 23 – Gio 24 dic (WP9 → WP10 → WP11): sia GFS 00 UTC 20 dic sia IFS 18 UTC 19 dic concordano su alisei costanti da ESE–SE di 15–20 kn calibrati (grezzi 14–17 kn GFS, 15–20 kn IFS; raffiche 17–19 kn GFS / 27–30 kn IFS; prob. ≥15 kn 61–68% GEFS / 88–90% IFS) con mare in calo 1.5–2.6 m.",
-     "Gio notte 24 – Ven 25 dic (WP11 → George Town, WP13): gli alisei calano a 10–16 kn calibrati (prob. ≥15 kn 2–18%) e il mare scende a 0.4–1.8 m a ridosso delle Bahamas per un arrivo tranquillo la mattina di Natale."
+     "Mer notte 23 – Gio 24 dic (WP9 → WP10): GFS 12 UTC e IFS 00 UTC 20 dic offrono entrambi alisei regolari da ESE–SE da 14–18 kn calibrati (grezzi 13.3–14.5 kn GFS / 16.5–18.9 kn IFS; raffiche 16 kn GFS / 26 kn IFS; ~60–80% di probabilità di ≥15 kn) con mare di 1.8–2.0 m GFS-Wave / 2.2–2.8 m WAM.",
+     "Ven 25 dic (WP10 → George Town, WP13): gli alisei calano a 8–15 kn calibrati (grezzi 8.0–13.3 kn GFS / 3.3–16.5 kn IFS) e il mare scende da 1.7–2.4 m a 0.4 m a ridosso di Exuma per un arrivo calmo di giorno venerdì pomeriggio (~17 UTC)."
     ]
    },
    {
     "id": "official",
     "title": "Bollettini ufficiali",
     "bullets": [
-     "NOAA NHC High Seas Forecast (HSFAT2, 04:30 UTC 20 dic): Avviso di burrasca atlantica (Storm Warning) ben a nord della rotta (27–31°N), che invia onda lunga da NW–N di 2.5–4.5 m verso sud fino a 20°N 061°W – 24°N 073°W entro le 00 UTC del 22 dic con venti di 20 kn o meno; a est di 061°W venti di 20 kn o meno e mare 2.5–3.0 m su onda lunga da NE–E.",
-     "NHC Tropical Weather Outlook: fuori stagione degli uragani, nessuna formazione ciclonica tropicale attesa (two_atl_0d0.txt ha restituito HTTP 404); la pagina marina Météo-France Antilles ha restituito HTTP 404."
+     "NOAA NHC High Seas Forecast (HSFAT2, 16:30 UTC 20 dic): Avviso di burrasca atlantica ben a nord della rotta (27–31°N, venti da W 30–45 kn, mare 5.5–7.0 m), che invia onda lunga da NW–N di 2.5–4.5 m verso sud fino a 20°N 067°W a 24 h (12 UTC lun) e dentro 19°N 068°W – 23°N 072°W incluse le esposizioni atlantiche e i canali a 48 h (12 UTC mar), con venti di 20 kn o meno lungo la nostra rotta.",
+     "NHC Tropical Weather Outlook: fuori stagione degli uragani, nessuna formazione di cicloni tropicali prevista; gli endpoint meteo/ensemble di Open-Meteo hanno restituito HTTP 429 per limite giornaliero (usati GRIB GFS/IFS al loro posto)."
     ]
    },
    {
     "id": "power",
     "title": "Energia",
     "bullets": [
-     "Banco servizi (VRM 763016, 06:25 UTC): House Right SOC 100.0%, 26.55 V, +0.3 A (House Left 99.4%, 26.57 V, 0.0 A; ignorando il monitor 0% / 0 Ah); solare 0 W prima dell'alba (0.00 kWh oggi, 1.18 kWh ieri, picco 274 W), generatore/ingresso AC scollegato (0 W), carichi AC 2–3 W (VE.Bus in inverter).",
-     "Stato: nessun allarme attivo né errori VE.Bus / MPPT; l'MPPT 100/30 (istanza 278) resta muto dal 19 nov."
+     "Banco servizi (VRM 763016, 18:40–18:45 UTC): House Right SOC 100.0%, 26.51 V, +0.4 A (House Left 100.0%, 26.53 V, 0.0 A; ignorando il monitor 0% / 0 Ah); solare 184 W PV (1.26 kWh oggi, 1.18 kWh ieri), generatore/ingresso AC scollegato (0 W), carichi AC 517 W (VE.Bus in inverter, −21.9 A DC).",
+     "Stato: nessun allarme attivo né errori VE.Bus / MPPT, e al 100% di SOC il banco servizi resta ampiamente sopra il 40% durante la notte; l'MPPT 100/30 (istanza 278) rimane silenzioso dal 19 nov."
     ]
    },
    {
     "id": "routing",
     "title": "Rotta",
     "bullets": [
-     "Rotta attiva E-B aggiornata alla traccia reale a ovest di St Kitts/Sint Eustatius: diretta nell'Anegada Passage verso N di Anegada (20°18'N 065°00'W, 197 nm su 325°T, tenendosi ben a W di Saba/St Martin/Sombrero e larghi a NE dell'Horseshoe Reef di Anegada) → WP9 (23°20'N 070°00'W) → WP10–WP13 (George Town, Exuma); 877 nm totali.",
-     "Passo e carburante: con il serbatoio principale pieno dopo il rifornimento di ieri di 602 L ad Antigua, motore nell'aria leggera di dom–mar mattina (~48–60 h, ampiamente in autonomia) finché gli alisei non rientrano mar sera–notte, poi vela veloce verso Exuma; nessun superamento dei limiti di comfort lungo E-B, anche se l'onda lunga da NNW di 2.3–2.8 m (11–12 s) lunedì notte a nord di Porto Rico sarà scomoda al mascone di dritta.",
-     "Scaroccio/deriva: la prua di bordo non è registrata in samples.jsonl, quindi la corrente non è misurabile dal log; i waypoint sono bozze di rotta, quindi verificare ogni tratta sul plotter di bordo, in particolare nell'Anegada Passage e al largo delle secche di Anegada."
+     "Rotta prioritaria — Martino's Chicane: S di St Thomas (17 nm su 267°T) → Virgin Passage tra St Thomas e Culebra (~01 UTC lun) → 12–15 nm al largo della costa N di Porto Rico → N di Cabo Engaño / Samaná → accostata a nord al largo di Puerto Plata (~17 UTC mar) attraverso il canale profondo tra Mouchoir Bank e Silver Bank fino a WP9 (~19 UTC mer) → WP10–WP13; 900 nm totali, zero superamenti dei limiti di comfort in entrambi i modelli.",
+     "Perché conviene rispetto a E-B: E-B risparmia 87 nm (~11.5 h) ma resta in 2.6–2.7 m di onda lunga da NNW per 18–24 h lunedì sera–martedì mattina e arriva prima dell'alba venerdì, mentre Martino's Chicane taglia ~0.4 m al picco d'onda, mantiene vicini i ridosso di PR/RD e allinea un arrivo diurno venerdì pomeriggio a Exuma; con i 602 L imbarcati ad Antigua, andare a motore fino a martedì pomeriggio (~48 h) è ampiamente nell'autonomia.",
+     "Scarrozzo/corrente e verifica plotter: la prua di bordo non è registrata in samples.jsonl quindi la corrente non è misurabile dal log; i waypoint sono tracce di routing, quindi verificare ogni tratta sul plotter di bordo, in particolare il transito di stasera nel Virgin Passage e il passaggio tra Mouchoir e Silver Bank martedì notte."
+    ],
+    "blocks": [
+     {
+      "type": "table",
+      "style": "data",
+      "caption": "Martino's Chicane (prioritaria) vs E-B (confronto) · GFS 12 UTC / IFS 00 UTC 20 dic, GFS-Wave / WAM · velocità calibrata 7.6 kn",
+      "head": [
+       "Rotta",
+       "DTG",
+       "ETA (UTC)",
+       "Picco onda lun–mar",
+       "Compromessi"
+      ],
+      "rows": [
+       {
+        "hl": true,
+        "cells": [
+         {
+          "text": "Martino's Chicane (prioritaria)",
+          "red": false
+         },
+         {
+          "text": "900 nm",
+          "red": false
+         },
+         {
+          "text": "Ven 25 dic ~17 UTC (diurno)",
+          "red": false
+         },
+         {
+          "text": "2.3 m breve lun notte (346°T, 14 s)",
+          "red": false
+         },
+         {
+          "text": "Onda più bassa di 0.4 m, ridosso PR/RD, traverso a N oltre Silver Bank; +87 nm (~11.5 h)",
+          "red": false
+         }
+        ]
+       },
+       {
+        "hl": false,
+        "cells": [
+         {
+          "text": "E-B (confronto)",
+          "red": false
+         },
+         {
+          "text": "813 nm",
+          "red": false
+         },
+         {
+          "text": "Ven 25 dic ~05 UTC (pre-alba)",
+          "red": false
+         },
+         {
+          "text": "2.6–2.7 m lun sera–mar mattina (339–345°T, 12–15 s)",
+          "red": false
+         },
+         {
+          "text": "87 nm più breve, oceano aperto; onda lunga da NNW più lunga e scomoda al mascone di dritta",
+          "red": false
+         }
+        ]
+       }
+      ]
+     }
     ]
    }
   ]
