@@ -1,24 +1,24 @@
 {
   "version": 1,
-  "kind": "evening",
-  "title": "Evening briefing.",
-  "header": "🌙 Evening briefing — Saturday 19 December 2026",
-  "emoji": "🌙",
-  "context": "Antigua fuel stop, day 18 of crossing",
-  "utc": "2026-12-19T19:00:00Z",
-  "utcLabel": "19 Dec 2026 19:00 UTC",
-  "timeLine": "19:00 UTC",
-  "updatedText": "Updated 19 Dec 2026 19:00 UTC",
-  "advisory": "Nothing over 25 kn sustained, 33 kn gusts, or 3 m seas in either model along E-B to George Town; light air holds through Tuesday with a 2.1–2.5 m NNE swell north of Anegada Mon night–Tue. Advisory only: defer to the skipper, the onboard plotter and official forecasts",
+  "kind": "morning",
+  "title": "Morning briefing.",
+  "header": "☀️ Morning briefing — Sunday 20 December 2026",
+  "emoji": "☀️",
+  "context": "underway, day 19 of crossing",
+  "utc": "2026-12-20T06:40:00Z",
+  "utcLabel": "20 Dec 2026 06:40 UTC",
+  "timeLine": "06:40 UTC",
+  "updatedText": "Updated 20 Dec 2026 06:40 UTC",
+  "advisory": "Nothing over 25 kn sustained, 33 kn gusts, or 3 m seas in either model along E-B to George Town; light air holds through Tuesday morning with a 2.3–2.8 m NNW swell Mon night north of Puerto Rico, then 15–20 kn sailing trades Wed–Thu. Advisory only: defer to the skipper, the onboard plotter and official forecasts",
   "sections": [
     {
       "id": "position",
       "emoji": "📍",
       "title": "Position",
       "bullets": [
-        "Position (Signal K, 12:59 UTC): 17°00.9'N 061°46.2'W (English Harbour / Falmouth, Antigua), stopped for the ~12 h fuel stop (SOG 0.1 kn at 13:00 UTC, VesselFinder AIS 0.0 kn at 12:56 UTC; live Signal K feed quiet since 12:59 UTC); sunset tonight at Antigua 21:38 UTC.",
-        "Day's run (18 Dec 19:01 UTC to 19 Dec 12:59 UTC, 18 h underway into Antigua): 92 nm sailed, 84 nm straight line at 5.1 kn average (vs 24 h plan 168 nm at 7.0 kn, 183 nm at calibrated 7.6 kn).",
-        "DTG 958 nm to George Town (WP13) along E-B (15 nm to W of Antigua on 302°T), matching the site; simulation ETA 25 Dec ~21 UTC (range 25 Dec ~18 UTC – 26 Dec ~12 UTC) assuming a ~01:00 UTC 20 Dec departure after the 12 h fuel stop, vs site ETA 25 Dec 09:24 UTC (at 6.8 kn underway average, excluding stop), confidence medium."
+        "Position (Signal K, 06:16 UTC): 17°38.0'N 062°59.5'W (~9 nm N of St Eustatius, ~14 nm E of Saba), underway after yesterday's ~6.5 h Antigua fuel stop (602 L main tank refill, departed ~19:35 UTC 19 Dec), SOG 7.7 kn, COG 307°T (steady 300–307°T overnight).",
+        "Day's run (19 Dec 06:04 UTC to 20 Dec 06:16 UTC, 24.2 h including ~6.5 h Antigua stop): 111 nm sailed, 101 nm straight line at 4.6 kn overall (7.6 kn mean underway since leaving Antigua, vs 24 h plan 168 nm at 7.0 kn, 183 nm at calibrated 7.6 kn).",
+        "DTG 877 nm to George Town (WP13) along E-B (197 nm on 325°T via Anegada Passage to N of Anegada, then WP9–WP13), matching the site; ETA 25 Dec ~01 UTC at calibrated 7.6 kn (range 25 Dec ~01–12 UTC, vs site ETA 25 Dec ~05 UTC at 7.4 kn underway average), confidence medium-high."
       ]
     },
     {
@@ -26,50 +26,50 @@
       "emoji": "🌬",
       "title": "Next 72 h",
       "bullets": [
-        "On board, last 12 h (19 Dec 01:17 to 13:17 UTC, 49 samples before instruments went quiet in Antigua): hourly-mean true wind 5.8–12.2 kn (mean 8.7 kn, max 13.8 kn at 10 UTC), E–SE (095–144°T, mean 124°T) veering gently through the morning; SOG 5.1 kn mean (5.4–6.1 kn underway before slowing into Antigua at 11–13 UTC).",
-        "Models vs boat, last 12 h: GFS −0.7 kn (model 8.0 vs boat 8.7 kn, MAE 2.4) and +12.9° more southerly (137° vs 124°); ECMWF −1.7 kn (model 7.0 vs boat 8.7 kn, MAE 2.7) and +3.2° (127° vs 124°), both reading low; over 24 h GFS −0.1 kn / +9.0° and ECMWF −1.2 kn / +5.6°, so to 24 h each model is corrected by its 24 h onboard bias (GFS +0.1 kn, ECMWF +1.2 kn) and half that beyond (+0.05 / +0.6 kn).",
-        "Since this morning: the 19 Dec morning call (calibrated 6–12 kn today, gusts 13–16 kn) matched the boat well against logged hourly means of 7.6–12.2 kn from 07–13 UTC (max 13.8 kn at 10 UTC).",
-        "Note: Open-Meteo GFS, ECMWF IFS and ensemble APIs returned HTTP 429 (daily limit), so GFS 12 UTC 19 Dec was decoded from NOMADS GRIBs and ECMWF IFS 06 UTC 19 Dec (to 90 h) plus 00 UTC 19 Dec extension from ECMWF open-data GRIBs; GFS-Wave and WAM came from Open-Meteo Marine. Without live ensembles, calibrated odds of 15 kn or more are estimated low (<15%) tonight through Tuesday (briefly ~15–25% Sun afternoon near Barbuda in GFS)."
+        "On board, last 12 h (19 Dec 18:16 to 20 Dec 06:16 UTC, 43 samples): hourly-mean true wind 7.3–14.7 kn (mean 11.9 kn, max 17.1 kn at 21 UTC), E–ESE (084–123°T, mean 105°T) veering gently overnight; SOG 7.6 kn mean (7.4–8.1 kn underway since departing Antigua).",
+        "Models vs boat, last 12 h: GFS −1.8 kn (model 10.2 vs boat 11.9 kn, MAE 2.8) and +12.7° more southerly (117° vs 105°); ECMWF −0.8 kn (model 11.1 vs boat 11.9 kn, MAE 2.2) and +17.1° (122° vs 105°), both reading low; over 24 h GFS −1.7 kn / +10.8° and ECMWF −1.5 kn / +9.6°, so to 24 h each model is corrected by its 24 h onboard bias (GFS +1.7 kn, ECMWF +1.5 kn) and half that beyond (+0.85 / +0.75 kn).",
+        "Last 24 h scorecard: the 19 Dec evening call (calibrated 10–12 kn overnight, gusts 16 kn) ran slightly low on the mean against logged hourly means of 7.3–14.7 kn (mean 11.9 kn, max 17.1 kn at 21 UTC leaving Antigua).",
+        "Models: GFS / GFS-Wave 00 UTC 20 Dec, ECMWF IFS / WAM 18 UTC 19 Dec, GEFS (30 members) and IFS (50 members) ensembles from Open-Meteo; calibrated ≥15 kn odds stay under 10% through Tuesday afternoon before jumping to 59% (GEFS) / 94% (IFS) Tuesday night."
       ],
       "blocks": [
         {
           "type": "table",
           "style": "data",
-          "caption": "Along the E-B simulation track by period · GFS 12 UTC 19 Dec / IFS 06 UTC 19 Dec (+00 UTC ext.), GFS-Wave / WAM · calibrated = raw + onboard 24 h bias (full to 24 h, half beyond)",
+          "caption": "Along the E-B track by period · GFS / GFS-Wave 00 UTC 20 Dec, IFS / WAM 18 UTC 19 Dec · calibrated = raw + onboard 24 h bias (full to 24 h, half beyond)",
           "head": [
             "Period (UTC)",
             "Wind GFS / IFS (raw)",
             "Calibrated wind",
             "Gusts GFS / IFS (max, raw)",
             "Hs GFS-Wave / WAM",
-            "15 kn+ odds (est.)"
+            "15 kn+ odds (GEFS / IFS)"
           ],
           "rows": [
             {
               "hl": true,
               "cells": [
                 {
-                  "text": "Sat night 19–07 (Antigua → dep.)",
+                  "text": "Sun 20 Dec 07–19 (Anegada Passage)",
                   "red": false
                 },
                 {
-                  "text": "10.8–12.3 / 8.4–10.4 kn",
+                  "text": "5.2–7.6 / 9.5–11.0 kn",
                   "red": false
                 },
                 {
-                  "text": "10–12 kn",
+                  "text": "7–13 kn",
                   "red": false
                 },
                 {
-                  "text": "16 / 16 kn",
+                  "text": "12 / 15 kn",
                   "red": false
                 },
                 {
-                  "text": "1.0–1.1 / 1.1–1.2 m",
+                  "text": "0.9–1.6 / 1.5–1.8 m",
                   "red": false
                 },
                 {
-                  "text": "<10%",
+                  "text": "8% / 2%",
                   "red": false
                 }
               ]
@@ -78,27 +78,27 @@
               "hl": false,
               "cells": [
                 {
-                  "text": "Sun 20 Dec 07–19 (W Antigua–Barbuda)",
+                  "text": "Sun night 20–07 (N of Anegada)",
                   "red": false
                 },
                 {
-                  "text": "8.1–13.6 / 4.6–10.9 kn",
+                  "text": "4.3–9.3 / 3.0–11.0 kn",
                   "red": false
                 },
                 {
-                  "text": "6–14 kn",
+                  "text": "5–13 kn",
                   "red": false
                 },
                 {
-                  "text": "15 / 16 kn",
+                  "text": "12 / 15 kn",
                   "red": false
                 },
                 {
-                  "text": "1.5–1.6 / 1.8–1.9 m",
+                  "text": "1.3–1.4 / 1.5–1.7 m",
                   "red": false
                 },
                 {
-                  "text": "15–25%",
+                  "text": "0% / 0%",
                   "red": false
                 }
               ]
@@ -107,27 +107,27 @@
               "hl": false,
               "cells": [
                 {
-                  "text": "Sun night 20–07 (Barbuda–Sombrero)",
+                  "text": "Mon 21 Dec 07–19 (N of Puerto Rico)",
                   "red": false
                 },
                 {
-                  "text": "1.8–7.1 / 5.2–10.7 kn",
+                  "text": "8.2–11.1 / 3.9–10.7 kn",
                   "red": false
                 },
                 {
-                  "text": "2–11 kn",
+                  "text": "5–12 kn",
                   "red": false
                 },
                 {
-                  "text": "9 / 15 kn",
+                  "text": "12 / 15 kn",
                   "red": false
                 },
                 {
-                  "text": "1.4–1.5 / 1.6–1.7 m",
+                  "text": "1.2–2.6 / 1.5–2.5 m",
                   "red": false
                 },
                 {
-                  "text": "<5%",
+                  "text": "1% / 0%",
                   "red": false
                 }
               ]
@@ -136,27 +136,27 @@
               "hl": false,
               "cells": [
                 {
-                  "text": "Mon 21 Dec 07–19 (Sombrero–Anegada)",
+                  "text": "Mon night 21–07 (approaching WP9)",
                   "red": false
                 },
                 {
-                  "text": "7.8–10.6 / 1.5–8.5 kn",
+                  "text": "8.8–12.0 / 6.1–8.2 kn",
                   "red": false
                 },
                 {
-                  "text": "2–11 kn",
+                  "text": "7–13 kn",
                   "red": false
                 },
                 {
-                  "text": "11 / 13 kn",
+                  "text": "13 / 13 kn",
                   "red": false
                 },
                 {
-                  "text": "1.3–1.7 / 1.5–2.3 m",
+                  "text": "2.3–2.7 / 2.6–2.8 m",
                   "red": false
                 },
                 {
-                  "text": "<5%",
+                  "text": "1% / 1%",
                   "red": false
                 }
               ]
@@ -165,27 +165,27 @@
               "hl": false,
               "cells": [
                 {
-                  "text": "Mon night 21–07 (N of Anegada)",
+                  "text": "Tue 22 Dec 07–19 (near WP9)",
                   "red": false
                 },
                 {
-                  "text": "9.5–12.1 / 8.5–11.8 kn",
+                  "text": "6.1–10.0 / 1.7–19.8 kn",
                   "red": false
                 },
                 {
-                  "text": "9–12 kn",
+                  "text": "2–21 kn",
                   "red": false
                 },
                 {
-                  "text": "13 / 16 kn",
+                  "text": "11 / 26 kn",
                   "red": false
                 },
                 {
-                  "text": "1.7–2.5 / 2.3–2.4 m",
+                  "text": "2.1–2.2 / 2.2–2.5 m",
                   "red": false
                 },
                 {
-                  "text": "<10%",
+                  "text": "2% / 5%",
                   "red": false
                 }
               ]
@@ -194,27 +194,27 @@
               "hl": false,
               "cells": [
                 {
-                  "text": "Tue 22 Dec 07–19 (toward WP9)",
+                  "text": "Tue night 22–07 (past WP9)",
                   "red": false
                 },
                 {
-                  "text": "7.8–10.4 / 5.9–9.8 kn",
+                  "text": "8.0–15.7 / 17.2–21.0 kn",
                   "red": false
                 },
                 {
-                  "text": "7–10 kn",
+                  "text": "9–22 kn",
                   "red": false
                 },
                 {
-                  "text": "11 / 13 kn",
+                  "text": "15 / 29 kn",
                   "red": false
                 },
                 {
-                  "text": "1.9–2.0 / 2.3–2.4 m",
+                  "text": "1.9–2.1 / 2.4–2.5 m",
                   "red": false
                 },
                 {
-                  "text": "<5%",
+                  "text": "59% / 94%",
                   "red": false
                 }
               ]
@@ -223,32 +223,32 @@
         },
         {
           "type": "callout",
-          "lead": "Light SE–E air holds through Tuesday; fresh 2.1–2.5 m NNE swell arrives Mon night north of Anegada.",
-          "text": "Calibrated wind stays 2–14 kn with a trough lull Sun night–Mon near Sombrero–Anegada (both models dip to 2 kn). Seas stay gentle (1.0–1.9 m) leaving Antigua and passing Barbuda–Sombrero before the northern Atlantic cold-front swell (007–014°T, 9–10 s) builds to 2.1–2.5 m Mon night–Tue; stay alert for passing squalls."
+          "lead": "Light SE–E air through Tuesday morning, a 2.3–2.8 m NNW swell Monday night, then fresh trades return Tuesday evening.",
+          "text": "Both models have read 1–2 kn low overnight, so expect 7–13 kn calibrated in the Anegada Passage today before easing to 5–12 kn tonight–Monday. A long-period NNW storm swell (343°T, 11–12 s) builds to 2.3–2.8 m Mon evening–Tue morning (just under the 3 m limit); on Tuesday afternoon IFS brings 17–21 kn ENE trades in 12–18 h earlier than GFS, with squall gusts near 29–30 kn."
         },
         {
           "type": "timeline",
-          "caption": "Timing (UTC), E-B simulation",
+          "caption": "Timing along E-B (UTC)",
           "steps": [
             {
               "tone": "neutral",
-              "when": "19 Dec 13–20 Dec ~01",
-              "text": "Antigua fuel stop (~12 h, English Harbour / Falmouth); sunset 21:38 UTC"
-            },
-            {
-              "tone": "lime",
-              "when": "20 Dec ~01 – 21 Dec 18",
-              "text": "Motor W of Antigua → Barbuda/St Barts gap → NE of Sombrero → N of Anegada in 2–14 kn light air, seas 1.1–1.9 m"
+              "when": "Sun 20 Dec 07–19",
+              "text": "Anegada Passage, light SE air 7–13 kn, gentle 0.9–1.8 m seas"
             },
             {
               "tone": "neutral",
-              "when": "21 Dec 18 – 22 Dec 19",
-              "text": "Fresh 2.1–2.5 m NNE swell (9–10 s) N of Anegada toward WP9 in 7–12 kn E–SE light air (motoring)"
+              "when": "Sun night–Mon 21",
+              "text": "N of Anegada → Puerto Rico, 5–12 kn motoring weather"
+            },
+            {
+              "tone": "red",
+              "when": "Mon night 21–07",
+              "text": "NNW storm swell peaks 2.3–2.8 m (11–12 s) on starboard bow"
             },
             {
               "tone": "lime",
-              "when": "23 Dec – 25 Dec",
-              "text": "Trades rebuild near WP9–WP10 (IFS 16–20 kn, GFS 10–15 kn), seas 1.5–2.5 m, to George Town (ETA 25 Dec ~21 UTC)"
+              "when": "Tue night 22–Thu 24",
+              "text": "Fresh ESE–SE trades 15–22 kn, fast downwind sailing to WP11"
             }
           ]
         }
@@ -289,8 +289,8 @@
       "emoji": "🔭",
       "title": "Beyond 72 h",
       "bullets": [
-        "Model disagreement Wed 23–Thu 24 Dec (WP9 → WP10): ECMWF IFS 00 UTC 19 Dec rebuilds steady 16–20 kn E–ESE trades (17–20 kn calibrated, gusts 22–27 kn, WAM 2.1–2.5 m) for ~60 h of fast sailing, whereas GFS 12 UTC 19 Dec stays lighter at 10–15 kn E–SE (gusts 14–16 kn, GFS-Wave 1.5–2.0 m), requiring more motoring.",
-        "Fri 25 Dec approach to George Town (WP10 → WP13): both models ease to 11–15 kn ESE (gusts 14–19 kn), seas dropping below 1 m in the island lee; nothing over comfort limits in either model, confidence medium on seas and low-to-medium on wind speed Wed–Thu."
+        "Wed 23 – Thu 24 Dec (WP9 → WP10 → WP11): both GFS 00 UTC 20 Dec and IFS 18 UTC 19 Dec agree on steady 15–20 kn calibrated ESE–SE sailing trades (raw 14–17 kn GFS, 15–20 kn IFS; gusts 17–19 kn GFS / 27–30 kn IFS; ≥15 kn odds 61–68% GEFS / 88–90% IFS) with seas easing 1.5–2.6 m.",
+        "Thu night 24 – Fri 25 Dec (WP11 → George Town, WP13): trades ease to 10–16 kn calibrated (2–18% ≥15 kn odds) and seas drop to 0.4–1.8 m in the lee of the Bahamas for a calm Christmas morning arrival."
       ]
     },
     {
@@ -298,9 +298,8 @@
       "emoji": "📢",
       "title": "Official forecasts",
       "bullets": [
-        "NOAA NHC HSFAT2 (16:30 UTC 19 Dec): Atlantic Storm Warning well north of E-B (cold front at 31N, 35–50 kn, 3.0–6.0 m) pushes a front to 31N48W–21N60W by 12 UTC Mon 21 Dec with 2.5–4.5 m NW–NNE swell north of 20N66W–23N58W (its southern edge brings the 2.1–2.5 m swell to N of Anegada Mon night); south of the front winds ≤20 kn and NE–E swell easing.",
-        "NOAA NHC OFFNT3 (15:03 UTC 19 Dec): Leeward Islands offshore SE 10–15 kn, seas 3–5 ft (1.0–1.5 m) tonight–Mon with scattered showers, 4–6 ft (1.2–1.8 m) Mon night–Wed; Atlantic 15N–19N 55W–60W E–SE 10–15 kn, seas 5–8 ft (1.5–2.4 m).",
-        "NHC Tropical Weather Outlook: outside hurricane season, no tropical cyclone formation expected; Météo-France Antilles marine page returned HTTP 404."
+        "NOAA NHC High Seas Forecast (HSFAT2, 04:30 UTC 20 Dec): Atlantic Storm Warning well north of the route (27–31°N), sending 2.5–4.5 m NW–N swell south to 20°N 061°W – 24°N 073°W by 00 UTC 22 Dec with winds 20 kn or less; east of 061°W winds 20 kn or less and seas 2.5–3.0 m in NE–E swell.",
+        "NHC Tropical Weather Outlook: outside hurricane season, no tropical cyclone formation expected (two_atl_0d0.txt returned HTTP 404); Météo-France Antilles marine page returned HTTP 404."
       ]
     },
     {
@@ -308,8 +307,8 @@
       "emoji": "🔋",
       "title": "Power",
       "bullets": [
-        "House bank (VRM 763016, 18:40 UTC): SOC 92.6%, 25.82 V, net −5.3 A (secondary bank 92.2%, 25.85 V, −5.6 A; ignoring the 0% / 0 Ah monitor); today's solar yield 1.05 kWh (91 W PV active), generator/AC input disconnected (0 W), AC loads 151 W (VE.Bus inverting).",
-        "Status: no active alarms or VE.Bus / MPPT errors; MPPT 100/30 (instance 278) remains silent since 19 Nov; at ~5–6 A net draw overnight, the bank stays comfortably above 40% (around 75–85% by morning)."
+        "House bank (VRM 763016, 06:25 UTC): House Right SOC 100.0%, 26.55 V, +0.3 A (House Left 99.4%, 26.57 V, 0.0 A; ignoring the 0% / 0 Ah monitor); solar 0 W pre-dawn (0.00 kWh today, 1.18 kWh yesterday, peak 274 W), generator/AC input disconnected (0 W), AC loads 2–3 W (VE.Bus inverting).",
+        "Status: no active alarms or VE.Bus / MPPT errors; MPPT 100/30 (instance 278) remains silent since 19 Nov."
       ]
     },
     {
@@ -317,9 +316,9 @@
       "emoji": "🧭",
       "title": "Routing",
       "bullets": [
-        "Working route E-B unchanged: depart Antigua after the ~12 h fuel stop (~01:00 UTC 20 Dec, or daylight if preferred) → W of Antigua (17°09'N 062°00'W, 15 nm on 302°T) → Barbuda/St Barts gap (18°00'N 062°24'W) → NE of Sombrero (19°18'N 063°18'W) → N of Anegada (20°18'N 065°00'W) → WP9 (23°20'N 070°00'W) → WP10–WP13 (George Town, Exuma); 958 nm total.",
-        "Pace and fuel: fuel in Antigua for ~75–85 h of motoring (~480–520 nm) through Tue evening (>100 h if GFS's lighter Wed–Thu air verifies over IFS); no comfort-limit exceedances along E-B, though Mon night–Tue's 2.1–2.5 m NNE swell (9–10 s) north of Anegada will be lumpy on the starboard bow.",
-        "Set/drift: onboard heading is not logged in samples.jsonl, so current set cannot be measured from the log; waypoints are routing sketches, so verify every leg on the onboard plotter, especially leaving Antigua and through the islands."
+        "Working route E-B updated to match her track west of St Kitts/St Eustatius: direct up the Anegada Passage to N of Anegada (20°18'N 065°00'W, 197 nm on 325°T, staying clear W of Saba/St Martin/Sombrero and wide NE of Anegada's Horseshoe Reef) → WP9 (23°20'N 070°00'W) → WP10–WP13 (George Town, Exuma); 877 nm total.",
+        "Pace and fuel: with the main tank full after yesterday's 602 L Antigua refill, motor through the Sun–Tue morning light air (~48–60 h, comfortably within range) until trades return Tue evening–night, then sail fast to Exuma; no comfort-limit exceedances along E-B, though Mon night's 2.3–2.8 m NNW swell (11–12 s) north of Puerto Rico will be lumpy on the starboard bow.",
+        "Set/drift: onboard heading is not logged in samples.jsonl, so current set cannot be measured from the log; waypoints are routing sketches, so verify every leg on the onboard plotter, especially through the Anegada Passage and clear of Anegada's reefs."
       ]
     }
   ]
