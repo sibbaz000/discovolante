@@ -162,7 +162,6 @@
           opacity: 0.45, lineJoin: "round", lineCap: "round", interactive: false });
         var lineOpts = { pane: "dvRoutesPane", renderer: renderer, color: r.color || "#F3F1EC", weight: 1.7,
           opacity: 0.95, lineJoin: "round", lineCap: "round", interactive: false };
-        if (r.priority === true) lineOpts.weight = 2.6;
         if (r.secondary === true) { lineOpts.weight = 1.6; lineOpts.dashArray = "7 6"; lineOpts.opacity = 0.9; }
         var line = L.polyline(ll, lineOpts);
         var tag = L.marker(ll[Math.floor(ll.length / 2)], { pane: "dvRouteTagPane", interactive: false, keyboard: false,
