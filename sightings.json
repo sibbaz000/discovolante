@@ -1,7 +1,7 @@
 {
   "title": "Sea Watch",
   "passage": "La Palma to George Town, Dec 2026",
-  "updated_utc": "2026-12-19T12:12:14Z",
+  "updated_utc": "2026-12-20T22:25:30Z",
   "species": [
     {
       "id": "flying-fish",
@@ -66,8 +66,8 @@
       "name": "White-tailed tropicbird",
       "it": "Fetonte codabianca",
       "latin": "Phaethon lepturus",
-      "seen": 4,
-      "last_seen": "2026-12-10T09:50:24Z",
+      "seen": 5,
+      "last_seen": "2026-12-20T21:43:36Z",
       "by": "Ali",
       "rarity": 5,
       "smarts": 3,
@@ -150,9 +150,9 @@
       "name": "Bottlenose dolphin",
       "it": "Tursiope",
       "latin": "Tursiops truncatus",
-      "seen": 0,
-      "last_seen": null,
-      "by": null,
+      "seen": 1,
+      "last_seen": "2026-12-20T21:53:42Z",
+      "by": "Ali",
       "rarity": 5,
       "smarts": 9,
       "strength": 6,
@@ -256,6 +256,62 @@
       "strength": 10,
       "points": 50,
       "info_url": "https://en.wikipedia.org/wiki/Orca"
+    },
+    {
+      "id": "ruddy-turnstone",
+      "name": "Ruddy turnstone",
+      "it": "Voltapietre",
+      "latin": "Arenaria interpres",
+      "seen": 1,
+      "last_seen": "2026-12-20T21:43:36Z",
+      "by": "Ali",
+      "rarity": 3,
+      "smarts": 3,
+      "strength": 2,
+      "points": 4,
+      "info_url": "https://en.wikipedia.org/wiki/Ruddy_turnstone"
+    },
+    {
+      "id": "magnificent-frigatebird",
+      "name": "Magnificent frigatebird",
+      "it": "Fregata magnifica",
+      "latin": "Fregata magnificens",
+      "seen": 1,
+      "last_seen": "2026-12-20T21:43:36Z",
+      "by": "Ali",
+      "rarity": 4,
+      "smarts": 4,
+      "strength": 3,
+      "points": 5,
+      "info_url": "https://en.wikipedia.org/wiki/Magnificent_frigatebird"
+    },
+    {
+      "id": "brown-pelican",
+      "name": "Brown pelican",
+      "it": "Pellicano bruno",
+      "latin": "Pelecanus occidentalis",
+      "seen": 1,
+      "last_seen": "2026-12-20T21:43:36Z",
+      "by": "Ali",
+      "rarity": 3,
+      "smarts": 3,
+      "strength": 3,
+      "points": 4,
+      "info_url": "https://en.wikipedia.org/wiki/Brown_pelican"
+    },
+    {
+      "id": "carib-grackle",
+      "name": "Carib grackle",
+      "it": "Quiscalus lugubris",
+      "latin": "Quiscalus lugubris",
+      "seen": 1,
+      "last_seen": "2026-12-20T21:43:36Z",
+      "by": "Ali",
+      "rarity": 2,
+      "smarts": 4,
+      "strength": 2,
+      "points": 3,
+      "info_url": "https://en.wikipedia.org/wiki/Carib_grackle"
     }
   ],
   "log": [
@@ -365,6 +421,66 @@
       "at": "2026-12-19T11:35:02Z",
       "by": "Andrea",
       "source": "logbook:c4c2cf79d9"
+    },
+    {
+      "ts": "2026-12-20T22:25:30Z",
+      "op": "sight",
+      "species": "ruddy-turnstone",
+      "n": 1,
+      "date": "2026-12-20T21:43:36Z",
+      "at": "2026-12-20T21:43:36Z",
+      "by": "Ali",
+      "source": "logbook:bc255955ec"
+    },
+    {
+      "ts": "2026-12-20T22:25:30Z",
+      "op": "sight",
+      "species": "magnificent-frigatebird",
+      "n": 1,
+      "date": "2026-12-20T21:43:36Z",
+      "at": "2026-12-20T21:43:36Z",
+      "by": "Ali",
+      "source": "logbook:bc255955ec"
+    },
+    {
+      "ts": "2026-12-20T22:25:30Z",
+      "op": "sight",
+      "species": "brown-pelican",
+      "n": 1,
+      "date": "2026-12-20T21:43:36Z",
+      "at": "2026-12-20T21:43:36Z",
+      "by": "Ali",
+      "source": "logbook:bc255955ec"
+    },
+    {
+      "ts": "2026-12-20T22:25:30Z",
+      "op": "sight",
+      "species": "carib-grackle",
+      "n": 1,
+      "date": "2026-12-20T21:43:36Z",
+      "at": "2026-12-20T21:43:36Z",
+      "by": "Ali",
+      "source": "logbook:bc255955ec"
+    },
+    {
+      "ts": "2026-12-20T22:25:30Z",
+      "op": "sight",
+      "species": "tropicbird",
+      "n": 1,
+      "date": "2026-12-20T21:43:36Z",
+      "at": "2026-12-20T21:43:36Z",
+      "by": "Ali",
+      "source": "logbook:bc255955ec"
+    },
+    {
+      "ts": "2026-12-20T22:25:30Z",
+      "op": "sight",
+      "species": "bottlenose-dolphin",
+      "n": 1,
+      "date": "2026-12-20T21:53:42Z",
+      "at": "2026-12-20T21:53:42Z",
+      "by": "Ali",
+      "source": "logbook:635c8dfe99"
     }
   ],
   "trait_labels": {
@@ -385,6 +501,10 @@
     "tropicbird",
     "brown-booby",
     "masked-booby",
+    "ruddy-turnstone",
+    "magnificent-frigatebird",
+    "brown-pelican",
+    "carib-grackle",
     "bat",
     "common-dolphin",
     "spotted-dolphin",
@@ -397,7 +517,7 @@
     "sperm-whale",
     "orca"
   ],
-  "seen_total": 22,
-  "seen_points": 108,
+  "seen_total": 28,
+  "seen_points": 136,
   "caught_points": 532
 }

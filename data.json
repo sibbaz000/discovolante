@@ -6900,13 +6900,13 @@
       "source": "satellite AIS via the MarineTraffic app"
     },
     "estimate": {
-      "lat": 19.6183,
-      "lon": -62.0435,
+      "lat": 19.6453,
+      "lon": -62.0653,
       "fromUtc": "2026-12-19T21:58:53Z",
-      "atUtc": "2026-12-20T22:08:21Z",
-      "ageH": 24.2,
+      "atUtc": "2026-12-20T22:25:50Z",
+      "ageH": 24.4,
       "sogKn": 7.0,
-      "cogDeg": 323,
+      "cogDeg": 322,
       "windowH": 6,
       "sogRefKn": 0.0,
       "fixes": 12,
@@ -6916,14 +6916,14 @@
         "name": "English Harbour, Antigua",
         "lat": 17.0,
         "lon": -61.76,
-        "distNm": 158,
+        "distNm": 160,
         "brgDeg": 174
       },
-      "windDeg": 183,
-      "twsKn": 11.0,
+      "windDeg": 182,
+      "twsKn": 10.7,
       "courses": [
-        328,
-        38
+        327,
+        37
       ],
       "xtMaxNm": 80.0,
       "wx": {
@@ -6942,7 +6942,7 @@
         "endDate": "2026-12-24",
         "cacheH": 6
       },
-      "xtrackNm": -79.1,
+      "xtrackNm": -79.0,
       "gybes": [],
       "nextGybe": null,
       "path": [
@@ -7192,16 +7192,16 @@
           -62.0318
         ],
         [
-          1797804501,
-          19.6183,
-          -62.0435
+          1797805550,
+          19.6453,
+          -62.0653
         ]
       ],
       "future": [
         [
-          1797804501,
-          19.6183,
-          -62.0435
+          1797805550,
+          19.6453,
+          -62.0653
         ],
         [
           1797805733,
@@ -7444,13 +7444,13 @@
           -62.5869
         ],
         [
-          1797890901,
-          22.2191,
-          -62.5964
+          1797891950,
+          22.249,
+          -62.6138
         ]
       ],
       "futureH": 24,
-      "distNm": 188.8,
+      "distNm": 188.4,
       "brgDeg": 63
     },
     "track": [
@@ -7770,7 +7770,7 @@
       "kind": "catamaran",
       "flag": "British Virgin Islands",
       "mmsi": 378001194,
-      "status": "live",
+      "status": "lost",
       "lat": 18.38633,
       "lon": -64.70231,
       "utc": "2026-12-20T21:47:44Z",
@@ -8081,7 +8081,34 @@
         ]
       ],
       "distNm": 20.7,
-      "brgDeg": 64
+      "brgDeg": 64,
+      "estimate": {
+        "lat": 18.3772,
+        "lon": -64.7198,
+        "fromUtc": "2026-12-20T21:47:44Z",
+        "fromSource": "signalk-ais",
+        "atUtc": "2026-12-20T22:25:50Z",
+        "ageH": 0.6,
+        "sogKn": 1.8,
+        "cogDeg": 241,
+        "windowH": 6,
+        "fixes": 9,
+        "maxAgeH": 36,
+        "path": [
+          [
+            1797803264,
+            18.3863,
+            -64.7023
+          ],
+          [
+            1797805550,
+            18.3772,
+            -64.7198
+          ]
+        ],
+        "distNm": 19.6,
+        "brgDeg": 65
+      }
     },
     {
       "id": "lovethesea",
