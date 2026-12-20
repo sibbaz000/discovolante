@@ -2459,7 +2459,7 @@
         if (LOGBOOK_PHOTOS && Array.isArray(e.photos)) {
           const ph = el("div", "cl-photos");
           e.photos.forEach((p) => {
-            if (!p || !/^photos\/[\w.-]+\.(?:jpg|png)$/.test(p.src || "")) return;
+            if (!p || !/^photos\/[\w.-]+\.(?:jpg|png|gif)$/.test(p.src || "")) return;
             const fig = document.createElement("figure");
             fig.className = "cl-photo";
             const a = document.createElement("a");
