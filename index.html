@@ -1248,6 +1248,10 @@
       return "";
     }
     function nbTag(n) {
+      if (n.arrived) {
+        return '<div class="rival-dot neighbour-dot"><i></i><span class="rival-tag">'
+          + String(n.name).replace(/^SV\s+/, "") + " · " + _t("cat") + " · arrived" + (n.arrivalUtc ? " " + utcClock(n.arrivalUtc) : "") + '</span></div>';
+      }
       return '<div class="rival-dot neighbour-dot' + (n.status === "live" ? "" : " is-lost") + '"><i></i><span class="rival-tag">'
         + String(n.name).replace(/^SV\s+/, "") + " · " + _t("cat") + (n.status === "live" ? "" : " · " + utcClock(n.utc)) + '</span></div>';
     }
@@ -1256,7 +1260,9 @@
     }
     function nbPopup(n) {
       const lines = ["<b>" + nbTitle(n) + "</b>",
-        _t(n.status === "live" ? "Last fix {when}" : "Last seen {when}", { when: DV.when(n.utc, "full") })];
+        n.arrived
+          ? ("Arrived " + (n.arrivalPort || "in port") + (n.arrivalUtc ? " · " + DV.when(n.arrivalUtc, "full") : ""))
+          : _t(n.status === "live" ? "Last fix {when}" : "Last seen {when}", { when: DV.when(n.utc, "full") })];
       if (n.sogKn != null) lines.push(_t("{kn} kn on course {deg}°", { kn: DV.num(n.sogKn, 1), deg: Math.round(n.cogDeg || 0) }));
       if (n.distNm != null) lines.push(_t("About {nm} nm {dir} of Discovolante.", { nm: DV.num(n.distNm, 1), dir: DV.compass(n.brgDeg) }));
       const src = nbSourceText(n.source); if (src) lines.push(src);
@@ -1273,7 +1279,9 @@
       if (!el) return;
       if (!n) { el.textContent = ""; el.classList.add("hidden"); return; }
       let txt;
-      if (n.status === "live" && n.distNm != null) {
+      if (n.arrived) {
+        txt = String(n.name).replace(/^SV\s+/, "") + " (" + _t("cat") + "): arrived at " + (n.arrivalPort || "port") + (n.arrivalUtc ? " (" + DV.when(n.arrivalUtc, "full") + ")" : "") + ".";
+      } else if (n.status === "live" && n.distNm != null) {
         txt = _t("{name} ({kind}): {nm} nm {dir} of us · {kn} kn · as of {when}.", {
           name: String(n.name).replace(/^SV\s+/, ""), kind: _t("cat"), nm: DV.num(n.distNm, 1), dir: DV.compass(n.brgDeg),
           kn: DV.num(n.sogKn == null ? 0 : n.sogKn, 1), when: DV.when(n.utc, "clock") });
@@ -1300,6 +1308,7 @@
     // Dotted dead-reckoned estimate (Sebi, 10 Dec 2026: "Track her estimate with dotted line as we do with Freya"):
     // only while she is out of our AIS range; computed at publish time from her latest stored fix.
     function nbDr(n) {
+      if (n && n.arrived) return null;
       const e = n && n.estimate;
       return e && n.status !== "live" && e.path && e.path.length > 1 ? e : null;
     }
