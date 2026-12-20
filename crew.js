@@ -403,7 +403,8 @@
     cpPop.appendChild(cpPanel);
     document.body.appendChild(cpBack);
     document.body.appendChild(cpPop);
-    cpBack.addEventListener("click", function () { closeCp(false); });
+    /* Backdrop taps are handled by the document click listener below (outside tap closes,
+       tap over another mini badge switches). */
     bindCp();
     return cpPop;
   }
@@ -414,10 +415,12 @@
         var b = e.target && e.target.closest ? e.target.closest("button.crew-badge[data-card-id]") : null;
         if (b && root.contains(b)) { onBadge(e, b); return; }
         if (!cpPop || cpPop.hidden) return;
-        if (cpPop.contains(e.target)) return;
+        var onBack = cpBack && (e.target === cpBack || cpBack.contains(e.target));
+        if (cpPop.contains(e.target) && !onBack) return;
         /* Phone backdrop (or the card itself covering a badge): a tap that lands on another
            mini badge switches straight to that badge's card. */
-        if ((e.target === cpBack || cpBack.contains(e.target)) && typeof e.clientX === "number" && (e.clientX || e.clientY)) {
+        if (cpBack && !cpBack.hidden && (onBack || cpPop.contains(e.target)) &&
+            typeof e.clientX === "number" && (e.clientX || e.clientY)) {
           var pe1 = cpBack.style.pointerEvents, pe2 = cpPop.style.pointerEvents;
           cpBack.style.pointerEvents = "none"; cpPop.style.pointerEvents = "none";
           var under = document.elementFromPoint(e.clientX, e.clientY);
