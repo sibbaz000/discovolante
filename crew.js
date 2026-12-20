@@ -50,20 +50,18 @@
     appendIcons(row, list, m, cls);
     return row;
   }
-  /* Add one badge per species (max 10, then "+N") to an existing icon container.
+  /* Add one badge per species to an existing icon container. Every badge is shown: the
+     10-badge limit and the "+N" overflow pill were removed on 20 Dec 2026 at Sebi's request
+     ("Please show all mini badges in the leaderboard"). Badges wrap onto as many lines as needed.
      Each badge is tagged with its kind (is-fish / is-sight) so the fish and sighting icon
      sizes survive when fish, sightings and the flying-fish badge share one container. */
   function appendIcons(row, list, m, cls) {
-    var shown = 0, MAX = 10;
     (list || []).forEach(function (it) {
-      if (shown >= MAX) return;
       var s = m[it.id] || { id: it.id, name: it.id };
       var cell = iconCell(it.id, s, String(it.n));
       if (cls) cell.classList.add(cls);
       row.appendChild(cell);
-      shown++;
     });
-    if ((list || []).length > shown) row.appendChild(el("span", "crew-more", "+" + ((list || []).length - shown)));
   }
 
   /* --- Gryffindor Seamanship badge + in-page enlarge overlay --- */
