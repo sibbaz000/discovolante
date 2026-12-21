@@ -447,5 +447,6 @@ button.crew-badge .crew-ico { pointer-events: none; }
 
 /* desktop: the Total column is narrow, so the deduction wraps onto two lines instead of clipping */
 @media (min-width: 700px) {
-  .crew-wrath-pen { white-space: normal; line-height: 1.35; overflow-wrap: anywhere; }
+  .crew-wrath-pen { white-space: normal; line-height: 1.35; overflow-wrap: normal; word-break: normal; }
+  .crew-wrath-pen b { white-space: nowrap; }
 }
