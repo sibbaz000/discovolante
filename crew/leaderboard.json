@@ -1,11 +1,11 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-21T13:36:14Z",
+  "generated_utc": "2026-12-21T13:56:44Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
-  "data_through_utc": "2026-12-21T13:35:52Z",
-  "data_through_label": "21 Dec 13:35 UTC",
+  "data_through_utc": "2026-12-21T13:56:07Z",
+  "data_through_label": "21 Dec 13:56 UTC",
   "ship_zone_label": "UTC+0",
   "watch_hours": 3.0,
   "role_labels": {
@@ -13,7 +13,7 @@
     "watchman": "Watchman",
     "shore": "Shore desk"
   },
-  "boat_total_nm": 3437.4,
+  "boat_total_nm": 3439.9,
   "scoring": {
     "formula": "miles on watch + fish points + sighting points (sighting points include the flying-fish TILT award; sightings logged from the TILT start count x the TILT factor)",
     "miles_per_point": 1,
@@ -182,8 +182,8 @@
       "rank_label": "3",
       "name": "Andrea",
       "role": "captain",
-      "total": 1584.7,
-      "nm": 1403.3,
+      "total": 1587.1,
+      "nm": 1405.7,
       "fish_points": 42,
       "sight_points": 84,
       "tilt_points": 30,
@@ -209,9 +209,9 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 71.5,
+      "behind_leader": 69.1,
       "watches": 52,
-      "hours": 154.1,
+      "hours": 154.4,
       "awards": [
         {
           "id": "gryffindor-2026-12-09",
@@ -309,8 +309,8 @@
       "rank_label": "5",
       "name": "Chris",
       "role": "watchman",
-      "total": 1417.4,
-      "nm": 1157.4,
+      "total": 1419.8,
+      "nm": 1159.8,
       "fish_points": 76,
       "sight_points": 84,
       "tilt_points": 30,
@@ -336,9 +336,9 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 238.8,
+      "behind_leader": 236.4,
       "watches": 52,
-      "hours": 151.1,
+      "hours": 151.4,
       "awards": [
         {
           "id": "cristoforo-colombo-2026-12-18-chris",
@@ -495,7 +495,7 @@
         "start_ship": "12:05",
         "end_ship": "15:05",
         "label": "12:05\u201315:05 UTC",
-        "nm_so_far": 10.6
+        "nm_so_far": 13.0
       },
       {
         "name": "Chris",
@@ -505,7 +505,7 @@
         "start_ship": "13:35",
         "end_ship": "16:35",
         "label": "13:35\u201316:35 UTC",
-        "nm_so_far": 0.1
+        "nm_so_far": 2.5
       }
     ],
     "next": {
@@ -625,8 +625,8 @@
     },
     {
       "start": "2026-12-21T13:35:00Z",
-      "end": "2026-12-21T13:35:52Z",
-      "label": "13:35\u201313:35 UTC",
+      "end": "2026-12-21T13:56:07Z",
+      "label": "13:35\u201313:56 UTC",
       "crew": [
         "Andrea",
         "Chris"
@@ -635,7 +635,7 @@
         "captain",
         "watchman"
       ],
-      "nm": 0.1,
+      "nm": 2.5,
       "in_progress": false
     }
   ],
@@ -643,10 +643,10 @@
   "data": {
     "sources": [
       "track.csv (+574 new fixes)",
-      "samples.jsonl (+1185 new fixes)",
+      "samples.jsonl (+1186 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 1761,
+    "fixes_used": 1762,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [
       {
@@ -656,8 +656,8 @@
         "nm": 0.09
       }
     ],
-    "stale_minutes": 0,
-    "check_sum_of_people_nm": 7124.8,
+    "stale_minutes": 1,
+    "check_sum_of_people_nm": 7129.6,
     "check_points": {
       "fish_assigned": 532,
       "fish_unassigned": 0,
@@ -665,6 +665,6 @@
       "tilt_award_each": 30,
       "sightings_unassigned": 0
     },
-    "check_twice_boat_nm": 6874.9
+    "check_twice_boat_nm": 6879.7
   }
 }
