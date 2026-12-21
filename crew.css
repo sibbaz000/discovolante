@@ -450,3 +450,25 @@ button.crew-badge .crew-ico { pointer-events: none; }
   .crew-wrath-pen { white-space: normal; line-height: 1.35; overflow-wrap: normal; word-break: normal; }
   .crew-wrath-pen b { white-space: nowrap; }
 }
+
+/* Nettuno's Wrath: badge + deduction on their own full-width row (21 Dec 2026, Sebi:
+   on a 390 px phone the badge ran over the total and squeezed the role line). */
+.crew-wrath-line {
+  grid-column: 2 / -1;
+  grid-row: 4;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  margin-top: 8px; min-width: 0; max-width: 100%;
+}
+.crew-wrath-line .crew-wrath-badge { max-width: 100%; white-space: normal; line-height: 1.3; }
+.crew-wrath-line .crew-wrath-pen { display: inline-block; margin-top: 0; white-space: normal; max-width: 100%; }
+.crew-wrath-line .crew-wrath-pen b { white-space: nowrap; }
+.crew-wrath-pen.is-credit { color: #FCA5A5; }
+@media (min-width: 700px) {
+  .crew-wrath-line { grid-column: 2 / -1; grid-row: 3; margin-top: 6px; }
+  .crew-row.has-wrathline { grid-template-rows: auto auto auto; }
+  .crew-row.has-wrathline .crew-rk,
+  .crew-row.has-wrathline .crew-s-miles,
+  .crew-row.has-wrathline .crew-s-fish,
+  .crew-row.has-wrathline .crew-s-seen,
+  .crew-row.has-wrathline .crew-total { grid-row: 1 / span 3; }
+}

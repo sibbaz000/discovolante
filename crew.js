@@ -286,12 +286,6 @@
       if (r.watch_bonus === "pending" || r.watch_bonus === "active") {
         nm.appendChild(el("span", "crew-chip crew-x2", T(r.watch_bonus === "active" ? "Nostradamus x2 now" : "Nostradamus x2 next round")));
       }
-      if (isWrath) {
-        var wchip = el("span", "crew-wrath-badge");
-        wchip.appendChild(el("span", "crew-wrath-dot"));
-        wchip.appendChild(document.createTextNode(T("Nettuno's Wrath · Penalisation mode")));
-        nm.appendChild(wchip);
-      }
       who.appendChild(nm);
       var sub = r.shore
         ? roleLabel(d, r.role) + " · " + T("Nostradamus")
@@ -343,19 +337,42 @@
       var tot = el("span", "crew-total");
       tot.appendChild(el("b", "", dec1(r.total)));
       tot.appendChild(el("small", "", T("pts")));
-      var wpen = Number(r.wrath_penalty) || 0;
-      if (wpen) {
-        var wp = el("span", "crew-wrath-pen");
-        wp.appendChild(el("b", "", "\u2212" + dec1(Math.abs(wpen))));
-        wp.appendChild(document.createTextNode(" " + T("pts") + " \u00b7 " + T("Nettuno's Wrath")));
-        tot.appendChild(wp);
-      }
       li.appendChild(tot);
+      var wpen = Number(r.wrath_penalty) || 0;
+      var wcred = r.shore ? (Number(r.wrath_credit) || 0) : 0;
+      /* Nettuno's Wrath lines sit on their own full-width row under the name/total row,
+         so on a 390 px phone the badge never runs over the total and the role line
+         is never squeezed (Sebi, 21 Dec 2026). */
+      if (isWrath || wpen || wcred) {
+        li.classList.add("has-wrathline");
+        var wl = el("div", "crew-wrath-line");
+        if (isWrath) {
+          var wchip = el("span", "crew-wrath-badge");
+          wchip.appendChild(el("span", "crew-wrath-dot"));
+          wchip.appendChild(document.createTextNode(T("Nettuno's Wrath · Penalisation mode")));
+          wl.appendChild(wchip);
+        }
+        if (wpen) {
+          var wp = el("span", "crew-wrath-pen");
+          wp.appendChild(el("b", "", "\u2212" + dec1(Math.abs(wpen))));
+          wp.appendChild(document.createTextNode(" " + T("pts") + " \u00b7 " + T("Nettuno's Wrath")));
+          wl.appendChild(wp);
+        }
+        if (wcred) {
+          li.classList.add("is-wrath-credit");
+          var wcp = el("span", "crew-wrath-pen is-credit");
+          wcp.appendChild(el("b", "", "+" + dec1(wcred)));
+          wcp.appendChild(document.createTextNode(" " + T("pts") + " \u00b7 " + T("Nettuno's Wrath")));
+          wl.appendChild(wcp);
+        }
+        li.appendChild(wl);
+      }
 
       li.setAttribute("aria-label", T("{name}: rank {rank}, {total} points ({miles} miles, {fish} fish, {seen} seen)", {
         name: r.name, rank: rk, total: dec1(r.total), miles: dec1(r.nm), fish: pts(r.fish_points), seen: pts(r.sight_points) })
         + (r.tilt_points ? ", " + T("{tilt} award +{n}", { tilt: "TILT", n: pts(r.tilt_points) }) : "")
         + (wpen ? ", " + "\u2212" + dec1(Math.abs(wpen)) + " " + T("pts") + " " + T("Nettuno's Wrath") : "")
+        + (wcred ? ", +" + dec1(wcred) + " " + T("pts") + " " + T("Nettuno's Wrath") : "")
         + (isWrath ? ", " + T("Nettuno's Wrath · Penalisation mode") : "")
         + (r.shore ? ", " + T("Nostradamus") : "")
         + (r.watch_bonus === "pending" ? ", " + T("Nostradamus x2 next round") : r.watch_bonus ? ", " + T("Nostradamus x2 now") : ""));
