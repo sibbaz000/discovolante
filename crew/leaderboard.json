@@ -1,11 +1,11 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-21T02:53:28Z",
+  "generated_utc": "2026-12-21T03:07:24Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
-  "data_through_utc": "2026-12-21T02:53:02Z",
-  "data_through_label": "21 Dec 02:53 UTC",
+  "data_through_utc": "2026-12-21T03:07:04Z",
+  "data_through_label": "21 Dec 03:07 UTC",
   "ship_zone_label": "UTC+0",
   "watch_hours": 3.0,
   "role_labels": {
@@ -13,7 +13,7 @@
     "watchman": "Watchman",
     "shore": "Shore desk"
   },
-  "boat_total_nm": 3362.0,
+  "boat_total_nm": 3363.7,
   "scoring": {
     "formula": "miles on watch + fish points + sighting points (sighting points include the flying-fish TILT award; sightings logged from the TILT start count x the TILT factor)",
     "miles_per_point": 1,
@@ -30,8 +30,8 @@
       "rank_label": "1",
       "name": "Andrea",
       "role": "captain",
-      "total": 1797.6,
-      "nm": 1371.6,
+      "total": 1797.8,
+      "nm": 1371.8,
       "fish_points": 42,
       "sight_points": 84,
       "tilt_points": 30,
@@ -58,7 +58,7 @@
         }
       ],
       "behind_leader": 0.0,
-      "watches": 50,
+      "watches": 51,
       "hours": 149.6,
       "awards": [
         {
@@ -95,8 +95,8 @@
       "rank_label": "2",
       "name": "Martino",
       "role": "captain",
-      "total": 1634.3,
-      "nm": 1126.3,
+      "total": 1635.7,
+      "nm": 1127.7,
       "fish_points": 118,
       "sight_points": 90,
       "tilt_points": 30,
@@ -130,9 +130,9 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 163.3,
+      "behind_leader": 162.1,
       "watches": 51,
-      "hours": 153.8,
+      "hours": 154.0,
       "awards": [
         {
           "id": "cristoforo-colombo-2026-12-18-martino",
@@ -152,8 +152,8 @@
       "rank_label": "3",
       "name": "Ali",
       "role": "watchman",
-      "total": 1562.1,
-      "nm": 1129.1,
+      "total": 1563.8,
+      "nm": 1130.8,
       "fish_points": 38,
       "sight_points": 195,
       "tilt_points": 30,
@@ -219,9 +219,9 @@
           "n": 1
         }
       ],
-      "behind_leader": 235.5,
+      "behind_leader": 234.0,
       "watches": 51,
-      "hours": 151.3,
+      "hours": 151.5,
       "awards": [
         {
           "id": "cristoforo-colombo-2026-12-18-ali",
@@ -286,7 +286,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 270.9,
+      "behind_leader": 271.1,
       "watches": 51,
       "hours": 151.0,
       "awards": [
@@ -335,7 +335,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 401.6,
+      "behind_leader": 401.9,
       "watches": 50,
       "hours": 148.1,
       "awards": [
@@ -384,7 +384,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 473.9,
+      "behind_leader": 474.2,
       "watches": 49,
       "hours": 147.0,
       "awards": [
@@ -413,7 +413,7 @@
       "tilt_points": 0,
       "fish": [],
       "sightings": [],
-      "behind_leader": 1325.8,
+      "behind_leader": 1326.0,
       "watches": 0,
       "hours": 0.0,
       "best_watch_nm": null,
@@ -460,14 +460,14 @@
   "on_watch_now": {
     "crew": [
       {
-        "name": "Martino",
+        "name": "Andrea",
         "role": "captain",
-        "start": "2026-12-21T00:05:00Z",
-        "end": "2026-12-21T03:05:00Z",
-        "start_ship": "00:05",
-        "end_ship": "03:05",
-        "label": "00:05\u201303:05 UTC",
-        "nm_so_far": 20.3
+        "start": "2026-12-21T03:05:00Z",
+        "end": "2026-12-21T06:05:00Z",
+        "start_ship": "03:05",
+        "end_ship": "06:05",
+        "label": "03:05\u201306:05 UTC",
+        "nm_so_far": 0.2
       },
       {
         "name": "Ali",
@@ -477,34 +477,19 @@
         "start_ship": "01:35",
         "end_ship": "04:35",
         "label": "01:35\u201304:35 UTC",
-        "nm_so_far": 9.6
+        "nm_so_far": 11.3
       }
     ],
     "next": {
-      "name": "Andrea",
-      "role": "captain",
-      "relieves": "Martino",
-      "at": "2026-12-21T03:05:00Z",
-      "at_ship": "03:05",
-      "label": "03:05 UTC"
+      "name": "Chris",
+      "role": "watchman",
+      "relieves": "Ali",
+      "at": "2026-12-21T04:35:00Z",
+      "at_ship": "04:35",
+      "label": "04:35 UTC"
     }
   },
   "recent_slices": [
-    {
-      "start": "2026-12-20T15:05:00Z",
-      "end": "2026-12-20T16:35:00Z",
-      "label": "15:05\u201316:35 UTC",
-      "crew": [
-        "Martino",
-        "Marcin"
-      ],
-      "roles": [
-        "captain",
-        "watchman"
-      ],
-      "nm": 11.6,
-      "in_progress": false
-    },
     {
       "start": "2026-12-20T16:35:00Z",
       "end": "2026-12-20T18:05:00Z",
@@ -597,8 +582,8 @@
     },
     {
       "start": "2026-12-21T01:35:00Z",
-      "end": "2026-12-21T02:53:02Z",
-      "label": "01:35\u201302:53 UTC",
+      "end": "2026-12-21T03:05:00Z",
+      "label": "01:35\u201303:05 UTC",
       "crew": [
         "Martino",
         "Ali"
@@ -607,18 +592,33 @@
         "captain",
         "watchman"
       ],
-      "nm": 9.6,
+      "nm": 11.1,
+      "in_progress": false
+    },
+    {
+      "start": "2026-12-21T03:05:00Z",
+      "end": "2026-12-21T03:07:04Z",
+      "label": "03:05\u201303:07 UTC",
+      "crew": [
+        "Andrea",
+        "Ali"
+      ],
+      "roles": [
+        "captain",
+        "watchman"
+      ],
+      "nm": 0.2,
       "in_progress": false
     }
   ],
   "note": "Watches are 3 h on / 6 h off, two groups staggered by 90 min: watch captains change on the hour, watchmen on the half hour. Always one captain and one watchman. Each person gets the miles the boat sailed while they were on. Times are UTC. The site adds the visitor's local time.",
   "data": {
     "sources": [
-      "track.csv (+561 new fixes)",
+      "track.csv (+562 new fixes)",
       "samples.jsonl (+1155 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 1718,
+    "fixes_used": 1719,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [
       {
@@ -629,7 +629,7 @@
       }
     ],
     "stale_minutes": 0,
-    "check_sum_of_people_nm": 6973.9,
+    "check_sum_of_people_nm": 6977.2,
     "check_points": {
       "fish_assigned": 532,
       "fish_unassigned": 0,
@@ -637,6 +637,6 @@
       "tilt_award_each": 30,
       "sightings_unassigned": 0
     },
-    "check_twice_boat_nm": 6724.0
+    "check_twice_boat_nm": 6727.4
   }
 }
