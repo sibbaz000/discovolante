@@ -1,11 +1,11 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-21T19:36:26Z",
+  "generated_utc": "2026-12-21T19:52:27Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
-  "data_through_utc": "2026-12-21T19:35:48Z",
-  "data_through_label": "21 Dec 19:35 UTC",
+  "data_through_utc": "2026-12-21T19:51:53Z",
+  "data_through_label": "21 Dec 19:51 UTC",
   "ship_zone_label": "UTC+0",
   "watch_hours": 3.0,
   "role_labels": {
@@ -13,7 +13,7 @@
     "watchman": "Watchman",
     "shore": "Shore desk"
   },
-  "boat_total_nm": 3483.7,
+  "boat_total_nm": 3485.9,
   "scoring": {
     "formula": "miles on watch + fish points + sighting points (sighting points include the flying-fish TILT award; sightings logged from the TILT start count x the TILT factor)",
     "miles_per_point": 1,
@@ -30,8 +30,8 @@
       "rank_label": "1",
       "name": "Martino",
       "role": "captain",
-      "total": 1668.4,
-      "nm": 1160.4,
+      "total": 1670.5,
+      "nm": 1162.5,
       "fish_points": 118,
       "sight_points": 90,
       "tilt_points": 30,
@@ -67,7 +67,7 @@
       ],
       "behind_leader": 0.0,
       "watches": 53,
-      "hours": 158.5,
+      "hours": 158.8,
       "awards": [
         {
           "id": "cristoforo-colombo-2026-12-18-martino",
@@ -85,76 +85,10 @@
     {
       "rank": 2,
       "rank_label": "2",
-      "name": "Andrea",
-      "role": "captain",
-      "total": 1595.6,
-      "nm": 1414.2,
-      "fish_points": 42,
-      "sight_points": 84,
-      "tilt_points": 30,
-      "fish": [
-        {
-          "id": "atlantic-bonito",
-          "n": 1
-        }
-      ],
-      "sightings": [
-        {
-          "id": "tropicbird",
-          "n": 2,
-          "all_crew": 2
-        },
-        {
-          "id": "bat",
-          "n": 1
-        },
-        {
-          "id": "minke-whale",
-          "n": 1,
-          "all_crew": 1
-        }
-      ],
-      "behind_leader": 72.8,
-      "watches": 52,
-      "hours": 155.6,
-      "awards": [
-        {
-          "id": "gryffindor-2026-12-09",
-          "name": "Gryffindor Seamanship Award",
-          "flat_points": 100,
-          "flat_revoked": false,
-          "miles_factor": 1.5,
-          "miles_start_utc": "2026-12-09T14:20:00Z",
-          "miles_end_utc": "2026-12-16T14:20:00Z"
-        },
-        {
-          "id": "cristoforo-colombo-2026-12-18-andrea",
-          "name": "Cristoforo Colombo Bonus",
-          "flat_points": 100,
-          "flat_revoked": false
-        },
-        {
-          "id": "style-council-2026-12-19-andrea",
-          "name": "Style Council Bonus",
-          "flat_points": 100,
-          "flat_revoked": false
-        }
-      ],
-      "award_points": 300,
-      "award_miles_extra": 228.2,
-      "wrath_penalty": -244.6,
-      "best_watch_nm": 40.9,
-      "best_watch_start": "2026-12-14T11:00:00Z",
-      "best_watch_label": "11:00\u201314:00 UTC",
-      "tied": false
-    },
-    {
-      "rank": 3,
-      "rank_label": "3",
       "name": "Ali",
       "role": "watchman",
-      "total": 1594.7,
-      "nm": 1161.7,
+      "total": 1596.9,
+      "nm": 1163.9,
       "fish_points": 38,
       "sight_points": 195,
       "tilt_points": 30,
@@ -222,7 +156,7 @@
       ],
       "behind_leader": 73.7,
       "watches": 53,
-      "hours": 156.0,
+      "hours": 156.3,
       "awards": [
         {
           "id": "cristoforo-colombo-2026-12-18-ali",
@@ -241,6 +175,72 @@
       "best_watch_nm": 30.6,
       "best_watch_start": "2026-12-08T18:30:00Z",
       "best_watch_label": "18:30\u201321:30 UTC",
+      "tied": false
+    },
+    {
+      "rank": 3,
+      "rank_label": "3",
+      "name": "Andrea",
+      "role": "captain",
+      "total": 1595.6,
+      "nm": 1414.2,
+      "fish_points": 42,
+      "sight_points": 84,
+      "tilt_points": 30,
+      "fish": [
+        {
+          "id": "atlantic-bonito",
+          "n": 1
+        }
+      ],
+      "sightings": [
+        {
+          "id": "tropicbird",
+          "n": 2,
+          "all_crew": 2
+        },
+        {
+          "id": "bat",
+          "n": 1
+        },
+        {
+          "id": "minke-whale",
+          "n": 1,
+          "all_crew": 1
+        }
+      ],
+      "behind_leader": 74.9,
+      "watches": 52,
+      "hours": 155.6,
+      "awards": [
+        {
+          "id": "gryffindor-2026-12-09",
+          "name": "Gryffindor Seamanship Award",
+          "flat_points": 100,
+          "flat_revoked": false,
+          "miles_factor": 1.5,
+          "miles_start_utc": "2026-12-09T14:20:00Z",
+          "miles_end_utc": "2026-12-16T14:20:00Z"
+        },
+        {
+          "id": "cristoforo-colombo-2026-12-18-andrea",
+          "name": "Cristoforo Colombo Bonus",
+          "flat_points": 100,
+          "flat_revoked": false
+        },
+        {
+          "id": "style-council-2026-12-19-andrea",
+          "name": "Style Council Bonus",
+          "flat_points": 100,
+          "flat_revoked": false
+        }
+      ],
+      "award_points": 300,
+      "award_miles_extra": 228.2,
+      "wrath_penalty": -244.6,
+      "best_watch_nm": 40.9,
+      "best_watch_start": "2026-12-14T11:00:00Z",
+      "best_watch_label": "11:00\u201314:00 UTC",
       "tied": false
     },
     {
@@ -287,7 +287,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 96.2,
+      "behind_leader": 98.3,
       "watches": 53,
       "hours": 157.0,
       "awards": [
@@ -336,7 +336,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 228.8,
+      "behind_leader": 230.9,
       "watches": 52,
       "hours": 154.1,
       "awards": [
@@ -385,7 +385,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 299.7,
+      "behind_leader": 301.9,
       "watches": 51,
       "hours": 153.0,
       "awards": [
@@ -414,7 +414,7 @@
       "tilt_points": 0,
       "fish": [],
       "sightings": [],
-      "behind_leader": 952.0,
+      "behind_leader": 954.1,
       "watches": 0,
       "hours": 0.0,
       "best_watch_nm": null,
@@ -498,7 +498,7 @@
         "start_ship": "18:05",
         "end_ship": "21:05",
         "label": "18:05\u201321:05 UTC",
-        "nm_so_far": 12.2
+        "nm_so_far": 14.4
       },
       {
         "name": "Ali",
@@ -508,7 +508,7 @@
         "start_ship": "19:35",
         "end_ship": "22:35",
         "label": "19:35\u201322:35 UTC",
-        "nm_so_far": 0.1
+        "nm_so_far": 2.3
       }
     ],
     "next": {
@@ -628,8 +628,8 @@
     },
     {
       "start": "2026-12-21T19:35:00Z",
-      "end": "2026-12-21T19:35:48Z",
-      "label": "19:35\u201319:35 UTC",
+      "end": "2026-12-21T19:51:53Z",
+      "label": "19:35\u201319:51 UTC",
       "crew": [
         "Martino",
         "Ali"
@@ -638,7 +638,7 @@
         "captain",
         "watchman"
       ],
-      "nm": 0.1,
+      "nm": 2.3,
       "in_progress": false
     }
   ],
@@ -646,10 +646,10 @@
   "data": {
     "sources": [
       "track.csv (+582 new fixes)",
-      "samples.jsonl (+1201 new fixes)",
+      "samples.jsonl (+1202 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 1785,
+    "fixes_used": 1786,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [
       {
@@ -660,7 +660,7 @@
       }
     ],
     "stale_minutes": 1,
-    "check_sum_of_people_nm": 7217.3,
+    "check_sum_of_people_nm": 7221.6,
     "check_points": {
       "fish_assigned": 532,
       "fish_unassigned": 0,
@@ -668,6 +668,6 @@
       "tilt_award_each": 30,
       "sightings_unassigned": 0
     },
-    "check_twice_boat_nm": 6967.4
+    "check_twice_boat_nm": 6971.7
   }
 }
