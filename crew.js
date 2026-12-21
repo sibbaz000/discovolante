@@ -197,6 +197,28 @@
         a: DV.rewriteTimes(d.departure_label, d.departure_utc), b: DV.rewriteTimes(d.data_through_label, d.data_through_utc) })));
     }
     var card = el("div", "crew-card");
+    var wr = d.wrath || null;
+    var wrOn = !!(wr && wr.active && wr.current_target);
+    var wrId = function (n) { return String(n || "").trim().toLowerCase().replace(/\s+/g, "-"); };
+
+    /* --- Nettuno's Wrath status (21 Dec 2026). Public text never shows the rotation
+       interval or the deduction formula (Sebi's instruction). --- */
+    if (wrOn) {
+      var wb = el("div", "crew-wrath");
+      wb.setAttribute("role", "status");
+      var wk = el("p", "crew-wrath-k");
+      wk.appendChild(el("span", "crew-wrath-dot"));
+      wk.appendChild(document.createTextNode(T("Nettuno's Wrath · Penalisation mode active")));
+      wb.appendChild(wk);
+      wb.appendChild(el("p", "crew-wrath-t", T("Penalised crew members are randomly selected until votes arrive for the Gualtiero Marchesi Galleycraft Award.")));
+      if (wr.current_target_name) {
+        var wc = el("p", "crew-wrath-c");
+        wc.appendChild(document.createTextNode(T("Currently under penalisation:") + " "));
+        wc.appendChild(el("b", "", wr.current_target_name));
+        wb.appendChild(wc);
+      }
+      card.appendChild(wb);
+    }
 
     /* --- on watch now --- */
     var on = d.on_watch_now;
@@ -253,7 +275,8 @@
     var list = el("ol", "crew-list");
     d.ranking.forEach(function (r) {
       var rk = r.rank_label || String(r.rank);
-      var li = el("li", "crew-row" + (r.rank === 1 ? " is-lead" : ""));
+      var isWrath = wrOn && !r.shore && wrId(r.name) === wr.current_target;
+      var li = el("li", "crew-row" + (r.rank === 1 ? " is-lead" : "") + (isWrath ? " is-wrath" : ""));
       li.appendChild(el("span", "crew-rk", rk));
 
       var who = el("div", "crew-who");
@@ -262,6 +285,12 @@
       if (r.badge === "nostradamus") nm.appendChild(el("span", "crew-chip crew-nost", T("Nostradamus")));
       if (r.watch_bonus === "pending" || r.watch_bonus === "active") {
         nm.appendChild(el("span", "crew-chip crew-x2", T(r.watch_bonus === "active" ? "Nostradamus x2 now" : "Nostradamus x2 next round")));
+      }
+      if (isWrath) {
+        var wchip = el("span", "crew-wrath-badge");
+        wchip.appendChild(el("span", "crew-wrath-dot"));
+        wchip.appendChild(document.createTextNode(T("Nettuno's Wrath · Penalisation mode")));
+        nm.appendChild(wchip);
       }
       who.appendChild(nm);
       var sub = r.shore
@@ -314,11 +343,20 @@
       var tot = el("span", "crew-total");
       tot.appendChild(el("b", "", dec1(r.total)));
       tot.appendChild(el("small", "", T("pts")));
+      var wpen = Number(r.wrath_penalty) || 0;
+      if (wpen) {
+        var wp = el("span", "crew-wrath-pen");
+        wp.appendChild(el("b", "", "\u2212" + dec1(Math.abs(wpen))));
+        wp.appendChild(document.createTextNode(" " + T("pts") + " \u00b7 " + T("Nettuno's Wrath")));
+        tot.appendChild(wp);
+      }
       li.appendChild(tot);
 
       li.setAttribute("aria-label", T("{name}: rank {rank}, {total} points ({miles} miles, {fish} fish, {seen} seen)", {
         name: r.name, rank: rk, total: dec1(r.total), miles: dec1(r.nm), fish: pts(r.fish_points), seen: pts(r.sight_points) })
         + (r.tilt_points ? ", " + T("{tilt} award +{n}", { tilt: "TILT", n: pts(r.tilt_points) }) : "")
+        + (wpen ? ", " + "\u2212" + dec1(Math.abs(wpen)) + " " + T("pts") + " " + T("Nettuno's Wrath") : "")
+        + (isWrath ? ", " + T("Nettuno's Wrath · Penalisation mode") : "")
         + (r.shore ? ", " + T("Nostradamus") : "")
         + (r.watch_bonus === "pending" ? ", " + T("Nostradamus x2 next round") : r.watch_bonus ? ", " + T("Nostradamus x2 now") : ""));
       list.appendChild(li);

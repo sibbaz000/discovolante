@@ -58,4 +58,9 @@ DV.register("it", {
  "+{n} revoked (patch failed)": "+{n} revocati (toppa ceduta)",
  "miles ×{f} until {t}": "miglia ×{f} fino al {t}",
  "Successfully patched the mainsail": "Ha messo una toppa alla randa con successo",
+ "Nettuno's Wrath · Penalisation mode active": "La collera di Nettuno · Modalità di penalizzazione attiva",
+ "Penalised crew members are randomly selected until votes arrive for the Gualtiero Marchesi Galleycraft Award.": "I membri dell'equipaggio penalizzati vengono selezionati a caso finché non arrivano i voti per il Gualtiero Marchesi Galleycraft Award.",
+ "Currently under penalisation:": "Attualmente sotto penalizzazione:",
+ "Nettuno's Wrath · Penalisation mode": "La collera di Nettuno · Modalità di penalizzazione",
+ "Nettuno's Wrath": "La collera di Nettuno",
 });
