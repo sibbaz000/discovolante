@@ -1,11 +1,11 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-21T01:31:32Z",
+  "generated_utc": "2026-12-21T01:53:53Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
-  "data_through_utc": "2026-12-21T01:31:10Z",
-  "data_through_label": "21 Dec 01:31 UTC",
+  "data_through_utc": "2026-12-21T01:53:32Z",
+  "data_through_label": "21 Dec 01:53 UTC",
   "ship_zone_label": "UTC+0",
   "watch_hours": 3.0,
   "role_labels": {
@@ -13,7 +13,7 @@
     "watchman": "Watchman",
     "shore": "Shore desk"
   },
-  "boat_total_nm": 3351.9,
+  "boat_total_nm": 3354.6,
   "scoring": {
     "formula": "miles on watch + fish points + sighting points (sighting points include the flying-fish TILT award; sightings logged from the TILT start count x the TILT factor)",
     "miles_per_point": 1,
@@ -95,8 +95,8 @@
       "rank_label": "2",
       "name": "Martino",
       "role": "captain",
-      "total": 1624.2,
-      "nm": 1116.2,
+      "total": 1626.9,
+      "nm": 1118.9,
       "fish_points": 118,
       "sight_points": 90,
       "tilt_points": 30,
@@ -130,9 +130,9 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 173.4,
+      "behind_leader": 170.7,
       "watches": 51,
-      "hours": 152.5,
+      "hours": 152.8,
       "awards": [
         {
           "id": "cristoforo-colombo-2026-12-18-martino",
@@ -152,8 +152,8 @@
       "rank_label": "3",
       "name": "Ali",
       "role": "watchman",
-      "total": 1552.5,
-      "nm": 1119.5,
+      "total": 1554.8,
+      "nm": 1121.8,
       "fish_points": 38,
       "sight_points": 195,
       "tilt_points": 30,
@@ -219,9 +219,9 @@
           "n": 1
         }
       ],
-      "behind_leader": 245.1,
-      "watches": 50,
-      "hours": 150.0,
+      "behind_leader": 242.8,
+      "watches": 51,
+      "hours": 150.3,
       "awards": [
         {
           "id": "cristoforo-colombo-2026-12-18-ali",
@@ -247,8 +247,8 @@
       "rank_label": "4",
       "name": "Marcin",
       "role": "watchman",
-      "total": 1526.3,
-      "nm": 1107.3,
+      "total": 1526.7,
+      "nm": 1107.7,
       "fish_points": 220,
       "sight_points": 99,
       "tilt_points": 30,
@@ -286,7 +286,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 271.3,
+      "behind_leader": 270.9,
       "watches": 51,
       "hours": 151.0,
       "awards": [
@@ -467,44 +467,29 @@
         "start_ship": "00:05",
         "end_ship": "03:05",
         "label": "00:05\u201303:05 UTC",
-        "nm_so_far": 10.2
+        "nm_so_far": 12.9
       },
       {
-        "name": "Marcin",
+        "name": "Ali",
         "role": "watchman",
-        "start": "2026-12-20T22:35:00Z",
-        "end": "2026-12-21T01:35:00Z",
-        "start_ship": "22:35",
-        "end_ship": "01:35",
-        "label": "22:35\u201301:35 UTC",
-        "nm_so_far": 20.5
+        "start": "2026-12-21T01:35:00Z",
+        "end": "2026-12-21T04:35:00Z",
+        "start_ship": "01:35",
+        "end_ship": "04:35",
+        "label": "01:35\u201304:35 UTC",
+        "nm_so_far": 2.3
       }
     ],
     "next": {
-      "name": "Ali",
-      "role": "watchman",
-      "relieves": "Marcin",
-      "at": "2026-12-21T01:35:00Z",
-      "at_ship": "01:35",
-      "label": "01:35 UTC"
+      "name": "Andrea",
+      "role": "captain",
+      "relieves": "Martino",
+      "at": "2026-12-21T03:05:00Z",
+      "at_ship": "03:05",
+      "label": "03:05 UTC"
     }
   },
   "recent_slices": [
-    {
-      "start": "2026-12-20T13:35:00Z",
-      "end": "2026-12-20T15:05:00Z",
-      "label": "13:35\u201315:05 UTC",
-      "crew": [
-        "Olli",
-        "Marcin"
-      ],
-      "roles": [
-        "captain",
-        "watchman"
-      ],
-      "nm": 11.7,
-      "in_progress": false
-    },
     {
       "start": "2026-12-20T15:05:00Z",
       "end": "2026-12-20T16:35:00Z",
@@ -597,8 +582,8 @@
     },
     {
       "start": "2026-12-21T00:05:00Z",
-      "end": "2026-12-21T01:31:10Z",
-      "label": "00:05\u201301:31 UTC",
+      "end": "2026-12-21T01:35:00Z",
+      "label": "00:05\u201301:35 UTC",
       "crew": [
         "Martino",
         "Marcin"
@@ -607,7 +592,22 @@
         "captain",
         "watchman"
       ],
-      "nm": 10.2,
+      "nm": 10.7,
+      "in_progress": false
+    },
+    {
+      "start": "2026-12-21T01:35:00Z",
+      "end": "2026-12-21T01:53:32Z",
+      "label": "01:35\u201301:53 UTC",
+      "crew": [
+        "Martino",
+        "Ali"
+      ],
+      "roles": [
+        "captain",
+        "watchman"
+      ],
+      "nm": 2.3,
       "in_progress": false
     }
   ],
@@ -615,10 +615,10 @@
   "data": {
     "sources": [
       "track.csv (+560 new fixes)",
-      "samples.jsonl (+1151 new fixes)",
+      "samples.jsonl (+1152 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 1713,
+    "fixes_used": 1714,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [
       {
@@ -629,7 +629,7 @@
       }
     ],
     "stale_minutes": 0,
-    "check_sum_of_people_nm": 6953.7,
+    "check_sum_of_people_nm": 6959.1,
     "check_points": {
       "fish_assigned": 532,
       "fish_unassigned": 0,
@@ -637,6 +637,6 @@
       "tilt_award_each": 30,
       "sightings_unassigned": 0
     },
-    "check_twice_boat_nm": 6703.8
+    "check_twice_boat_nm": 6709.2
   }
 }
