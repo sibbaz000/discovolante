@@ -25,9 +25,31 @@
     map.on("zoom zoomend moveend", upd); upd();
     window.__dvDemoSwitch = { at: SWITCH_AT, crossfade: false };
   }
+  /* 21 Dec 2026: Mapbox began answering every style and tile request for this token with
+     401 "Not Authorized - Invalid Token" (the token itself still checks as valid), so the
+     Mapbox base drew only its flat background. Before switching, ask Mapbox for one small
+     vector tile; if it is refused or unreachable, leave the Esri World Ocean Base (site
+     colours) in place so the coastlines still show. Mapbox comes back by itself once the
+     token works again. */
+  function probeMapbox(cb) {
+    var url = "https://api.mapbox.com/v4/mapbox.mapbox-streets-v8/3/2/3.vector.pbf?access_token=" + encodeURIComponent(TOKEN);
+    var done = false;
+    function fin(ok) { if (done) return; done = true; window.__dvMapboxOk = ok; cb(ok); }
+    var timer = setTimeout(function () { fin(false); }, 8000);
+    try {
+      fetch(url, { cache: "no-store" }).then(function (r) { clearTimeout(timer); fin(r.ok); },
+        function () { clearTimeout(timer); fin(false); });
+    } catch (e) { clearTimeout(timer); fin(false); }
+  }
   function start(map) {
     if (!map || map.__dvDemo) return;
     map.__dvDemo = true;
+    probeMapbox(function (ok) {
+      if (!ok) { map.__dvDemo = "esri-fallback"; return; }
+      startMapbox(map);
+    });
+  }
+  function startMapbox(map) {
     dropEsri(map); setTimeout(function () { dropEsri(map); }, 0); setTimeout(function () { dropEsri(map); }, 1500);
     document.addEventListener("discovolante-theme", function () { setTimeout(function () { dropEsri(map); }, 50); });
     if (DEMO === 1) {
