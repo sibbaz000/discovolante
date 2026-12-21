@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-21T14:43:12Z",
+  "generatedUtc": "2026-12-21T14:56:22Z",
   "route": [
     {
       "name": "WP0",
@@ -87,25 +87,25 @@
     }
   ],
   "live": {
-    "lat": 18.945078,
-    "lon": -66.905935,
-    "positionText": "18°56.70'N 66°54.36'W",
+    "lat": 18.954117,
+    "lon": -66.933277,
+    "positionText": "18°57.25'N 66°56.00'W",
     "sogKn": 7.56,
     "sogText": "7.6 kn",
-    "cogTrueDeg": 292.7,
-    "cogText": "293° (west-northwest)",
-    "twsKn": 11.7,
-    "twsText": "11.7 kn from the E (084°)",
-    "twdTrueDeg": 83.6,
-    "twdText": "084°",
-    "runNm": 3445.7,
-    "runText": "3,445.7 nm",
-    "dtgNm": 752,
-    "dtgText": "752 nm",
+    "cogTrueDeg": 289.6,
+    "cogText": "290° (west-northwest)",
+    "twsKn": 10.5,
+    "twsText": "10.5 kn from the E (096°)",
+    "twdTrueDeg": 95.7,
+    "twdText": "096°",
+    "runNm": 3447.3,
+    "runText": "3,447.3 nm",
+    "dtgNm": 751,
+    "dtgText": "751 nm",
     "nextWp": "NW of Puerto Rico",
-    "dtwNm": 18,
-    "dtwText": "18 nm",
-    "dtwBrgDeg": 251,
+    "dtwNm": 16,
+    "dtwText": "16 nm",
+    "dtwBrgDeg": 248,
     "routeBasis": "briefing",
     "avgKn": 7.5,
     "avgText": "7.5 kn",
@@ -274,24 +274,24 @@
     ],
     "etaSpeedKn": 7.4,
     "etaSpeedKind": "underway average",
-    "etaText": "ETA 25 Dec 2026 20:03 UTC. Estimate based on her underway average of 7.4 kn, not a schedule.",
+    "etaText": "ETA 25 Dec 2026 20:07 UTC. Estimate based on her underway average of 7.4 kn, not a schedule.",
     "etaShortText": "25 Dec",
-    "etaUtc": "2026-12-25T20:03:18Z",
-    "etaUtcLabel": "25 Dec 2026 20:03 UTC",
+    "etaUtc": "2026-12-25T20:07:29Z",
+    "etaUtcLabel": "25 Dec 2026 20:07 UTC",
     "dayCount": 20,
     "dayText": "Day 20",
-    "fetchedUtc": "2026-12-21T14:43:12Z",
-    "fetchedUtcLabel": "21 Dec 2026 14:43 UTC",
-    "dataUtc": "2026-12-21T14:43:14Z",
-    "dataUtcLabel": "21 Dec 2026 14:43 UTC",
-    "updatedText": "21 Dec 2026 14:43 UTC",
+    "fetchedUtc": "2026-12-21T14:56:22Z",
+    "fetchedUtcLabel": "21 Dec 2026 14:56 UTC",
+    "dataUtc": "2026-12-21T14:56:25Z",
+    "dataUtcLabel": "21 Dec 2026 14:56 UTC",
+    "updatedText": "21 Dec 2026 14:56 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-21T14:43:14Z",
+    "positionUtc": "2026-12-21T14:56:25Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 78.48,
+    "progressPct": 78.52,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "George Town, Exumas · about 3,392 nm"
@@ -3171,6 +3171,11 @@
       "t": "2026-12-21T14:43:14Z",
       "lat": 18.945078,
       "lon": -66.905935
+    },
+    {
+      "t": "2026-12-21T14:56:25Z",
+      "lat": 18.954117,
+      "lon": -66.933277
     }
   ],
   "rival": {
@@ -3547,7 +3552,7 @@
         "cogDeg": 0.0,
         "source": "satellite",
         "errorNm": 39.5,
-        "distNm": 315.8,
+        "distNm": 317.5,
         "brgDeg": 111
       },
       "approxGybes": [
@@ -7556,15 +7561,15 @@
           "signalk-ais"
         ]
       ],
-      "distNm": 129.8,
+      "distNm": 131.4,
       "brgDeg": 105,
       "estimate": {
-        "lat": 18.3668,
-        "lon": -64.7524,
+        "lat": 18.3666,
+        "lon": -64.753,
         "fromUtc": "2026-12-20T23:15:06Z",
         "fromSource": "signalk-ais",
-        "atUtc": "2026-12-21T14:45:23Z",
-        "ageH": 15.5,
+        "atUtc": "2026-12-21T14:56:54Z",
+        "ageH": 15.7,
         "sogKn": 0.2,
         "cogDeg": 247,
         "windowH": 6,
@@ -7577,13 +7582,13 @@
             -64.7022
           ],
           [
-            1797864323,
-            18.3668,
-            -64.7524
+            1797865014,
+            18.3666,
+            -64.753
           ]
         ],
-        "distNm": 127.3,
-        "brgDeg": 105
+        "distNm": 128.9,
+        "brgDeg": 106
       }
     },
     {
@@ -8040,8 +8045,8 @@
           ]
         ]
       ],
-      "distNm": 510.2,
-      "brgDeg": 144,
+      "distNm": 511.5,
+      "brgDeg": 143,
       "arrived": true,
       "arrivalPort": "St. George's, Grenada",
       "arrivalUtc": "2026-12-17T14:37:00Z"
