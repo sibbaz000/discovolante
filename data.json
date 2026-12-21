@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-21T20:46:24Z",
+  "generatedUtc": "2026-12-21T21:09:43Z",
   "route": [
     {
       "name": "WP0",
@@ -87,25 +87,25 @@
     }
   ],
   "live": {
-    "lat": 19.200348,
-    "lon": -67.698538,
-    "positionText": "19°12.02'N 67°41.91'W",
-    "sogKn": 7.7,
-    "sogText": "7.7 kn",
-    "cogTrueDeg": 291.0,
-    "cogText": "291° (west-northwest)",
-    "twsKn": 10.1,
-    "twsText": "10.1 kn from the ESE (114°)",
-    "twdTrueDeg": 113.5,
-    "twdText": "114°",
-    "runNm": 3493.2,
-    "runText": "3,493.2 nm",
-    "dtgNm": 701,
-    "dtgText": "701 nm",
+    "lat": 19.217065,
+    "lon": -67.750043,
+    "positionText": "19°13.02'N 67°45.00'W",
+    "sogKn": 8.7,
+    "sogText": "8.7 kn",
+    "cogTrueDeg": 278.0,
+    "cogText": "278° (west)",
+    "twsKn": 6.2,
+    "twsText": "6.2 kn from the SSE (160°)",
+    "twdTrueDeg": 159.8,
+    "twdText": "160°",
+    "runNm": 3496.3,
+    "runText": "3,496.3 nm",
+    "dtgNm": 698,
+    "dtgText": "698 nm",
     "nextWp": "N of Cabo Engano",
-    "dtwNm": 49,
-    "dtwText": "49 nm",
-    "dtwBrgDeg": 281,
+    "dtwNm": 46,
+    "dtwText": "46 nm",
+    "dtwBrgDeg": 280,
     "routeBasis": "briefing",
     "avgKn": 7.5,
     "avgText": "7.5 kn",
@@ -274,24 +274,24 @@
     ],
     "etaSpeedKn": 7.4,
     "etaSpeedKind": "underway average",
-    "etaText": "ETA 25 Dec 2026 19:00 UTC. Estimate based on her underway average of 7.4 kn, not a schedule.",
+    "etaText": "ETA 25 Dec 2026 18:55 UTC. Estimate based on her underway average of 7.4 kn, not a schedule.",
     "etaShortText": "25 Dec",
-    "etaUtc": "2026-12-25T19:00:09Z",
-    "etaUtcLabel": "25 Dec 2026 19:00 UTC",
+    "etaUtc": "2026-12-25T18:55:23Z",
+    "etaUtcLabel": "25 Dec 2026 18:55 UTC",
     "dayCount": 20,
     "dayText": "Day 20",
-    "fetchedUtc": "2026-12-21T20:46:24Z",
-    "fetchedUtcLabel": "21 Dec 2026 20:46 UTC",
-    "dataUtc": "2026-12-21T20:46:34Z",
-    "dataUtcLabel": "21 Dec 2026 20:46 UTC",
-    "updatedText": "21 Dec 2026 20:46 UTC",
+    "fetchedUtc": "2026-12-21T21:09:43Z",
+    "fetchedUtcLabel": "21 Dec 2026 21:09 UTC",
+    "dataUtc": "2026-12-21T21:09:47Z",
+    "dataUtcLabel": "21 Dec 2026 21:09 UTC",
+    "updatedText": "21 Dec 2026 21:09 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-21T20:46:34Z",
+    "positionUtc": "2026-12-21T21:09:47Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 79.85,
+    "progressPct": 79.94,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "George Town, Exumas · about 3,392 nm"
@@ -3211,6 +3211,11 @@
       "t": "2026-12-21T20:46:34Z",
       "lat": 19.200348,
       "lon": -67.698538
+    },
+    {
+      "t": "2026-12-21T21:09:47Z",
+      "lat": 19.217065,
+      "lon": -67.750043
     }
   ],
   "rival": {
@@ -3587,7 +3592,7 @@
         "cogDeg": 0.0,
         "source": "satellite",
         "errorNm": 39.5,
-        "distNm": 363.3,
+        "distNm": 366.4,
         "brgDeg": 110
       },
       "approxGybes": [
@@ -7179,11 +7184,6 @@
         -61.7699
       ],
       [
-        1797713993,
-        17.0131,
-        -61.7699
-      ],
-      [
         1797715345,
         17.0131,
         -61.7699
@@ -7581,15 +7581,15 @@
           "signalk-ais"
         ]
       ],
-      "distNm": 177.2,
+      "distNm": 180.3,
       "brgDeg": 106,
       "estimate": {
-        "lat": 18.3591,
-        "lon": -64.772,
+        "lat": 18.3586,
+        "lon": -64.7732,
         "fromUtc": "2026-12-20T23:15:06Z",
         "fromSource": "signalk-ais",
-        "atUtc": "2026-12-21T20:47:00Z",
-        "ageH": 21.5,
+        "atUtc": "2026-12-21T21:10:19Z",
+        "ageH": 21.9,
         "sogKn": 0.2,
         "cogDeg": 247,
         "windowH": 6,
@@ -7602,12 +7602,12 @@
             -64.7022
           ],
           [
-            1797886020,
-            18.3591,
-            -64.772
+            1797887419,
+            18.3586,
+            -64.7732
           ]
         ],
-        "distNm": 173.9,
+        "distNm": 176.9,
         "brgDeg": 106
       }
     },
@@ -8065,7 +8065,7 @@
           ]
         ]
       ],
-      "distNm": 549.9,
+      "distNm": 552.6,
       "brgDeg": 140,
       "arrived": true,
       "arrivalPort": "St. George's, Grenada",
