@@ -444,3 +444,8 @@ button.crew-badge .crew-ico { pointer-events: none; }
   color: #FCA5A5;
 }
 .crew-wrath-pen b { font-weight: 700; }
+
+/* desktop: the Total column is narrow, so the deduction wraps onto two lines instead of clipping */
+@media (min-width: 700px) {
+  .crew-wrath-pen { white-space: normal; line-height: 1.35; overflow-wrap: anywhere; }
+}
