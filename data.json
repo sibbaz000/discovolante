@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-21T04:38:44Z",
+  "generatedUtc": "2026-12-21T04:51:36Z",
   "route": [
     {
       "name": "WP0",
@@ -87,25 +87,25 @@
     }
   ],
   "live": {
-    "lat": 18.570065,
-    "lon": -65.715998,
-    "positionText": "18°34.20'N 65°42.96'W",
-    "sogKn": 7.3,
-    "sogText": "7.3 kn",
-    "cogTrueDeg": 285.8,
+    "lat": 18.576982,
+    "lon": -65.741217,
+    "positionText": "18°34.62'N 65°44.47'W",
+    "sogKn": 7.2,
+    "sogText": "7.2 kn",
+    "cogTrueDeg": 286.5,
     "cogText": "286° (west-northwest)",
-    "twsKn": 9.1,
-    "twsText": "9.1 kn from the SE (131°)",
-    "twdTrueDeg": 131.0,
-    "twdText": "131°",
-    "runNm": 3374.3,
-    "runText": "3,374.3 nm",
-    "dtgNm": 821,
-    "dtgText": "821 nm",
+    "twsKn": 6.2,
+    "twsText": "6.2 kn from the SE (126°)",
+    "twdTrueDeg": 126.0,
+    "twdText": "126°",
+    "runNm": 3375.7,
+    "runText": "3,375.7 nm",
+    "dtgNm": 819,
+    "dtgText": "819 nm",
     "nextWp": "N of San Juan",
-    "dtwNm": 24,
-    "dtwText": "24 nm",
-    "dtwBrgDeg": 292,
+    "dtwNm": 22,
+    "dtwText": "22 nm",
+    "dtwBrgDeg": 293,
     "routeBasis": "briefing",
     "avgKn": 7.5,
     "avgText": "7.5 kn",
@@ -274,24 +274,24 @@
     ],
     "etaSpeedKn": 7.6,
     "etaSpeedKind": "underway average",
-    "etaText": "ETA 25 Dec 2026 17:04 UTC. Estimate based on her underway average of 7.6 kn, not a schedule.",
+    "etaText": "ETA 25 Dec 2026 17:08 UTC. Estimate based on her underway average of 7.6 kn, not a schedule.",
     "etaShortText": "25 Dec",
-    "etaUtc": "2026-12-25T17:04:02Z",
-    "etaUtcLabel": "25 Dec 2026 17:04 UTC",
+    "etaUtc": "2026-12-25T17:08:36Z",
+    "etaUtcLabel": "25 Dec 2026 17:08 UTC",
     "dayCount": 19,
     "dayText": "Day 19",
-    "fetchedUtc": "2026-12-21T04:38:44Z",
-    "fetchedUtcLabel": "21 Dec 2026 04:38 UTC",
-    "dataUtc": "2026-12-21T04:38:47Z",
-    "dataUtcLabel": "21 Dec 2026 04:38 UTC",
-    "updatedText": "21 Dec 2026 04:38 UTC",
+    "fetchedUtc": "2026-12-21T04:51:36Z",
+    "fetchedUtcLabel": "21 Dec 2026 04:51 UTC",
+    "dataUtc": "2026-12-21T04:51:39Z",
+    "dataUtcLabel": "21 Dec 2026 04:51 UTC",
+    "updatedText": "21 Dec 2026 04:51 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-21T04:38:47Z",
+    "positionUtc": "2026-12-21T04:51:39Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 76.61,
+    "progressPct": 76.65,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "George Town, Exumas · about 3,392 nm"
@@ -3111,6 +3111,11 @@
       "t": "2026-12-21T04:38:47Z",
       "lat": 18.570065,
       "lon": -65.715998
+    },
+    {
+      "t": "2026-12-21T04:51:39Z",
+      "lat": 18.576982,
+      "lon": -65.741217
     }
   ],
   "rival": {
@@ -3487,7 +3492,7 @@
         "cogDeg": 0.0,
         "source": "satellite",
         "errorNm": 39.5,
-        "distNm": 244.6,
+        "distNm": 246.1,
         "brgDeg": 112
       },
       "approxGybes": [
@@ -6943,13 +6948,13 @@
       "source": "satellite AIS via the MarineTraffic app"
     },
     "estimate": {
-      "lat": 20.3887,
-      "lon": -61.5749,
+      "lat": 20.4133,
+      "lon": -61.5699,
       "fromUtc": "2026-12-19T21:58:53Z",
-      "atUtc": "2026-12-21T04:39:08Z",
-      "ageH": 30.7,
+      "atUtc": "2026-12-21T04:52:03Z",
+      "ageH": 30.9,
       "sogKn": 7.0,
-      "cogDeg": 11,
+      "cogDeg": 10,
       "windowH": 6,
       "sogRefKn": 0.0,
       "fixes": 12,
@@ -6959,14 +6964,14 @@
         "name": "English Harbour, Antigua",
         "lat": 17.0,
         "lon": -61.76,
-        "distNm": 204,
+        "distNm": 205,
         "brgDeg": 183
       },
-      "windDeg": 151,
-      "twsKn": 9.5,
+      "windDeg": 150,
+      "twsKn": 9.3,
       "courses": [
-        6,
-        296
+        5,
+        295
       ],
       "xtMaxNm": 80.0,
       "wx": {
@@ -6985,7 +6990,7 @@
         "endDate": "2026-12-24",
         "cacheH": 6
       },
-      "xtrackNm": -127.6,
+      "xtrackNm": -128.7,
       "gybes": [],
       "nextGybe": null,
       "path": [
@@ -7300,16 +7305,16 @@
           -61.5791
         ],
         [
-          1797827948,
-          20.3887,
-          -61.5748
+          1797828723,
+          20.4133,
+          -61.5699
         ]
       ],
       "future": [
         [
-          1797827948,
-          20.3887,
-          -61.5748
+          1797828723,
+          20.4133,
+          -61.5699
         ],
         [
           1797829133,
@@ -7552,13 +7557,13 @@
           -62.5445
         ],
         [
-          1797914348,
-          23.0008,
-          -62.5553
+          1797915123,
+          23.0226,
+          -62.5688
         ]
       ],
       "futureH": 24,
-      "distNm": 258.6,
+      "distNm": 260.5,
       "brgDeg": 64
     },
     "track": [
@@ -8200,15 +8205,15 @@
           "signalk-ais"
         ]
       ],
-      "distNm": 58.8,
+      "distNm": 60.3,
       "brgDeg": 101,
       "estimate": {
-        "lat": 18.3797,
-        "lon": -64.7197,
+        "lat": 18.3795,
+        "lon": -64.7204,
         "fromUtc": "2026-12-20T23:15:06Z",
         "fromSource": "signalk-ais",
-        "atUtc": "2026-12-21T04:39:08Z",
-        "ageH": 5.4,
+        "atUtc": "2026-12-21T04:52:03Z",
+        "ageH": 5.6,
         "sogKn": 0.2,
         "cogDeg": 247,
         "windowH": 6,
@@ -8221,12 +8226,12 @@
             -64.7022
           ],
           [
-            1797827948,
-            18.3797,
-            -64.7197
+            1797828723,
+            18.3795,
+            -64.7204
           ]
         ],
-        "distNm": 57.9,
+        "distNm": 59.3,
         "brgDeg": 101
       }
     },
@@ -8684,7 +8689,7 @@
           ]
         ]
       ],
-      "distNm": 453.8,
+      "distNm": 454.9,
       "brgDeg": 149,
       "arrived": true,
       "arrivalPort": "St. George's, Grenada",
