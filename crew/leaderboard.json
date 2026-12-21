@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-21T22:07:29Z",
+  "generated_utc": "2026-12-21T22:18:42Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
   "data_through_utc": "2026-12-21T22:07:00Z",
@@ -28,6 +28,71 @@
     {
       "rank": 1,
       "rank_label": "1",
+      "name": "Andrea",
+      "role": "captain",
+      "total": 1848.3,
+      "nm": 1422.3,
+      "fish_points": 42,
+      "sight_points": 84,
+      "tilt_points": 30,
+      "fish": [
+        {
+          "id": "atlantic-bonito",
+          "n": 1
+        }
+      ],
+      "sightings": [
+        {
+          "id": "tropicbird",
+          "n": 2,
+          "all_crew": 2
+        },
+        {
+          "id": "bat",
+          "n": 1
+        },
+        {
+          "id": "minke-whale",
+          "n": 1,
+          "all_crew": 1
+        }
+      ],
+      "behind_leader": 0.0,
+      "watches": 53,
+      "hours": 156.6,
+      "awards": [
+        {
+          "id": "gryffindor-2026-12-09",
+          "name": "Gryffindor Seamanship Award",
+          "flat_points": 100,
+          "flat_revoked": false,
+          "miles_factor": 1.5,
+          "miles_start_utc": "2026-12-09T14:20:00Z",
+          "miles_end_utc": "2026-12-16T14:20:00Z"
+        },
+        {
+          "id": "cristoforo-colombo-2026-12-18-andrea",
+          "name": "Cristoforo Colombo Bonus",
+          "flat_points": 100,
+          "flat_revoked": false
+        },
+        {
+          "id": "style-council-2026-12-19-andrea",
+          "name": "Style Council Bonus",
+          "flat_points": 100,
+          "flat_revoked": false
+        }
+      ],
+      "award_points": 300,
+      "award_miles_extra": 228.2,
+      "best_watch_nm": 40.9,
+      "best_watch_start": "2026-12-14T11:00:00Z",
+      "best_watch_label": "11:00\u201314:00 UTC",
+      "tied": false
+    },
+    {
+      "rank": 2,
+      "rank_label": "2",
       "name": "Martino",
       "role": "captain",
       "total": 1680.3,
@@ -65,7 +130,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 0.0,
+      "behind_leader": 168.0,
       "watches": 53,
       "hours": 160.0,
       "awards": [
@@ -83,8 +148,8 @@
       "tied": false
     },
     {
-      "rank": 2,
-      "rank_label": "2",
+      "rank": 3,
+      "rank_label": "3",
       "name": "Ali",
       "role": "watchman",
       "total": 1614.7,
@@ -154,7 +219,7 @@
           "n": 1
         }
       ],
-      "behind_leader": 65.6,
+      "behind_leader": 233.6,
       "watches": 53,
       "hours": 158.5,
       "awards": [
@@ -175,72 +240,6 @@
       "best_watch_nm": 30.6,
       "best_watch_start": "2026-12-08T18:30:00Z",
       "best_watch_label": "18:30\u201321:30 UTC",
-      "tied": false
-    },
-    {
-      "rank": 3,
-      "rank_label": "3",
-      "name": "Andrea",
-      "role": "captain",
-      "total": 1603.7,
-      "nm": 1422.3,
-      "fish_points": 42,
-      "sight_points": 84,
-      "tilt_points": 30,
-      "fish": [
-        {
-          "id": "atlantic-bonito",
-          "n": 1
-        }
-      ],
-      "sightings": [
-        {
-          "id": "tropicbird",
-          "n": 2,
-          "all_crew": 2
-        },
-        {
-          "id": "bat",
-          "n": 1
-        },
-        {
-          "id": "minke-whale",
-          "n": 1,
-          "all_crew": 1
-        }
-      ],
-      "behind_leader": 76.6,
-      "watches": 53,
-      "hours": 156.6,
-      "awards": [
-        {
-          "id": "gryffindor-2026-12-09",
-          "name": "Gryffindor Seamanship Award",
-          "flat_points": 100,
-          "flat_revoked": false,
-          "miles_factor": 1.5,
-          "miles_start_utc": "2026-12-09T14:20:00Z",
-          "miles_end_utc": "2026-12-16T14:20:00Z"
-        },
-        {
-          "id": "cristoforo-colombo-2026-12-18-andrea",
-          "name": "Cristoforo Colombo Bonus",
-          "flat_points": 100,
-          "flat_revoked": false
-        },
-        {
-          "id": "style-council-2026-12-19-andrea",
-          "name": "Style Council Bonus",
-          "flat_points": 100,
-          "flat_revoked": false
-        }
-      ],
-      "award_points": 300,
-      "award_miles_extra": 228.2,
-      "wrath_penalty": -244.6,
-      "best_watch_nm": 40.9,
-      "best_watch_start": "2026-12-14T11:00:00Z",
-      "best_watch_label": "11:00\u201314:00 UTC",
       "tied": false
     },
     {
@@ -287,7 +286,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 108.1,
+      "behind_leader": 276.1,
       "watches": 53,
       "hours": 157.0,
       "awards": [
@@ -336,7 +335,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 240.7,
+      "behind_leader": 408.7,
       "watches": 52,
       "hours": 154.1,
       "awards": [
@@ -385,7 +384,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 311.7,
+      "behind_leader": 479.6,
       "watches": 51,
       "hours": 153.0,
       "awards": [
@@ -407,14 +406,14 @@
       "rank_label": "7",
       "name": "NETTUNO SHORESIDE",
       "role": "shore",
-      "total": 716.4,
+      "total": 471.8,
       "nm": 471.8,
       "fish_points": 0,
       "sight_points": 0,
       "tilt_points": 0,
       "fish": [],
       "sightings": [],
-      "behind_leader": 963.9,
+      "behind_leader": 1376.5,
       "watches": 0,
       "hours": 0.0,
       "best_watch_nm": null,
@@ -423,25 +422,22 @@
       "shore": true,
       "badge": "nostradamus",
       "frozen_total": 471.8,
-      "wrath_credit": 244.6,
       "tied": false
     }
   ],
   "wrath": {
-    "active": true,
-    "mode": "escrow",
-    "paused": true,
-    "escrow": true,
+    "active": false,
+    "mode": "released",
+    "paused": false,
+    "escrow": false,
     "name": "Nettuno's Wrath",
-    "current_target": "andrea",
-    "current_target_name": "Andrea",
+    "current_target": null,
+    "current_target_name": null,
     "current_round": 1,
     "started_utc": "2026-12-21T12:42:35Z",
-    "current_penalty_pts": 244.6,
-    "cumulative_penalties": {
-      "andrea": 244.6
-    },
-    "credited_to_nettuno_pts": 244.6,
+    "current_penalty_pts": null,
+    "cumulative_penalties": {},
+    "credited_to_nettuno_pts": 0,
     "history": [
       {
         "round": 1,
@@ -659,7 +655,7 @@
         "nm": 0.09
       }
     ],
-    "stale_minutes": 0,
+    "stale_minutes": 12,
     "check_sum_of_people_nm": 7257.3,
     "check_points": {
       "fish_assigned": 532,
