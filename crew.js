@@ -210,7 +210,7 @@
       wk.appendChild(el("span", "crew-wrath-dot"));
       wk.appendChild(document.createTextNode(T("Nettuno's Wrath · Penalisation mode active")));
       wb.appendChild(wk);
-      wb.appendChild(el("p", "crew-wrath-t", T("Penalised crew members are randomly selected until votes arrive for the Gualtiero Marchesi Galleycraft Award.")));
+      wb.appendChild(el("p", "crew-wrath-t", T("Penalised crew members are randomly selected until all 6 votes are cast for the Gualtiero Marchesi Galleycraft Award.")));
       if (wr.current_target_name) {
         var wc = el("p", "crew-wrath-c");
         wc.appendChild(document.createTextNode(T("Currently under penalisation:") + " "));
