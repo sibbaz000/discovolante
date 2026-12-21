@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-21T14:23:42Z",
+  "generated_utc": "2026-12-21T14:39:07Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
   "data_through_utc": "2026-12-21T14:22:12Z",
@@ -429,6 +429,9 @@
   ],
   "wrath": {
     "active": true,
+    "mode": "escrow",
+    "paused": true,
+    "escrow": true,
     "name": "Nettuno's Wrath",
     "current_target": "andrea",
     "current_target_name": "Andrea",
@@ -656,7 +659,7 @@
         "nm": 0.09
       }
     ],
-    "stale_minutes": 2,
+    "stale_minutes": 17,
     "check_sum_of_people_nm": 7136.0,
     "check_points": {
       "fish_assigned": 532,

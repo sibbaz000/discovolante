@@ -199,6 +199,7 @@
     var card = el("div", "crew-card");
     var wr = d.wrath || null;
     var wrOn = !!(wr && wr.active && wr.current_target);
+    var wrEsc = !!(wr && wr.escrow);
     var wrId = function (n) { return String(n || "").trim().toLowerCase().replace(/\s+/g, "-"); };
 
     /* --- Nettuno's Wrath status (21 Dec 2026). Public text never shows the rotation
@@ -208,14 +209,24 @@
       wb.setAttribute("role", "status");
       var wk = el("p", "crew-wrath-k");
       wk.appendChild(el("span", "crew-wrath-dot"));
-      wk.appendChild(document.createTextNode(T("Nettuno's Wrath · Penalisation mode active")));
+      wk.appendChild(document.createTextNode(T(wrEsc ? "Nettuno's Wrath · Conditional truce" : "Nettuno's Wrath · Penalisation mode active")));
       wb.appendChild(wk);
-      wb.appendChild(el("p", "crew-wrath-t", T("Penalised crew members are randomly selected until all 6 votes are cast for the Gualtiero Marchesi Galleycraft Award.")));
-      if (wr.current_target_name) {
-        var wc = el("p", "crew-wrath-c");
-        wc.appendChild(document.createTextNode(T("Currently under penalisation:") + " "));
-        wc.appendChild(el("b", "", wr.current_target_name));
-        wb.appendChild(wc);
+      if (wrEsc) {
+        wb.classList.add("is-escrow");
+        wb.appendChild(el("p", "crew-wrath-t", T("Further penalties are paused until the Bahamas are sighted, so the crew can impress with their upcoming meals.")));
+        var held = Number((wr.cumulative_penalties || {})[wr.current_target]) || Number(wr.credited_to_nettuno_pts) || 0;
+        if (wr.current_target_name && held) {
+          wb.appendChild(el("p", "crew-wrath-t", T("{name}'s {n} pts remain held in escrow by Nettuno Shoreside until all 6 votes are cast.", {
+            name: wr.current_target_name, n: dec1(held) })));
+        }
+      } else {
+        wb.appendChild(el("p", "crew-wrath-t", T("Penalised crew members are randomly selected until all 6 votes are cast for the Gualtiero Marchesi Galleycraft Award.")));
+        if (wr.current_target_name) {
+          var wc = el("p", "crew-wrath-c");
+          wc.appendChild(document.createTextNode(T("Currently under penalisation:") + " "));
+          wc.appendChild(el("b", "", wr.current_target_name));
+          wb.appendChild(wc);
+        }
       }
       card.appendChild(wb);
     }
@@ -349,20 +360,20 @@
         if (isWrath) {
           var wchip = el("span", "crew-wrath-badge");
           wchip.appendChild(el("span", "crew-wrath-dot"));
-          wchip.appendChild(document.createTextNode(T("Nettuno's Wrath · Penalisation mode")));
+          wchip.appendChild(document.createTextNode(T(wrEsc ? "Nettuno's Wrath · Points in escrow" : "Nettuno's Wrath · Penalisation mode")));
           wl.appendChild(wchip);
         }
         if (wpen) {
           var wp = el("span", "crew-wrath-pen");
           wp.appendChild(el("b", "", "\u2212" + dec1(Math.abs(wpen))));
-          wp.appendChild(document.createTextNode(" " + T("pts") + " \u00b7 " + T("Nettuno's Wrath")));
+          wp.appendChild(document.createTextNode(" " + T("pts") + " \u00b7 " + T(wrEsc ? "Held in escrow by Nettuno Shoreside" : "Nettuno's Wrath")));
           wl.appendChild(wp);
         }
         if (wcred) {
           li.classList.add("is-wrath-credit");
           var wcp = el("span", "crew-wrath-pen is-credit");
           wcp.appendChild(el("b", "", "+" + dec1(wcred)));
-          wcp.appendChild(document.createTextNode(" " + T("pts") + " \u00b7 " + T("Nettuno's Wrath")));
+          wcp.appendChild(document.createTextNode(" " + T("pts") + " \u00b7 " + T(wrEsc ? "Held in escrow (Nettuno's Wrath)" : "Nettuno's Wrath")));
           wl.appendChild(wcp);
         }
         li.appendChild(wl);
@@ -373,7 +384,7 @@
         + (r.tilt_points ? ", " + T("{tilt} award +{n}", { tilt: "TILT", n: pts(r.tilt_points) }) : "")
         + (wpen ? ", " + "\u2212" + dec1(Math.abs(wpen)) + " " + T("pts") + " " + T("Nettuno's Wrath") : "")
         + (wcred ? ", +" + dec1(wcred) + " " + T("pts") + " " + T("Nettuno's Wrath") : "")
-        + (isWrath ? ", " + T("Nettuno's Wrath · Penalisation mode") : "")
+        + (isWrath ? ", " + T(wrEsc ? "Nettuno's Wrath · Points in escrow" : "Nettuno's Wrath · Penalisation mode") : "")
         + (r.shore ? ", " + T("Nostradamus") : "")
         + (r.watch_bonus === "pending" ? ", " + T("Nostradamus x2 next round") : r.watch_bonus ? ", " + T("Nostradamus x2 now") : ""));
       list.appendChild(li);

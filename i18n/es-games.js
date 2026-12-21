@@ -63,4 +63,10 @@ DV.register("es", {
  "Currently under penalisation:": "Actualmente bajo penalización:",
  "Nettuno's Wrath · Penalisation mode": "La ira de Nettuno · Modo de penalización",
  "Nettuno's Wrath": "La ira de Nettuno",
+ "Nettuno's Wrath · Conditional truce": "La ira de Nettuno · Tregua condicional",
+ "Further penalties are paused until the Bahamas are sighted, so the crew can impress with their upcoming meals.": "Las demás penalizaciones quedan en pausa hasta que se avisten las Bahamas, para que la tripulación pueda impresionar con sus próximas comidas.",
+ "{name}'s {n} pts remain held in escrow by Nettuno Shoreside until all 6 votes are cast.": "Los {n} puntos de {name} siguen retenidos en custodia por Nettuno Shoreside hasta que se hayan emitido los 6 votos.",
+ "Nettuno's Wrath · Points in escrow": "La ira de Nettuno · Puntos en custodia",
+ "Held in escrow by Nettuno Shoreside": "Retenidos en custodia por Nettuno Shoreside",
+ "Held in escrow (Nettuno's Wrath)": "Retenidos en custodia (la ira de Nettuno)",
 });

@@ -472,3 +472,8 @@ button.crew-badge .crew-ico { pointer-events: none; }
   .crew-row.has-wrathline .crew-s-seen,
   .crew-row.has-wrathline .crew-total { grid-row: 1 / span 3; }
 }
+
+/* Conditional truce / escrow (21 Dec 2026): same red family, quieter dot (no pulse). */
+.crew-wrath.is-escrow .crew-wrath-dot,
+.crew-row.is-wrath .crew-wrath-badge .crew-wrath-dot { }
+.crew-wrath.is-escrow .crew-wrath-dot { animation: none; background: #FCA5A5; box-shadow: none; }
