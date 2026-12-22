@@ -1,24 +1,24 @@
 {
   "version": 1,
-  "kind": "evening",
-  "title": "Evening briefing.",
-  "header": "🌙 Evening briefing — Monday 21 December 2026",
-  "emoji": "🌙",
-  "context": "underway, day 20, NW of Puerto Rico",
-  "utc": "2026-12-21T19:00:00Z",
-  "utcLabel": "21 Dec 2026 19:00 UTC",
-  "timeLine": "19:00 UTC",
-  "updatedText": "Updated 21 Dec 2026 19:00 UTC",
-  "advisory": "Nothing over 25 kn sustained, 33 kn gusts, or 3 m seas in either model along Martino's Chicane or E-B to George Town; light motoring air holds tonight with a brief 2.3 m N–NNW swell off Cabo Engaño, then 11–18 kn sailing trades Tue night–Thu. Advisory only: defer to the skipper, the onboard plotter and official forecasts",
+  "kind": "morning",
+  "title": "Morning briefing.",
+  "header": "☀️ Morning briefing — Tuesday 22 December 2026",
+  "emoji": "☀️",
+  "context": "underway, day 21, N of Dominican Republic",
+  "utc": "2026-12-22T06:35:00Z",
+  "utcLabel": "22 Dec 2026 06:35 UTC",
+  "timeLine": "06:35 UTC",
+  "updatedText": "Updated 22 Dec 2026 06:35 UTC",
+  "advisory": "Nothing over 25 kn sustained, 33 kn gusts, or 3 m seas in either model along Martino's Chicane or E-B to George Town; brisk E trades (15–20 kn calibrated) carry the boat north past Silver Bank tonight and west to Exuma Thursday, easing for a clean Friday afternoon daylight arrival. Advisory only: defer to the skipper, the onboard plotter and official forecasts",
   "sections": [
     {
       "id": "position",
       "emoji": "📍",
       "title": "Position",
       "bullets": [
-        "Position (Signal K, 18:47 UTC): 19°06.75'N 067°25.87'W (west of NW Puerto Rico, entering the northern Mona Passage; 65 nm ESE of N of Cabo Engaño waypoint on 283°T), SOG 9.1 kn, COG 291°T, TWS 10.7 kn from ENE (061°T). Sunset tonight at the boat: 21:57 UTC.",
-        "Day's run (20 Dec 18:47 UTC to 21 Dec 18:47 UTC, 24.0 h): 173.4 nm sailed, 171.3 nm straight line at 7.2 kn mean (85.0 nm in the last 11.7 h at 7.3 kn; vs 24 h plan 168 nm at 7.0 kn, 183 nm at calibrated 7.6 kn).",
-        "DTG 717 nm to George Town (WP13) along Martino's Chicane (priority route: N of Cabo Engaño → N of Samaná → N of Puerto Plata → W of Silver Bank → WP9–WP13), matching the site; ETA Fri 25 Dec ~19:30 UTC at 7.4 kn underway average (~17:00 UTC at calibrated 7.6 kn; range Fri 25 Dec ~16 UTC – Sat 26 Dec ~02 UTC; site ETA 25 Dec 19:24 UTC at 7.4 kn), confidence medium-high; E-B comparison (direct to WP9) is 638 nm (ETA Fri 25 Dec ~09:00 UTC, 79 nm / ~10.5 h shorter)."
+        "Position (Signal K, 06:19 UTC): 19°33.41'N 068°49.05'W (north of Dominican Republic, 30.4 nm ESE of N of Samaná waypoint on 277°T), SOG 6.4 kn, COG 287°T, TWS 16.3 kn from E (082°T). Sunrise today at the boat: ~11:05 UTC, sunset ~22:02 UTC.",
+        "Day's run (21 Dec 06:22 UTC to 22 Dec 06:19 UTC, 24.0 h): 173.5 nm sailed, 173.4 nm straight line at 7.2 kn mean (84.7 nm in the last 11.7 h at 7.2 kn; vs 24 h plan 168 nm at 7.0 kn, 183 nm at calibrated 7.6 kn).",
+        "DTG 634 nm to George Town (WP13) along Martino's Chicane (priority route: N of Samaná → N of Puerto Plata → W of Silver Bank → WP9–WP13), matching the site; ETA Fri 25 Dec ~18:50 UTC at 7.5 kn site underway average (~17:45 UTC at calibrated 7.6 kn; range Fri 25 Dec ~17:00 UTC – Sat 26 Dec ~00:00 UTC, daylight Friday arrival), confidence medium-high; E-B comparison (direct to WP9) is 583 nm (ETA Fri 25 Dec ~12:05 UTC, 51 nm / ~6.8 h shorter)."
       ]
     },
     {
@@ -26,16 +26,16 @@
       "emoji": "🌬",
       "title": "Next 72 h",
       "bullets": [
-        "On board, last 12 h (21 Dec 06:34 to 18:34 UTC, 49 samples): hourly-mean true wind 3.8–11.6 kn (mean 8.3 kn, max 13.0 kn at 15 and 17 UTC), backing from SE (134°T) this morning to E–ENE (077–099°T, mean 099°T) along the Puerto Rico north coast; SOG 7.3 kn mean (6.5–8.1 kn).",
-        "Models vs boat, last 12 h: GFS +0.4 kn (model 8.7 vs boat 8.3 kn, MAE 1.9) and +41.1° more southerly (140° vs 099°); ECMWF −0.6 kn (model 7.7 vs boat 8.3 kn, MAE 1.3) and +6.4° (105° vs 099°); over 24 h GFS −0.6 kn / +39.0° and ECMWF −0.5 kn / +11.7°, so to 24 h each model is corrected by its 24 h onboard bias (GFS +0.6 kn, ECMWF +0.5 kn) and half that beyond (+0.3 / +0.3 kn).",
-        "Since this morning: the morning calibrated call (4–12 kn ESE along the N coast of Puerto Rico, gusts 12–16 kn) matched logged hourly means of 3.8–11.6 kn (mean 8.3 kn, max 13.0 kn) closely, with wind backing E–ENE slightly earlier than modeled.",
-        "Models: Open-Meteo wind API hit its daily HTTP 429 limit, so wind is from NOMADS GFS 12 UTC 21 Dec and ECMWF open-data IFS 00 UTC 21 Dec GRIBs, with waves from Open-Meteo GFS-Wave 06 UTC 21 Dec and ECMWF WAM 06 UTC 21 Dec; calibrated ≥15 kn odds stay under 10% tonight, rise to 15–30% Tuesday afternoon, 45–65% Tuesday night–Wednesday, and 75–85% Wednesday night–Thursday."
+        "On board, last 12 h (21 Dec 18:19 to 22 Dec 06:19 UTC, 48 samples): hourly-mean true wind 8.7–17.2 kn (mean 13.6 kn, max 19.2 kn at 02 UTC), veering from ENE (065–079°T) in the evening to E (082–098°T, mean 082°T) off the DR north coast; SOG 7.2 kn mean (5.5–8.6 kn).",
+        "Models vs boat, last 12 h: GFS −4.9 kn (model 8.7 vs boat 13.6 kn, MAE 5.1) and +16.0° more southerly (098° vs 082°); ECMWF −4.4 kn (model 9.2 vs boat 13.6 kn, MAE 4.6) and +23.3° (105° vs 082°); over 24 h GFS −2.1 kn / +29.2° and ECMWF −2.7 kn / +14.3°, so to 24 h each model is corrected by its 24 h onboard bias (GFS +2.1 kn, ECMWF +2.7 kn) and half that beyond (+1.1 / +1.4 kn).",
+        "Last 24 h scorecard: evening calibrated call (7–10 kn overnight off Mona/Cabo Engaño, gusts 10–13 kn) ran 4–7 kn low as E trades filled in early and stronger than modeled, logging hourly means of 8.7–17.2 kn (mean 13.6 kn, max 19.2 kn at 02 UTC).",
+        "Models: Open-Meteo GFS 18 UTC 21 Dec and ECMWF IFS 18 UTC 21 Dec, with waves from GFS-Wave 00 UTC 22 Dec and ECMWF WAM 18 UTC 21 Dec; calibrated ≥15 kn odds are 40–60% today (brief coastal dip possible midday), 75–85% Tuesday night–Thursday, easing to 40–55% Thursday night."
       ],
       "blocks": [
         {
           "type": "table",
           "style": "data",
-          "caption": "Along Martino's Chicane by period · GFS 12 UTC 21 Dec, IFS 00 UTC 21 Dec, GFS-Wave / WAM 06 UTC · calibrated = raw + onboard 24 h bias (GFS +0.6 / IFS +0.5 kn to 24 h, half beyond)",
+          "caption": "Along Martino's Chicane by period · GFS / IFS 18 UTC 21 Dec, GFS-Wave 00 UTC 22 Dec / WAM 18 UTC 21 Dec · calibrated = raw + onboard 24 h bias (GFS +2.1 / IFS +2.7 kn to 24 h, half beyond)",
           "head": [
             "Period (UTC)",
             "Wind GFS / IFS (raw)",
@@ -49,56 +49,27 @@
               "hl": true,
               "cells": [
                 {
-                  "text": "Mon night 21 Dec 19–07 (Mona → Cabo Engaño → Samaná)",
-                  "red": false
-                },
-                {
-                  "text": "6.6–8.6 / 7.1–9.0 kn",
-                  "red": false
-                },
-                {
-                  "text": "7–10 kn",
-                  "red": false
-                },
-                {
-                  "text": "10 / 13 kn",
-                  "red": false
-                },
-                {
-                  "text": "1.5–2.3 / 1.7–2.3 m",
-                  "red": false
-                },
-                {
-                  "text": "<10%",
-                  "red": false
-                }
-              ]
-            },
-            {
-              "hl": false,
-              "cells": [
-                {
                   "text": "Tue 22 Dec 07–19 (N of Samaná → Puerto Plata)",
                   "red": false
                 },
                 {
-                  "text": "8.6–15.2 / 7.8–10.3 kn",
+                  "text": "8.0–15.4 / 5.9–11.9 kn",
                   "red": false
                 },
                 {
-                  "text": "8–16 kn",
+                  "text": "9–18 kn",
                   "red": false
                 },
                 {
-                  "text": "16 / 14 kn",
+                  "text": "18 / 16 kn",
                   "red": false
                 },
                 {
-                  "text": "1.5–1.9 / 1.6–1.7 m",
+                  "text": "1.6–2.0 / 1.5–1.7 m",
                   "red": false
                 },
                 {
-                  "text": "15–30%",
+                  "text": "40–60%",
                   "red": false
                 }
               ]
@@ -111,23 +82,23 @@
                   "red": false
                 },
                 {
-                  "text": "15.2–17.8 / 10.3–13.0 kn",
+                  "text": "14.0–17.9 / 11.9–16.5 kn",
                   "red": false
                 },
                 {
-                  "text": "11–18 kn",
+                  "text": "15–20 kn",
                   "red": false
                 },
                 {
-                  "text": "18 / 19 kn",
+                  "text": "18 / 22 kn",
                   "red": false
                 },
                 {
-                  "text": "1.6–2.0 / 1.7–2.1 m",
+                  "text": "1.6–2.1 / 1.7–2.2 m",
                   "red": false
                 },
                 {
-                  "text": "45–65%",
+                  "text": "75–85%",
                   "red": false
                 }
               ]
@@ -140,23 +111,23 @@
                   "red": false
                 },
                 {
-                  "text": "16.9–17.8 / 8.5–12.5 kn",
+                  "text": "14.3–18.8 / 10.9–13.8 kn",
                   "red": false
                 },
                 {
-                  "text": "9–18 kn",
+                  "text": "12–20 kn",
                   "red": false
                 },
                 {
-                  "text": "19 / 18 kn",
+                  "text": "19 / 19 kn",
                   "red": false
                 },
                 {
-                  "text": "1.9–2.0 / 1.9–2.1 m",
+                  "text": "1.9–2.2 / 1.9–2.1 m",
                   "red": false
                 },
                 {
-                  "text": "45–65%",
+                  "text": "70–80%",
                   "red": false
                 }
               ]
@@ -169,23 +140,23 @@
                   "red": false
                 },
                 {
-                  "text": "16.7–17.2 / 16.6–18.0 kn",
+                  "text": "14.2–16.6 / 11.8–14.8 kn",
                   "red": false
                 },
                 {
-                  "text": "17–18 kn",
+                  "text": "13–18 kn",
                   "red": false
                 },
                 {
-                  "text": "19 / 24 kn",
+                  "text": "16 / 20 kn",
                   "red": false
                 },
                 {
-                  "text": "2.0–2.2 / 1.9–2.0 m",
+                  "text": "1.9–2.0 / 1.9–2.0 m",
                   "red": false
                 },
                 {
-                  "text": "75–85%",
+                  "text": "65–75%",
                   "red": false
                 }
               ]
@@ -198,7 +169,7 @@
                   "red": false
                 },
                 {
-                  "text": "14.8–17.2 / 16.6–17.5 kn",
+                  "text": "14.2–16.4 / 14.8–16.1 kn",
                   "red": false
                 },
                 {
@@ -206,15 +177,44 @@
                   "red": false
                 },
                 {
-                  "text": "19 / 23 kn",
+                  "text": "18 / 21 kn",
                   "red": false
                 },
                 {
-                  "text": "2.2–2.4 / 1.9–2.3 m",
+                  "text": "2.0–2.1 / 1.9–2.1 m",
                   "red": false
                 },
                 {
                   "text": "75–85%",
+                  "red": false
+                }
+              ]
+            },
+            {
+              "hl": false,
+              "cells": [
+                {
+                  "text": "Thu night 24–07 (WP10 → WP11)",
+                  "red": false
+                },
+                {
+                  "text": "11.4–15.1 / 11.9–14.8 kn",
+                  "red": false
+                },
+                {
+                  "text": "13–16 kn",
+                  "red": false
+                },
+                {
+                  "text": "17 / 19 kn",
+                  "red": false
+                },
+                {
+                  "text": "1.8–2.1 / 2.1–2.2 m",
+                  "red": false
+                },
+                {
+                  "text": "40–55%",
                   "red": false
                 }
               ]
@@ -223,32 +223,32 @@
         },
         {
           "type": "callout",
-          "lead": "Light ESE–SE air (7–10 kn calibrated) holds tonight off Cabo Engaño and Samaná as a brief 2.3 m N–NNW swell peaks around 00 UTC Tue (354–008°T, 10–14 s), before E trades build off Puerto Plata Tuesday afternoon.",
-          "text": "Both models agree closely tonight and again from Wednesday night (15–18 kn calibrated, IFS gusts to 23–24 kn raw), but disagree Tuesday night–Wednesday north of Silver Bank: GFS 12 UTC brings 16–18 kn E trades while IFS 00 UTC stays 5–7 kn lighter (9–13 kn) — confidence high tonight and Wed night–Thu, medium Tue night–Wed."
+          "lead": "Onboard reality leads the models by 4–5 kn right now (15–16 kn E on deck vs 9–10 kn raw GFS/IFS).",
+          "text": "Expect brisk E sailing trades off the DR coast today (possibly dipping briefly near Samaná/Puerto Plata midday), then a clean 15–20 kn E–ENE beam reach north through the Mouchoir/Silver Bank gap tonight (IFS gusts to 22 kn raw; allow 24–26 kn in passing squalls). GFS stays 4–5 kn stronger than IFS through Wednesday (18–19 kn vs 11–14 kn raw) before both converge tightly at 15–18 kn ESE Thursday — confidence medium today–Wed, high Thu."
         },
         {
           "type": "timeline",
           "caption": "Timing along Martino's Chicane (UTC)",
           "steps": [
             {
-              "tone": "red",
-              "when": "Mon night 21–07",
-              "text": "Mona to Cabo Engaño and Samaná; brief 2.3 m N–NNW swell peak (~00 UTC Tue, 10–14 s), light 7–10 kn air"
-            },
-            {
               "tone": "neutral",
               "when": "Tue 22 Dec 07–19",
-              "text": "N of Samaná to Puerto Plata; swell eases 1.5–1.9 m, E breeze builds 8–16 kn late afternoon"
+              "text": "N of Samaná to Puerto Plata; 9–18 kn E trades (15–16 kn on deck now), N swell easing 1.5–2.0 m"
             },
             {
               "tone": "lime",
               "when": "Tue night 22–Wed 23",
-              "text": "Turn N past Silver Bank to WP9; 11–18 kn E trades (GFS stronger, IFS lighter), seas 1.6–2.1 m"
+              "text": "Turn N past Silver Bank to WP9; 15–20 kn E–ENE beam reach (gusts 22 kn IFS), seas 1.7–2.2 m"
             },
             {
               "tone": "lime",
               "when": "Wed night 23–Thu 24",
-              "text": "WP9 toward WP10; steady 15–18 kn ESE sailing trades, seas 1.9–2.4 m, gusts to 23–24 kn in IFS"
+              "text": "WP9 to WP10; steady 13–18 kn E–ESE sailing trades, seas 1.9–2.1 m, both models agree"
+            },
+            {
+              "tone": "lime",
+              "when": "Thu night 24–Fri 25",
+              "text": "WP10 to WP11; ESE–SE eases 13–16 kn, seas 1.8–2.2 m ahead of calm Exuma Sound approach"
             }
           ]
         }
@@ -289,8 +289,8 @@
       "emoji": "🔭",
       "title": "Beyond 72 h",
       "bullets": [
-        "Thu night 24 Dec – Fri morning 25 Dec (WP10 → WP11): GFS 12 UTC and IFS 00 UTC both hold steady 15–16 kn calibrated SE trades (raw 14.7–15.7 kn GFS / 15.6–16.1 kn IFS; GFS gusts 16–17 kn, IFS gusts not published past 90 h; ~65–75% odds of ≥15 kn) with 2.2 m E swell (GFS-Wave / WAM).",
-        "Fri afternoon 25 Dec (WP11 → George Town, WP13): trades ease to 7–12 kn in GFS (3–7 kn in IFS, turning light NW–N late ahead of a frontal trough over the NW Bahamas) as seas drop from 2.2 m offshore to 0.8–0.9 m in the lee of Exuma for a calm Friday evening daylight arrival (~19:30 UTC)."
+        "Fri 25 Dec 07–19 UTC (WP11 → WP12 → George Town, WP13): trades ease to raw GFS 5.5–11.5 kn / IFS 3.3–11.9 kn (calibrated 7–13 kn, gusts 15–17 kn) shifting SE to NNE–NE in Exuma Sound as seas drop from 1.8–2.1 m near San Salvador to 0.9 m outside Conch Cay Cut for a clean Friday afternoon daylight arrival (~18:50 UTC).",
+        "Fri evening 25 Dec – Sat 26 Dec 01 UTC: NE trades freshen back to 17–18 kn raw (gusts 17–22 kn; NOAA OFFNT5 flags NE 20–25 kn in Central Bahamas Friday) with sheltered 0.8 m seas in Exuma Sound, making Friday daylight arrival well-timed ahead of the fresh breeze."
       ]
     },
     {
@@ -298,8 +298,8 @@
       "emoji": "📢",
       "title": "Official forecasts",
       "bullets": [
-        "NOAA NHC High Seas Forecast (HSFAT2, 16:30 UTC 21 Dec): no warnings; Atlantic 21°N 071°W – 25°N 076°W to 31°N 045°W has winds ≤20 kn and 2.5–5.0 m NW–N swell diminishing and shifting east to 17°N 060°W – 24°N 066°W at 24 h (12 UTC Tue, 2.5–4.5 m) and further east at 48 h (≤3.5 m); remainder of area ≤20 kn and seas <2.5 m.",
-        "NOAA NHC Offshore Waters (OFFNT5, 15:30 UTC 21 Dec): Puerto Rico Trench (AMZ086) tonight SE 10–15 kn, 2.1–3.0 m N swell easing to 1.5–2.1 m Tue night; Bahamas East (AMZ081 / AMZ076) E–SE 15–20 kn (20–25 kn E of 73°W Wed) and 1.8–2.7 m building 2.1–3.4 m E swell Wed night–Thu; Central Bahamas (AMZ080) 10–15 kn, 1.5–2.1 m Wed–Thu, freshening NE–E 15–20 kn Fri.",
+        "NOAA NHC High Seas Forecast (HSFAT2, 04:30 UTC 22 Dec, Forecaster Delgado): Atlantic 31°N 046°W – 31°N 068°W – 22°N 072°W – 19°N 062°W has winds ≤20 kn and 2.5–5.5 m NW–N swell today, easing to 2.5–4.0 m at 24 h (00 UTC Wed, north of 25°N 072°W); at 48 h (00 UTC Thu) E–SE winds 20–25 kn and 2.5–4.0 m seas in 31°N 060°W – 30°N 081°W – 26°N 074°W – 22°N 060°W brush the northern edge of WP9–WP10 (remainder of area ≤20 kn, seas <2.5 m).",
+        "NOAA NHC Offshore Waters (OFFNT5, 03:05 UTC 22 Dec): Puerto Rico Trench (AMZ086) today E 10–15 kn, 1.8–2.7 m N swell easing 1.8–2.4 m Tue night; Bahamas East (AMZ081) Tue–Tue night NE–E 15–20 kn, 1.8–2.7 m easing 1.8–2.4 m, Wed E–SE 10–15 kn S of 23°N / 15–20 kn N, Thu E–SE 15–20 kn, 2.1–3.0 m E swell; Central Bahamas (AMZ080) Wed–Thu SE 10–15 kn, 1.2–2.1 m, freshening NE 20–25 kn and 1.8–2.7 m Friday.",
         "NHC Tropical Weather Outlook: outside hurricane season, no tropical cyclone formation expected."
       ]
     },
@@ -308,8 +308,8 @@
       "emoji": "🔋",
       "title": "Power",
       "bullets": [
-        "House bank (VRM 763016, 18:40 UTC): House Right SOC 100.0%, 26.58 V, +0.4 A (House Left 100.0%, 26.58 V, 0.0 A; ignoring the 0% / 0 Ah monitor); today's solar yield 1.19 kWh so far (194 W active PV, 248 W peak on MPPT instance 279; VRM daily total 1.55 kWh), generator/AC input disconnected (0 W), AC loads 16 W (VE.Bus inverting).",
-        "Status: no active alarms or VE.Bus / MPPT errors; bank enters sunset at 100% and will stay well above 40% overnight; MPPT 100/30 (instance 278) remains silent since 19 Nov."
+        "House bank (VRM 763016, 06:25 UTC): House Right SOC 100.0%, 28.60 V, +3.0 A (House Left 100.0%, 28.62 V, +2.9 A; Centaur 100.0%, 28.60 V, 0.0 A; ignoring the 0% / 0 Ah monitor); solar 0 W now (pre-dawn), 0.00 kWh today so far and 1.46 kWh yesterday on active MPPT (instance 279), generator/AC input disconnected (0 W), AC loads 73 W (VE.Bus inverting).",
+        "Status: no active alarms or VE.Bus / MPPT errors; MPPT 100/30 (instance 278) remains silent since 19 Nov."
       ]
     },
     {
@@ -317,20 +317,20 @@
       "emoji": "🧭",
       "title": "Routing",
       "bullets": [
-        "Priority route — Martino's Chicane: N of Cabo Engaño (~03 UTC Tue, 65 nm on 283°T) → N of Samaná (~10 UTC Tue) → turn north off Puerto Plata (~17 UTC Tue) through the deep Mouchoir/Silver Bank gap (~04 UTC Wed) to WP9 (~20 UTC Wed) → WP10–WP13; 717 nm total, zero comfort-limit exceedances in either model.",
-        "Why it works vs E-B: E-B saves 79 nm (~10.5 h) from here, but cutting directly north toward WP9 puts the boat into NOAA's 2.5–5.0 m NW–N swell zone tonight (2.2–2.6 m modeled Tue morning, 2.1–2.4 m Wed morning near WP9 with 18–20 kn ENE and IFS gusts to 25 kn) and yields a pre-dawn Friday arrival; Martino's Chicane trims tonight's swell, keeps DR bailouts close, sets up a clean beam reach past Silver Bank Tuesday night, and delivers a Friday daylight arrival in Exuma.",
-        "Set/drift and plotter check: onboard heading is not logged in samples.jsonl so current set cannot be measured from the log; waypoints are routing sketches, so verify every leg on the onboard plotter, especially the Mouchoir/Silver Bank gap Tuesday night–Wednesday morning."
+        "Priority route — Martino's Chicane: N of Samaná (30.4 nm on 277°T, ~10:20 UTC Tue) → N of Puerto Plata (~17:50 UTC Tue) → turn north through the deep Mouchoir/Silver Bank gap to W of Silver Bank (~05:00 UTC Wed) → WP9 (~20:35 UTC Wed) → WP10–WP13; 634 nm total, zero comfort-limit exceedances in either model.",
+        "Why it works vs E-B: E-B saves 51 nm (~6.8 h), but cutting directly NNW toward WP9 puts the boat closer to NOAA's 2.5–4.0 m NW–N swell zone and a sharper 21.5 kn GFS peak Wednesday morning, plus a tight near-sunrise Friday arrival; Martino's Chicane stays smoother along the DR coast today, sets up a fast beam reach past Silver Bank tonight, and delivers a Friday afternoon daylight arrival in Exuma.",
+        "Set/drift and plotter check: onboard heading is not logged in samples.jsonl so current set cannot be measured from the log; waypoints are routing sketches, so verify every leg on the onboard plotter, especially the Mouchoir/Silver Bank gap tonight–Wednesday morning."
       ],
       "blocks": [
         {
           "type": "table",
           "style": "data",
-          "caption": "Martino's Chicane (priority) vs E-B (comparison) · GFS 12 UTC / IFS 00 UTC 21 Dec, GFS-Wave / WAM 06 UTC · 7.4 kn underway average",
+          "caption": "Martino's Chicane (priority) vs E-B (comparison) · GFS / IFS 18 UTC 21 Dec, GFS-Wave 00 UTC 22 Dec / WAM 18 UTC 21 Dec · 7.5 kn underway average",
           "head": [
             "Route",
             "DTG",
             "ETA (UTC)",
-            "Mon–Tue swell peak",
+            "Tue–Wed peak seas / wind",
             "Trade-offs"
           ],
           "rows": [
@@ -342,19 +342,19 @@
                   "red": false
                 },
                 {
-                  "text": "717 nm",
+                  "text": "634 nm",
                   "red": false
                 },
                 {
-                  "text": "Fri 25 Dec ~19:30 UTC (daylight)",
+                  "text": "Fri 25 Dec ~18:50 UTC (daylight)",
                   "red": false
                 },
                 {
-                  "text": "2.3 m brief Tue 00 UTC (354–008°T, 10–14 s)",
+                  "text": "1.6–2.2 m / 18.8 kn GFS (16.5 kn IFS)",
                   "red": false
                 },
                 {
-                  "text": "0.2–0.3 m lower swell tonight, DR shelter, beam reach N past Silver Bank; +79 nm (~10.5 h)",
+                  "text": "0.2–0.3 m lower swell today, DR coast shelter, clean beam reach N past Silver Bank; +51 nm (~6.8 h)",
                   "red": false
                 }
               ]
@@ -367,19 +367,19 @@
                   "red": false
                 },
                 {
-                  "text": "638 nm",
+                  "text": "583 nm",
                   "red": false
                 },
                 {
-                  "text": "Fri 25 Dec ~09:00 UTC (pre-dawn)",
+                  "text": "Fri 25 Dec ~12:05 UTC (near sunrise)",
                   "red": false
                 },
                 {
-                  "text": "2.2–2.6 m Tue 00–06 UTC (353–004°T, 10–12 s)",
+                  "text": "1.9–2.3 m / 21.5 kn GFS (15.6 kn IFS)",
                   "red": false
                 },
                 {
-                  "text": "79 nm shorter, open ocean; sits inside NOAA's 2.5–5.0 m NW–N swell zone tonight, 18–20 kn ENE (gusts 25 kn) Tue night",
+                  "text": "51 nm shorter, open ocean; sits closer to NOAA 2.5–4.0 m NW–N swell edge & sharper 21.5 kn GFS peak Wed morning",
                   "red": false
                 }
               ]
