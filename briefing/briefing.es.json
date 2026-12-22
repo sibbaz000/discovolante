@@ -1,100 +1,71 @@
 {
  "version": 1,
  "lang": "es",
- "fp": "38a95b44",
+ "fp": "be0670c5",
  "doc": {
-  "title": "Parte de la mañana.",
-  "header": "☀️ Parte de la mañana — Martes 22 de diciembre de 2026",
-  "timeLine": "06:35 UTC",
-  "updatedText": "Actualizado 22 dic 2026 06:35 UTC",
-  "advisory": "Nada por encima de 25 kn sostenidos, 33 kn de racha ni 3 m de mar en ninguno de los dos modelos a lo largo de Martino's Chicane o E-B hasta George Town; alisios frescos del E (15–20 kn calibrados) llevan el barco hacia el norte pasado Silver Bank esta noche y hacia el oeste rumbo a Exuma el jueves, amainando para una llegada limpia el viernes por la tarde con luz diurna. Solo orientativo: decide el patrón, el plotter de a bordo y los partes oficiales.",
+  "title": "Parte vespertino.",
+  "header": "🌙 Parte vespertino — Martes 22 de diciembre de 2026",
+  "timeLine": "18:55 UTC",
+  "updatedText": "Actualizado 22 dic 2026 18:55 UTC",
+  "advisory": "Nada por encima de 25 kn sostenidos, 33 kn de racha ni 3 m de mar en ninguno de los dos modelos a lo largo de la Chicane de Martino o E-B hasta la llegada del viernes, aunque NOAA señala mar de fondo de 2.5–3.0 m+ al norte de 24°N el jueves y un refuerzo posfrontal del NE (20–25 kn, rachas IFS de 30 kn) la noche del viernes al sábado. Solo orientativo: prevalecen siempre el criterio del patrón, el plotter de a bordo y los partes oficiales",
   "sections": [
    {
     "id": "position",
     "title": "Posición",
     "bullets": [
-     "Posición (Signal K, 06:19 UTC): 19°33.41'N 068°49.05'W (al norte de República Dominicana, 30.4 nm al ESE del waypoint N of Samaná al 277°T), SOG 6.4 kn, COG 287°T, TWS 16.3 kn del E (082°T). Orto hoy en el barco: ~11:05 UTC, ocaso ~22:02 UTC.",
-     "Singladura del día (21 dic 06:22 UTC a 22 dic 06:19 UTC, 24.0 h): 173.5 nm navegadas, 173.4 nm en línea recta a 7.2 kn de media (84.7 nm en las últimas 11.7 h a 7.2 kn; frente al plan 24 h de 168 nm a 7.0 kn, 183 nm a 7.6 kn calibrados).",
-     "DTG 634 nm a George Town (WP13) por Martino's Chicane (derrota prioritaria: N of Samaná → N of Puerto Plata → W of Silver Bank → WP9–WP13), coincidiendo con la web; ETA vie 25 dic ~18:50 UTC a 7.5 kn de media en navegación (~17:45 UTC a 7.6 kn calibrados; rango vie 25 dic ~17:00 UTC – sáb 26 dic ~00:00 UTC, llegada diurna el viernes), confianza media-alta; comparativa E-B (directa a WP9) 583 nm (ETA vie 25 dic ~12:05 UTC, 51 nm / ~6.8 h más corta)."
+     "Posición (Signal K, 18:34 UTC): 19°52.68'N 070°04.55'W (al norte de República Dominicana, 12.3 nm al ESE del waypoint N of Puerto Plata al 307°T, cayendo ya al norte con COG 010°T), SOG 6.3 kn, TWS 15.2 kn del ESE (112°T). Puesta de sol esta tarde en el barco: ~22:06 UTC.",
+     "Singladura (21 dic 18:35 UTC a 22 dic 18:34 UTC, 24.0 h): 158.9 nm navegadas, 158.3 nm en línea recta a 6.6 kn de media (75.5 nm en las 12.4 h desde esta mañana a 6.1 kn; frente al plan 24 h de 168 nm a 7.0 kn, 183 nm a 7.6 kn calibrados).",
+     "DTG 560 nm a George Town (WP13) por la Chicane de Martino (ruta prioritaria: N of Puerto Plata → W of Silver Bank → WP9–WP13), coincidente con la web; ETA vie 25 dic ~20:00 UTC a 7.6 kn calibrados (sáb 26 dic ~01:20 UTC a la media en navegación de la web de 7.1 kn; horquilla vie 25 dic ~19:00 UTC – sáb 26 dic ~02:00 UTC), confianza media-alta; la comparativa E-B (directa a WP9) es de 555 nm (ETA vie 25 dic ~19:15 UTC, ya solo 5 nm / ~0.7 h más corta al converger ambas rutas en 70°W)."
     ]
    },
    {
     "id": "next72",
     "title": "Próximas 72 h",
     "bullets": [
-     "A bordo, últimas 12 h (21 dic 18:19 a 22 dic 06:19 UTC, 48 muestras): viento real medio horario 8.7–17.2 kn (media 13.6 kn, máx. 19.2 kn a las 02 UTC), rolando a derecha de ENE (065–079°T) al anochecer a E (082–098°T, media 082°T) frente a la costa norte dominicana; SOG media 7.2 kn (5.5–8.6 kn).",
-     "Modelos frente al barco, últimas 12 h: GFS −4.9 kn (modelo 8.7 frente a barco 13.6 kn, MAE 5.1) y +16.0° más al sur (098° frente a 082°); ECMWF −4.4 kn (modelo 9.2 frente a barco 13.6 kn, MAE 4.6) y +23.3° (105° frente a 082°); en 24 h GFS −2.1 kn / +29.2° y ECMWF −2.7 kn / +14.3°, por lo que hasta 24 h cada modelo se corrige con su sesgo de a bordo de 24 h (GFS +2.1 kn, ECMWF +2.7 kn) y la mitad más allá (+1.1 / +1.4 kn).",
-     "Balance últimas 24 h: el pronóstico calibrado de anoche (7–10 kn durante la noche frente a Mona/Cabo Engaño, rachas 10–13 kn) quedó 4–7 kn corto al entrar los alisios del E antes y más fuertes de lo modelado, registrándose medias horarias de 8.7–17.2 kn (media 13.6 kn, máx. 19.2 kn a las 02 UTC).",
-     "Modelos: Open-Meteo GFS 18 UTC 21 dic y ECMWF IFS 18 UTC 21 dic, con oleaje de GFS-Wave 00 UTC 22 dic y ECMWF WAM 18 UTC 21 dic; probabilidad calibrada ≥15 kn del 40–60% hoy (posible breve bajón costero a mediodía), 75–85% del martes por la noche al jueves, bajando al 40–55% el jueves por la noche."
+     "A bordo, últimas 12 h (22 dic 06:34 a 18:34 UTC, 49 muestras): viento real medio horario de 11.8–19.4 kn (media 15.1 kn, máx. 22.2 kn a las 09 UTC), rolando gradualmente a izquierdas de SE–ESE (131–146°T) al mediodía hacia ESE (102–117°T, media 126°T) frente a la costa norte dominicana; SOG media 6.5 kn (5.9–7.2 kn horaria).",
+     "Modelos vs barco, últimas 12 h: GFS −4.5 kn (modelo 10.5 vs barco 15.1 kn, MAE 4.9) y +1.1° (127° vs 126°); ECMWF −5.4 kn (modelo 9.7 vs barco 15.1 kn, MAE 5.5) y +19.7° más al sur (146° vs 126°); en 24 h GFS −4.7 kn / +8.3° y ECMWF −4.2 kn / +20.3°, por lo que hasta 24 h se corrige cada modelo con su sesgo de a bordo en 24 h (GFS +4.7 kn, ECMWF +4.2 kn) y la mitad más allá (+2.4 / +2.1 kn).",
+     "Desde esta mañana: la previsión calibrada matinal (9–18 kn de alisios del E frente a Samaná–Puerto Plata, rachas 16–18 kn) clavó la media frente a los 11.8–19.4 kn registrados (media 15.1 kn, máx. 22.2 kn a las 09 UTC), aunque los chubascos repuntaron 2–4 kn más y el viento se mantuvo más SE–ESE (media 126°T).",
+     "Modelos: Open-Meteo GFS 06 UTC 22 dic y ECMWF IFS 06 UTC 22 dic (pasadas 12 UTC aún no publicadas en Open-Meteo a las 18:50 UTC), con oleaje de GFS-Wave 12 UTC 22 dic y ECMWF WAM 06 UTC 22 dic; probabilidad calibrada de ≥15 kn del 80–90% de esta noche a la noche del jueves (posible breve bajón el miércoles por la noche cerca de WP9 en IFS), bajando al 30–45% el viernes a mediodía ante Exuma."
     ],
     "blocks": [
      {
       "type": "table",
       "style": "data",
-      "caption": "A lo largo de Martino's Chicane por periodo · GFS / IFS 18 UTC 21 dic, GFS-Wave 00 UTC 22 dic / WAM 18 UTC 21 dic · calibrado = bruto + sesgo 24 h de a bordo (GFS +2.1 / IFS +2.7 kn hasta 24 h, mitad más allá)",
+      "caption": "A lo largo de la Chicane de Martino por tramos · GFS / IFS 06 UTC 22 dic, GFS-Wave 12 UTC / WAM 06 UTC 22 dic · calibrado = bruto + sesgo de a bordo 24 h (GFS +4.7 / IFS +4.2 kn hasta 24 h, mitad más allá)",
       "head": [
-       "Periodo (UTC)",
-       "Viento GFS / IFS (bruto)",
-       "Viento calibrado",
-       "Rachas GFS / IFS (máx., bruto)",
+       "Period (UTC)",
+       "Wind GFS / IFS (raw)",
+       "Calibrated wind",
+       "Gusts GFS / IFS (max, raw)",
        "Hs GFS-Wave / WAM",
-       "Prob. 15 kn+ (cal.)"
+       "15 kn+ odds (cal.)"
       ],
       "rows": [
        {
         "hl": true,
         "cells": [
          {
-          "text": "Mar 22 dic 07–19 (N of Samaná → Puerto Plata)",
+          "text": "Noche mar 22 19–07 (Puerto Plata → W of Silver Bank)",
           "red": false
          },
          {
-          "text": "8.0–15.4 / 5.9–11.9 kn",
+          "text": "10.0–18.8 / 9.8–15.4 kn",
           "red": false
          },
          {
-          "text": "9–18 kn",
+          "text": "14–23 kn",
           "red": false
          },
          {
-          "text": "18 / 16 kn",
+          "text": "20 / 21 kn",
           "red": false
          },
          {
-          "text": "1.6–2.0 / 1.5–1.7 m",
+          "text": "1.9–2.1 / 2.2–2.3 m",
           "red": false
          },
          {
-          "text": "40–60%",
-          "red": false
-         }
-        ]
-       },
-       {
-        "hl": false,
-        "cells": [
-         {
-          "text": "Mar noche 22–07 (Puerto Plata → W of Silver Bank)",
-          "red": false
-         },
-         {
-          "text": "14.0–17.9 / 11.9–16.5 kn",
-          "red": false
-         },
-         {
-          "text": "15–20 kn",
-          "red": false
-         },
-         {
-          "text": "18 / 22 kn",
-          "red": false
-         },
-         {
-          "text": "1.6–2.1 / 1.7–2.2 m",
-          "red": false
-         },
-         {
-          "text": "75–85%",
+          "text": "80–90%",
           "red": false
          }
         ]
@@ -107,23 +78,23 @@
           "red": false
          },
          {
-          "text": "14.3–18.8 / 10.9–13.8 kn",
+          "text": "14.3–17.2 / 10.6–18.1 kn",
           "red": false
          },
          {
-          "text": "12–20 kn",
+          "text": "15–22 kn",
           "red": false
          },
          {
-          "text": "19 / 19 kn",
+          "text": "19 / 23 kn",
           "red": false
          },
          {
-          "text": "1.9–2.2 / 1.9–2.1 m",
+          "text": "1.9–2.0 / 2.0–2.3 m",
           "red": false
          },
          {
-          "text": "70–80%",
+          "text": "80–90%",
           "red": false
          }
         ]
@@ -132,23 +103,23 @@
         "hl": false,
         "cells": [
          {
-          "text": "Mié noche 23–07 (WP9 → WP10)",
+          "text": "Noche mié 23 19–07 (WP9 → inicio WP10)",
           "red": false
          },
          {
-          "text": "14.2–16.6 / 11.8–14.8 kn",
+          "text": "12.6–16.5 / 7.9–16.2 kn",
           "red": false
          },
          {
-          "text": "13–18 kn",
+          "text": "10–19 kn",
           "red": false
          },
          {
-          "text": "16 / 20 kn",
+          "text": "16 / 21 kn",
           "red": false
          },
          {
-          "text": "1.9–2.0 / 1.9–2.0 m",
+          "text": "1.8–1.9 / 1.9–2.0 m",
           "red": false
          },
          {
@@ -161,23 +132,52 @@
         "hl": false,
         "cells": [
          {
-          "text": "Jue 24 dic 07–19 (WP9 → WP10)",
+          "text": "Jue 24 dic 07–19 (Mitad WP9–WP10)",
           "red": false
          },
          {
-          "text": "14.2–16.4 / 14.8–16.1 kn",
+          "text": "15.9–19.3 / 14.7–16.7 kn",
           "red": false
          },
          {
-          "text": "15–18 kn",
+          "text": "17–22 kn",
           "red": false
          },
          {
-          "text": "18 / 21 kn",
+          "text": "21 / 22 kn",
           "red": false
          },
          {
-          "text": "2.0–2.1 / 1.9–2.1 m",
+          "text": "2.0–2.1 / 2.0–2.2 m",
+          "red": false
+         },
+         {
+          "text": "85–90%",
+          "red": false
+         }
+        ]
+       },
+       {
+        "hl": false,
+        "cells": [
+         {
+          "text": "Noche jue 24 19–07 (WP10 → WP11)",
+          "red": false
+         },
+         {
+          "text": "14.2–16.8 / 13.9–15.6 kn",
+          "red": false
+         },
+         {
+          "text": "16–19 kn",
+          "red": false
+         },
+         {
+          "text": "17 / 20 kn",
+          "red": false
+         },
+         {
+          "text": "1.9–2.0 / 2.2–2.3 m",
           "red": false
          },
          {
@@ -190,27 +190,27 @@
         "hl": false,
         "cells": [
          {
-          "text": "Jue noche 24–07 (WP10 → WP11)",
+          "text": "Vie 25 dic 07–19 (WP11 → WP12 → Exuma)",
           "red": false
          },
          {
-          "text": "11.4–15.1 / 11.9–14.8 kn",
+          "text": "4.8–14.2 / 3.9–14.4 kn",
           "red": false
          },
          {
-          "text": "13–16 kn",
+          "text": "6–17 kn",
           "red": false
          },
          {
-          "text": "17 / 19 kn",
+          "text": "15 / 19 kn",
           "red": false
          },
          {
-          "text": "1.8–2.1 / 2.1–2.2 m",
+          "text": "1.9–2.0 / 2.3 m",
           "red": false
          },
          {
-          "text": "40–55%",
+          "text": "30–45%",
           "red": false
          }
         ]
@@ -219,32 +219,32 @@
      },
      {
       "type": "callout",
-      "lead": "La realidad a bordo supera a los modelos en 4–5 kn ahora mismo (15–16 kn del E en cubierta frente a 9–10 kn brutos GFS/IFS).",
-      "text": "Se esperan alisios frescos del E frente a la costa dominicana hoy (con posible breve bajón cerca de Samaná/Puerto Plata a mediodía), y después un través limpio de E–ENE de 15–20 kn rumbo norte por el paso entre Mouchoir y Silver Bank esta noche (rachas IFS de hasta 22 kn brutos; prever 24–26 kn en chubascos). GFS se mantiene 4–5 kn más fuerte que IFS hasta el miércoles (18–19 kn frente a 11–14 kn brutos) antes de que ambos converjan en 15–18 kn del ESE el jueves — confianza media hoy–mié, alta jue."
+      "lead": "La realidad a bordo sigue 4.5–5.4 kn por encima de los modelos brutos (15.1 kn ESE de media frente a 9.7–10.5 kn GFS/IFS brutos).",
+      "text": "Se espera un través vivo del E–ENE de 14–23 kn rumbo norte por el paso entre Mouchoir y Silver Bank esta noche y el miércoles (rachas brutas 21–23 kn; contar con 25–27 kn en chubascos de paso), y luego alisios estables del E–ESE de 17–22 kn el jueves con ambos modelos muy alineados. El viento afloja claramente el viernes al mediodía (vaguada prefontal) antes de un refuerzo posfrontal del NE el viernes por la noche — confianza media esta noche–mié, alta jue."
      },
      {
       "type": "timeline",
-      "caption": "Cronología por Martino's Chicane (UTC)",
+      "caption": "Calendario a lo largo de la Chicane de Martino (UTC)",
       "steps": [
        {
+        "tone": "lime",
+        "when": "Noche mar 22–mié 23",
+        "text": "Rumbo N pasando Silver Bank hacia WP9; través 14–23 kn del E–ENE (rachas 23 kn IFS), mar 1.9–2.3 m"
+       },
+       {
+        "tone": "lime",
+        "when": "Noche mié 23–jue 24",
+        "text": "De WP9 a WP10; alisios estables de 17–22 kn del E–ESE, mar 1.9–2.2 m, gran acuerdo entre modelos"
+       },
+       {
         "tone": "neutral",
-        "when": "Mar 22 dic 07–19",
-        "text": "De N of Samaná a Puerto Plata; alisios del E 9–18 kn (15–16 kn en cubierta ahora), mar de fondo del N bajando 1.5–2.0 m"
+        "when": "Noche jue 24–vie 25",
+        "text": "De WP10 a Exuma; ESE–SE 16–19 kn aflojando a 6–17 kn el viernes al mediodía en calma prefontal"
        },
        {
-        "tone": "lime",
-        "when": "Mar noche 22–Mié 23",
-        "text": "Rumbo N pasado Silver Bank hacia WP9; través E–ENE 15–20 kn (rachas 22 kn IFS), mar 1.7–2.2 m"
-       },
-       {
-        "tone": "lime",
-        "when": "Mié noche 23–Jue 24",
-        "text": "De WP9 a WP10; alisios estables E–ESE 13–18 kn a vela, mar 1.9–2.1 m, acuerdo entre modelos"
-       },
-       {
-        "tone": "lime",
-        "when": "Jue noche 24–Vie 25",
-        "text": "De WP10 a WP11; ESE–SE afloja a 13–16 kn, mar 1.8–2.2 m antes de la aproximación tranquila en Exuma Sound"
+        "tone": "neutral",
+        "when": "Noche vie 25–sáb 26",
+        "text": "Refuerzo posfrontal del NE 15–20 kn brutos (NOAA 20–25 kn, rachas IFS 30 kn sáb) — conviene fondear en George Town el viernes por la tarde-noche"
        }
       ]
      }
@@ -254,69 +254,69 @@
     "id": "beyond",
     "title": "Más allá de 72 h",
     "bullets": [
-     "Vie 25 dic 07–19 UTC (WP11 → WP12 → George Town, WP13): los alisios aflojan a 5.5–11.5 kn brutos GFS / 3.3–11.9 kn IFS (7–13 kn calibrados, rachas 15–17 kn) rolando de SE a NNE–NE en Exuma Sound mientras la mar baja de 1.8–2.1 m cerca de San Salvador a 0.9 m fuera de Conch Cay Cut para una llegada limpia el viernes por la tarde con luz diurna (~18:50 UTC).",
-     "Vie tarde-noche 25 dic – Sáb 26 dic 01 UTC: los alisios del NE vuelven a refrescar a 17–18 kn brutos (rachas 17–22 kn; NOAA OFFNT5 indica NE 20–25 kn en Bahamas Centrales el viernes) con mar resguardada de 0.8 m en Exuma Sound, por lo que llegar el viernes de día cuadra bien antes de la subida de viento."
+     "Vie 25 dic 19 UTC – sáb 26 dic 06 UTC (llegada a George Town): la vaguada prefontal deja el viento en 3–9 kn brutos (6–11 kn calibrados) el viernes por la tarde antes de que un frente frío barra las Bahamas centrales la tarde-noche del viernes, rolando a NNE–NE (030–065°T) con GFS bruto 15–16 kn (rachas 19 kn) / IFS 16–18 kn (rachas 22 kn; NOAA OFFNT5 da NE 20–25 kn el viernes por la noche) y mar abrigada de 0.4–0.8 m en Exuma Sound.",
+     "Sáb 26 dic 06–18 UTC (Exuma): alisios frescos del NE–ENE de 14–20 kn brutos (GFS 15–16 kn, IFS 14–20 kn con rachas brutas de hasta 30 kn hacia las 12 UTC); llegar a George Town el viernes por la tarde-noche evita limpiamente el role al NE y las rachas posfrontales."
     ]
    },
    {
     "id": "official",
     "title": "Partes oficiales",
     "bullets": [
-     "NOAA NHC High Seas Forecast (HSFAT2, 04:30 UTC 22 dic, Forecaster Delgado): Atlántico 31°N 046°W – 31°N 068°W – 22°N 072°W – 19°N 062°W con vientos ≤20 kn y mar de fondo del NW–N de 2.5–5.5 m hoy, bajando a 2.5–4.0 m a 24 h (00 UTC mié, al norte de 25°N 072°W); a 48 h (00 UTC jue) vientos E–SE 20–25 kn y mar de 2.5–4.0 m en 31°N 060°W – 30°N 081°W – 26°N 074°W – 22°N 060°W rozan el borde norte del tramo WP9–WP10 (resto del área ≤20 kn, mar <2.5 m).",
-     "NOAA NHC Offshore Waters (OFFNT5, 03:05 UTC 22 dic): Puerto Rico Trench (AMZ086) hoy E 10–15 kn, mar de fondo del N 1.8–2.7 m bajando a 1.8–2.4 m el martes noche; Bahamas East (AMZ081) mar–mar noche NE–E 15–20 kn, 1.8–2.7 m bajando a 1.8–2.4 m, mié E–SE 10–15 kn al S de 23°N / 15–20 kn al N, jue E–SE 15–20 kn, mar de fondo del E 2.1–3.0 m; Central Bahamas (AMZ080) mié–jue SE 10–15 kn, 1.2–2.1 m, refrescando a NE 20–25 kn y 1.8–2.7 m el viernes.",
-     "NHC Tropical Weather Outlook: fuera de temporada de huracanes, no se espera formación ciclónica tropical."
+     "NOAA NHC High Seas Forecast (HSFAT2, 16:30 UTC 22 dic, predictor KRV): Atlántico 31°N 039°W – 31°N 066°W – 20°N 070°W – 16°N 059°W hoy con vientos ≤20 kn y mar de fondo del NW–N de 2.5–4.5 m; a 24 h (12 UTC mié) NE–E 20–30 kn y mar de 2.5–3.0 m al norte de 24°N 073°W – 24°N 057°W (justo al norte de WP10); a 48 h (12 UTC jue) NE–E 20–30 kn y mar de 2.5–4.5 m se extienden en 31°N 038°W – 31°N 082°W – 27°N 080°W – 22°N 066°W, rozando el tramo WP9–WP10 (resto del área ≤20 kn, mar <2.5 m).",
+     "NOAA NHC Offshore Waters (OFFNT5, 14:34 UTC 22 dic): accesos de Windward / S de 22°N W de 70°W (AMZ085) esta noche E 15 kn, mar de fondo del NE 1.8–2.4 m, mié E–SE 10–15 kn, 1.5–2.1 m; Bahamas Este 22–25°N (AMZ081) esta noche E 15–20 kn, mar de fondo del N–NE 1.8–2.4 m, mié E–SE 10–15 kn al S de 23°N / 15–20 kn al N, 1.8–2.7 m, jue–noche jue E–SE 15–20 kn, mar de fondo del E 2.1–3.0 m; Bahamas Centrales (AMZ080) jue SE 10–15 kn, 1.2–1.8 m, vie NE–E 15–20 kn, 1.8–2.4 m, noche vie NE 20–25 kn, mar de fondo del NE 1.8–2.7 m al alcanzar un frente frío las Bahamas centrales a última hora del viernes.",
+     "NHC Tropical Weather Outlook: fuera de la temporada de huracanes, no se espera formación ciclónica tropical."
     ]
    },
    {
     "id": "power",
     "title": "Energía",
     "bullets": [
-     "Banco de servicio (VRM 763016, 06:25 UTC): House Right SOC 100.0%, 28.60 V, +3.0 A (House Left 100.0%, 28.62 V, +2.9 A; Centaur 100.0%, 28.60 V, 0.0 A; ignorando el monitor 0% / 0 Ah); solar 0 W ahora (antes del alba), 0.00 kWh hoy hasta ahora y 1.46 kWh ayer en el MPPT activo (instancia 279), generador/entrada AC desconectado (0 W), consumos AC 73 W (VE.Bus en inversor).",
-     "Estado: sin alarmas activas ni errores VE.Bus / MPPT; el MPPT 100/30 (instancia 278) sigue mudo desde el 19 nov."
+     "Banco de servicios (VRM 763016, 18:40 UTC): House Right SOC 100.0%, 27.99 V, +2.1 A (House Left 100.0%, 28.08 V, +2.4 A; ignorando el monitor Centaur al 0% / 0 Ah); MPPT activo (instancia 279) en flotación (0 W ahora, 0.34 kWh hoy / pico 315 W, 1.46 kWh ayer), generador/entrada AC desconectada (0 W), consumos AC 96–97 W (VE.Bus en inversor, −4.8 A a 27.34 V).",
+     "Estado y noche: sin alarmas activas ni errores VE.Bus / MPPT; el banco arranca la noche al 100% y se mantendrá holgadamente por encima del 40% durante la noche; el MPPT 100/30 (instancia 278) sigue sin señal desde el 19 nov."
     ]
    },
    {
     "id": "routing",
     "title": "Derrota",
     "bullets": [
-     "Derrota prioritaria — Martino's Chicane: N of Samaná (30.4 nm al 277°T, ~10:20 UTC mar) → N of Puerto Plata (~17:50 UTC mar) → viraje al norte por el paso profundo entre Mouchoir y Silver Bank hasta W of Silver Bank (~05:00 UTC mié) → WP9 (~20:35 UTC mié) → WP10–WP13; 634 nm en total, cero superaciones de los límites de confort en ambos modelos.",
-     "Por qué funciona frente a E-B: E-B ahorra 51 nm (~6.8 h), pero cortar directo al NNW hacia WP9 acerca el barco a la zona NOAA de mar de fondo NW–N de 2.5–4.0 m y a un pico GFS más marcado de 21.5 kn el miércoles por la mañana, además de una llegada apurada cerca del amanecer del viernes; Martino's Chicane resulta más cómoda junto a la costa dominicana hoy, prepara un través rápido pasado Silver Bank esta noche y ofrece una llegada diurna el viernes por la tarde en Exuma.",
-     "Abatimiento/deriva y comprobación en plotter: el rumbo de aguja a bordo no se registra en samples.jsonl, por lo que no puede medirse la deriva por corriente desde el registro; los waypoints son trazos orientativos, así que conviene verificar cada tramo en el plotter de a bordo, especialmente el paso Mouchoir/Silver Bank esta noche–miércoles por la mañana."
+     "Ruta prioritaria — Chicane de Martino: cayendo al norte pasando N of Puerto Plata → W of Silver Bank (~07:00 UTC mié al 354–000°T) → WP9 (~22:30 UTC mié) → WP10 (~03:00 UTC vie) → WP11–WP13; 560 nm totales (556 nm poniendo rumbo directo ahora a W of Silver Bank), cero superaciones de los límites de confort en ambos modelos hasta la llegada.",
+     "Tiempos y borde de mar de fondo al norte: mantener WP9–WP10 al sur de ~24.5°N para esquivar la zona NOAA de 20–30 kn / 2.5–3.0 m+ el jueves, y sostener buen ritmo con los alisios estables de 17–22 kn el jueves para alcanzar George Town la tarde-noche del viernes antes del role al NE 20–25 kn del frente frío (rachas IFS de 30 kn el sábado).",
+     "Abatimiento/deriva y comprobación en plotter: el rumbo de aguja no queda registrado en samples.jsonl, por lo que no se puede medir la deriva por corriente desde el registro; los waypoints son trazos orientativos de derrota, así que verificar cada tramo en el plotter de a bordo, especialmente el paso entre Mouchoir y Silver Bank esta noche."
     ],
     "blocks": [
      {
       "type": "table",
       "style": "data",
-      "caption": "Martino's Chicane (prioritaria) frente a E-B (comparativa) · GFS / IFS 18 UTC 21 dic, GFS-Wave 00 UTC 22 dic / WAM 18 UTC 21 dic · media 7.5 kn en navegación",
+      "caption": "Ruta prioritaria vs comparativa · desde 19°52.7'N 070°04.6'W a George Town (WP13) · ETA a 7.6 kn calibrados",
       "head": [
-       "Derrota",
+       "Route",
        "DTG",
        "ETA (UTC)",
-       "Pico mar / viento mar–mié",
-       "Compromisos"
+       "Max Hs / Wind (raw, 72 h)",
+       "Trade-off"
       ],
       "rows": [
        {
         "hl": true,
         "cells": [
          {
-          "text": "Martino's Chicane (prioritaria)",
+          "text": "Chicane de Martino (prioritaria)",
           "red": false
          },
          {
-          "text": "634 nm",
+          "text": "560 nm",
           "red": false
          },
          {
-          "text": "Vie 25 dic ~18:50 UTC (diurna)",
+          "text": "Vie 25 dic ~20:00 UTC",
           "red": false
          },
          {
-          "text": "1.6–2.2 m / 18.8 kn GFS (16.5 kn IFS)",
+          "text": "1.6–2.3 m / 19.3 kn GFS (18.1 kn IFS)",
           "red": false
          },
          {
-          "text": "Mar 0.2–0.3 m menor hoy, resguardo costa RD, través limpio al N pasado Silver Bank; +51 nm (~6.8 h)",
+          "text": "Paso profundo entre Mouchoir y Silver Bank esta noche, luego WP9–WP13 (556 nm directo a W of Silver Bank); llega antes del frente del NE del viernes noche a ≥7.4 kn",
           "red": false
          }
         ]
@@ -329,19 +329,19 @@
           "red": false
          },
          {
-          "text": "583 nm",
+          "text": "555 nm",
           "red": false
          },
          {
-          "text": "Vie 25 dic ~12:05 UTC (cerca del alba)",
+          "text": "Vie 25 dic ~19:15 UTC",
           "red": false
          },
          {
-          "text": "1.9–2.3 m / 21.5 kn GFS (15.6 kn IFS)",
+          "text": "1.8–2.3 m / 19.3 kn GFS (18.1 kn IFS)",
           "red": false
          },
          {
-          "text": "51 nm más corta, mar abierta; más cerca del borde NOAA 2.5–4.0 m NW–N y pico GFS 21.5 kn mié mañana",
+          "text": "Prácticamente convergente en 70°W (solo 5 nm / ~0.7 h más corta); pasa más cerca del borde de Silver Bank — comprobar resguardo en plotter",
           "red": false
          }
         ]
