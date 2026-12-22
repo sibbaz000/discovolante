@@ -1,7 +1,7 @@
 {
   "title": "Sea Watch",
   "passage": "La Palma to George Town, Dec 2026",
-  "updated_utc": "2026-12-20T22:25:30Z",
+  "updated_utc": "2026-12-22T15:32:02Z",
   "species": [
     {
       "id": "flying-fish",
@@ -312,6 +312,20 @@
       "strength": 2,
       "points": 3,
       "info_url": "https://en.wikipedia.org/wiki/Carib_grackle"
+    },
+    {
+      "id": "barn-swallow",
+      "name": "Barn swallow",
+      "it": "Rondine",
+      "latin": "Hirundo rustica",
+      "seen": 1,
+      "last_seen": "2026-12-22T04:33:10Z",
+      "by": "all-crew",
+      "rarity": 4,
+      "smarts": 4,
+      "strength": 1,
+      "points": 5,
+      "info_url": "https://en.wikipedia.org/wiki/Barn_swallow"
     }
   ],
   "log": [
@@ -481,6 +495,16 @@
       "at": "2026-12-20T21:53:42Z",
       "by": "Ali",
       "source": "logbook:635c8dfe99"
+    },
+    {
+      "ts": "2026-12-22T15:32:02Z",
+      "op": "sight",
+      "species": "barn-swallow",
+      "n": 1,
+      "date": "2026-12-22T04:33:10Z",
+      "at": "2026-12-22T04:33:10Z",
+      "by": "all-crew",
+      "source": "logbook:9b124d26c1"
     }
   ],
   "trait_labels": {
@@ -505,6 +529,7 @@
     "magnificent-frigatebird",
     "brown-pelican",
     "carib-grackle",
+    "barn-swallow",
     "bat",
     "common-dolphin",
     "spotted-dolphin",
@@ -517,7 +542,7 @@
     "sperm-whale",
     "orca"
   ],
-  "seen_total": 28,
-  "seen_points": 136,
+  "seen_total": 29,
+  "seen_points": 141,
   "caught_points": 532
 }

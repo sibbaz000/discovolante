@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-22T15:26:23Z",
+  "generated_utc": "2026-12-22T15:32:18Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
   "data_through_utc": "2026-12-22T15:25:43Z",
@@ -30,10 +30,10 @@
       "rank_label": "1",
       "name": "Andrea",
       "role": "captain",
-      "total": 1884.7,
+      "total": 1892.2,
       "nm": 1458.7,
       "fish_points": 42,
-      "sight_points": 84,
+      "sight_points": 91.5,
       "tilt_points": 30,
       "fish": [
         {
@@ -53,6 +53,11 @@
         },
         {
           "id": "minke-whale",
+          "n": 1,
+          "all_crew": 1
+        },
+        {
+          "id": "barn-swallow",
           "n": 1,
           "all_crew": 1
         }
@@ -95,10 +100,10 @@
       "rank_label": "2",
       "name": "Martino",
       "role": "captain",
-      "total": 1715.6,
+      "total": 1723.1,
       "nm": 1207.6,
       "fish_points": 118,
-      "sight_points": 90,
+      "sight_points": 97.5,
       "tilt_points": 30,
       "fish": [
         {
@@ -128,6 +133,11 @@
           "id": "minke-whale",
           "n": 1,
           "all_crew": 1
+        },
+        {
+          "id": "barn-swallow",
+          "n": 1,
+          "all_crew": 1
         }
       ],
       "behind_leader": 169.0,
@@ -152,10 +162,10 @@
       "rank_label": "3",
       "name": "Ali",
       "role": "watchman",
-      "total": 1648.5,
+      "total": 1656.0,
       "nm": 1215.5,
       "fish_points": 38,
-      "sight_points": 195,
+      "sight_points": 202.5,
       "tilt_points": 30,
       "fish": [
         {
@@ -217,6 +227,11 @@
         {
           "id": "carib-grackle",
           "n": 1
+        },
+        {
+          "id": "barn-swallow",
+          "n": 1,
+          "all_crew": 1
         }
       ],
       "behind_leader": 236.2,
@@ -247,10 +262,10 @@
       "rank_label": "4",
       "name": "Marcin",
       "role": "watchman",
-      "total": 1609.6,
+      "total": 1617.1,
       "nm": 1190.6,
       "fish_points": 220,
-      "sight_points": 99,
+      "sight_points": 106.5,
       "tilt_points": 30,
       "fish": [
         {
@@ -284,6 +299,11 @@
           "id": "minke-whale",
           "n": 1,
           "all_crew": 1
+        },
+        {
+          "id": "barn-swallow",
+          "n": 1,
+          "all_crew": 1
         }
       ],
       "behind_leader": 275.0,
@@ -308,10 +328,10 @@
       "rank_label": "5",
       "name": "Chris",
       "role": "watchman",
-      "total": 1481.2,
+      "total": 1488.7,
       "nm": 1221.2,
       "fish_points": 76,
-      "sight_points": 84,
+      "sight_points": 91.5,
       "tilt_points": 30,
       "fish": [
         {
@@ -331,6 +351,11 @@
         },
         {
           "id": "minke-whale",
+          "n": 1,
+          "all_crew": 1
+        },
+        {
+          "id": "barn-swallow",
           "n": 1,
           "all_crew": 1
         }
@@ -357,10 +382,10 @@
       "rank_label": "6",
       "name": "Olli",
       "role": "captain",
-      "total": 1409.7,
+      "total": 1417.2,
       "nm": 1189.2,
       "fish_points": 38,
-      "sight_points": 82.5,
+      "sight_points": 90,
       "tilt_points": 30,
       "fish": [
         {
@@ -380,6 +405,11 @@
         },
         {
           "id": "minke-whale",
+          "n": 1,
+          "all_crew": 1
+        },
+        {
+          "id": "barn-swallow",
           "n": 1,
           "all_crew": 1
         }
@@ -413,7 +443,7 @@
       "tilt_points": 0,
       "fish": [],
       "sightings": [],
-      "behind_leader": 1412.9,
+      "behind_leader": 1420.4,
       "watches": 0,
       "hours": 0.0,
       "best_watch_nm": null,
@@ -655,12 +685,12 @@
         "nm": 0.09
       }
     ],
-    "stale_minutes": 1,
+    "stale_minutes": 7,
     "check_sum_of_people_nm": 7482.7,
     "check_points": {
       "fish_assigned": 532,
       "fish_unassigned": 0,
-      "sightings_assigned": 454.5,
+      "sightings_assigned": 499.5,
       "tilt_award_each": 30,
       "sightings_unassigned": 0
     },
