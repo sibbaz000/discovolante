@@ -1,11 +1,11 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-23T09:07:59Z",
+  "generated_utc": "2026-12-23T09:20:03Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
-  "data_through_utc": "2026-12-23T09:07:33Z",
-  "data_through_label": "23 Dec 09:07 UTC",
+  "data_through_utc": "2026-12-23T09:19:37Z",
+  "data_through_label": "23 Dec 09:19 UTC",
   "ship_zone_label": "UTC+0",
   "watch_hours": 3.0,
   "role_labels": {
@@ -13,7 +13,7 @@
     "watchman": "Watchman",
     "shore": "Shore desk"
   },
-  "boat_total_nm": 3732.2,
+  "boat_total_nm": 3733.5,
   "scoring": {
     "formula": "miles on watch + fish points + sighting points (sighting points include the flying-fish TILT award; sightings logged from the TILT start count x the TILT factor)",
     "miles_per_point": 1,
@@ -30,8 +30,8 @@
       "rank_label": "1",
       "name": "Andrea",
       "role": "captain",
-      "total": 1930.8,
-      "nm": 1497.3,
+      "total": 1932.0,
+      "nm": 1498.5,
       "fish_points": 42,
       "sight_points": 91.5,
       "tilt_points": 30,
@@ -64,7 +64,7 @@
       ],
       "behind_leader": 0.0,
       "watches": 57,
-      "hours": 167.6,
+      "hours": 167.8,
       "awards": [
         {
           "id": "gryffindor-2026-12-09",
@@ -140,7 +140,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 132.3,
+      "behind_leader": 133.5,
       "watches": 57,
       "hours": 172.0,
       "awards": [
@@ -162,8 +162,8 @@
       "rank_label": "3",
       "name": "Ali",
       "role": "watchman",
-      "total": 1731.2,
-      "nm": 1252.7,
+      "total": 1732.5,
+      "nm": 1254.0,
       "fish_points": 76,
       "sight_points": 202.5,
       "tilt_points": 30,
@@ -236,7 +236,7 @@
       ],
       "behind_leader": 199.5,
       "watches": 57,
-      "hours": 169.5,
+      "hours": 169.7,
       "awards": [
         {
           "id": "cristoforo-colombo-2026-12-18-ali",
@@ -306,7 +306,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 275.7,
+      "behind_leader": 276.9,
       "watches": 57,
       "hours": 169.0,
       "awards": [
@@ -360,7 +360,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 401.5,
+      "behind_leader": 402.8,
       "watches": 56,
       "hours": 166.1,
       "awards": [
@@ -414,7 +414,7 @@
           "all_crew": 1
         }
       ],
-      "behind_leader": 473.7,
+      "behind_leader": 475.0,
       "watches": 55,
       "hours": 165.0,
       "awards": [
@@ -443,7 +443,7 @@
       "tilt_points": 0,
       "fish": [],
       "sightings": [],
-      "behind_leader": 1459.0,
+      "behind_leader": 1460.2,
       "watches": 0,
       "hours": 0.0,
       "best_watch_nm": null,
@@ -524,7 +524,7 @@
         "start_ship": "09:05",
         "end_ship": "12:05",
         "label": "09:05\u201312:05 UTC",
-        "nm_so_far": 0.3
+        "nm_so_far": 1.5
       },
       {
         "name": "Ali",
@@ -534,7 +534,7 @@
         "start_ship": "07:35",
         "end_ship": "10:35",
         "label": "07:35\u201310:35 UTC",
-        "nm_so_far": 10.1
+        "nm_so_far": 11.3
       }
     ],
     "next": {
@@ -654,8 +654,8 @@
     },
     {
       "start": "2026-12-23T09:05:00Z",
-      "end": "2026-12-23T09:07:33Z",
-      "label": "09:05\u201309:07 UTC",
+      "end": "2026-12-23T09:19:37Z",
+      "label": "09:05\u201309:19 UTC",
       "crew": [
         "Andrea",
         "Ali"
@@ -664,7 +664,7 @@
         "captain",
         "watchman"
       ],
-      "nm": 0.3,
+      "nm": 1.5,
       "in_progress": false
     }
   ],
@@ -672,10 +672,10 @@
   "data": {
     "sources": [
       "track.csv (+623 new fixes)",
-      "samples.jsonl (+1310 new fixes)",
+      "samples.jsonl (+1311 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 1935,
+    "fixes_used": 1936,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [
       {
@@ -686,7 +686,7 @@
       }
     ],
     "stale_minutes": 0,
-    "check_sum_of_people_nm": 7714.4,
+    "check_sum_of_people_nm": 7716.8,
     "check_points": {
       "fish_assigned": 608,
       "fish_unassigned": 0,
@@ -694,6 +694,6 @@
       "tilt_award_each": 30,
       "sightings_unassigned": 0
     },
-    "check_twice_boat_nm": 7464.5
+    "check_twice_boat_nm": 7466.9
   }
 }
