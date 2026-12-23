@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Exuma Anchorages · 3.2 m · Discovolante</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+  :root { --navy:#1A243F; --lime:#C6E85A; --go:#1f9d55; --marg:#e8a020; --avoid:#d22d2d; --line:#d9dee8; --muted:#5b6478; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:#f3f5f9; color:var(--navy); font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-text-size-adjust:100%; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:6px; height:42px; padding:0 6px; background:var(--navy); color:#fff; }
+  .topbar h1 { font-size:13.5px; margin:0; white-space:nowrap; font-weight:700; letter-spacing:.2px; }
+  .pills { display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .pills::-webkit-scrollbar { display:none; }
+  .pill { flex:0 0 auto; border:1px solid rgba(255,255,255,.45); background:transparent; color:#fff; border-radius:999px; padding:4px 7px; font-size:11.5px; font-weight:600; cursor:pointer; }
+  .pill.on { background:var(--lime); color:var(--navy); border-color:var(--lime); }
+  #map { width:100%; height:52svh; min-height:300px; max-height:460px; background:#0b2a4a; }
+  .mapctl { position:absolute; z-index:650; display:flex; gap:4px; }
+  .mapctl.tl { top:8px; left:8px; flex-direction:column; align-items:flex-start; }
+  .mapctl.bl { bottom:22px; left:8px; flex-wrap:wrap; max-width:70%; }
+  .chip { border:1px solid rgba(26,36,63,.35); background:rgba(255,255,255,.92); color:var(--navy); border-radius:999px; padding:4px 8px; font-size:11.5px; font-weight:700; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+  .chip.on { background:var(--navy); color:#fff; }
+  .chip.ov.on { background:var(--lime); color:var(--navy); border-color:#8fb52e; }
+  .leaflet-control-attribution { font-size:9px; }
+  /* compass row */
+  .compass { display:flex; gap:8px; align-items:stretch; padding:5px 8px; background:#fff; border-bottom:1px solid var(--line); height:200px; overflow:hidden; }
+  .dialwrap { flex:0 0 auto; width:172px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; gap:3px; }
+  #dial { width:164px; height:164px; touch-action:none; cursor:pointer; display:block; }
+  .side { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px; justify-content:center; }
+  .readout { display:flex; flex-direction:column; align-items:center; gap:0; line-height:1.1; }
+  .readout .sub { white-space:normal; text-align:center; max-width:100%; line-height:1.15; }
+  .readout .big { font-size:22px; font-weight:800; line-height:1; }
+  .readout .sub { font-size:10.5px; color:var(--muted); }
+  .days { display:grid; grid-template-columns:repeat(3, 1fr); gap:4px; }
+  .day { border:1px solid var(--line); background:#f7f8fb; border-radius:7px; padding:3px 2px; font-size:11px; font-weight:700; color:var(--navy); cursor:pointer; line-height:1.15; text-align:center; }
+  .day small { display:block; font-weight:500; font-size:10px; color:var(--muted); }
+  .day.on { background:var(--lime); border-color:#8fb52e; }
+  .day.on small { color:var(--navy); }
+  .counts { display:flex; gap:4px; flex-wrap:wrap; }
+  .cnt { border-radius:999px; padding:2px 7px; font-size:11px; font-weight:800; color:#fff; }
+  .cnt.go { background:var(--go); } .cnt.marg { background:var(--marg); color:var(--navy); } .cnt.avoid { background:var(--avoid); }
+  .spotpills { display:flex; flex-wrap:wrap; gap:3px; overflow:visible; padding-bottom:1px; }
+  .spotpills::-webkit-scrollbar { display:none; }
+  .sp { flex:0 0 auto; border-radius:999px; border:2px solid transparent; padding:1px 5px; font-size:10px; font-weight:700; color:#fff; cursor:pointer; white-space:nowrap; }
+  .sp.go { background:var(--go); } .sp.marg { background:var(--marg); color:var(--navy); } .sp.avoid { background:var(--avoid); } .sp.none { background:#8a90a0; }
+  /* below fold */
+  main { padding:10px 8px 20px; max-width:1100px; margin:0 auto; }
+  h2 { font-size:15px; margin:14px 0 6px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px; overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:12px; }
+  th, td { text-align:left; padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.3px; }
+  tr.spot { cursor:pointer; }
+  tr.spot:active { background:#eef2f8; }
+  .badge { display:inline-block; border-radius:6px; padding:1px 6px; font-weight:800; font-size:11px; color:#fff; white-space:nowrap; }
+  .badge.go { background:var(--go); } .badge.marg { background:var(--marg); color:var(--navy); } .badge.avoid { background:var(--avoid); } .badge.none { background:#8a90a0; }
+  .note { font-size:11.5px; color:var(--muted); margin:4px 0 0; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 12px; font-size:12px; }
+  .legend span { display:inline-flex; align-items:center; gap:5px; }
+  .sw { width:16px; height:12px; border-radius:3px; display:inline-block; border:1px solid rgba(0,0,0,.15); }
+  .ln { width:22px; height:0; border-top:4px solid; display:inline-block; }
+  .ln.dash { border-top-style:dashed; }
+  footer { font-size:11.5px; color:var(--muted); margin-top:14px; }
+  /* markers */
+  .mk { position:relative; }
+  .mk .dot { width:26px; height:26px; border-radius:50%; border:2.5px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.5); color:#fff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center; }
+  .mk.marg .dot { color:var(--navy); }
+  .mk .arr { position:absolute; left:50%; top:50%; width:0; height:0; transform-origin:0 0; }
+  .mk.sel .dot { outline:3px solid var(--lime); }
+  .lbl { background:rgba(255,255,255,.92); color:var(--navy); border:1.5px solid var(--navy); border-radius:5px; padding:0 4px; font-size:11px; font-weight:800; white-space:nowrap; box-shadow:0 1px 2px rgba(0,0,0,.3); }
+  .lbl.go { border-color:var(--go); } .lbl.marg { border-color:var(--marg); } .lbl.avoid { border-color:var(--avoid); }
+  .cut { background:var(--navy); color:#fff; border-radius:5px; padding:1px 5px; font-size:10.5px; font-weight:700; white-space:nowrap; border:1.5px solid #fff; box-shadow:0 1px 2px rgba(0,0,0,.35); }
+  .cut.amber { background:#b8770a; } .cut.red { background:#a51f1f; } .cut.green { background:#167a41; }
+  .popup { font-size:12px; line-height:1.35; min-width:190px; }
+  .popup b.t { font-size:13px; }
+  .popup .r { display:flex; justify-content:space-between; gap:8px; }
+  .popup .k { color:var(--muted); }
+  @media (max-width: 374px) {
+    .dialwrap { width:146px; }
+    #dial { width:140px; height:140px; }
+    .readout .big { font-size:19px; }
+    .compass { height:196px; }
+  }
+  @media (max-width: 699px) {
+    #cmp, #cmp tbody, #cmp tr, #cmp td { display:block; width:100%; }
+    #cmp thead { display:none; }
+    #cmp tr.spot { border:1px solid var(--line); border-radius:8px; padding:6px 8px; margin:0 0 7px; background:#fff; }
+    #cmp td { border:0; padding:1px 0; }
+    #cmp td[data-l]::before { content:attr(data-l) ": "; color:var(--muted); font-size:10.5px; text-transform:uppercase; letter-spacing:.3px; margin-right:3px; }
+    #cmp td.nm { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:13px; padding-bottom:3px; }
+  }
+  @media (min-width: 900px) {
+    #map { height:66vh; max-height:760px; }
+    .compass { height:220px; }
+    #dial { width:200px; height:200px; } .dialwrap { width:210px; }
+    .days { grid-template-columns:repeat(6, 1fr); max-width:560px; }
+    .dialwrap { width:210px; } #dial { width:190px; height:190px; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1>Exuma Anchorages · 3.2 m</h1>
+  <div class="pills" id="areas">
+    <button class="pill on" data-area="all">All</button>
+    <button class="pill" data-area="eh">Elizabeth</button>
+    <button class="pill" data-area="rok">Roker's</button>
+    <button class="pill" data-area="cays">Cays</button>
+  </div>
+</div>
+
+<div id="map"></div>
+
+<div class="compass">
+  <div class="dialwrap">
+    <svg id="dial" viewBox="0 0 200 200" aria-label="Wind compass"></svg>
+    <div class="readout"><span class="big" id="roBig">E 090°</span><span class="sub" id="roSub">wind from</span></div>
+  </div>
+  <div class="side">
+    <div class="days" id="days"></div>
+    <div class="counts" id="counts"></div>
+    <div class="spotpills" id="spotpills"></div>
+  </div>
+</div>
+
+<main>
+  <h2 id="tblTitle">Anchorages · wind from E</h2>
+  <div class="card">
+    <table id="cmp">
+      <thead><tr><th>Spot</th><th>Status</th><th>Anchor depth</th><th>Entry cut &amp; access</th><th>Shelter</th><th>Port of Entry / note</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="note">Tap a row to pan the map to that spot. Status follows the wind compass.</p>
+
+  <h2>25–30 Dec wind &amp; swell</h2>
+  <div class="card">
+    <div id="chart"></div>
+    <p class="note" id="chartNote"></p>
+  </div>
+
+  <h2>Legend</h2>
+  <div class="card legend">
+    <span><i class="sw" style="background:rgba(30,110,220,.6)"></i>ACA deep lagoon</span>
+    <span><i class="sw" style="background:rgba(140,225,240,.6)"></i>ACA shallow lagoon</span>
+    <span><i class="sw" style="background:rgba(255,150,30,.75)"></i>ACA reef slope</span>
+    <span><i class="sw" style="background:rgba(225,45,45,.8)"></i>ACA reef flat / crest</span>
+    <span><i class="ln" style="border-color:var(--go)"></i>Route: published depth OK for 3.2 m</span>
+    <span><i class="ln dash" style="border-color:var(--marg)"></i>Route: daylight &amp; calm swell, cut depth not published</span>
+    <span><i class="ln dash" style="border-color:var(--avoid)"></i>Route: sketchy / shallow / unverified</span>
+    <span><i class="sw" style="background:var(--go);border-radius:50%"></i>Good</span>
+    <span><i class="sw" style="background:var(--marg);border-radius:50%"></i>Marginal</span>
+    <span><i class="sw" style="background:var(--avoid);border-radius:50%"></i>Avoid</span>
+  </div>
+  <p class="note">Reef overlay: Allen Coral Atlas geomorphic map (~10 m, CC BY 4.0), habitat classes, not depths. Routes are schematic, drawn from guide descriptions, not charted tracks. Depth badges: Waterway Guide listings and reviews, NV Charts notes, Emerald Bay marina figures.</p>
+
+  <h2>Ruled out for 3.2 m</h2>
+  <div class="card">
+    <table id="ruled"><thead><tr><th>Spot</th><th>Depth</th><th>Why not</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <footer>Advisory only. Depths from cruising guides, reviews and marina publications; the onboard plotter, Explorer Charts / ENC and official forecasts govern. NETTUNO SHORESIDE.</footer>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function () {
+  "use strict";
+  var TOKEN = "pk.eyJ1Ijoic2ViaXNwYW5rcyIsImEiOiJjbXhxN2k1a2kwMXphMzBzNTlhcmM2MWN1In0.mAq_XZPE-dNVeGgtolJWag";
+  var DIRS = ["N","NE","E","SE","S","SW","W","NW"];
+  var COL = { Go:"#1f9d55", Marginal:"#e8a020", Avoid:"#d22d2d", none:"#8a90a0" };
+  var CLS = { Go:"go", Marginal:"marg", Avoid:"avoid", none:"none" };
+
+  var SPOTS = [{"id": "sanddollar", "n": "1", "short": "Sand Dollar", "name": "Sand Dollar Beach, deep water at the mouth", "lat": 23.5136, "lng": -75.7458, "coord": "23°30.81'N 075°44.75'W", "anchor": "15–25 ft (4.6–7.6 m) outside mooring field", "anchorShort": "15–25 ft · 4.6–7.6 m", "depthBadge": "15–25 ft · 4.6–7.6 m", "badgeAnchor": [-14, 34], "cut": "Conch Cay Cut + harbour zigzag", "cutDepth": "not published", "access": "Daylight & calm", "accessNote": "Cut breaks in big swell on ebb; patch reefs inside; shoals near bay mouth", "shelter": "WNW–NE", "poe": "George Town ~1 nm by dinghy", "rates": {"N": "Go", "NE": "Go", "E": "Go", "SE": "Marginal", "S": "Avoid", "SW": "Marginal", "W": "Marginal", "NW": "Go"}}, {"id": "crabcay", "n": "2", "short": "Crab Cay", "name": "Crab Cay, north-side bay", "lat": 23.4956, "lng": -75.7473, "coord": "23°29.74'N 075°44.84'W", "anchor": "10–15 ft (3.0–4.6 m); reviewer 14 ft", "anchorShort": "10–15 ft · 3.0–4.6 m", "depthBadge": "10–15 ft · 3.0–4.6 m", "badgeAnchor": [80, -14], "cut": "Conch Cay Cut + S down harbour", "cutDepth": "not published", "access": "Daylight & calm", "accessNote": "Coral heads; 6 ft (1.8 m) bar to S part of bay; tight swing for 72 ft", "shelter": "NNE–NW; all but E", "poe": "George Town by dinghy", "rates": {"N": "Go", "NE": "Go", "E": "Marginal", "SE": "Marginal", "S": "Go", "SW": "Go", "W": "Go", "NW": "Go"}}, {"id": "monument", "n": "3", "short": "Monument", "name": "Monument / Hamburger Beach", "lat": 23.5285, "lng": -75.7674, "coord": "23°31.71'N 075°46.04'W", "anchor": "6–12 ft (1.8–3.7 m)", "anchorShort": "6–12 ft · 1.8–3.7 m", "depthBadge": "6–12 ft · 1.8–3.7 m", "badgeAnchor": [70, 26], "cut": "Conch Cay Cut", "cutDepth": "not published", "access": "Daylight & calm", "accessNote": "Marginal depth for 3.20 m at MLW", "shelter": "N–E", "poe": "George Town opposite", "rates": {"N": "Marginal", "NE": "Marginal", "E": "Marginal", "SE": "Marginal", "S": "Marginal", "SW": "Marginal", "W": "Marginal", "NW": "Marginal"}}, {"id": "emerald", "n": "M", "short": "Emerald Bay", "name": "Marina at Emerald Bay (berth)", "lat": 23.6297, "lng": -75.917, "coord": "23°37.78'N 075°55.02'W", "anchor": "Basin 8–14 ft (2.4–4.3 m) MLW", "anchorShort": "basin 8–14 ft", "depthBadge": "Basin 8–14 ft", "badgeAnchor": [-16, -6], "cut": "Buoyed dog-leg channel", "cutDepth": "14 ft (4.3 m) MLW", "access": "Berth", "accessNote": "Hard entry NNE–ENE >15 kn; lateral buoys reported missing", "shelter": "All round", "poe": "Yes, Port of Entry · VHF 11", "rates": {"N": "Marginal", "NE": "Marginal", "E": "Go", "SE": "Go", "S": "Go", "SW": "Go", "W": "Go", "NW": "Go"}}, {"id": "rokers", "n": "P", "short": "Roker's Pt", "name": "Roker's Point NW (provisional pin)", "lat": 23.6417, "lng": -75.9262, "coord": "23°38.50'N 075°55.57'W", "anchor": "12–15 ft (3.7–4.6 m)", "anchorShort": "12–15 ft · 3.7–4.6 m", "depthBadge": "12–15 ft · 3.7–4.6 m", "badgeAnchor": [118, 40], "cut": "Direct from Exuma Sound", "cutDepth": "no cut; open coast", "access": "Clean", "accessNote": "Guide: only access from the bank is the “very tricky” Guana Cay Pass", "shelter": "S–W only", "poe": "Emerald Bay marina ~1 nm", "rates": {"N": "Avoid", "NE": "Avoid", "E": "Marginal", "SE": "Marginal", "S": "Go", "SW": "Go", "W": "Marginal", "NW": "Avoid"}}, {"id": "leafcay", "n": "4", "short": "Leaf Cay", "name": "Leaf Cay, south side / deep water off beach", "lat": 23.7855, "lng": -76.1302, "coord": "23°47.13'N 076°07.81'W", "anchor": "9–12 ft; 20+ ft off the beach", "anchorShort": "9–12 ft; 20+ ft off beach", "depthBadge": "9–12 ft; 20+ ft", "badgeAnchor": [-14, 30], "cut": "Bank side, inside the cays", "cutDepth": "not verified", "access": "Sketchy", "accessNote": "Bank-side route; depths on the way not verified for 3.20 m", "shelter": "W–N", "poe": "No", "rates": {"N": "Go", "NE": "Marginal", "E": "Marginal", "SE": "Avoid", "S": "Avoid", "SW": "Marginal", "W": "Go", "NW": "Go"}}, {"id": "bigmajors", "n": "5", "short": "Big Majors", "name": "Big Majors Spot", "lat": 24.1887, "lng": -76.4589, "coord": "24°11.32'N 076°27.54'W", "anchor": "7–12 ft (2.1–3.7 m); reviewer 2–4 m", "anchorShort": "7–12 ft · 2.1–3.7 m", "depthBadge": "7–12 ft · 2.1–3.7 m", "badgeAnchor": [-14, 30], "cut": "Bank side", "cutDepth": "not verified", "access": "Daylight & calm", "accessNote": "Only deeper part (~12 ft / 4 m) suits 3.20 m; busy", "shelter": "NNW–SSE", "poe": "No (Staniel Cay nearby)", "rates": {"N": "Marginal", "NE": "Go", "E": "Go", "SE": "Marginal", "S": "Marginal", "SW": "Avoid", "W": "Avoid", "NW": "Marginal"}}, {"id": "highbourne", "n": "6", "short": "Highbourne", "name": "Highbourne Cay West", "lat": 24.7143, "lng": -76.8293, "coord": "24°42.86'N 076°49.76'W", "anchor": "8–15 ft (2.4–4.6 m); reviewers 10–12 ft, 5 m", "anchorShort": "8–15 ft · 2.4–4.6 m", "depthBadge": "8–15 ft · 2.4–4.6 m", "badgeAnchor": [-14, 30], "cut": "Bank side, W of cay", "cutDepth": "not verified", "access": "Daylight & calm", "accessNote": "Anchor in deeper part (12–15 ft)", "shelter": "NE–SE", "poe": "Highbourne Cay marina", "rates": {"N": "Marginal", "NE": "Go", "E": "Go", "SE": "Go", "S": "Marginal", "SW": "Avoid", "W": "Avoid", "NW": "Avoid"}}];
+  var ROUTES = [{"name": "Exuma Sound → Conch Cay Cut", "grade": "amber", "pts": [[23.572, -75.784], [23.564, -75.793], [23.5585, -75.8015]], "note": "Main entrance to Elizabeth Harbour. Controlling depth not published. Can break in large swell, especially on the ebb (NV Charts). Daylight, good light, calm swell."}, {"name": "Conch Cay Cut → Sand Dollar Beach", "grade": "amber", "pts": [[23.5585, -75.8015], [23.552, -75.799], [23.545, -75.79], [23.539, -75.78], [23.533, -75.77], [23.526, -75.762], [23.52, -75.756], [23.515, -75.75], [23.5136, -75.7458]], "note": "Schematic zigzag inside the harbour past patch reefs; aids not always in place. Depths not published."}, {"name": "Harbour → Monument", "grade": "amber", "pts": [[23.526, -75.762], [23.5285, -75.7674]], "note": "Branch to Monument; anchor depth 6–12 ft, marginal."}, {"name": "Sand Dollar → Crab Cay", "grade": "amber", "pts": [[23.515, -75.75], [23.506, -75.75], [23.499, -75.7485], [23.4956, -75.7473]], "note": "South harbour to Crab Cay; coral heads; 6 ft bar to S part of bay."}, {"name": "SE entrance (Elizabeth Island / Guana Cay)", "grade": "red", "pts": [[23.508, -75.713], [23.5035, -75.72], [23.499, -75.73], [23.506, -75.746]], "note": "South-east entrance. Depth not published; shallow patches on satellite. Treat as sketchy for 3.20 m."}, {"name": "Exuma Sound → Roker's Point", "grade": "amber", "pts": [[23.656, -75.895], [23.649, -75.909], [23.644, -75.92], [23.6417, -75.9262]], "note": "Open-coast approach. Depth OK (12–15 ft) but exposed; swell dangerous with N wind."}, {"name": "Exuma Sound → Marina at Emerald Bay", "grade": "green", "pts": [[23.648, -75.908], [23.6415, -75.913], [23.638, -75.9185], [23.634, -75.9155], [23.6297, -75.917]], "note": "Buoyed dog-leg channel, 14 ft (4.3 m) MLW approach depth (marina figure). Lateral buoys reported missing."}, {"name": "Leaf Cay bank approach", "grade": "red", "pts": [[23.77, -76.115], [23.779, -76.123], [23.7855, -76.1302]], "note": "Bank-side approach; depths not verified for 3.20 m."}, {"name": "Big Majors approach", "grade": "amber", "pts": [[24.176, -76.44], [24.183, -76.45], [24.1887, -76.4589]], "note": "Bank-side approach; depths not verified."}, {"name": "Highbourne Cay West approach", "grade": "amber", "pts": [[24.7, -76.81], [24.708, -76.82], [24.7143, -76.8293]], "note": "Bank-side approach; depths not verified."}];
+  var CUTS = [{"lat": 23.5585, "lng": -75.8015, "label": "Conch Cay Cut · depth not published", "anc": [-10, 40], "grade": "amber", "note": "Main entrance. No controlling depth found in sources read. Breaks in large swell on the ebb."}, {"lat": 23.5035, "lng": -75.72, "label": "SE entrance · depth not published", "anc": [150, -52], "grade": "red", "note": "South-east entrance by Elizabeth Island / Guana Cay. Sketchy for 3.20 m."}, {"lat": 23.6385, "lng": -75.9165, "label": "Emerald Bay ch. · 14 ft", "anc": [40, 44], "grade": "green", "note": "Marina approach channel, 14 ft (4.3 m) MLW, 120 ft wide. Buoys reported missing."}, {"lat": 23.641, "lng": -75.9327, "label": "Roker's Pt NW · 12–15 ft", "anc": [150, -22], "grade": "amber", "note": "Anchorage listed by Waterway Guide, 0.4 nm W of the provisional pin. Access from the bank only via the “very tricky” Guana Cay Pass (position not marked)."}];
+  var RULED = [["Volleyball Beach / Chat 'N' Chill", "10–14 ft", "Mooring field, no anchoring; moorings ≤60 ft"], ["Red Shanks", "4–8 ft", "Too shallow; moorings only; channel 1.1 m in places"], ["Kidd Cove", "4–9 ft", "Too shallow"], ["Hoopers Bay", "6–9 ft", "Too shallow"], ["Lee Stocking Island NW", "8–12 ft", "6.5–7 ft shoals on approach"], ["Rat Cay West", "10–12 ft", "Borderline; strong current"], ["Musha Cay", "10–12 ft", "Borderline; chop S–N >15 kn"], ["Williams Cay, Cave Cay, Galliot, Rudder, Darby, Farmers", "6–11 ft", "Too shallow"], ["Warderick Wells (Exuma Park)", "2–8 m", "Mooring only"], ["Moriah Harbour Cay National Park", "—", "No designated anchorages"]];
+  var WX = [{"t": "2026-12-25T00:00", "day": "Fri 25", "utc": "00Z", "est": "19:00−1", "g": 6.5, "gg": 13.6, "e": 12.4, "eg": 15.9, "edeg": 140, "hs": 1.02}, {"t": "2026-12-25T03:00", "day": null, "utc": null, "est": null, "g": 7.4, "gg": 14.8, "e": 13.2, "eg": 16.7, "edeg": 137, "hs": 0.98}, {"t": "2026-12-25T06:00", "day": null, "utc": null, "est": null, "g": 6.2, "gg": 13.2, "e": 11.5, "eg": 15.7, "edeg": 135, "hs": 0.92}, {"t": "2026-12-25T09:00", "day": null, "utc": null, "est": null, "g": 5.0, "gg": 8.6, "e": 9.2, "eg": 13.0, "edeg": 134, "hs": 0.86}, {"t": "2026-12-25T12:00", "day": null, "utc": "12Z", "est": "07:00", "g": 7.5, "gg": 8.2, "e": 8.5, "eg": 11.3, "edeg": 135, "hs": 0.82}, {"t": "2026-12-25T15:00", "day": null, "utc": null, "est": null, "g": 5.3, "gg": 5.8, "e": 9.6, "eg": 12.4, "edeg": 135, "hs": 0.8}, {"t": "2026-12-25T18:00", "day": null, "utc": null, "est": null, "g": 7.6, "gg": 8.6, "e": 2.2, "eg": 5.8, "edeg": 105, "hs": 0.78}, {"t": "2026-12-25T21:00", "day": null, "utc": null, "est": null, "g": 11.2, "gg": 13.0, "e": 5.3, "eg": 7.4, "edeg": 8, "hs": 0.76}, {"t": "2026-12-26T00:00", "day": "Sat 26", "utc": "00Z", "est": "19:00−1", "g": 13.6, "gg": 17.3, "e": 15.9, "eg": 21.2, "edeg": 16, "hs": 0.9}, {"t": "2026-12-26T03:00", "day": null, "utc": null, "est": null, "g": 14.2, "gg": 17.7, "e": 20.3, "eg": 26.4, "edeg": 44, "hs": 1.36}, {"t": "2026-12-26T06:00", "day": null, "utc": null, "est": null, "g": 14.3, "gg": 17.1, "e": 17.3, "eg": 22.4, "edeg": 59, "hs": 1.7}, {"t": "2026-12-26T09:00", "day": null, "utc": null, "est": null, "g": 13.9, "gg": 16.7, "e": 16.1, "eg": 21.0, "edeg": 58, "hs": 1.82}, {"t": "2026-12-26T12:00", "day": null, "utc": "12Z", "est": "07:00", "g": 15.2, "gg": 17.5, "e": 17.3, "eg": 22.2, "edeg": 65, "hs": 1.88}, {"t": "2026-12-26T15:00", "day": null, "utc": null, "est": null, "g": 16.2, "gg": 19.0, "e": 18.5, "eg": 23.5, "edeg": 66, "hs": 1.9}, {"t": "2026-12-26T18:00", "day": null, "utc": null, "est": null, "g": 17.8, "gg": 19.8, "e": 18.4, "eg": 24.7, "edeg": 67, "hs": 1.88}, {"t": "2026-12-26T21:00", "day": null, "utc": null, "est": null, "g": 18.9, "gg": 22.5, "e": 18.9, "eg": 25.3, "edeg": 71, "hs": 1.84}, {"t": "2026-12-27T00:00", "day": "Sun 27", "utc": "00Z", "est": "19:00−1", "g": 20.8, "gg": 23.9, "e": 20.1, "eg": 26.0, "edeg": 74, "hs": 1.82}, {"t": "2026-12-27T03:00", "day": null, "utc": null, "est": null, "g": 19.6, "gg": 23.9, "e": 19.9, "eg": 17.9, "edeg": 78, "hs": 1.78}, {"t": "2026-12-27T06:00", "day": null, "utc": null, "est": null, "g": 20.6, "gg": 22.7, "e": 19.8, "eg": 16.9, "edeg": 82, "hs": 1.66}, {"t": "2026-12-27T09:00", "day": null, "utc": null, "est": null, "g": 19.6, "gg": 21.8, "e": 19.5, "eg": 16.1, "edeg": 81, "hs": 1.46}, {"t": "2026-12-27T12:00", "day": null, "utc": "12Z", "est": "07:00", "g": 19.4, "gg": 21.8, "e": 18.9, "eg": 22.9, "edeg": 86, "hs": 1.34}, {"t": "2026-12-27T15:00", "day": null, "utc": null, "est": null, "g": 18.8, "gg": 22.2, "e": 16.7, "eg": 23.7, "edeg": 90, "hs": 1.32}, {"t": "2026-12-27T18:00", "day": null, "utc": null, "est": null, "g": 16.7, "gg": 18.7, "e": 14.5, "eg": 14.2, "edeg": 116, "hs": 1.26}, {"t": "2026-12-27T21:00", "day": null, "utc": null, "est": null, "g": 12.7, "gg": 13.8, "e": 7.0, "eg": 20.4, "edeg": 84, "hs": 1.16}, {"t": "2026-12-28T00:00", "day": "Mon 28", "utc": "00Z", "est": "19:00−1", "g": 9.6, "gg": 10.7, "e": 4.7, "eg": 13.8, "edeg": 71, "hs": 1.06}, {"t": "2026-12-28T03:00", "day": null, "utc": null, "est": null, "g": 6.9, "gg": 7.8, "e": 5.7, "eg": 14.8, "edeg": 96, "hs": 0.98}, {"t": "2026-12-28T06:00", "day": null, "utc": null, "est": null, "g": 3.1, "gg": 3.9, "e": 6.9, "eg": 12.4, "edeg": 170, "hs": 0.9}, {"t": "2026-12-28T09:00", "day": null, "utc": null, "est": null, "g": 1.7, "gg": 1.6, "e": 1.1, "eg": 21.6, "edeg": 301, "hs": 0.84}, {"t": "2026-12-28T12:00", "day": null, "utc": "12Z", "est": "07:00", "g": 6.1, "gg": 5.6, "e": 7.9, "eg": 15.0, "edeg": 11, "hs": 0.82}, {"t": "2026-12-28T15:00", "day": null, "utc": null, "est": null, "g": 8.9, "gg": 8.2, "e": 10.3, "eg": 14.6, "edeg": 19, "hs": 0.8}, {"t": "2026-12-28T18:00", "day": null, "utc": null, "est": null, "g": 13.8, "gg": 13.4, "e": 11.0, "eg": 15.6, "edeg": 25, "hs": 0.88}, {"t": "2026-12-28T21:00", "day": null, "utc": null, "est": null, "g": 15.1, "gg": 15.2, "e": 11.0, "eg": 19.6, "edeg": 44, "hs": 1.04}, {"t": "2026-12-29T00:00", "day": "Tue 29", "utc": "00Z", "est": "19:00−1", "g": 15.2, "gg": 15.4, "e": 12.8, "eg": 18.5, "edeg": 49, "hs": 1.08}, {"t": "2026-12-29T03:00", "day": null, "utc": null, "est": null, "g": 16.1, "gg": 15.0, "e": 12.7, "eg": 18.9, "edeg": 56, "hs": 1.08}, {"t": "2026-12-29T06:00", "day": null, "utc": null, "est": null, "g": 15.4, "gg": 15.2, "e": 13.2, "eg": 21.2, "edeg": 59, "hs": 1.08}, {"t": "2026-12-29T09:00", "day": null, "utc": null, "est": null, "g": 13.0, "gg": 13.4, "e": 12.9, "eg": 17.1, "edeg": 349, "hs": 1.06}, {"t": "2026-12-29T12:00", "day": null, "utc": "12Z", "est": "07:00", "g": 10.3, "gg": 11.3, "e": 12.3, "eg": 19.8, "edeg": 348, "hs": 0.96}, {"t": "2026-12-29T15:00", "day": null, "utc": null, "est": null, "g": 9.1, "gg": 9.1, "e": 9.0, "eg": 18.9, "edeg": 355, "hs": 0.86}, {"t": "2026-12-29T18:00", "day": null, "utc": null, "est": null, "g": 3.9, "gg": 4.7, "e": 6.3, "eg": 17.3, "edeg": 11, "hs": 0.8}, {"t": "2026-12-29T21:00", "day": null, "utc": null, "est": null, "g": 3.9, "gg": 4.3, "e": 7.0, "eg": 14.2, "edeg": 23, "hs": 0.78}, {"t": "2026-12-30T00:00", "day": "Wed 30", "utc": "00Z", "est": "19:00−1", "g": 5.8, "gg": 6.2, "e": 7.9, "eg": 11.7, "edeg": 28, "hs": 0.78}, {"t": "2026-12-30T03:00", "day": null, "utc": null, "est": null, "g": 6.5, "gg": 7.0, "e": 7.7, "eg": 12.2, "edeg": 30, "hs": 0.8}, {"t": "2026-12-30T06:00", "day": null, "utc": null, "est": null, "g": 8.1, "gg": 8.2, "e": 6.8, "eg": 13.4, "edeg": 35, "hs": 0.82}, {"t": "2026-12-30T09:00", "day": null, "utc": null, "est": null, "g": 8.4, "gg": 8.0, "e": 6.5, "eg": 13.2, "edeg": 46, "hs": 0.82}, {"t": "2026-12-30T12:00", "day": null, "utc": "12Z", "est": "07:00", "g": 8.2, "gg": 7.8, "e": 6.2, "eg": 12.6, "edeg": 62, "hs": 0.82}, {"t": "2026-12-30T15:00", "day": null, "utc": null, "est": null, "g": 7.9, "gg": 7.8, "e": 4.7, "eg": 12.4, "edeg": 83, "hs": 0.82}, {"t": "2026-12-30T18:00", "day": null, "utc": null, "est": null, "g": 8.1, "gg": 8.4, "e": 4.3, "eg": 12.4, "edeg": 95, "hs": 0.82}, {"t": "2026-12-30T21:00", "day": null, "utc": null, "est": null, "g": 7.3, "gg": 7.4, "e": 7.0, "eg": 13.4, "edeg": 66, "hs": 0.8}];
+  var DAYS = [{"d": "Fri 25", "deg": 135, "kn": 8, "txt": "IFS 8 kn · GFS 8 kn · Hs 0.8 m · 12Z (07:00 EST)"}, {"d": "Sat 26", "deg": 66, "kn": 18, "txt": "IFS 18 kn · GFS 16 kn · Hs 1.9 m · 15Z (10:00 EST)"}, {"d": "Sun 27", "deg": 86, "kn": 19, "txt": "IFS 19 kn · GFS 19 kn · Hs 1.3 m · 12Z (07:00 EST)"}, {"d": "Mon 28", "deg": 25, "kn": 11, "txt": "IFS 11 kn · GFS 14 kn · Hs 0.9 m · 18Z (13:00 EST)"}, {"d": "Tue 29", "deg": 59, "kn": 13, "txt": "IFS 13 kn · GFS 15 kn · Hs 1.1 m · 06Z (01:00 EST)"}, {"d": "Wed 30", "deg": 62, "kn": 6, "txt": "IFS 6 kn · GFS 8 kn · Hs 0.8 m · 12Z (07:00 EST)"}];
+
+  function dirOf(deg) { return DIRS[Math.round(((deg % 360) + 360) % 360 / 45) % 8]; }
+  function compass16(deg) { var n = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"]; return n[Math.round(((deg % 360) + 360) % 360 / 22.5) % 16]; }
+  function pad3(n) { n = Math.round(n) % 360; return (n < 10 ? "00" : n < 100 ? "0" : "") + n; }
+
+  var windDeg = 90;   // default: E trades
+  var activeDay = null;
+
+  // ---------- map ----------
+  var map = L.map("map", { zoomControl: false, attributionControl: true, tap: true }).setView([23.56, -75.83], 12);
+  var esri = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Imagery &copy; Esri" });
+  var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" });
+  var mapbox = L.tileLayer("https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/tiles/256/{z}/{x}/{y}{r}?access_token=" + encodeURIComponent(TOKEN), { maxZoom: 20, tileSize: 256, attribution: "&copy; Mapbox &copy; OpenStreetMap" });
+  var bases = { mapbox: mapbox, esri: esri, osm: osm };
+  var currentBase = null;
+  function setBase(name) {
+    if (currentBase) map.removeLayer(currentBase);
+    currentBase = bases[name]; currentBase.addTo(map); currentBase.bringToBack();
+    document.querySelectorAll(".chip.base").forEach(function (c) { c.classList.toggle("on", c.dataset.base === name); });
+  }
+  // Probe Mapbox once (same pattern as the site map); fall back to Esri if refused.
+  esri.addTo(map); currentBase = esri;
+  (function probe() {
+    var url = "https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/tiles/256/12/1186/1772?access_token=" + encodeURIComponent(TOKEN);
+    var done = false;
+    var t = setTimeout(function () { if (!done) { done = true; setBase("esri"); } }, 8000);
+    fetch(url, { cache: "no-store" }).then(function (r) {
+      if (done) return; done = true; clearTimeout(t);
+      window.__mapboxOk = r.ok;
+      setBase(r.ok ? "mapbox" : "esri");
+    }, function () { if (done) return; done = true; clearTimeout(t); window.__mapboxOk = false; setBase("esri"); });
+  })();
+
+  // Reef overlay: Allen Coral Atlas geomorphic classes, pre-rendered as coloured tiles (the live WMS draws them unstyled grey).
+  var reef = L.tileLayer("images/exuma-reef/{z}/{x}/{y}.png", { minZoom: 8, maxNativeZoom: 15, maxZoom: 19, opacity: 0.85, errorTileUrl: "images/exuma-reef/empty.png", attribution: "Reef map &copy; Allen Coral Atlas (CC BY 4.0)" });
+  var routesLayer = L.layerGroup();
+  var depthsLayer = L.layerGroup();
+  map.createPane("routesPane").style.zIndex = 410;
+  map.createPane("depthsPane").style.zIndex = 420;
+  map.createPane("spotsPane").style.zIndex = 620;
+  var spotsLayer = L.layerGroup().addTo(map);
+  L.control.zoom({ position: "topright" }).addTo(map);
+  reef.addTo(map); routesLayer.addTo(map); depthsLayer.addTo(map);
+
+  // controls on the map
+  var ctlTop = L.DomUtil.create("div", "mapctl tl", map.getContainer());
+  ctlTop.innerHTML = '<button class="chip base" data-base="mapbox">Mapbox sat</button><button class="chip base" data-base="esri">Esri sat</button><button class="chip base" data-base="osm">OSM</button>';
+  var ctlBot = L.DomUtil.create("div", "mapctl bl", map.getContainer());
+  ctlBot.innerHTML = '<button class="chip ov on" data-ov="reef">Reef &amp; lagoon</button><button class="chip ov on" data-ov="routes">Entry routes</button><button class="chip ov on" data-ov="depths">Spot depths</button>';
+  L.DomEvent.disableClickPropagation(ctlTop); L.DomEvent.disableClickPropagation(ctlBot);
+  L.DomEvent.disableScrollPropagation(ctlTop); L.DomEvent.disableScrollPropagation(ctlBot);
+  ctlTop.addEventListener("click", function (e) { var b = e.target.closest(".chip"); if (b) setBase(b.dataset.base); });
+  var overlays = { reef: reef, routes: routesLayer, depths: depthsLayer };
+  ctlBot.addEventListener("click", function (e) {
+    var b = e.target.closest(".chip"); if (!b) return;
+    var l = overlays[b.dataset.ov];
+    if (map.hasLayer(l)) { map.removeLayer(l); b.classList.remove("on"); } else { l.addTo(map); b.classList.add("on"); }
+  });
+
+  // routes
+  var RC = { green:"#1f9d55", amber:"#e8a020", red:"#d22d2d" };
+  ROUTES.forEach(function (r) {
+    L.polyline(r.pts, { pane:"routesPane", color:"#ffffff", weight: 8, opacity: 0.85, interactive:false }).addTo(routesLayer);
+    var pl = L.polyline(r.pts, { pane:"routesPane", color: RC[r.grade], weight: 4, opacity: 0.95, dashArray: r.grade === "green" ? null : "9 7" }).addTo(routesLayer);
+    pl.bindPopup('<div class="popup"><b class="t">' + r.name + '</b><br>' + r.note + '</div>');
+  });
+  CUTS.forEach(function (c) {
+    L.marker([c.lat, c.lng], { pane:"depthsPane", interactive: true, icon: L.divIcon({ className: "", html: '<div class="cut ' + c.grade + '">' + c.label + '</div>', iconSize: null, iconAnchor: c.anc || [-6, 10] }) }).addTo(depthsLayer)
+      .bindPopup('<div class="popup"><b class="t">' + c.label + '</b><br>' + c.note + '</div>');
+  });
+
+  // spot markers
+  var markers = {};
+  function statusOf(s) { return s.rates[dirOf(windDeg)]; }
+  function popupHtml(s) {
+    var st = statusOf(s);
+    return '<div class="popup"><b class="t">' + s.n + ' · ' + s.name + '</b> <span class="badge ' + CLS[st] + '">' + (st === "Go" ? "Good" : st) + '</span>' +
+      '<div class="r"><span class="k">Anchor</span><span>' + s.anchorShort + '</span></div>' +
+      '<div class="r"><span class="k">Entry cut</span><span>' + s.cutDepth + '</span></div>' +
+      '<div class="r"><span class="k">Shelter</span><span>' + s.shelter + '</span></div>' +
+      '<div>' + s.accessNote + '</div>' +
+      '<div class="k">' + s.coord + '</div></div>';
+  }
+  SPOTS.forEach(function (s) {
+    var m = L.marker([s.lat, s.lng], { pane:"spotsPane", icon: L.divIcon({ className: "", html: "", iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(spotsLayer);
+    m.bindPopup(function () { return popupHtml(s); }, { maxWidth: 280, autoPanPaddingTopLeft: [10, 10], autoPanPaddingBottomRight: [10, 70] });
+    m.on("click", function () { selectSpot(s.id, false); });
+    markers[s.id] = m;
+    if (s.depthBadge) {
+      L.marker([s.lat, s.lng], { pane:"depthsPane", interactive: false, icon: L.divIcon({ className: "", html: '<div class="lbl" data-spot="' + s.id + '">' + s.depthBadge + '</div>', iconSize: null, iconAnchor: s.badgeAnchor || [-16, 8] }) }).addTo(depthsLayer);
+    }
+  });
+
+  function paintMarkers() {
+    var d = dirOf(windDeg);
+    SPOTS.forEach(function (s) {
+      var st = s.rates[d];
+      var el = markers[s.id].getElement(); if (!el) return;
+      // wind arrow: sits on the side the wind comes FROM, pointing downwind (towards the marker)
+      var a = (windDeg) * Math.PI / 180;
+      var dist = 24;
+      var ax = Math.sin(a) * dist, ay = -Math.cos(a) * dist;
+      var rot = windDeg + 180; // arrow points downwind
+      el.innerHTML = '<div class="mk ' + CLS[st] + (selected === s.id ? " sel" : "") + '"><div class="dot" style="background:' + COL[st] + '">' + s.n + '</div>' +
+        '<div style="position:absolute;left:' + (13 + ax) + 'px;top:' + (13 + ay) + 'px;transform:translate(-50%,-50%) rotate(' + rot + 'deg);">' +
+        '<svg width="14" height="18" viewBox="0 0 14 18"><path d="M7 18 L7 5 M2 9 L7 3 L12 9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M7 18 L7 5 M2 9 L7 3 L12 9" stroke="' + COL[st] + '" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div></div>';
+    });
+    document.querySelectorAll(".lbl[data-spot], .cut").forEach(function (l) {
+      var s = SPOTS.find(function (x) { return x.id === l.dataset.spot; });
+      if (!s) return;
+      l.className = "lbl " + CLS[s.rates[d]];
+    });
+  }
+
+  function updateDepthVisibility() {
+    var on = map.getZoom() >= 12;
+    document.querySelectorAll(".lbl[data-spot], .cut").forEach(function (l) { l.style.display = on ? "" : "none"; });
+  }
+  map.on("zoomend", updateDepthVisibility);
+
+  var selected = null;
+  function selectSpot(id, fly) {
+    selected = id;
+    var s = SPOTS.find(function (x) { return x.id === id; });
+    if (!s) return;
+    if (fly) { map.setView([s.lat, s.lng], Math.max(map.getZoom(), 14), { animate: true }); }
+    paintMarkers();
+  }
+  function flyToSpot(id) {
+    selectSpot(id, true);
+    markers[id].openPopup();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // area quick-jump
+  var AREAS = {
+    all: [[23.47, -76.86], [24.75, -75.70]],
+    eh: [[23.485, -75.815], [23.565, -75.715]],
+    rok: [[23.615, -75.95], [23.66, -75.905]],
+    cays: [[23.72, -76.86], [24.75, -76.04]]
+  };
+  document.getElementById("areas").addEventListener("click", function (e) {
+    var b = e.target.closest(".pill"); if (!b) return;
+    document.querySelectorAll("#areas .pill").forEach(function (p) { p.classList.toggle("on", p === b); });
+    map.fitBounds(AREAS[b.dataset.area], { padding: [16, 16] });
+  });
+
+  // ---------- compass ----------
+  var dial = document.getElementById("dial");
+  function drawDial() {
+    var C = 100, R = 78, h = "";
+    h += '<circle cx="100" cy="100" r="80" fill="#f4f6fa" stroke="#1A243F" stroke-width="2"/>';
+    for (var i = 0; i < 36; i++) {
+      var a = i * 10 * Math.PI / 180, r1 = i % 3 === 0 ? R - 9 : R - 4;
+      h += '<line x1="' + (C + r1 * Math.sin(a)) + '" y1="' + (C - r1 * Math.cos(a)) + '" x2="' + (C + R * Math.sin(a)) + '" y2="' + (C - R * Math.cos(a)) + '" stroke="#1A243F" stroke-width="' + (i % 9 === 0 ? 2.5 : 1) + '"/>';
+    }
+    DIRS.forEach(function (dd, i) {
+      var a = i * 45 * Math.PI / 180, rr = R - 21;
+      h += '<text x="' + (C + rr * Math.sin(a)) + '" y="' + (C - rr * Math.cos(a) + 4) + '" text-anchor="middle" font-size="' + (i % 2 ? 10 : 12) + '" font-weight="700" fill="#1A243F">' + dd + '</text>';
+    });
+    // arrow: tail on the FROM side, head pointing through the centre (downwind)
+    h += '<g transform="rotate(' + windDeg + ' 100 100)">';
+    h += '<line x1="100" y1="30" x2="100" y2="118" stroke="#d22d2d" stroke-width="6" stroke-linecap="round"/>';
+    h += '<polygon points="90,112 110,112 100,132" fill="#d22d2d"/>';
+    h += '<circle cx="100" cy="30" r="9" fill="#d22d2d" stroke="#fff" stroke-width="2"/>';
+    h += '</g>';
+    h += '<circle cx="100" cy="100" r="4" fill="#1A243F"/>';
+    dial.innerHTML = h;
+  }
+  function setFromPointer(e) {
+    var b = dial.getBoundingClientRect();
+    var x = e.clientX - (b.left + b.width / 2), y = e.clientY - (b.top + b.height / 2);
+    var a = Math.atan2(x, -y) * 180 / Math.PI; if (a < 0) a += 360;
+    activeDay = null;
+    setWind(Math.round(a));
+  }
+  var dragging = false;
+  dial.addEventListener("pointerdown", function (e) { dragging = true; try { dial.setPointerCapture(e.pointerId); } catch (x) {} setFromPointer(e); e.preventDefault(); });
+  dial.addEventListener("pointermove", function (e) { if (dragging) { setFromPointer(e); e.preventDefault(); } });
+  dial.addEventListener("pointerup", function () { dragging = false; });
+  dial.addEventListener("pointercancel", function () { dragging = false; });
+
+  function setWind(deg) { windDeg = ((deg % 360) + 360) % 360; render(); }
+
+  // day buttons
+  var daysEl = document.getElementById("days");
+  DAYS.forEach(function (dd, i) {
+    var b = document.createElement("button");
+    b.className = "day"; b.dataset.i = i;
+    b.innerHTML = dd.d + "<small>" + compass16(dd.deg) + " " + dd.kn + " kn</small>";
+    b.addEventListener("click", function () { activeDay = i; setWind(dd.deg); });
+    daysEl.appendChild(b);
+  });
+
+  function render() {
+    var d = dirOf(windDeg);
+    drawDial();
+    document.getElementById("roBig").textContent = compass16(windDeg) + " " + pad3(windDeg) + "°";
+    document.getElementById("roSub").textContent = activeDay !== null ? DAYS[activeDay].d + " · " + DAYS[activeDay].txt : "wind from";
+    document.querySelectorAll(".day").forEach(function (b) { b.classList.toggle("on", activeDay !== null && +b.dataset.i === activeDay); });
+    paintMarkers(); updateDepthVisibility();
+    // counts + spot pills
+    var cnt = { Go: 0, Marginal: 0, Avoid: 0 };
+    SPOTS.forEach(function (s) { cnt[s.rates[d]]++; });
+    document.getElementById("counts").innerHTML = '<span class="cnt go">Good ' + cnt.Go + '</span><span class="cnt marg">Marginal ' + cnt.Marginal + '</span><span class="cnt avoid">Avoid ' + cnt.Avoid + '</span>';
+    var order = SPOTS.slice().sort(function (a, b) { var k = { Go: 0, Marginal: 1, Avoid: 2 }; return k[a.rates[d]] - k[b.rates[d]]; });
+    document.getElementById("spotpills").innerHTML = order.map(function (s) { return '<button class="sp ' + CLS[s.rates[d]] + '" data-id="' + s.id + '">' + s.n + " " + s.short + "</button>"; }).join("");
+    // table
+    document.getElementById("tblTitle").textContent = "Anchorages · wind from " + compass16(windDeg) + " (" + pad3(windDeg) + "°)";
+    document.querySelector("#cmp tbody").innerHTML = order.map(function (s) {
+      var lab = s.rates[d] === "Go" ? "Good" : s.rates[d];
+      return '<tr class="spot" data-id="' + s.id + '"><td class="nm"><span><b>' + s.n + '</b> ' + s.name + '</span><span class="badge ' + CLS[s.rates[d]] + '">' + lab + '</span></td><td data-l="Anchor depth">' + s.anchor + '</td><td data-l="Entry cut &amp; access">' + s.cut + ' · ' + s.cutDepth + '<br><span class="note">' + s.access + ' · ' + s.accessNote + '</span></td><td data-l="Shelter">' + s.shelter + '</td><td data-l="Port of Entry / note">' + s.poe + '</td></tr>';
+    }).join("");
+  }
+  document.getElementById("spotpills").addEventListener("click", function (e) { var b = e.target.closest(".sp"); if (b) flyToSpot(b.dataset.id); });
+  document.querySelector("#cmp tbody").addEventListener("click", function (e) { var tr = e.target.closest("tr.spot"); if (tr) flyToSpot(tr.dataset.id); });
+
+  document.querySelector("#ruled tbody").innerHTML = RULED.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("");
+
+  // ---------- chart ----------
+  function drawChart() {
+    var W = Math.max(320, document.getElementById("chart").clientWidth || 360), H = 250;
+    var padL = 30, padR = 34, padT = 26, padB = 44;
+    var n = WX.length;
+    var x = function (i) { return padL + (W - padL - padR) * i / (n - 1); };
+    var yK = function (v) { return padT + (H - padT - padB) * (1 - v / 30); };
+    var yM = function (v) { return padT + (H - padT - padB) * (1 - v / 3); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '" style="display:block">';
+    [0, 10, 20, 30].forEach(function (v) { s += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yK(v) + '" y2="' + yK(v) + '" stroke="#e3e7ef"/><text x="' + (padL - 4) + '" y="' + (yK(v) + 3) + '" text-anchor="end" font-size="9" fill="#5b6478">' + v + '</text>'; });
+    [0, 1, 2, 3].forEach(function (v) { s += '<text x="' + (W - padR + 4) + '" y="' + (yM(v) + 3) + '" font-size="9" fill="#2b6cb0">' + v + '</text>'; });
+    // day separators + labels
+    WX.forEach(function (p, i) {
+      if (p.day) { s += '<line x1="' + x(i) + '" x2="' + x(i) + '" y1="' + padT + '" y2="' + (H - padB) + '" stroke="#c9d0dd" stroke-dasharray="3 3"/><text x="' + (x(i) + 3) + '" y="' + (H - padB + 13) + '" font-size="10" font-weight="700" fill="#1A243F">' + p.day + '</text>'; }
+      if (p.est) { s += '<text x="' + x(i) + '" y="' + (H - padB + 25) + '" text-anchor="middle" font-size="8.5" fill="#5b6478">' + p.utc + '</text><text x="' + x(i) + '" y="' + (H - padB + 35) + '" text-anchor="middle" font-size="8.5" fill="#5b6478">' + p.est + '</text>'; }
+    });
+    // swell area
+    var area = WX.map(function (p, i) { return x(i) + "," + yM(p.hs); }).join(" ");
+    s += '<polygon points="' + padL + ',' + yM(0) + ' ' + area + ' ' + x(n - 1) + ',' + yM(0) + '" fill="rgba(43,108,176,.18)"/>';
+    s += '<polyline points="' + area + '" fill="none" stroke="#2b6cb0" stroke-width="1.8"/>';
+    // gusts (light)
+    s += '<polyline points="' + WX.map(function (p, i) { return x(i) + "," + yK(p.eg); }).join(" ") + '" fill="none" stroke="#9aa6c3" stroke-width="1.2" stroke-dasharray="2 3"/>';
+    s += '<polyline points="' + WX.map(function (p, i) { return x(i) + "," + yK(p.gg); }).join(" ") + '" fill="none" stroke="#c3b08a" stroke-width="1.2" stroke-dasharray="2 3"/>';
+    // wind lines
+    s += '<polyline points="' + WX.map(function (p, i) { return x(i) + "," + yK(p.g); }).join(" ") + '" fill="none" stroke="#1A243F" stroke-width="2.2"/>';
+    s += '<polyline points="' + WX.map(function (p, i) { return x(i) + "," + yK(p.e); }).join(" ") + '" fill="none" stroke="#d97706" stroke-width="2.2"/>';
+    // direction arrows (ECMWF), drawn pointing downwind
+    WX.forEach(function (p, i) {
+      if (i % (W < 500 ? 2 : 1) !== 0) return;
+      s += '<g transform="translate(' + x(i) + ',12) rotate(' + (p.edeg + 180) + ')"><line x1="0" y1="-6" x2="0" y2="5" stroke="#d97706" stroke-width="1.6"/><polygon points="-3,2 3,2 0,7" fill="#d97706"/></g>';
+    });
+    s += '<text x="' + padL + '" y="10" font-size="9" fill="#5b6478">kn</text><text x="' + (W - padR + 4) + '" y="10" font-size="9" fill="#2b6cb0">m</text>';
+    s += '</svg>';
+    s += '<div class="legend" style="margin-top:4px"><span><i class="ln" style="border-color:#1A243F"></i>GFS wind</span><span><i class="ln" style="border-color:#d97706"></i>ECMWF IFS wind</span><span><i class="ln dash" style="border-color:#9aa6c3"></i>gusts</span><span><i class="sw" style="background:rgba(43,108,176,.3)"></i>Exuma Sound Hs</span><span style="color:#d97706">↓ IFS wind direction (arrows point downwind)</span></div>';
+    document.getElementById("chart").innerHTML = s;
+  }
+  document.getElementById("chartNote").textContent = "Great Exuma 23.55°N 75.80°W wind; waves in Exuma Sound 23.70°N 75.75°W. GFS and ECMWF IFS, 06 UTC 23 Dec 2026 runs (Open-Meteo). Times: UTC over EST.";
+  drawChart();
+  window.addEventListener("resize", function () { drawChart(); map.invalidateSize(); });
+
+  render();
+  map.fitBounds(AREAS.all, { padding: [16, 16] });
+  window.__exa = { map: map, setWind: setWind, overlays: overlays };
+})();
+</script>
+</body>
+</html>
