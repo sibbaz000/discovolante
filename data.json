@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-23T03:16:16Z",
+  "generatedUtc": "2026-12-23T03:38:41Z",
   "route": [
     {
       "name": "WP0",
@@ -87,29 +87,29 @@
     }
   ],
   "live": {
-    "lat": 20.403473,
-    "lon": -70.847805,
-    "positionText": "20°24.21'N 70°50.87'W",
-    "sogKn": 12.69,
-    "sogText": "12.7 kn",
-    "cogTrueDeg": 313.9,
-    "cogText": "314° (northwest)",
-    "twsKn": 19.8,
-    "twsText": "19.8 kn from the E (084°)",
-    "twdTrueDeg": 84.0,
-    "twdText": "084°",
-    "runNm": 3691.3,
-    "runText": "3,691.3 nm",
-    "dtgNm": 411,
-    "dtgText": "411 nm",
+    "lat": 20.449362,
+    "lon": -70.859638,
+    "positionText": "20°26.96'N 70°51.58'W",
+    "sogKn": 7.02,
+    "sogText": "7.0 kn",
+    "cogTrueDeg": 356.0,
+    "cogText": "356° (north)",
+    "twsKn": 13.8,
+    "twsText": "13.8 kn from the SE (130°)",
+    "twdTrueDeg": 129.9,
+    "twdText": "130°",
+    "runNm": 3694.1,
+    "runText": "3,694.1 nm",
+    "dtgNm": 410,
+    "dtgText": "410 nm",
     "nextWp": "S of Caicos Bank",
-    "dtwNm": 78,
-    "dtwText": "78 nm",
-    "dtwBrgDeg": 283,
+    "dtwNm": 77,
+    "dtwText": "77 nm",
+    "dtwBrgDeg": 282,
     "routeBasis": "briefing",
     "avgKn": 7.4,
     "avgText": "7.4 kn",
-    "recentAvgKn": 6.3,
+    "recentAvgKn": 6.4,
     "dailyAvgSpeeds": [
       {
         "day": 22,
@@ -290,24 +290,24 @@
     ],
     "etaSpeedKn": 6.9,
     "etaSpeedKind": "underway average",
-    "etaText": "ETA 25 Dec 2026 14:46 UTC. Estimate based on her underway average of 6.9 kn, not a schedule.",
+    "etaText": "ETA 25 Dec 2026 14:55 UTC. Estimate based on her underway average of 6.9 kn, not a schedule.",
     "etaShortText": "25 Dec",
-    "etaUtc": "2026-12-25T14:46:03Z",
-    "etaUtcLabel": "25 Dec 2026 14:46 UTC",
+    "etaUtc": "2026-12-25T14:55:16Z",
+    "etaUtcLabel": "25 Dec 2026 14:55 UTC",
     "dayCount": 21,
     "dayText": "Day 21",
-    "fetchedUtc": "2026-12-23T03:16:16Z",
-    "fetchedUtcLabel": "23 Dec 2026 03:16 UTC",
-    "dataUtc": "2026-12-23T03:16:18Z",
-    "dataUtcLabel": "23 Dec 2026 03:16 UTC",
-    "updatedText": "23 Dec 2026 03:16 UTC",
+    "fetchedUtc": "2026-12-23T03:38:41Z",
+    "fetchedUtcLabel": "23 Dec 2026 03:38 UTC",
+    "dataUtc": "2026-12-23T03:38:48Z",
+    "dataUtcLabel": "23 Dec 2026 03:38 UTC",
+    "updatedText": "23 Dec 2026 03:38 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-23T03:16:18Z",
+    "positionUtc": "2026-12-23T03:38:48Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 87.65,
+    "progressPct": 87.68,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "George Town, Exumas · about 3,392 nm"
@@ -3392,6 +3392,11 @@
       "t": "2026-12-23T03:16:18Z",
       "lat": 20.403473,
       "lon": -70.847805
+    },
+    {
+      "t": "2026-12-23T03:38:48Z",
+      "lat": 20.449362,
+      "lon": -70.859638
     }
   ],
   "rival": {
@@ -3768,7 +3773,7 @@
         "cogDeg": 0.0,
         "source": "satellite",
         "errorNm": 39.5,
-        "distNm": 555.2,
+        "distNm": 556.8,
         "brgDeg": 110
       },
       "approxGybes": [
@@ -7742,8 +7747,8 @@
           "signalk-ais"
         ]
       ],
-      "distNm": 368.5,
-      "brgDeg": 108
+      "distNm": 370.0,
+      "brgDeg": 109
     },
     {
       "id": "lovethesea",
@@ -8199,8 +8204,8 @@
           ]
         ]
       ],
-      "distNm": 725.2,
-      "brgDeg": 132,
+      "distNm": 727.6,
+      "brgDeg": 133,
       "arrived": true,
       "arrivalPort": "St. George's, Grenada",
       "arrivalUtc": "2026-12-17T14:37:00Z"
