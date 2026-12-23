@@ -1,16 +1,16 @@
 {
  "version": 2,
- "generatedUtc": "2026-12-23T15:05:53Z",
+ "generatedUtc": "2026-12-23T15:23:10Z",
  "bannerHours": 24,
  "confettiSeconds": 10,
  "departureUtc": "2026-12-02T08:30:00Z",
  "basis": {
   "totalNm": 3392.0,
   "note": "Progress = distance made good from La Palma / (made good + DTG); halfway = progress 50%. Total is the planned route length.",
-  "madeGoodNm": 2977.5,
-  "runNm": 3775.2,
-  "dtgNm": 347,
-  "progressPct": 89.56,
+  "madeGoodNm": 2979.0,
+  "runNm": 3777.0,
+  "dtgNm": 351,
+  "progressPct": 89.45,
   "speedKn": 7.1,
   "zoneRule": "Ship's clock stays on UTC+0 for the whole crossing. Nautical zone meridians (standard 15° zones from Greenwich: UTC-2 from 22.5°W, UTC-3 from 37.5°W, UTC-4 from 52.5°W, UTC-5 from 67.5°W) are geographic markers only; the clocks on board do not change."
  },
@@ -20,7 +20,7 @@
   "state": "running",
   "offSinceUtc": null,
   "offHours": null,
-  "lastSampleUtc": "2026-12-23T15:05:53Z",
+  "lastSampleUtc": "2026-12-23T15:23:10Z",
   "stale": false
  },
  "items": [
@@ -307,7 +307,7 @@
    "title": "1,000 nm to go",
    "short": "1,000 to go",
    "thresholdNm": 1000.0,
-   "progressPct": 71.0,
+   "progressPct": 70.88,
    "reached": true,
    "breakCount": 1,
    "breaks": [
@@ -334,7 +334,7 @@
    "zoneLabel": "UTC-4",
    "zoneOffset": -4,
    "west": 52.5,
-   "progressPct": 57.87,
+   "progressPct": 57.78,
    "reached": true,
    "breakCount": 1,
    "breaks": [
@@ -359,7 +359,7 @@
    "title": "1 week of pure sailing (no engine)",
    "short": "1 week no engine",
    "thresholdHours": 168.0,
-   "progressPct": 62.88,
+   "progressPct": 62.77,
    "reached": true,
    "breakCount": 1,
    "breaks": [
@@ -401,7 +401,7 @@
    "zoneLabel": "UTC-5",
    "zoneOffset": -5,
    "west": 67.5,
-   "progressPct": 81.82,
+   "progressPct": 81.68,
    "reached": true,
    "breakCount": 1,
    "breaks": [

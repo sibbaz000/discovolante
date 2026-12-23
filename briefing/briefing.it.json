@@ -1,31 +1,31 @@
 {
  "version": 1,
  "lang": "it",
- "fp": "06f5ed0e",
+ "fp": "1a3e637f",
  "doc": {
   "title": "Bollettino mattutino.",
   "header": "☀️ Bollettino mattutino — Mercoledì 23 dicembre 2026",
   "timeLine": "06:35 UTC",
   "updatedText": "Aggiornato 23 dic 2026 06:35 UTC",
-  "advisory": "Nulla oltre 25 kn di vento medio, 33 kn di raffica o 3 m di mare in nessuno dei due modelli lungo la Chicane di Martino o la E-B fino all'arrivo di venerdì mattina, sebbene NOAA segnali NE 20–25 kn nelle Bahamas centrali da venerdì e un rinforzo post-frontale (raffiche IFS fino a 29.5 kn) sabato. Solo consulenza: fanno sempre fede il comandante, il plotter di bordo e i bollettini ufficiali",
+  "advisory": "Nulla oltre 25 kn di vento medio, 33 kn di raffica o 3 m di mare in nessuno dei due modelli lungo la Chicane di Martino fino all'arrivo di venerdì mattina, sebbene NOAA segnali NE 20–25 kn nelle Bahamas centrali da venerdì e un rinforzo post-frontale (raffiche IFS fino a 29.5 kn) sabato. Solo consulenza: fanno sempre fede il comandante, il plotter di bordo e i bollettini ufficiali",
   "sections": [
    {
     "id": "decision",
     "title": "Decisione",
     "bullets": [
      "Restare sulla Chicane di Martino: 69 nm dritto a ovest (269°T) fino a S of Caicos Bank, poi acque più ridossate a nord delle Inagua e lungo il Crooked Island Passage, restando a sud della lunga onda atlantica da E.",
-     "Comfort di bordo: nulla oltre i limiti (25 kn di vento medio, 33 kn di raffica, 3 m di mare) su nessuna delle due rotte fino all'arrivo di venerdì mattina; arrivare prima di venerdì sera anticipa nettamente il rinforzo post-frontale da NE."
+     "Comfort di bordo: nulla oltre i limiti (25 kn di vento medio, 33 kn di raffica, 3 m di mare) sulla Chicane di Martino fino all'arrivo di venerdì mattina; arrivare prima di venerdì sera anticipa nettamente il rinforzo post-frontale da NE."
     ],
     "blocks": [
      {
       "type": "table",
       "style": "decision",
-      "caption": "Guida alle rotte · Chicane di Martino (prioritaria) vs E-B · da 20°43.1'N 070°58.3'W (06:23 UTC) · ETA a WP13 a 7.6 kn calibrati",
+      "caption": "Guida alle rotte · Chicane di Martino (unica rotta) · da 20°43.1'N 070°58.3'W (06:23 UTC) · ETA all'ancoraggio di Roker's Point a 7.6 kn calibrati",
       "head": [
        "Rotta",
        "Percorso",
-       "DTG a WP13",
-       "ETA WP13 (UTC)",
+       "DTG a Roker's Point",
+       "ETA Roker's Point (UTC)",
        "Vento / raffiche / Hs max (grezzi, fino all'arrivo)",
        "Verdetto"
       ],
@@ -38,15 +38,15 @@
           "red": false
          },
          {
-          "text": "W a sud di Caicos Bank → E e N di Little Inagua → N di Hogsty Reef → S di Crooked Island → N lungo Crooked Island Passage → N lungo il lato E di Long Island → NE di Cape Santa Maria → WP13",
+          "text": "W a sud di Caicos Bank → E e N di Little Inagua → N di Hogsty Reef → S di Crooked Island → N lungo Crooked Island Passage → N lungo il lato E di Long Island → NE di Cape Santa Maria → N di Great Exuma → ancoraggio di Roker's Point",
           "red": false
          },
          {
-          "text": "402 nm",
+          "text": "408 nm",
           "red": false
          },
          {
-          "text": "Ven 25 dic ~11:20 UTC",
+          "text": "Ven 25 dic ~12:05 UTC",
           "red": false
          },
          {
@@ -54,36 +54,7 @@
           "red": false
          },
          {
-          "text": "Prioritaria: 2 nm più corta, mare più calmo a ridosso delle Bahamas, arrivo venerdì mattina prima del rinforzo da NE",
-          "red": false
-         }
-        ]
-       },
-       {
-        "hl": false,
-        "cells": [
-         {
-          "text": "E-B (confronto)",
-          "red": false
-         },
-         {
-          "text": "NW diretta verso WP10 (24.5°N) → WP11 → WP12 → WP13 (WP9 ora a est della barca)",
-          "red": false
-         },
-         {
-          "text": "404 nm",
-          "red": false
-         },
-         {
-          "text": "Ven 25 dic ~11:35 UTC",
-          "red": false
-         },
-         {
-          "text": "17.8 kn / 22.2 kn / 2.1 m (1.5–2.1 m per tutta la tratta)",
-          "red": false
-         },
-         {
-          "text": "Solo confronto: stessa distanza, esposta a onda lunga atlantica da E di 1.7–2.1 m a nord di 23°N",
+          "text": "Unica rotta: mare più calmo a ridosso delle Bahamas, ancoraggio a Roker's Point venerdì mattina prima del rinforzo da NE",
           "red": false
          }
         ]
@@ -98,7 +69,7 @@
     "bullets": [
      "Posizione (Signal K, 06:23 UTC): 20°43.08'N 70°58.33'W (in avvicinamento a S of Caicos Bank, 69 nm per 269°T), COG 255°T, SOG 7.5 kn, TWS 9.3 kn da ENE (072°T).",
      "Percorrenza giornaliera (22 dic 06:08 UTC – 23 dic 06:23 UTC, 24.25 h): 151.4 nm navigate, 141.2 nm in linea retta alla media di 6.2 kn (3,713.9 nm registrate da La Palma).",
-     "DTG 402 nm a WP13 (408 nm a George Town) lungo la Chicane di Martino, in linea con il sito; ETA ven 25 dic ~11:20 UTC a 7.6 kn calibrati (ETA del sito ven 25 dic 16:10 UTC alla media in navigazione di 7.0 kn; sab 26 dic ~00:15 UTC alla media delle ultime 24 h di 6.2 kn), affidabilità media; la rotta di confronto E-B diretta a WP10 è 404 nm (ETA ven 25 dic ~11:35 UTC a 7.6 kn)."
+     "DTG 408 nm all'ancoraggio di Roker's Point, Great Exuma, lungo la Chicane di Martino; ETA ven 25 dic ~12:05 UTC a 7.6 kn calibrati (ven 25 dic ~16:40 UTC alla media in navigazione di 7.0 kn; sab 26 dic ~00:10 UTC alla media delle ultime 24 h di 6.2 kn), affidabilità media."
     ]
    },
    {
@@ -108,7 +79,7 @@
      "A bordo, ultime 12 h (22 dic 18:23 – 23 dic 06:23 UTC, 48 campioni): vento reale medio orario 11.2–18.9 kn (media 14.5 kn, max 24.3 kn alle 03 UTC), in rotazione antioraria da ESE (116°T) a NE (046–055°T intorno alle 23–00 UTC) poi di nuovo in rotazione oraria a E–SE (092–132°T) nelle prime ore; SOG media 6.9 kn (5.4–9.0 kn orari).",
      "Modelli vs barca, ultime 12 h: GFS +1.9 kn (modello 16.4 vs barca 14.5 kn, MAE 3.2) e +13.1° (099° vs 086°); ECMWF +0.8 kn (modello 15.3 vs barca 14.5 kn, MAE 2.3) e +3.8° (090° vs 086°). Sulle 24 h entrambi restano leggermente bassi (GFS −1.4 kn / +7.1°, ECMWF −1.8 kn / +10.2°), quindi fino a 24 h ciascun modello è corretto per il proprio bias di bordo 24 h (GFS +1.4 kn, ECMWF +1.8 kn) e per metà oltre (+0.7 / +0.9 kn), segnalando che nelle ultime 12 h entrambi i modelli erano 0.8–1.9 kn alti.",
      "Pagella ultime 24 h: la previsione aggiornata di ieri sera (GFS/IFS 12 UTC 22 dic, 18–24 kn calibrati da E–ESE nella notte) è risultata leggermente alta rispetto alle medie orarie di bordo di 11.2–18.9 kn (media 14.5 kn), mentre i groppi hanno toccato 24.3 kn alle 03 UTC proprio sul limite superiore della fascia.",
-     "Modelli: Open-Meteo GFS 00 UTC 23 dic ed ECMWF IFS 18 UTC 22 dic, con moto ondoso da GFS-Wave 00 UTC 23 dic ed ECMWF WAM 18 UTC 22 dic; probabilità calibrate di ≥15 kn: 100% oggi, ~75% stanotte, ~60% giovedì (IFS più sostenuto di GFS), ~20% giovedì notte lungo Long Island e sotto il 10% venerdì mattina a George Town."
+     "Modelli: Open-Meteo GFS 00 UTC 23 dic ed ECMWF IFS 18 UTC 22 dic, con moto ondoso da GFS-Wave 00 UTC 23 dic ed ECMWF WAM 18 UTC 22 dic; probabilità calibrate di ≥15 kn: 100% oggi, ~75% stanotte, ~60% giovedì (IFS più sostenuto di GFS), ~20% giovedì notte lungo Long Island e sotto il 10% venerdì mattina a Roker's Point."
     ],
     "blocks": [
      {
@@ -244,7 +215,7 @@
         "hl": false,
         "cells": [
          {
-          "text": "Ven 25 dic 07–12 (Cape Santa Maria → N di Great Exuma → WP13 → George Town)",
+          "text": "Ven 25 dic 07–12 (Cape Santa Maria → N di Great Exuma → ancoraggio di Roker's Point)",
           "red": false
          },
          {
@@ -303,7 +274,7 @@
        {
         "tone": "neutral",
         "when": "Ven 25 dic 07–12",
-        "text": "N di Great Exuma → WP13 (~11:20 UTC) → George Town; SE leggero 8–13 kn cal., mare ridossato 0.4–1.1 m"
+        "text": "N di Great Exuma → ancoraggio di Roker's Point (~12:05 UTC); SE leggero 8–13 kn cal., mare 0.4–1.1 m"
        }
       ]
      }
@@ -313,8 +284,8 @@
     "id": "beyond",
     "title": "Oltre le 72 h",
     "bullets": [
-     "Ven 25 dic 12–19 UTC (George Town): bonaccia pre-frontale dopo l'arrivo con SE–E leggero 1–8 kn grezzi (GFS 2.8–8.0 kn, IFS 0.8–7.2 kn) e mare ridossato 0.4 m al largo di Conch Cay Cut.",
-     "Notte ven 25 dic – dom 27 dic (George Town): il fronte freddo attraversa le Bahamas centrali venerdì sera, portando NE–E 15–22 kn grezzi (GFS picco 21.8 kn / raffiche 25.7 kn domenica mattina; IFS picco 20.3 kn / raffiche grezze 29.5 kn sabato) e mare 0.7–1.2 m al largo di George Town, in attenuazione lunedì 28 dic (GFS 1–16 kn, IFS 5–13 kn)."
+     "Ven 25 dic 12–19 UTC (Roker's Point): bonaccia pre-frontale dopo l'arrivo con SE–E leggero 1–8 kn grezzi (GFS 2.8–8.0 kn, IFS 0.8–7.2 kn); l'ancoraggio è aperto a nord, quindi è da attendersi un po' di onda lunga.",
+     "Notte ven 25 dic – dom 27 dic (Roker's Point): il fronte freddo attraversa le Bahamas centrali venerdì sera, portando NE–E 15–22 kn grezzi (GFS picco 21.8 kn / raffiche 25.7 kn domenica mattina; IFS picco 20.3 kn / raffiche grezze 29.5 kn sabato) e mare 0.7–1.2 m al largo della costa nord di Great Exuma; l'ancoraggio di Roker's Point è esposto all'onda da N–NE, quindi dopo il passaggio del fronte il comandante potrebbe preferire un ridosso più protetto. In attenuazione lunedì 28 dic (GFS 1–16 kn, IFS 5–13 kn)."
     ]
    },
    {
@@ -338,9 +309,8 @@
     "id": "routing",
     "title": "Rotta",
     "bullets": [
-     "Rotta prioritaria — Chicane di Martino (402 nm a WP13): S of Caicos Bank (~15:30 UTC mer) → E di Little Inagua (~00:00 UTC gio) → N di Little Inagua (~02:40 UTC gio) → N di Hogsty Reef (~09:40 UTC gio) → SW di Mira Por Vos (~15:00 UTC gio) → Crooked Island Passage (~19:20 UTC gio) → E di Long Island (~00:50–03:30 UTC ven) → NE di Cape Santa Maria (~07:20 UTC ven) → N di Great Exuma (~09:35 UTC ven) → WP13 (~11:20 UTC ven) → George Town.",
-     "Franchi e scarroccio: acque profonde su tutte le tratte della Chicane (fondale minimo ~1,860 m), ~10 nm da Hogsty Reef, ~4.6 nm da Mira Por Vos, ~2.5 nm dal bordo di Diana Bank nel Crooked Island Passage, ~4 nm da Long Island / Cape Santa Maria; nessun dato di prua/STW registrato a bordo per separare scarroccio e deriva da corrente.",
-     "Confronto E-B: 404 nm diretta verso WP10 (24.5°N) → WP11 → WP12 → WP13 (stessa distanza ora che WP9 è a est della barca), ma espone a onda lunga atlantica da E di 1.5–2.1 m per tutta la tratta contro 0.9–1.6 m sulla Chicane da stanotte in poi."
+     "Unica rotta — Chicane di Martino (408 nm all'ancoraggio di Roker's Point): S of Caicos Bank (~15:30 UTC mer) → E di Little Inagua (~00:00 UTC gio) → N di Little Inagua (~02:40 UTC gio) → N di Hogsty Reef (~09:40 UTC gio) → SW di Mira Por Vos (~15:00 UTC gio) → Crooked Island Passage (~19:20 UTC gio) → E di Long Island (~00:50–03:30 UTC ven) → NE di Cape Santa Maria (~07:20 UTC ven) → N di Great Exuma (~09:35 UTC ven) → SW fino all'ancoraggio di Roker's Point (~12:05 UTC ven), 23°38.50'N 075°55.57'W, ~6 m.",
+     "Franchi e scarroccio: acque profonde su tutte le tratte della Chicane (fondale minimo ~1,860 m), ~10 nm da Hogsty Reef, ~4.6 nm da Mira Por Vos, ~2.5 nm dal bordo di Diana Bank nel Crooked Island Passage, ~4 nm da Long Island / Cape Santa Maria; l'ultima tratta da N di Great Exuma corre a SW nel profondo Exuma Sound, ~0.3 nm da fondali inferiori a 5 m vicino all'ingresso, con fondale in calo graduale fino a ~6 m all'ancoraggio (GEBCO 2020) — non avvicinarsi da nord, dove c'è una secca al largo della punta NW; nessun dato di prua/STW registrato a bordo per separare scarroccio e deriva da corrente."
     ]
    }
   ]
