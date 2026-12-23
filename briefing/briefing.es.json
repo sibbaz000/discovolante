@@ -1,32 +1,32 @@
 {
  "version": 1,
  "lang": "es",
- "fp": "646e3739",
+ "fp": "06f5ed0e",
  "doc": {
-  "title": "Parte vespertino.",
-  "header": "🌙 Parte vespertino — Martes 22 de diciembre de 2026",
-  "timeLine": "18:55 UTC",
-  "updatedText": "Actualizado 22 dic 2026 18:55 UTC",
-  "advisory": "Nada por encima de 25 kn sostenidos, 33 kn de racha ni 3 m de mar en ninguno de los dos modelos a lo largo de la Chicane de Martino modificada o E-B hasta la llegada del viernes, aunque NOAA señala NE 20–25 kn en las Bahamas centrales desde el viernes y un refuerzo posfrontal (rachas IFS de 26–30 kn) la noche del viernes al sábado. Solo orientativo: prevalecen siempre el criterio del patrón, el plotter de a bordo y los partes oficiales",
+  "title": "Parte matutino.",
+  "header": "☀️ Parte matutino — Miércoles 23 de diciembre de 2026",
+  "timeLine": "06:35 UTC",
+  "updatedText": "Actualizado 23 dic 2026 06:35 UTC",
+  "advisory": "Nada por encima de 25 kn sostenidos, 33 kn de racha o 3 m de mar en ninguno de los dos modelos a lo largo de la Chicane de Martino ni de E-B hasta la llegada del viernes por la mañana, aunque NOAA advierte de NE 20–25 kn en las Bahamas centrales desde el viernes y una subida postfrontal (rachas IFS hasta 29.5 kn) el sábado. Solo orientativo: prevalecen siempre el patrón, el plotter de a bordo y los partes oficiales",
   "sections": [
    {
     "id": "decision",
     "title": "Decisión",
     "bullets": [
-     "Mantener la Chicane de Martino modificada: el barco ya navega hacia el oeste (COG 299°T) rumbo a S of Caicos Bank (demora 288°T, 116 nm).",
-     "Confort: nada por encima de los límites (25 kn sostenidos, 33 kn de racha, 3 m de mar) en ninguna de las dos rutas hasta la llegada; la Chicane se mantiene al sur de 23.8°N, fuera de la zona NOAA de 20–30 kn / 2.5 m+ al norte de 23–24°N."
+     "Mantener la Chicane de Martino: 69 nm rumbo oeste franco (269°T) hasta S of Caicos Bank, y después aguas más abrigadas al norte de las Inagua y por el Crooked Island Passage, quedando al sur del mar de fondo atlántico del E.",
+     "Confort: nada por encima de los límites (25 kn sostenidos, 33 kn de racha, 3 m de mar) en ninguna de las dos derrotas hasta la llegada el viernes por la mañana; llegar antes del viernes por la tarde evita limpiamente la subida postfrontal del NE."
     ],
     "blocks": [
      {
       "type": "table",
       "style": "decision",
-      "caption": "Guía de rutas · Chicane de Martino (prioritaria, modificada 22 dic ~21:15 UTC) vs E-B · desde 20°07.2'N 070°14.5'W (21:40 UTC) · ETA en WP13 a 7.6 kn calibrados",
+      "caption": "Guía de derrotas · Chicane de Martino (prioritaria) vs E-B · desde 20°43.1'N 070°58.3'W (06:23 UTC) · ETA a WP13 a 7.6 kn calibrados",
       "head": [
-       "Ruta",
+       "Derrota",
        "Recorrido",
        "DTG a WP13",
        "ETA WP13 (UTC)",
-       "Viento / rachas / Hs máx. (brutos, hasta la llegada)",
+       "Viento / rachas / Hs máx. (brutos, hasta llegada)",
        "Veredicto"
       ],
       "rows": [
@@ -38,23 +38,23 @@
           "red": false
          },
          {
-          "text": "W al sur de Caicos Bank → N de las Inagua y de Hogsty Reef → S de Crooked Island → N por Crooked Island Passage → N por el lado E de Long Island → NE de Cape Santa Maria → WP13",
+          "text": "W al sur de Caicos Bank → E y N de Little Inagua → N de Hogsty Reef → S de Crooked Island → N por Crooked Island Passage → N por el lado E de Long Island → NE de Cape Santa Maria → WP13",
           "red": false
          },
          {
-          "text": "449 nm",
+          "text": "402 nm",
           "red": false
          },
          {
-          "text": "Vie 25 dic ~08:45 UTC",
+          "text": "Vie 25 dic ~11:20 UTC",
           "red": false
          },
          {
-          "text": "20.6 kn / 24.1 kn / 1.8 m",
+          "text": "19.4 kn / 24.5 kn / 2.2 m (1.1–1.6 m desde esta noche)",
           "red": false
          },
          {
-          "text": "Prioritaria: ~92 nm (~12 h) más corta, mar más suave, llegada el viernes por la mañana",
+          "text": "Prioritaria: 2 nm más corta, mar más suave al abrigo de las Bahamas, llegada viernes mañana antes del refuerzo del NE",
           "red": false
          }
         ]
@@ -63,27 +63,27 @@
         "hl": false,
         "cells": [
          {
-          "text": "E-B (comparativa)",
+          "text": "E-B (comparación)",
           "red": false
          },
          {
-          "text": "N hacia WP9 → WP10 → WP11 → WP12 → WP13",
+          "text": "NW directa a WP10 (24.5°N) → WP11 → WP12 → WP13 (WP9 ya al este del barco)",
           "red": false
          },
          {
-          "text": "541 nm",
+          "text": "404 nm",
           "red": false
          },
          {
-          "text": "Vie 25 dic ~20:45 UTC",
+          "text": "Vie 25 dic ~11:35 UTC",
           "red": false
          },
          {
-          "text": "19.0 kn / 25.5 kn / 2.3 m",
+          "text": "17.8 kn / 22.2 kn / 2.1 m (1.5–2.1 m en todo el tramo)",
           "red": false
          },
          {
-          "text": "Solo comparativa: más larga, mar de 1.7–2.3 m, llegada el viernes por la tarde-noche al aumentar el refuerzo del NE",
+          "text": "Solo comparación: misma distancia, expuesta a mar de fondo atlántico del E de 1.7–2.1 m al norte de 23°N",
           "red": false
          }
         ]
@@ -96,25 +96,25 @@
     "id": "position",
     "title": "Posición",
     "bullets": [
-     "Posición (Signal K, 21:40 UTC): 20°07.16'N 070°14.54'W (frente a Puerto Plata, rumbo oeste por la Chicane de Martino modificada, COG 299°T), SOG 5.1 kn, TWS 11.1 kn del ENE (069°T). Puesta de sol esta tarde en el barco: ~22:06 UTC.",
-     "Singladura (21 dic 21:37 UTC a 22 dic 21:40 UTC, 24.1 h): 152.7 nm navegadas, 147.4 nm en línea recta a 6.3 kn de media (18.0 nm en las 3.1 h desde el parte de las 18:55 UTC a 5.8 kn, al amainar el viento).",
-     "DTG 449 nm a WP13 (455 nm a George Town) por la Chicane de Martino (ruta prioritaria: S of Caicos Bank → N de las Inagua → S de Crooked Island → E de Long Island → WP13), coincidente con la web; ETA vie 25 dic ~08:45 UTC a 7.6 kn calibrados (ETA de la web vie 25 dic 14:06 UTC a la media en navegación de 7.0 kn; ~20:20 UTC a la media de las últimas 24 h de 6.3 kn), confianza media; la comparativa E-B es de 541 nm (ETA vie 25 dic ~20:45 UTC a 7.6 kn), 92 nm / ~12 h más larga."
+     "Posición (Signal K, 06:23 UTC): 20°43.08'N 70°58.33'W (aproximándose a S of Caicos Bank, 69 nm al 269°T), COG 255°T, SOG 7.5 kn, TWS 9.3 kn del ENE (072°T).",
+     "Singladura diaria (22 dic 06:08 UTC – 23 dic 06:23 UTC, 24.25 h): 151.4 nm navegadas, 141.2 nm en línea recta a 6.2 kn de media (3,713.9 nm registradas desde La Palma).",
+     "DTG 402 nm a WP13 (408 nm a George Town) por la Chicane de Martino, coincidente con la web; ETA vie 25 dic ~11:20 UTC a 7.6 kn calibrados (ETA web vie 25 dic 16:10 UTC a 7.0 kn de media en navegación; sáb 26 dic ~00:15 UTC a la media de las últimas 24 h de 6.2 kn), confianza media; la comparación E-B directa a WP10 son 404 nm (ETA vie 25 dic ~11:35 UTC a 7.6 kn)."
     ]
    },
    {
     "id": "next72",
     "title": "Próximas 72 h",
     "bullets": [
-     "A bordo, últimas 12 h (22 dic 09:40 a 21:40 UTC, 48 muestras): viento real medio horario de 10.2–19.4 kn (media 14.1 kn, máx. 22.2 kn a las 09 UTC), rolando a izquierdas de SE (131–154°T) hacia el mediodía a E–ENE (069–103°T) esta tarde frente a Puerto Plata; el viento amainó a 9.3–12.1 kn desde las 19 UTC; SOG media 6.2 kn (5.1–7.2 kn horaria).",
-     "Modelos vs barco, últimas 12 h: GFS −1.6 kn (modelo 12.5 vs barco 14.1 kn, MAE 4.3) y +5.1° (124° vs 119°); ECMWF −3.0 kn (modelo 11.1 vs barco 14.1 kn, MAE 4.2) y +12.8° más al sur (132° vs 119°); en 24 h GFS −3.9 kn / +4.7° y ECMWF −3.4 kn / +15.5°, por lo que hasta 24 h se corrige cada modelo con su sesgo de a bordo en 24 h (GFS +3.9 kn, ECMWF +3.4 kn) y la mitad más allá (+2.0 / +1.7 kn). Desde las 19 UTC el barco (9–12 kn) ha marcado menos que ambos modelos 12 UTC (GFS 15.6–16.4 kn, IFS 11.7–14.0 kn), así que los valores calibrados de esta noche pueden quedar altos.",
-     "Desde la emisión de las 18:55 UTC: la previsión calibrada de esa emisión (14–23 kn del E–ENE esta noche) se cumplió hasta las 18 UTC (media horaria 16.2 kn); después el viento amainó a 9–12 kn del E–ENE desde las 19 UTC al caer el barco al oeste, 3–5 kn por debajo de los nuevos modelos 12 UTC.",
-     "Modelos: Open-Meteo GFS 12 UTC 22 dic y ECMWF IFS 12 UTC 22 dic, con oleaje de GFS-Wave 12 UTC 22 dic y ECMWF WAM 12 UTC 22 dic; las probabilidades calibradas de ≥15 kn son del 80–100% desde esta noche hasta el miércoles, 60–90% la noche del miércoles al jueves, 25–75% la noche del jueves a lo largo de Long Island al rolar el viento a SE y amainar, y menos del 10% el viernes por la mañana en George Town."
+     "A bordo, últimas 12 h (22 dic 18:23 – 23 dic 06:23 UTC, 48 muestras): viento real medio horario 11.2–18.9 kn (media 14.5 kn, máx. 24.3 kn a las 03 UTC), rolando a levógiro del ESE (116°T) al NE (046–055°T hacia las 23–00 UTC) y volviendo a rolar a E–SE (092–132°T) de madrugada; SOG media 6.9 kn (5.4–9.0 kn horarios).",
+     "Modelos vs barco, últimas 12 h: GFS +1.9 kn (modelo 16.4 vs barco 14.5 kn, MAE 3.2) y +13.1° (099° vs 086°); ECMWF +0.8 kn (modelo 15.3 vs barco 14.5 kn, MAE 2.3) y +3.8° (090° vs 086°). En 24 h ambos siguen leyendo algo bajos (GFS −1.4 kn / +7.1°, ECMWF −1.8 kn / +10.2°), así que hasta 24 h cada modelo se corrige por su sesgo a bordo de 24 h (GFS +1.4 kn, ECMWF +1.8 kn) y la mitad más allá (+0.7 / +0.9 kn), advirtiendo que en las últimas 12 h ambos modelos leyeron 0.8–1.9 kn altos.",
+     "Balance últimas 24 h: el parte actualizado de ayer tarde (GFS/IFS 12 UTC 22 dic, 18–24 kn calibrados del E–ESE por la noche) quedó algo alto frente a las medias horarias de 11.2–18.9 kn registradas a bordo (media 14.5 kn), aunque los chubascos alcanzaron 24.3 kn a las 03 UTC justo en el techo del rango.",
+     "Modelos: Open-Meteo GFS 00 UTC 23 dic y ECMWF IFS 18 UTC 22 dic, con oleaje de GFS-Wave 00 UTC 23 dic y ECMWF WAM 18 UTC 22 dic; probabilidad calibrada de ≥15 kn: 100% hoy, ~75% esta noche, ~60% el jueves (IFS más fuerte que GFS), ~20% la noche del jueves a lo largo de Long Island y menos del 10% el viernes por la mañana en George Town."
     ],
     "blocks": [
      {
       "type": "table",
       "style": "data",
-      "caption": "A lo largo de la Chicane de Martino modificada por periodo · GFS / IFS 12 UTC 22 dic, GFS-Wave / WAM 12 UTC 22 dic · calibrado = bruto + sesgo de a bordo 24 h (GFS +3.9 / IFS +3.4 kn hasta 24 h, la mitad más allá)",
+      "caption": "A lo largo de la Chicane de Martino por periodos · GFS 00 UTC 23 dic / IFS 18 UTC 22 dic, GFS-Wave 00 UTC / WAM 18 UTC · calibrado = bruto + sesgo a bordo 24 h (GFS +1.4 / IFS +1.8 kn hasta 24 h, mitad más allá)",
       "head": [
        "Periodo (UTC)",
        "Viento GFS / IFS (bruto)",
@@ -128,56 +128,27 @@
         "hl": true,
         "cells": [
          {
-          "text": "Noche mar 22 22–07 (frente a Puerto Plata → S of Caicos Bank)",
-          "red": false
-         },
-         {
-          "text": "15.8–19.6 / 14.2–17.1 kn",
-          "red": false
-         },
-         {
-          "text": "18–24 kn",
-          "red": false
-         },
-         {
-          "text": "20 / 22 kn",
-          "red": false
-         },
-         {
-          "text": "1.3–1.8 / 1.4–1.8 m",
-          "red": false
-         },
-         {
-          "text": "80–100%",
-          "red": false
-         }
-        ]
-       },
-       {
-        "hl": false,
-        "cells": [
-         {
           "text": "Mié 23 dic 07–19 (S of Caicos Bank → E de Little Inagua)",
           "red": false
          },
          {
-          "text": "15.8–20.6 / 11.9–17.6 kn",
+          "text": "16.7–18.9 / 13.5–17.2 kn",
           "red": false
          },
          {
-          "text": "15–24 kn",
+          "text": "15–20 kn",
           "red": false
          },
          {
-          "text": "21 / 23 kn",
+          "text": "22 / 25 kn",
           "red": false
          },
          {
-          "text": "1.2–1.5 / 1.4–1.6 m",
+          "text": "1.3–1.8 / 1.4–2.1 m",
           "red": false
          },
          {
-          "text": "80–100%",
+          "text": "100%",
           "red": false
          }
         ]
@@ -190,23 +161,23 @@
           "red": false
          },
          {
-          "text": "13.3–17.7 / 11.9–18.3 kn",
+          "text": "13.8–18.0 / 10.3–16.4 kn",
           "red": false
          },
          {
-          "text": "15–21 kn",
+          "text": "12–19 kn",
           "red": false
          },
          {
-          "text": "21 / 24 kn",
+          "text": "22 / 22 kn",
           "red": false
          },
          {
-          "text": "1.1–1.2 / 1.3–1.5 m",
+          "text": "1.2–1.4 / 1.3–1.5 m",
           "red": false
          },
          {
-          "text": "85–100%",
+          "text": "75–80%",
           "red": false
          }
         ]
@@ -219,23 +190,23 @@
           "red": false
          },
          {
-          "text": "12.9–15.3 / 14.9–17.1 kn",
+          "text": "9.5–14.3 / 14.9–17.0 kn",
           "red": false
          },
          {
-          "text": "15–19 kn",
+          "text": "10–18 kn",
           "red": false
          },
          {
-          "text": "18 / 23 kn",
+          "text": "16 / 23 kn",
           "red": false
          },
          {
-          "text": "0.9–1.3 / 1.2–1.5 m",
+          "text": "0.9–1.4 / 1.1–1.5 m",
           "red": false
          },
          {
-          "text": "90–100%",
+          "text": "55–60%",
           "red": false
          }
         ]
@@ -244,19 +215,19 @@
         "hl": false,
         "cells": [
          {
-          "text": "Noche jue 24 19–07 (N por el lado E de Long Island → Cape Santa Maria → Exuma)",
+          "text": "Noche jue 24 19–07 (N por el lado E de Long Island → NE de Cape Santa Maria)",
           "red": false
          },
          {
-          "text": "9.8–15.0 / 8.4–15.0 kn",
+          "text": "10.4–14.8 / 11.4–14.9 kn",
           "red": false
          },
          {
-          "text": "10–17 kn",
+          "text": "11–16 kn",
           "red": false
          },
          {
-          "text": "19 / 20 kn",
+          "text": "18 / 19 kn",
           "red": false
          },
          {
@@ -264,7 +235,7 @@
           "red": false
          },
          {
-          "text": "25–75%",
+          "text": "15–25%",
           "red": false
          }
         ]
@@ -273,23 +244,23 @@
         "hl": false,
         "cells": [
          {
-          "text": "Vie 25 dic 07–09 (WP13 → George Town)",
+          "text": "Vie 25 dic 07–12 (Cape Santa Maria → N de Great Exuma → WP13 → George Town)",
           "red": false
          },
          {
-          "text": "8.4–9.8 / 7.9–8.5 kn",
+          "text": "7.8–10.4 / 7.2–11.6 kn",
           "red": false
          },
          {
-          "text": "10–12 kn",
+          "text": "8–13 kn",
           "red": false
          },
          {
-          "text": "12 / 12 kn",
+          "text": "12 / 16 kn",
           "red": false
          },
          {
-          "text": "0.4–1.0 / 0.9 m",
+          "text": "0.4–1.1 / 0.9 m",
           "red": false
          },
          {
@@ -302,37 +273,37 @@
      },
      {
       "type": "callout",
-      "lead": "A bordo el viento ha amainado a 9–12 kn del E–ENE desde las 19 UTC, por debajo de los modelos 12 UTC (GFS 16 kn, IFS 12–14 kn), mientras que en las últimas 12 h los modelos quedaron de media 1.6–3.0 kn bajos.",
-      "text": "Hacia el oeste al sur de Caicos Bank y al norte de las Inagua el viento es del E–ESE, así que se espera un largo abierto con 14–20 kn brutos (18–24 kn calibrados; rachas brutas de 22–23 kn, contar con 25–27 kn en chubascos) y mar de 1.2–1.8 m; el jueves más estable del E–ESE 15–19 kn calibrados por Crooked Island Passage, luego SE 10–17 kn a lo largo de Long Island la noche del jueves antes de una llegada con viento flojo el viernes por la mañana — confianza media esta noche–mié, media-alta jue."
+      "lead": "A bordo el viento ha oscilado entre 11 y 19 kn horarios (chubascos de hasta 24.3 kn a las 03 UTC) y marca 9.3 kn del ENE a las 06:23 UTC, mientras que las salidas GFS 00 UTC / IFS 18 UTC han leído 0.8–1.9 kn altas en las últimas 12 h.",
+      "text": "Se esperan hoy E–ESE 15–20 kn calibrados al sur de Caicos Bank (contar con 24–26 kn en chubascos pasajeros) con mar bajando de 1.8–2.1 m a 1.2–1.5 m esta noche al norte de las Inagua. Los modelos discrepan el jueves por Crooked Island Passage (IFS mantiene 15–17 kn brutos, GFS afloja a 10–14 kn), y coinciden después en un SE más flojo de 11–16 kn la noche del jueves a lo largo de Long Island y una llegada tranquila con 8–13 kn el viernes por la mañana — confianza media-alta hoy, media el jueves."
      },
      {
       "type": "timeline",
-      "caption": "Cronología a lo largo de la Chicane de Martino modificada (UTC, a 7.6 kn)",
+      "caption": "Calendario a lo largo de la Chicane de Martino (UTC, a 7.6 kn)",
       "steps": [
        {
         "tone": "lime",
-        "when": "Noche mar 22–mié 23",
-        "text": "W al sur de Caicos Bank; E–ESE 14–20 kn brutos (cal. 18–24 kn), mar 1.3–1.8 m"
+        "when": "Mié 23 dic 07–19",
+        "text": "W al sur de Caicos Bank (~15:30 UTC) hacia E de Little Inagua; E–ESE 15–20 kn cal., mar 1.3–2.1 m bajando"
        },
        {
         "tone": "lime",
-        "when": "Mié 23 día–noche",
-        "text": "E y luego N de Little Inagua, W al norte de Hogsty Reef; E–ESE 15–24 kn cal., mar 1.1–1.6 m"
+        "when": "Noche mié 23 19–07",
+        "text": "Rodeando E y N de Little Inagua (~00:00–02:40 UTC jue), W al norte de Hogsty Reef; E–ESE 12–19 kn cal., mar 1.2–1.5 m"
        },
        {
         "tone": "lime",
         "when": "Jue 24 dic 07–19",
-        "text": "S de Crooked Island / Mira Por Vos, N por Crooked Island Passage; E–ESE 15–19 kn cal., mar 0.9–1.5 m"
+        "text": "S de Crooked Island / Mira Por Vos (~15:00 UTC), N hacia Crooked Island Passage (~19:20 UTC); E–ESE 10–18 kn cal., mar 0.9–1.5 m"
        },
        {
         "tone": "neutral",
-        "when": "Noche jue 24–vie 25",
-        "text": "N por el lado E de Long Island, rodeando Cape Santa Maria; SE 10–17 kn cal., amainando, mar 0.9–1.6 m"
+        "when": "Noche jue 24 19–07",
+        "text": "N por el lado E de Long Island hacia Cape Santa Maria (~07:20 UTC vie); SE 11–16 kn cal., mar 0.9–1.6 m"
        },
        {
         "tone": "neutral",
-        "when": "Vie 25 dic mañana",
-        "text": "WP13 → George Town ~08:45 UTC; SE flojo 8–10 kn brutos, luego el refuerzo del NE aumenta el viernes por la tarde-noche y el sábado"
+        "when": "Vie 25 dic 07–12",
+        "text": "N de Great Exuma → WP13 (~11:20 UTC) → George Town; SE flojo 8–13 kn cal., mar abrigada 0.4–1.1 m"
        }
       ]
      }
@@ -342,34 +313,34 @@
     "id": "beyond",
     "title": "Más allá de 72 h",
     "bullets": [
-     "Vie 25 dic 09–19 UTC (George Town): tras la llegada el viento sigue flojo del SE–E 6–10 kn brutos (GFS 6.7–9.2 kn, IFS 3.4–8.5 kn) en la calma prefrontal, con mar abrigado de 0.4–0.5 m frente a Conch Cay Cut; el GFS rola a NE ~18 UTC, el IFS más tarde.",
-     "Vie 25 dic 19 UTC – sáb 26 dic 12 UTC (George Town): posfrontal del NE–ENE 13–16 kn brutos (GFS) / 13–21 kn (IFS, rachas brutas de 26–30 kn el sábado por la mañana) al cruzar el frente frío las Bahamas centrales; NOAA OFFNT5 indica NE 20–25 kn el viernes y la noche del viernes. Llegar el viernes por la mañana se adelanta al refuerzo."
+     "Vie 25 dic 12–19 UTC (George Town): calma prefontal tras la llegada con SE–E flojo de 1–8 kn brutos (GFS 2.8–8.0 kn, IFS 0.8–7.2 kn) y mar abrigada de 0.4 m frente a Conch Cay Cut.",
+     "Noche vie 25 dic – dom 27 dic (George Town): el frente frío cruza las Bahamas centrales el viernes por la tarde, trayendo NE–E 15–22 kn brutos (GFS pico 21.8 kn / rachas 25.7 kn el domingo por la mañana; IFS pico 20.3 kn / rachas brutas 29.5 kn el sábado) y mar de 0.7–1.2 m frente a George Town, amainando el lunes 28 dic (GFS 1–16 kn, IFS 5–13 kn)."
     ]
    },
    {
     "id": "official",
     "title": "Partes oficiales",
     "bullets": [
-     "NOAA NHC High Seas Forecast (HSFAT2, 22:30 UTC 22 dic): a 24 h (18 UTC mié) NE–E 20–30 kn y mar de 2.5–4.5 m al norte de 31°N 045°W – 31°N 082°W – 24°N 072°W – 23°N 057°W; a 48 h (18 UTC jue) esa zona se extiende al sur hasta 20°N 065°W en el este pero queda al norte de la nueva ruta, que discurre entre 20.7–23.8°N al oeste de 72°W (en el resto ≤20 kn).",
-     "NOAA NHC Offshore Waters (OFFNT5, 19:39 UTC 22 dic): al S de 22°N W de 70°W (AMZ085) esta noche E 15–20 kn, mar de fondo del NE de 1.8–2.4 m, mié E–SE 10–15 kn, noche del mié–noche del jue E–SE 15–20 kn, 1.2–2.4 m; Bahamas East 22–25°N (AMZ081) E–SE 15–20 kn desde esta noche hasta la noche del jueves, 1.8–3.0 m, vie E 10–15 kn, vie noche NE–E 15–20 kn; Bahamas centrales (AMZ080) jue–noche del jue SE 10–15 kn, 1.2–2.1 m, vie y vie noche NE 20–25 kn, 1.8–2.7 m.",
-     "NHC Tropical Weather Outlook: fuera de la temporada de huracanes, no se espera formación de ciclones tropicales."
+     "NOAA NHC High Seas Forecast (HSFAT2, 04:30 UTC 23 dic): a 24 h (00 UTC jue) E–SE 20–25 kn y mar 2.5–4.0 m al norte de 23°N 060°W – 26°N 077°W; a 48 h (00 UTC vie) E–SE 20–30 kn y 3.0–4.5 m al norte de 20°N 064°W – 27°N 069°W – 28°N 080°W; la Chicane de Martino queda al oeste y al sur de ambas zonas (resto ≤20 kn, <2.5 m).",
+     "NOAA NHC Offshore Waters (OFFNT5, 03:07 UTC 23 dic): S de 22°N W de 70°W (AMZ085) E 15–20 kn S de 21°N / E–SE 10–15 kn N de 21°N hoy, E 15–20 kn noche mié–noche jue (mar 1.2–2.4 m); Bahamas Este 22–25°N (AMZ081) E–SE 15–20 kn noche mié–noche jue (1.8–3.0 m), vie E 10–15 kn; Bahamas centrales (AMZ080) SE 10–15 kn jue–noche jue (1.2–2.1 m), luego NE 20–25 kn vie y noche vie (1.8–2.7 m).",
+     "NHC Tropical Weather Outlook: fuera de temporada de huracanes, no se prevé formación de ciclones tropicales."
     ]
    },
    {
     "id": "power",
     "title": "Energía",
     "bullets": [
-     "Banco de servicio (VRM 763016, 21:40 UTC): House Right SOC 98.4%, 25.94 V, −7.6 A (House Left 98.3%, 25.97 V, −7.4 A; sin contar el monitor Centaur al 0% / 0 Ah); MPPT (instancia 279) 5 W al anochecer (0.42 kWh hoy / pico 315 W, 1.46 kWh ayer), generador/entrada AC desconectada (0 W), cargas AC ~102 W (VE.Bus invirtiendo, −5.4 A).",
-     "Estado y noche: sin alarmas activas ni errores VE.Bus / MPPT; el banco empieza la noche a ~98% y se mantiene holgadamente por encima del 40% durante la noche; el MPPT 100/30 (instancia 278) sigue sin señal desde el 19 nov."
+     "Banco de servicios (VRM 763016, 06:25 UTC): House Right (inst 279) SOC 83.8%, 25.31 V, −7.1 A (House Left, inst 289: 81.2%, 25.33 V, −7.7 A; ignorando el monitor Centaur, inst 288); MPPT 100/50 (inst 279) 0 W antes del amanecer (0.00 kWh hoy hasta ahora, 0.42 kWh ayer), generador/entrada AC desconectado (0 W), consumos AC 79 W (VE.Bus en inversor, −4.1 A).",
+     "Estado: sin alarmas activas ni errores VE.Bus / MPPT; el banco mantiene 81–84% acercándose al amanecer (~11:30 UTC) con amplio margen; el MPPT 100/30 (inst 278) sigue sin reportar desde el 19 nov."
     ]
    },
    {
     "id": "routing",
     "title": "Derrota",
     "bullets": [
-     "Ruta prioritaria — Chicane de Martino modificada (449 nm a WP13): S of Caicos Bank (~12:50 UTC mié) → E de Little Inagua (~21:25 UTC mié) → N de Little Inagua (~00:05 UTC jue) → N de Hogsty Reef (~07:05 UTC jue) → SW de Mira Por Vos (~12:20 UTC jue) → Crooked Island Passage (~16:40 UTC jue) → E de Long Island (~22:15 UTC jue) → NE de Cape Santa Maria (~04:40 UTC vie) → N de Great Exuma → WP13 (~08:45 UTC vie) → George Town.",
-     "Resguardos en los nuevos tramos (comprobados con tierra y sondas de carta): aguas profundas en todo el recorrido (punto menos profundo ~1,860 m), ~10 nm de Hogsty Reef, ~4.6 nm de Mira Por Vos, ~2.5 nm del borde de Diana Bank en Crooked Island Passage, ~4 nm de Long Island / Cape Santa Maria; WP13 → George Town es la aproximación habitual a Conch Cay Cut (practicaje).",
-     "Comparativa E-B: 541 nm vía WP9–WP10 (24.5°N), con mar de 1.7–2.3 m y rachas IFS de hasta 25.5 kn el miércoles, llegada el viernes por la tarde-noche al aumentar el refuerzo del NE."
+     "Derrota prioritaria — Chicane de Martino (402 nm a WP13): S of Caicos Bank (~15:30 UTC mié) → E de Little Inagua (~00:00 UTC jue) → N de Little Inagua (~02:40 UTC jue) → N de Hogsty Reef (~09:40 UTC jue) → SW de Mira Por Vos (~15:00 UTC jue) → Crooked Island Passage (~19:20 UTC jue) → E de Long Island (~00:50–03:30 UTC vie) → NE de Cape Santa Maria (~07:20 UTC vie) → N de Great Exuma (~09:35 UTC vie) → WP13 (~11:20 UTC vie) → George Town.",
+     "Resguardos y abatimiento: aguas profundas en todos los tramos de la Chicane (sonda mínima ~1,860 m), ~10 nm de Hogsty Reef, ~4.6 nm de Mira Por Vos, ~2.5 nm del borde de Diana Bank en Crooked Island Passage, ~4 nm de Long Island / Cape Santa Maria; sin rumbo/STW registrados a bordo para separar abatimiento de deriva por corriente.",
+     "Comparación E-B: 404 nm directa a WP10 (24.5°N) → WP11 → WP12 → WP13 (misma distancia ahora que WP9 queda al este del barco), pero conlleva 1.5–2.1 m de mar de fondo atlántico del E en todo el tramo frente a 0.9–1.6 m en la Chicane desde esta noche."
     ]
    }
   ]
