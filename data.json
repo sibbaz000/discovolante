@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-24T01:04:29Z",
+  "generatedUtc": "2026-12-24T01:20:47Z",
   "route": [
     {
       "name": "WP0",
@@ -87,25 +87,25 @@
     }
   ],
   "live": {
-    "lat": 21.541345,
-    "lon": -72.700375,
-    "positionText": "21°32.48'N 72°42.02'W",
-    "sogKn": 8.1,
-    "sogText": "8.1 kn",
-    "cogTrueDeg": 303.9,
-    "cogText": "304° (northwest)",
-    "twsKn": 21.4,
-    "twsText": "21.4 kn from the ENE (075°)",
-    "twdTrueDeg": 74.6,
-    "twdText": "075°",
-    "runNm": 3851.6,
-    "runText": "3,851.6 nm",
-    "dtgNm": 281,
-    "dtgText": "281 nm",
+    "lat": 21.560992,
+    "lon": -72.73377,
+    "positionText": "21°33.66'N 72°44.03'W",
+    "sogKn": 6.7,
+    "sogText": "6.7 kn",
+    "cogTrueDeg": 302.6,
+    "cogText": "303° (west-northwest)",
+    "twsKn": 21.6,
+    "twsText": "21.6 kn from the ENE (071°)",
+    "twdTrueDeg": 71.0,
+    "twdText": "071°",
+    "runNm": 3853.8,
+    "runText": "3,853.8 nm",
+    "dtgNm": 280,
+    "dtgText": "280 nm",
     "nextWp": "E of Little Inagua",
-    "dtwNm": 7,
-    "dtwText": "7 nm",
-    "dtwBrgDeg": 337,
+    "dtwNm": 5,
+    "dtwText": "5 nm",
+    "dtwBrgDeg": 350,
     "routeBasis": "briefing",
     "avgKn": 7.4,
     "avgText": "7.4 kn",
@@ -115,9 +115,9 @@
         "day": 23,
         "date": "2026-12-24",
         "dateLabel": "Dec 24",
-        "kn": 8.2,
+        "kn": 8.1,
         "partial": true,
-        "text": "8.2 kn so far"
+        "text": "8.1 kn so far"
       },
       {
         "day": 22,
@@ -298,24 +298,24 @@
     ],
     "etaSpeedKn": 7.5,
     "etaSpeedKind": "underway average",
-    "etaText": "ETA 25 Dec 2026 14:47 UTC. Estimate based on her underway average of 7.5 kn, not a schedule.",
+    "etaText": "ETA 25 Dec 2026 14:50 UTC. Estimate based on her underway average of 7.5 kn, not a schedule.",
     "etaShortText": "25 Dec",
-    "etaUtc": "2026-12-25T14:47:56Z",
-    "etaUtcLabel": "25 Dec 2026 14:47 UTC",
+    "etaUtc": "2026-12-25T14:50:14Z",
+    "etaUtcLabel": "25 Dec 2026 14:50 UTC",
     "dayCount": 22,
     "dayText": "Day 22",
-    "fetchedUtc": "2026-12-24T01:04:29Z",
-    "fetchedUtcLabel": "24 Dec 2026 01:04 UTC",
-    "dataUtc": "2026-12-24T01:04:31Z",
-    "dataUtcLabel": "24 Dec 2026 01:04 UTC",
-    "updatedText": "24 Dec 2026 01:04 UTC",
+    "fetchedUtc": "2026-12-24T01:20:47Z",
+    "fetchedUtcLabel": "24 Dec 2026 01:20 UTC",
+    "dataUtc": "2026-12-24T01:20:51Z",
+    "dataUtcLabel": "24 Dec 2026 01:20 UTC",
+    "updatedText": "24 Dec 2026 01:20 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-24T01:04:31Z",
+    "positionUtc": "2026-12-24T01:20:51Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 91.4,
+    "progressPct": 91.45,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "Marina at Emerald Bay, Great Exuma · about 3,392 nm"
@@ -3530,6 +3530,11 @@
       "t": "2026-12-24T01:04:31Z",
       "lat": 21.541345,
       "lon": -72.700375
+    },
+    {
+      "t": "2026-12-24T01:20:51Z",
+      "lat": 21.560992,
+      "lon": -72.73377
     }
   ],
   "rival": {
@@ -3906,7 +3911,7 @@
         "cogDeg": 0.0,
         "source": "satellite",
         "errorNm": 39.5,
-        "distNm": 676.6,
+        "distNm": 678.8,
         "brgDeg": 112
       },
       "approxGybes": [
@@ -7880,7 +7885,7 @@
           "signalk-ais"
         ]
       ],
-      "distNm": 489.4,
+      "distNm": 491.5,
       "brgDeg": 111
     },
     {
@@ -8337,7 +8342,7 @@
           ]
         ]
       ],
-      "distNm": 848.3,
+      "distNm": 850.5,
       "brgDeg": 130,
       "arrived": true,
       "arrivalPort": "St. George's, Grenada",
