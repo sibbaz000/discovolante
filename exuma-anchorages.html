@@ -11,7 +11,7 @@
   :root { --navy:#1A243F; --offwhite:#F3F1EC; --yellow:#E8FF00; --beige:#E2C79C; --lime:#E8FF00; --display:"Space Grotesk","Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace; --sans:"Inter","Helvetica Neue",Arial,sans-serif; --go:#1f9d55; --marg:#e8a020; --avoid:#d22d2d; --line:#d9dee8; --muted:#5b6478; }
   * { box-sizing: border-box; }
   html, body { margin:0; padding:0; background:var(--offwhite); color:var(--navy); font-family: var(--sans); -webkit-text-size-adjust:100%; }
-  .topbar { display:flex; align-items:center; justify-content:space-between; gap:6px; height:42px; padding:0 6px; background:var(--navy); color:#fff; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; gap:6px; height:42px; padding:0 8px; background:var(--navy); color:#fff; position:relative; z-index:1300; }
   .topbar h1 { font-family:var(--display); font-size:14px; margin:0; white-space:nowrap; font-weight:600; letter-spacing:.2px; }
   .pills { display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
   .pills::-webkit-scrollbar { display:none; }
@@ -143,16 +143,33 @@
   .anc-code { font-weight:700; flex:none; }
   .anc-name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .anc-sub { font-size:10px; color:rgba(243,241,236,.78); flex:none; text-transform:uppercase; letter-spacing:.3px; }
+
+  /* Topbar area dropdown matching main site Routes dropdown (Sebi, 23 Dec 2026) */
+  .area-dd { position:relative; flex:0 0 auto; }
+  .area-btn { display:inline-flex; align-items:center; gap:6px; border:1px solid rgba(243,241,236,.55); background:var(--navy); color:var(--offwhite); font-family:var(--mono); font-size:11.5px; font-weight:600; padding:5px 9px; cursor:pointer; border-radius:0; white-space:nowrap; }
+  .area-btn .area-caret { font-size:10px; transition:transform .15s; }
+  .area-btn[aria-expanded="true"] { background:var(--yellow); color:var(--navy); border-color:var(--yellow); }
+  .area-btn[aria-expanded="true"] .area-caret { transform:rotate(180deg); }
+  .area-btn:focus-visible { outline:2px solid var(--yellow); outline-offset:2px; }
+  .area-menu { position:absolute; right:0; top:calc(100% + 4px); z-index:1400; min-width:190px; background:#1A243F; color:#F3F1EC; border:1px solid rgba(243,241,236,.35); font-family:var(--mono); box-shadow:0 6px 18px rgba(0,0,0,.35); border-radius:0; }
+  .area-menu[hidden] { display:none; }
+  .area-item { width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 12px; cursor:pointer; font-family:var(--mono); font-size:12px; line-height:1.25; border:0; border-bottom:1px solid rgba(243,241,236,.12); background:transparent; color:#F3F1EC; text-align:left; border-radius:0; -webkit-tap-highlight-color:transparent; }
+  .area-item:last-child { border-bottom:0; }
+  .area-item:hover { background:rgba(243,241,236,.08); }
+  .area-item.on { background:#E8FF00; color:#1A243F; font-weight:700; }
 </style>
 </head>
 <body>
 <div class="topbar">
   <h1>Exuma Anchorages · ≥ 4.5 m MLW</h1>
-  <div class="pills" id="areas">
-    <button class="pill on" data-area="all">All</button>
-    <button class="pill" data-area="eh">Elizabeth Hbr</button>
-    <button class="pill" data-area="eb">Emerald Bay</button>
-      </div>
+  <div class="area-dd" id="areas">
+    <button type="button" class="area-btn" id="areaBtn" aria-expanded="false" aria-controls="areaMenu"><span id="areaBtnTxt">All</span><span class="area-caret">&#9662;</span></button>
+    <div class="area-menu" id="areaMenu" hidden>
+      <button type="button" class="area-item on" data-area="all">All</button>
+      <button type="button" class="area-item" data-area="eh">Elizabeth Hbr</button>
+      <button type="button" class="area-item" data-area="eb">Emerald Bay</button>
+    </div>
+  </div>
 </div>
 
 <div id="map"></div>
@@ -387,11 +404,18 @@
     eb: [[23.615, -75.935], [23.656, -75.895]],
     cays: [[23.72, -76.86], [24.75, -76.04]]
   };
-  document.getElementById("areas").addEventListener("click", function (e) {
-    var b = e.target.closest(".pill"); if (!b) return;
-    document.querySelectorAll("#areas .pill").forEach(function (p) { p.classList.toggle("on", p === b); });
+  var areaBtn = document.getElementById("areaBtn"), areaMenu = document.getElementById("areaMenu"), areaBtnTxt = document.getElementById("areaBtnTxt");
+  function setAreaOpen(open) { areaBtn.setAttribute("aria-expanded", open ? "true" : "false"); areaMenu.hidden = !open; }
+  areaBtn.addEventListener("click", function (e) { e.stopPropagation(); setAreaOpen(areaMenu.hidden); });
+  areaMenu.addEventListener("click", function (e) {
+    var b = e.target.closest(".area-item"); if (!b) return;
+    document.querySelectorAll("#areaMenu .area-item").forEach(function (p) { p.classList.toggle("on", p === b); });
+    areaBtnTxt.textContent = b.textContent;
+    setAreaOpen(false);
     map.fitBounds(AREAS[b.dataset.area], { padding: [16, 16] });
   });
+  document.addEventListener("click", function (e) { if (!e.target.closest("#areas")) setAreaOpen(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setAreaOpen(false); });
 
   // ---------- compass ----------
   var dial = document.getElementById("dial");
