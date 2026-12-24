@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generatedUtc": "2026-12-24T18:34:37Z",
+ "generatedUtc": "2026-12-24T18:56:30Z",
  "bannerHours": 24,
  "confettiSeconds": 10,
  "departureUtc": "2026-12-02T08:30:00Z",
@@ -8,9 +8,9 @@
   "totalNm": 3392.0,
   "note": "Progress = distance made good from La Palma / (made good + DTG); halfway = progress 50%. Total is the planned route length.",
   "madeGoodNm": 3068.0,
-  "runNm": 3999.7,
-  "dtgNm": 196,
-  "progressPct": 93.99,
+  "runNm": 4002.8,
+  "dtgNm": 199,
+  "progressPct": 93.92,
   "speedKn": 7.9,
   "zoneRule": "Ship's clock stays on UTC+0 for the whole crossing. Nautical zone meridians (standard 15° zones from Greenwich: UTC-2 from 22.5°W, UTC-3 from 37.5°W, UTC-4 from 52.5°W, UTC-5 from 67.5°W) are geographic markers only; the clocks on board do not change."
  },
@@ -20,7 +20,7 @@
   "state": "running",
   "offSinceUtc": null,
   "offHours": null,
-  "lastSampleUtc": "2026-12-24T18:34:37Z",
+  "lastSampleUtc": "2026-12-24T18:56:30Z",
   "stale": false
  },
  "items": [
@@ -60,7 +60,7 @@
    "thresholdNm": 1000.0,
    "progressPct": 24.87,
    "reached": true,
-   "breakCount": 3,
+   "breakCount": 4,
    "breaks": [
     {
      "lat": 22.985436,
@@ -90,6 +90,18 @@
      "lon": -60.01424,
      "runNm": 3000.0,
      "utc": "2026-12-18T14:23:39Z"
+    },
+    {
+     "utc": "2026-12-24T18:36:25Z",
+     "lat": 22.4649,
+     "lon": -74.511123,
+     "runNm": 4000.0,
+     "dtgNm": 197,
+     "bracketUtc": [
+      "2026-12-24T18:34:37Z",
+      "2026-12-24T18:56:30Z"
+     ],
+     "detectedUtc": "2026-12-24T18:56:30Z"
     }
    ],
    "detectedUtc": "2026-12-08T00:07:39Z",
@@ -1044,15 +1056,15 @@
      "utc": "2026-12-24T16:38:34Z"
     },
     {
-     "utc": "2026-12-24T18:34:37Z",
+     "dtgNm": 196,
      "lat": 22.46094,
      "lon": -74.509597,
-     "sogKn": 10.3,
-     "prevSogKn": 8.91,
      "nextSogKn": null,
      "peak": "single-fix",
+     "prevSogKn": 8.91,
      "runNm": 3999.7,
-     "dtgNm": 196
+     "sogKn": 10.3,
+     "utc": "2026-12-24T18:34:37Z"
     }
    ],
    "detectedUtc": "2026-12-03T20:39:16Z",
