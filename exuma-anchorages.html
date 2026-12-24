@@ -115,6 +115,13 @@
   .lbl.unver { border:1.5px dashed var(--navy); }
   tr.spot.fav td.nm { background:var(--yellow); color:#1A243F; }
   @media (min-width: 700px) { tr.spot.fav td { background:#fbffd6; color:#1A243F; } tr.spot.fav td.nm { background:var(--yellow); } }
+
+  /* compact reef-colour legend strip right under the map (Sebi, 23 Dec 2026) */
+  .reefleg { display:flex; flex-wrap:wrap; align-items:center; gap:3px 9px; padding:4px 8px; background:var(--offwhite); border-bottom:1px solid var(--line); font-family:var(--mono); font-size:10px; line-height:1.25; color:var(--navy); }
+  .reefleg.off { display:none; }
+  .reefleg .rl-t { font-weight:600; text-transform:uppercase; letter-spacing:.3px; margin-right:2px; color:var(--muted); }
+  .reefleg span { display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
+  .reefleg i { display:inline-block; width:10px; height:10px; border:1px solid rgba(26,36,63,.35); border-radius:0; flex:0 0 auto; }
 </style>
 </head>
 <body>
@@ -128,6 +135,18 @@
 </div>
 
 <div id="map"></div>
+<div class="reefleg" id="reefLeg" aria-label="Reef colour legend">
+  <span class="rl-t">Reef:</span>
+  <span><i style="background:rgba(30,110,220,.75)"></i>Deep lagoon</span>
+  <span><i style="background:rgba(140,225,240,.85)"></i>Shallow lagoon</span>
+  <span><i style="background:rgba(185,120,255,.78)"></i>Plateau</span>
+  <span><i style="background:rgba(255,190,90,.88)"></i>Back reef slope</span>
+  <span><i style="background:rgba(255,150,30,.9)"></i>Sheltered slope</span>
+  <span><i style="background:rgba(250,95,95,.9)"></i>Inner reef flat</span>
+  <span><i style="background:rgba(225,45,45,.92)"></i>Outer reef flat</span>
+  <span><i style="background:rgba(150,45,45,.92)"></i>Terrestrial flat</span>
+  <span><i style="background:rgba(160,0,0,.95)"></i>Reef crest</span>
+</div>
 
 <div class="compass">
   <div class="dialwrap">
@@ -160,10 +179,15 @@
 
   <h2>Legend</h2>
   <div class="card legend">
-    <span><i class="sw" style="background:rgba(30,110,220,.6)"></i>ACA deep lagoon</span>
-    <span><i class="sw" style="background:rgba(140,225,240,.6)"></i>ACA shallow lagoon</span>
-    <span><i class="sw" style="background:rgba(255,150,30,.75)"></i>ACA reef slope</span>
-    <span><i class="sw" style="background:rgba(225,45,45,.8)"></i>ACA reef flat / crest</span>
+    <span><i class="sw" style="background:rgba(30,110,220,.75)"></i>Deep lagoon</span>
+    <span><i class="sw" style="background:rgba(140,225,240,.85)"></i>Shallow lagoon</span>
+    <span><i class="sw" style="background:rgba(185,120,255,.78)"></i>Plateau</span>
+    <span><i class="sw" style="background:rgba(255,190,90,.88)"></i>Back reef slope</span>
+    <span><i class="sw" style="background:rgba(255,150,30,.9)"></i>Sheltered reef slope</span>
+    <span><i class="sw" style="background:rgba(250,95,95,.9)"></i>Inner reef flat</span>
+    <span><i class="sw" style="background:rgba(225,45,45,.92)"></i>Outer reef flat</span>
+    <span><i class="sw" style="background:rgba(150,45,45,.92)"></i>Terrestrial reef flat</span>
+    <span><i class="sw" style="background:rgba(160,0,0,.95)"></i>Reef crest</span>
     <span><i class="ln dot"></i>Entry route (thin dotted)</span><span><i class="sw" style="background:#fff;border:2px dashed var(--navy);border-radius:50%"></i>F · passage finish (Marina at Emerald Bay), 4.3 m MLW · +tide</span>
     <span><i class="sw" style="background:var(--go);border-radius:50%"></i>Good</span>
     <span><i class="sw" style="background:var(--marg);border-radius:50%"></i>Marginal</span>
@@ -252,7 +276,7 @@
   ctlBot.addEventListener("click", function (e) {
     var b = e.target.closest(".chip"); if (!b) return;
     var l = overlays[b.dataset.ov];
-    if (map.hasLayer(l)) { map.removeLayer(l); b.classList.remove("on"); } else { l.addTo(map); b.classList.add("on"); }
+    if (map.hasLayer(l)) { map.removeLayer(l); b.classList.remove("on"); if (b.dataset.ov === "reef") document.getElementById("reefLeg").classList.add("off"); } else { l.addTo(map); b.classList.add("on"); if (b.dataset.ov === "reef") document.getElementById("reefLeg").classList.remove("off"); }
   });
 
   // routes
