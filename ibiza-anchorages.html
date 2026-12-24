@@ -265,7 +265,8 @@
   var activeDay = null;
 
   // ---------- map ----------
-  var map = L.map("map", { center: [38.97, 1.42], zoom: 11, zoomControl: false, preferCanvas: true });
+  var map = L.map("map", { zoomControl: false, attributionControl: true, tap: true }).setView([38.97, 1.42], 11);
+  var esri = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 19, attribution: "Imagery &copy; Esri" });
   var osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap" });
   var mapbox = L.tileLayer("https://api.mapbox.com/styles/v1/mapbox/satellite-streets-v12/tiles/256/{z}/{x}/{y}{r}?access_token=" + encodeURIComponent(TOKEN), { maxZoom: 20, tileSize: 256, attribution: "&copy; Mapbox &copy; OpenStreetMap" });
   var bases = { mapbox: mapbox, esri: esri, osm: osm };
@@ -288,7 +289,7 @@
     }, function () { if (done) return; done = true; clearTimeout(t); window.__mapboxOk = false; setBase("esri"); });
   })();
 
-  // Reef overlay: Allen Coral Atlas geomorphic classes, pre-rendered as coloured tiles (the live WMS draws them unstyled grey).
+  // Seabed & Posidonia overlay: official IDEIB Decret 25/2018 Posidonia + LIFE Bionomia LIC, pre-rendered as local PNG tiles (z9-15).
   var reef = L.tileLayer("images/ibiza-posidonia/{z}/{x}/{y}.png", { minZoom: 9, maxNativeZoom: 15, maxZoom: 19, opacity: 0.85, errorTileUrl: "images/ibiza-posidonia/empty.png", attribution: "Posidonia: IDEIB / Govern de les Illes Balears (Decret 25/2018)" });
   var routesLayer = L.layerGroup();
   var depthsLayer = L.layerGroup();
