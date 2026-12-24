@@ -379,5 +379,8 @@ DV.register("es", {
   "AIS fix {when} (MarineTraffic, in terrestrial range)": "Posición AIS de las {when} (MarineTraffic, en alcance terrestre)",
   "Thin line: great-circle line between her AIS fixes, not a recorded track.": "Línea fina: ortodrómica entre sus posiciones AIS, no un recorrido registrado.",
   "Solid thicker line: her track from our own AIS.": "Línea continua más gruesa: su recorrido desde nuestro AIS.",
-  "Dots: her estimated track since the last fix.": "Puntos: su recorrido estimado desde la última posición."
+  "Dots: her estimated track since the last fix.": "Puntos: su recorrido estimado desde la última posición.",
+
+  /* Spring tides arrival post (Christmas Eve) */
+  "Illustration in the style of Moebius: a grand glowing full moon over calm turquoise Bahamian waters, its light shimmering across the sea toward a distant Exuma cay, and a white sailing yacht gliding in.": "Ilustración al estilo de Moebius: una gran luna llena resplandeciente sobre las tranquilas aguas turquesas de las Bahamas, con su luz brillando sobre el mar hacia un cayo lejano de las Exumas, y un velero blanco que entra navegando."
 });

@@ -417,5 +417,8 @@ DV.register("it", {
   "AIS fix {when} (MarineTraffic, in terrestrial range)": "Punto AIS delle {when} (MarineTraffic, in portata terrestre)",
   "Thin line: great-circle line between her AIS fixes, not a recorded track.": "Linea sottile: ortodromia tra i suoi punti AIS, non una rotta registrata.",
   "Solid thicker line: her track from our own AIS.": "Linea continua più spessa: la sua rotta dal nostro AIS.",
-  "Dots: her estimated track since the last fix.": "Puntini: la sua rotta stimata dall’ultimo punto nave."
+  "Dots: her estimated track since the last fix.": "Puntini: la sua rotta stimata dall’ultimo punto nave.",
+
+  /* Spring tides arrival post (Christmas Eve) */
+  "Illustration in the style of Moebius: a grand glowing full moon over calm turquoise Bahamian waters, its light shimmering across the sea toward a distant Exuma cay, and a white sailing yacht gliding in.": "Illustrazione nello stile di Moebius: una grande luna piena luminosa sulle calme acque turchesi delle Bahamas, con la sua luce che scintilla sul mare verso un cay lontano delle Exuma, e una barca a vela bianca che entra veleggiando."
 });
