@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-24T15:23:12Z",
+  "generatedUtc": "2026-12-24T15:36:44Z",
   "route": [
     {
       "name": "WP0",
@@ -87,24 +87,24 @@
     }
   ],
   "live": {
-    "lat": 22.08314,
-    "lon": -74.318715,
-    "positionText": "22°04.99'N 74°19.12'W",
-    "sogKn": 10.8,
-    "sogText": "10.8 kn",
-    "cogTrueDeg": 248.0,
-    "cogText": "248° (west-southwest)",
-    "twsKn": 22.0,
-    "twsText": "22.0 kn from the E (087°)",
-    "twdTrueDeg": 86.6,
-    "twdText": "087°",
-    "runNm": 3971.2,
-    "runText": "3,971.2 nm",
-    "dtgNm": 186,
-    "dtgText": "186 nm",
+    "lat": 22.067018,
+    "lon": -74.353042,
+    "positionText": "22°04.02'N 74°21.18'W",
+    "sogKn": 9.07,
+    "sogText": "9.1 kn",
+    "cogTrueDeg": 223.6,
+    "cogText": "224° (southwest)",
+    "twsKn": 22.5,
+    "twsText": "22.5 kn from the ENE (078°)",
+    "twdTrueDeg": 78.5,
+    "twdText": "078°",
+    "runNm": 3973.3,
+    "runText": "3,973.3 nm",
+    "dtgNm": 183,
+    "dtgText": "183 nm",
     "nextWp": "SW of Mira Por Vos",
-    "dtwNm": 25,
-    "dtwText": "25 nm",
+    "dtwNm": 23,
+    "dtwText": "23 nm",
     "dtwBrgDeg": 244,
     "routeBasis": "briefing",
     "avgKn": 7.4,
@@ -115,9 +115,9 @@
         "day": 23,
         "date": "2026-12-24",
         "dateLabel": "Dec 24",
-        "kn": 8.3,
+        "kn": 8.4,
         "partial": true,
-        "text": "8.3 kn so far"
+        "text": "8.4 kn so far"
       },
       {
         "day": 22,
@@ -298,24 +298,24 @@
     ],
     "etaSpeedKn": 7.8,
     "etaSpeedKind": "underway average",
-    "etaText": "ETA 25 Dec 2026 15:06 UTC. Estimate based on her underway average of 7.8 kn, not a schedule.",
+    "etaText": "ETA 25 Dec 2026 15:01 UTC. Estimate based on her underway average of 7.8 kn, not a schedule.",
     "etaShortText": "25 Dec",
-    "etaUtc": "2026-12-25T15:06:56Z",
-    "etaUtcLabel": "25 Dec 2026 15:06 UTC",
+    "etaUtc": "2026-12-25T15:01:08Z",
+    "etaUtcLabel": "25 Dec 2026 15:01 UTC",
     "dayCount": 23,
     "dayText": "Day 23",
-    "fetchedUtc": "2026-12-24T15:23:12Z",
-    "fetchedUtcLabel": "24 Dec 2026 15:23 UTC",
-    "dataUtc": "2026-12-24T15:23:14Z",
-    "dataUtcLabel": "24 Dec 2026 15:23 UTC",
-    "updatedText": "24 Dec 2026 15:23 UTC",
+    "fetchedUtc": "2026-12-24T15:36:44Z",
+    "fetchedUtcLabel": "24 Dec 2026 15:36 UTC",
+    "dataUtc": "2026-12-24T15:36:48Z",
+    "dataUtcLabel": "24 Dec 2026 15:36 UTC",
+    "updatedText": "24 Dec 2026 15:36 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-24T15:23:14Z",
+    "positionUtc": "2026-12-24T15:36:47Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 94.29,
+    "progressPct": 94.36,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "Marina at Emerald Bay, Great Exuma · about 3,392 nm"
@@ -3625,6 +3625,11 @@
       "t": "2026-12-24T15:23:14Z",
       "lat": 22.08314,
       "lon": -74.318715
+    },
+    {
+      "t": "2026-12-24T15:36:48Z",
+      "lat": 22.067018,
+      "lon": -74.353042
     }
   ],
   "rival": {
@@ -4001,7 +4006,7 @@
         "cogDeg": 0.0,
         "source": "satellite",
         "errorNm": 39.5,
-        "distNm": 772.5,
+        "distNm": 773.9,
         "brgDeg": 111
       },
       "approxGybes": [
@@ -7975,8 +7980,8 @@
           "signalk-ais"
         ]
       ],
-      "distNm": 585.3,
-      "brgDeg": 111
+      "distNm": 586.7,
+      "brgDeg": 110
     },
     {
       "id": "lovethesea",
@@ -8432,7 +8437,7 @@
           ]
         ]
       ],
-      "distNm": 938.8,
+      "distNm": 939.7,
       "brgDeg": 128,
       "arrived": true,
       "arrivalPort": "St. George's, Grenada",

@@ -1,16 +1,16 @@
 {
  "version": 2,
- "generatedUtc": "2026-12-24T15:23:14Z",
+ "generatedUtc": "2026-12-24T15:36:48Z",
  "bannerHours": 24,
  "confettiSeconds": 10,
  "departureUtc": "2026-12-02T08:30:00Z",
  "basis": {
   "totalNm": 3392.0,
   "note": "Progress = distance made good from La Palma / (made good + DTG); halfway = progress 50%. Total is the planned route length.",
-  "madeGoodNm": 3065.6,
-  "runNm": 3971.2,
-  "dtgNm": 186,
-  "progressPct": 94.29,
+  "madeGoodNm": 3067.7,
+  "runNm": 3973.3,
+  "dtgNm": 183,
+  "progressPct": 94.36,
   "speedKn": 7.8,
   "zoneRule": "Ship's clock stays on UTC+0 for the whole crossing. Nautical zone meridians (standard 15° zones from Greenwich: UTC-2 from 22.5°W, UTC-3 from 37.5°W, UTC-4 from 52.5°W, UTC-5 from 67.5°W) are geographic markers only; the clocks on board do not change."
  },
@@ -20,7 +20,7 @@
   "state": "running",
   "offSinceUtc": null,
   "offHours": null,
-  "lastSampleUtc": "2026-12-24T15:23:14Z",
+  "lastSampleUtc": "2026-12-24T15:36:48Z",
   "stale": false
  },
  "items": [
@@ -1011,15 +1011,15 @@
      "utc": "2026-12-24T12:56:14Z"
     },
     {
-     "utc": "2026-12-24T15:23:14Z",
+     "dtgNm": 186,
      "lat": 22.08314,
      "lon": -74.318715,
-     "sogKn": 10.8,
-     "prevSogKn": 9.34,
      "nextSogKn": null,
      "peak": "single-fix",
+     "prevSogKn": 9.34,
      "runNm": 3971.2,
-     "dtgNm": 186
+     "sogKn": 10.8,
+     "utc": "2026-12-24T15:23:14Z"
     }
    ],
    "detectedUtc": "2026-12-03T20:39:16Z",
