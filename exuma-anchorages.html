@@ -29,7 +29,7 @@
   .leaflet-bar, .leaflet-bar a, .leaflet-bar a:first-child, .leaflet-bar a:last-child, .leaflet-popup-content-wrapper, .leaflet-popup-tip { border-radius:0 !important; }
   button, .pill, .chip, .day, .cnt, .sp, .badge { border-radius:0 !important; }
   /* compass row */
-  .compass { display:flex; gap:8px; align-items:stretch; padding:5px 8px; background:#fff; border-bottom:1px solid var(--line); height:200px; overflow:hidden; }
+  .compass { display:flex; gap:8px; align-items:stretch; padding:5px 8px; background:#fff; border-bottom:1px solid var(--line); min-height:196px; overflow:visible; position:relative; z-index:700; }
   .dialwrap { flex:0 0 auto; width:172px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; gap:3px; }
   #dial { width:164px; height:164px; touch-action:none; cursor:pointer; display:block; }
   .side { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px; justify-content:center; }
@@ -122,6 +122,27 @@
   .reefleg .rl-t { font-weight:600; text-transform:uppercase; letter-spacing:.3px; margin-right:2px; color:var(--muted); }
   .reefleg span { display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
   .reefleg i { display:inline-block; width:10px; height:10px; border:1px solid rgba(26,36,63,.35); border-radius:0; flex:0 0 auto; }
+
+  /* Anchorages dropdown matching main site Routes dropdown (Sebi, 23 Dec 2026) */
+  .anc-dd { position:relative; display:inline-block; width:100%; }
+  .anc-btn { width:100%; display:flex; align-items:center; justify-content:space-between; gap:6px; border:1px solid var(--navy); background:var(--navy); color:var(--offwhite); font-family:var(--mono); font-size:11.5px; font-weight:600; padding:6px 9px; cursor:pointer; border-radius:0; text-align:left; }
+  .anc-btn .anc-caret { font-size:10px; flex:none; transition:transform .15s; }
+  .anc-btn[aria-expanded="true"] .anc-caret { transform:rotate(180deg); }
+  .anc-btn:focus-visible { outline:2px solid var(--yellow); outline-offset:2px; }
+  .anc-menu { position:absolute; left:0; right:0; top:calc(100% + 2px); z-index:1200; min-width:220px; background:#1A243F; color:#F3F1EC; border:1px solid rgba(243,241,236,.35); font-family:var(--mono); box-shadow:0 6px 18px rgba(0,0,0,.35); border-radius:0; }
+  .anc-menu[hidden] { display:none; }
+  .anc-item { width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 10px; cursor:pointer; font-family:var(--mono); font-size:11.5px; line-height:1.25; border:0; border-bottom:1px solid rgba(243,241,236,.12); background:transparent; color:#F3F1EC; text-align:left; border-radius:0; -webkit-tap-highlight-color:transparent; }
+  .anc-item:last-child { border-bottom:0; }
+  .anc-item:hover { background:rgba(243,241,236,.08); }
+  .anc-item.sel { background:#E8FF00; color:#1A243F; }
+  .anc-item.sel .anc-sub { color:#1A243F; }
+  .anc-left { display:flex; align-items:center; gap:7px; min-width:0; }
+  .anc-sw { width:10px; height:10px; flex:none; display:inline-block; border:1px solid rgba(243,241,236,.5); border-radius:0; }
+  .anc-item.sel .anc-sw { border-color:#1A243F; }
+  .anc-sw.unver { background:#fff !important; border:1.5px dashed #1A243F; }
+  .anc-code { font-weight:700; flex:none; }
+  .anc-name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .anc-sub { font-size:10px; color:rgba(243,241,236,.78); flex:none; text-transform:uppercase; letter-spacing:.3px; }
 </style>
 </head>
 <body>
@@ -156,7 +177,7 @@
   <div class="side">
     <div class="days" id="days"></div>
     <div class="counts" id="counts"></div>
-    <div class="spotpills" id="spotpills"></div>
+    <div class="anc-dd" id="ancDd"><button type="button" class="anc-btn" id="ancBtn" aria-expanded="false" aria-controls="ancMenu"><span id="ancBtnTxt">Anchorages</span><span class="anc-caret">&#9662;</span></button><div class="anc-menu" id="ancMenu" hidden></div></div>
   </div>
 </div>
 
@@ -351,7 +372,7 @@
     var s = SPOTS.find(function (x) { return x.id === id; });
     if (!s) return;
     if (fly) { map.setView([s.lat, s.lng], Math.max(map.getZoom(), 14), { animate: true }); }
-    paintMarkers();
+    render();
   }
   function flyToSpot(id) {
     selectSpot(id, true);
@@ -431,7 +452,16 @@
     SPOTS.forEach(function (s) { if (!s.unverified) cnt[s.rates[d]]++; });
     document.getElementById("counts").innerHTML = '<span class="cnt go">Good ' + cnt.Go + '</span><span class="cnt marg">Marginal ' + cnt.Marginal + '</span><span class="cnt avoid">Avoid ' + cnt.Avoid + '</span><span class="cnt unver">Unverified ' + SPOTS.filter(function (s) { return s.unverified; }).length + '</span>';
     var order = SPOTS.slice();   // fixed order: #1 Sand Dollar (favored), Emerald Bay finish, Elizabeth Island (unverified)
-    document.getElementById("spotpills").innerHTML = order.map(function (s) { return '<button class="sp ' + CLS[s.rates[d]] + (s.fav ? " fav" : "") + (s.unverified ? " unver" : "") + '" data-id="' + s.id + '">' + s.n + " " + s.short + (s.unverified ? " · check chart &amp; park rules" : "") + "</button>"; }).join("");
+    var selSpot = SPOTS.find(function (x) { return x.id === selected; });
+    document.getElementById("ancBtnTxt").textContent = selSpot ? (selSpot.n + " · " + selSpot.short + (selSpot.fav ? " (Favored)" : selSpot.unverified ? " (Unverified)" : "")) : ("Anchorages (" + order.length + ")");
+    document.getElementById("ancMenu").innerHTML = order.map(function (s) {
+      var st = s.rates[d];
+      var lab = s.unverified ? "Unverified" : (st === "Go" ? "Good" : st);
+      var tag = s.fav ? " · Favored" : (s.unverified ? " · check chart" : "");
+      return '<button type="button" class="anc-item' + (selected === s.id ? " sel" : "") + '" data-id="' + s.id + '">' +
+        '<span class="anc-left"><i class="anc-sw' + (s.unverified ? " unver" : "") + '" style="background:' + COL[st] + '"></i><span class="anc-code">' + s.n + '</span><span class="anc-name">' + s.short + tag + '</span></span>' +
+        '<span class="anc-sub">' + lab + '</span></button>';
+    }).join("");
     // table
     document.getElementById("tblTitle").textContent = "Anchorages · wind from " + compass16(windDeg) + " (" + pad3(windDeg) + "°)";
     document.querySelector("#cmp tbody").innerHTML = order.map(function (s) {
@@ -439,7 +469,12 @@
       return '<tr class="spot' + (s.fav ? " fav" : "") + '" data-id="' + s.id + '"><td class="nm"><span><b>' + s.n + '</b> ' + s.name + (s.fav ? ' <span class="badge fav">#1 · Favored</span>' : '') + (s.unverified ? ' <span class="badge unver">Unverified · check chart &amp; park rules</span>' : '') + '</span><span class="badge ' + CLS[s.rates[d]] + '">' + lab + '</span></td><td data-l="Anchor depth">' + s.anchor + '</td><td data-l="Entry cut &amp; access">' + s.cut + ' · ' + s.cutDepth + '<br><span class="note">' + s.access + ' · ' + s.accessNote + '</span></td><td data-l="Shelter">' + s.shelter + '</td><td data-l="Port of Entry / note">' + s.poe + '</td></tr>';
     }).join("");
   }
-  document.getElementById("spotpills").addEventListener("click", function (e) { var b = e.target.closest(".sp"); if (b) flyToSpot(b.dataset.id); });
+  var ancBtn = document.getElementById("ancBtn"), ancMenu = document.getElementById("ancMenu");
+  function setAncOpen(open) { ancBtn.setAttribute("aria-expanded", open ? "true" : "false"); ancMenu.hidden = !open; }
+  ancBtn.addEventListener("click", function (e) { e.stopPropagation(); setAncOpen(ancMenu.hidden); });
+  ancMenu.addEventListener("click", function (e) { var b = e.target.closest(".anc-item"); if (!b) return; setAncOpen(false); flyToSpot(b.dataset.id); });
+  document.addEventListener("click", function (e) { if (!e.target.closest("#ancDd")) setAncOpen(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setAncOpen(false); });
   document.querySelector("#cmp tbody").addEventListener("click", function (e) { var tr = e.target.closest("tr.spot"); if (tr) flyToSpot(tr.dataset.id); });
 
   document.querySelector("#ruled tbody").innerHTML = RULED.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("");
