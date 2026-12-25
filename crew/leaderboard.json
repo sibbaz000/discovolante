@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-25T15:08:46Z",
+  "generated_utc": "2026-12-25T15:23:29Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
   "data_through_utc": "2026-12-25T15:08:19Z",
@@ -672,10 +672,10 @@
   "data": {
     "sources": [
       "track.csv (+688 new fixes)",
-      "samples.jsonl (+1459 new fixes)",
+      "samples.jsonl (+1460 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 2149,
+    "fixes_used": 2150,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [
       {
@@ -685,7 +685,7 @@
         "nm": 0.09
       }
     ],
-    "stale_minutes": 0,
+    "stale_minutes": 15,
     "check_sum_of_people_nm": 8523.8,
     "check_points": {
       "fish_assigned": 608,
