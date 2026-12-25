@@ -174,6 +174,7 @@
     if (it.id === "sail14d") return [T("Two weeks under sail."), T("Fourteen days, no engine")];
     if (it.kind === "tropic") return [T("Tropic of Cancer."), T("Now in the tropics")];
     if (it.kind === "speed") return [T("{n} knots.", { n: DV.dec(fmtKn(it.thresholdKn)) }), T("Top speed so far: {v} kn", { v: DV.dec(Number(it.sogKn || it.thresholdKn).toFixed(1)) })];
+    if (it.id === "zero-kills") return [T("Zero Kills — final destination reached."), T("Marina at Emerald Bay, Great Exuma")];
     if (it.kind === "manual" || it.id === "orcas-dodged") return [T("Orcas dodged in the Strait."), T("Westbound, no encounter")];
     if (it.kind === "furthest-land") return [T("Furthest point from land."), T("{n} nm to the nearest coast", { n: nm(Math.round(it.landDistNm || it.plannedLandDistNm || 0)) })];
     return [T("Nautical time zone {z}.", { z: it.zoneLabel || zoneLabel(it.zoneOffset) }), T("Ship\u2019s clock stays on UTC")];
@@ -416,6 +417,19 @@
         html: '<div class="ms-ring' + (fresh ? " is-new" : "") + '"><b></b><i></i></div>' });
       L.marker([it.lat, it.lon], { icon: icon, zIndexOffset: 300, keyboard: false })
         .bindPopup(title(it) + " \u00b7 " + DV.when(it.when, "full")).addTo(ringLayer);
+      // 25 Dec 2026 (Sebi asked): each further 1,000 nm sailed (2,000, 3,000, 4,000 nm ...)
+      // gets its own dot on the map, like the tally dots in the Milestones list.
+      if (it.kind === "run" && Array.isArray(it.breaks)) {
+        it.breaks.slice(1).forEach(function (br) {
+          if (!br || br.lat == null || br.lon == null) return;
+          var bFresh = br.detectedUtc && (state.now - new Date(br.detectedUtc)) < hours * 3600000;
+          var bIcon = L.divIcon({ className: "", iconSize: [18, 18], iconAnchor: [9, 9],
+            html: '<div class="ms-ring' + (bFresh ? " is-new" : "") + '"><b></b><i></i></div>' });
+          var bTitle = (br.runNm != null ? nm(Math.round(br.runNm)) + " nm" : title(it)) + (br.utc ? " \u00b7 " + DV.when(br.utc, "full") : "");
+          L.marker([br.lat, br.lon], { icon: bIcon, zIndexOffset: 300, keyboard: false })
+            .bindPopup(bTitle).addTo(ringLayer);
+        });
+      }
     });
   }
 

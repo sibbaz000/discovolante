@@ -1253,6 +1253,29 @@
    "shipOffsetHours": 0
   },
   {
+   "id": "zero-kills",
+   "kind": "manual",
+   "title": "Zero Kills — final destination reached",
+   "short": "Zero Kills",
+   "oneOff": true,
+   "reached": true,
+   "progressPct": null,
+   "utc": "2026-12-25T13:09:35Z",
+   "lat": 23.630407,
+   "lon": -75.914722,
+   "detectedUtc": "2026-12-25T14:49:19Z",
+   "breakCount": 1,
+   "breaks": [
+    {
+     "utc": "2026-12-25T13:09:35Z",
+     "lat": 23.630407,
+     "lon": -75.914722
+    }
+   ],
+   "positionText": "23°37.82'N 75°54.88'W",
+   "shipOffsetHours": 0
+  },
+  {
    "id": "furthest-land",
    "kind": "furthest-land",
    "title": "Furthest point from land",

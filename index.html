@@ -310,7 +310,7 @@
         <span class="lts-line hidden" id="lts-line"></span>
         <span class="plane-line" id="plane-line"><button type="button" class="rival-toggle rival-toggle-plane" data-rival="plane" aria-pressed="true" title="SEBI (Shore Router)"><svg class="rival-toggle-plane-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c.9 0 1.5 1.1 1.6 2.6l.2 4.6 8.1 4.6v1.9l-8-2.4-.2 4.6 2.6 1.9v1.5l-4.3-1-4.3 1v-1.5l2.6-1.9-.2-4.6-8 2.4v-1.9l8.1-4.6.2-4.6c.1-1.5.7-2.6 1.6-2.6z"/></svg>SEBI (Shore Router)</button></span>
       </div>
-      <p class="map-caption" id="map-caption" data-i18n>Planned route (dashed), Vinaròs → La Palma (beige) and track so far (yellow), waypoints WP0–WP13. Not for navigation.</p>
+      <p class="map-caption" id="map-caption" data-i18n>Vinaròs → La Palma (beige) and track so far (yellow). Not for navigation.</p>
     </section>
 
     <section class="section">
@@ -1556,7 +1556,7 @@
     function sgPopupText(w) {
       return [sgTagText(w), w.name].filter(Boolean).join(" · ") + " · " + _t("waypoint from the latest briefing");
     }
-    const SG_CAPTION_BASE = "Planned route (dashed), Vinaròs → La Palma (beige) and track so far (yellow), waypoints WP0–WP13. Not for navigation.";
+    const SG_CAPTION_BASE = "Vinaròs → La Palma (beige) and track so far (yellow). Not for navigation.";
     function updateStormGateCaption(points) {
       const el = $("map-caption");
       if (!el) return;
@@ -2020,8 +2020,10 @@
     }
 
     function setupLeaflet(data, waypoints, preSegments) {
-      const wps = (waypoints && waypoints.length) ? waypoints : (data.route || []);
-      const route = wps.map((p) => [p.lat, p.lon]);
+      // 25 Dec 2026 (Sebi: "Delete all routes from the map"): no planned route line or route
+      // waypoints are drawn any more. The sailed track, milestones and other boats stay.
+      const wps = [];
+      const route = [];
       const track = (data.track || []).map((p) => [p.lat, p.lon]);
       const live = data.live || {};
       const boat = live.lat != null && live.lon != null ? [live.lat, live.lon] : (track.length ? track[track.length - 1] : null);
@@ -2035,10 +2037,7 @@
       document.dispatchEvent(new CustomEvent("dv-map-ready", { detail: { map: map, boat: boat } }));
       duotoneLayer().addTo(map);
 
-      if (route.length) {
-        routeLine = L.polyline(route, { color: "#E2C79C", weight: 1.6, dashArray: "5 7", opacity: 0.9 }).addTo(map);
-        routeLine.bindPopup(_t("Planned route · La Palma to Marina at Emerald Bay"));
-      }
+      // Planned route line removed from the map (Sebi, 25 Dec 2026).
       preTrackLayers = addPreCrossingTracks(map, preSegments);
       const split0 = splitTrackByGaps(data);
       if (split0.solid.length) {
@@ -2065,7 +2064,8 @@
       updateNeighbourLayers(data); updateLtsLayers(data);
       updateStaleProjection(data);
 
-      routeBounds = route.length ? L.latLngBounds(route).pad(0.06) : (boat ? L.latLngBounds([boat, boat]).pad(0.4) : null);
+      // "Whole route" now frames the sailed track (planned route removed, 25 Dec 2026).
+      routeBounds = track.length ? L.latLngBounds(track).pad(0.06) : (boat ? L.latLngBounds([boat, boat]).pad(0.4) : null);
       if (boat) {
         const pad = 0.45;
         boatBounds = L.latLngBounds([boat[0] - pad, boat[1] - pad], [boat[0] + pad, boat[1] + pad]);
@@ -2192,8 +2192,8 @@
         [[-74.45,19.9],[-72.2,19.95],[-69.9,19.65],[-68.35,18.7],[-68.65,18],[-71.15,17.5],[-72.5,18],[-74.3,18.35]],
       ];
 
-      const wps = (waypoints && waypoints.length) ? waypoints : (data.route || []);
-      const route = wps.map((x) => [x.lon, x.lat]);
+      const wps = [];   // planned route and waypoints removed from the map (Sebi, 25 Dec 2026)
+      const route = [];
       const track = (data.track || []).map((x) => [x.lon, x.lat]);
       const live = data.live || {};
       const ns = "http://www.w3.org/2000/svg";
@@ -2617,12 +2617,12 @@
   <script src="site-nav.js"></script>
   <script src="noon.js?v=20261208-crewspeed" defer></script>
   <script src="wind-overlay.js?v=20261210-lonrow5" defer></script>
-  <script src="routes.js?v=20261220-chicane2" defer></script>
+  <!-- Routes drop-down removed: all planned routes deleted from the map (Sebi, 25 Dec 2026). -->
   <script src="plane-track.js?v=20261217-up374dotted" defer></script>
   <script src="briefing.js?v=20261214-expand" defer></script>
   <script src="theme.js?v=20261203-darklive5" defer></script>
   <script src="milestones-icons.js?v=20261209-farland" defer></script>
-  <script src="milestones.js?v=20261223-emerald" defer></script>
+  <script src="milestones.js?v=20261225-arrival" defer></script>
   <script src="sun-arc.js?v=20261203-darklive5" defer></script>
   <link rel="stylesheet" href="vendor/maplibre-gl.css">
   <script src="vendor/maplibre-gl.js"></script>

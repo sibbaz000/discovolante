@@ -420,5 +420,11 @@ DV.register("it", {
   "Dots: her estimated track since the last fix.": "Puntini: la sua rotta stimata dall’ultimo punto nave.",
 
   /* Spring tides arrival post (Christmas Eve) */
-  "Illustration in the style of Moebius: a grand glowing full moon over calm turquoise Bahamian waters, its light shimmering across the sea toward a distant Exuma cay, and a navy-hulled sailing yacht with white sails gliding in.": "Illustrazione nello stile di Moebius: una grande luna piena luminosa sulle calme acque turchesi delle Bahamas, con la sua luce che scintilla sul mare verso un cay lontano delle Exuma, e una barca a vela con lo scafo blu navy e le vele bianche che entra veleggiando."
+  "Illustration in the style of Moebius: a grand glowing full moon over calm turquoise Bahamian waters, its light shimmering across the sea toward a distant Exuma cay, and a navy-hulled sailing yacht with white sails gliding in.": "Illustrazione nello stile di Moebius: una grande luna piena luminosa sulle calme acque turchesi delle Bahamas, con la sua luce che scintilla sul mare verso un cay lontano delle Exuma, e una barca a vela con lo scafo blu navy e le vele bianche che entra veleggiando.",
+
+  /* Arrival GIF, Christmas Day */
+  "Discovolante tied up alongside the dock in the sunny marina at Emerald Bay: the teak side deck, the marina basin with palm trees and a white motor yacht, then the aft deck with the helms, the Starlink dish, the pink surfboard and the blue washdown hose.": "Discovolante ormeggiata lungo il pontile nella soleggiata marina di Emerald Bay: il ponte laterale in teak, il bacino della marina con palme e un motoryacht bianco, poi il ponte di poppa con i timoni, l'antenna Starlink, la tavola da surf rosa e la manichetta blu di lavaggio.",
+  "Zero Kills — final destination reached": "Zero Kills — destinazione finale raggiunta",
+  "Zero Kills — final destination reached.": "Zero Kills — destinazione finale raggiunta.",
+  "Marina at Emerald Bay, Great Exuma": "Marina at Emerald Bay, Great Exuma"
 });

@@ -382,5 +382,11 @@ DV.register("es", {
   "Dots: her estimated track since the last fix.": "Puntos: su recorrido estimado desde la última posición.",
 
   /* Spring tides arrival post (Christmas Eve) */
-  "Illustration in the style of Moebius: a grand glowing full moon over calm turquoise Bahamian waters, its light shimmering across the sea toward a distant Exuma cay, and a navy-hulled sailing yacht with white sails gliding in.": "Ilustración al estilo de Moebius: una gran luna llena resplandeciente sobre las tranquilas aguas turquesas de las Bahamas, con su luz brillando sobre el mar hacia un cayo lejano de las Exumas, y un velero de casco azul marino y velas blancas que entra navegando."
+  "Illustration in the style of Moebius: a grand glowing full moon over calm turquoise Bahamian waters, its light shimmering across the sea toward a distant Exuma cay, and a navy-hulled sailing yacht with white sails gliding in.": "Ilustración al estilo de Moebius: una gran luna llena resplandeciente sobre las tranquilas aguas turquesas de las Bahamas, con su luz brillando sobre el mar hacia un cayo lejano de las Exumas, y un velero de casco azul marino y velas blancas que entra navegando.",
+
+  /* Arrival GIF, Christmas Day */
+  "Discovolante tied up alongside the dock in the sunny marina at Emerald Bay: the teak side deck, the marina basin with palm trees and a white motor yacht, then the aft deck with the helms, the Starlink dish, the pink surfboard and the blue washdown hose.": "Discovolante amarrada al pantalán en la soleada marina de Emerald Bay: la cubierta lateral de teca, la dársena con palmeras y un yate a motor blanco, y después la cubierta de popa con los timones, la antena Starlink, la tabla de surf rosa y la manguera azul de baldeo.",
+  "Zero Kills — final destination reached": "Zero Kills — destino final alcanzado",
+  "Zero Kills — final destination reached.": "Zero Kills — destino final alcanzado.",
+  "Marina at Emerald Bay, Great Exuma": "Marina at Emerald Bay, Great Exuma"
 });
