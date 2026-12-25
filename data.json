@@ -1,5 +1,5 @@
 {
-  "generatedUtc": "2026-12-25T02:04:52Z",
+  "generatedUtc": "2026-12-25T02:18:27Z",
   "route": [
     {
       "name": "WP0",
@@ -87,24 +87,24 @@
     }
   ],
   "live": {
-    "lat": 23.537025,
-    "lon": -74.724608,
-    "positionText": "23°32.22'N 74°43.48'W",
-    "sogKn": 8.32,
-    "sogText": "8.3 kn",
-    "cogTrueDeg": 0.7,
-    "cogText": "001° (north)",
-    "twsKn": 15.9,
-    "twsText": "15.9 kn from the SE (141°)",
-    "twdTrueDeg": 140.6,
-    "twdText": "141°",
-    "runNm": 4066.1,
-    "runText": "4,066.1 nm",
-    "dtgNm": 109,
-    "dtgText": "109 nm",
+    "lat": 23.569317,
+    "lon": -74.723988,
+    "positionText": "23°34.16'N 74°43.44'W",
+    "sogKn": 6.8,
+    "sogText": "6.8 kn",
+    "cogTrueDeg": 346.8,
+    "cogText": "347° (north-northwest)",
+    "twsKn": 12.2,
+    "twsText": "12.2 kn from the E (099°)",
+    "twdTrueDeg": 98.7,
+    "twdText": "099°",
+    "runNm": 4068.1,
+    "runText": "4,068.1 nm",
+    "dtgNm": 111,
+    "dtgText": "111 nm",
     "nextWp": "E of Long Island (S)",
-    "dtwNm": 23,
-    "dtwText": "23 nm",
+    "dtwNm": 25,
+    "dtwText": "25 nm",
     "dtwBrgDeg": 186,
     "routeBasis": "briefing",
     "avgKn": 7.5,
@@ -306,24 +306,24 @@
     ],
     "etaSpeedKn": 8.1,
     "etaSpeedKind": "underway average",
-    "etaText": "ETA 25 Dec 2026 15:32 UTC. Estimate based on her underway average of 8.1 kn, not a schedule.",
+    "etaText": "ETA 25 Dec 2026 15:59 UTC. Estimate based on her underway average of 8.1 kn, not a schedule.",
     "etaShortText": "25 Dec",
-    "etaUtc": "2026-12-25T15:32:20Z",
-    "etaUtcLabel": "25 Dec 2026 15:32 UTC",
+    "etaUtc": "2026-12-25T15:59:52Z",
+    "etaUtcLabel": "25 Dec 2026 15:59 UTC",
     "dayCount": 23,
     "dayText": "Day 23",
-    "fetchedUtc": "2026-12-25T02:04:52Z",
-    "fetchedUtcLabel": "25 Dec 2026 02:04 UTC",
-    "dataUtc": "2026-12-25T02:04:55Z",
-    "dataUtcLabel": "25 Dec 2026 02:04 UTC",
-    "updatedText": "25 Dec 2026 02:04 UTC",
+    "fetchedUtc": "2026-12-25T02:18:27Z",
+    "fetchedUtcLabel": "25 Dec 2026 02:18 UTC",
+    "dataUtc": "2026-12-25T02:18:30Z",
+    "dataUtcLabel": "25 Dec 2026 02:18 UTC",
+    "updatedText": "25 Dec 2026 02:18 UTC",
     "sourceNote": "Position and conditions from the boat.",
     "note": "Left Santa Cruz de La Palma this morning, heading south past El Hierro.",
-    "positionUtc": "2026-12-25T02:04:55Z",
+    "positionUtc": "2026-12-25T02:18:29Z",
     "positionStale": false,
     "shipOffsetHours": 0,
     "shipZoneLabel": "UTC+0",
-    "progressPct": 96.56,
+    "progressPct": 96.5,
     "departureUtc": "2026-12-02T08:30:00Z",
     "departureText": "Santa Cruz de La Palma, 2 Dec 2026, 08:30 UTC",
     "destinationText": "Marina at Emerald Bay, Great Exuma · about 3,392 nm"
@@ -3705,9 +3705,9 @@
       "lon": -74.723737
     },
     {
-      "t": "2026-12-25T02:04:55Z",
-      "lat": 23.537025,
-      "lon": -74.724608
+      "t": "2026-12-25T02:18:30Z",
+      "lat": 23.569317,
+      "lon": -74.723988
     }
   ],
   "rival": {
@@ -4084,7 +4084,7 @@
         "cogDeg": 0.0,
         "source": "satellite",
         "errorNm": 39.5,
-        "distNm": 827.9,
+        "distNm": 828.7,
         "brgDeg": 116
       },
       "approxGybes": [
@@ -8058,7 +8058,7 @@
           "signalk-ais"
         ]
       ],
-      "distNm": 641.1,
+      "distNm": 641.9,
       "brgDeg": 117
     },
     {
@@ -8515,7 +8515,7 @@
           ]
         ]
       ],
-      "distNm": 1011.5,
+      "distNm": 1012.8,
       "brgDeg": 131,
       "arrived": true,
       "arrivalPort": "St. George's, Grenada",
