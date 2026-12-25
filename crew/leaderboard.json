@@ -1,11 +1,11 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-25T14:49:28Z",
+  "generated_utc": "2026-12-25T15:08:46Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
-  "data_through_utc": "2026-12-25T14:49:05Z",
-  "data_through_label": "25 Dec 14:49 UTC",
+  "data_through_utc": "2026-12-25T15:08:19Z",
+  "data_through_label": "25 Dec 15:08 UTC",
   "ship_zone_label": "UTC+0",
   "watch_hours": 3.0,
   "role_labels": {
@@ -63,7 +63,7 @@
         }
       ],
       "behind_leader": 0.0,
-      "watches": 62,
+      "watches": 63,
       "hours": 185.6,
       "awards": [
         {
@@ -142,7 +142,7 @@
       ],
       "behind_leader": 155.7,
       "watches": 63,
-      "hours": 189.8,
+      "hours": 190.0,
       "awards": [
         {
           "id": "cristoforo-colombo-2026-12-18-martino",
@@ -236,7 +236,7 @@
       ],
       "behind_leader": 213.3,
       "watches": 63,
-      "hours": 187.2,
+      "hours": 187.6,
       "awards": [
         {
           "id": "cristoforo-colombo-2026-12-18-ali",
@@ -517,14 +517,14 @@
   "on_watch_now": {
     "crew": [
       {
-        "name": "Martino",
+        "name": "Andrea",
         "role": "captain",
-        "start": "2026-12-25T12:05:00Z",
-        "end": "2026-12-25T15:05:00Z",
-        "start_ship": "12:05",
-        "end_ship": "15:05",
-        "label": "12:05\u201315:05 UTC",
-        "nm_so_far": 4.5
+        "start": "2026-12-25T15:05:00Z",
+        "end": "2026-12-25T18:05:00Z",
+        "start_ship": "15:05",
+        "end_ship": "18:05",
+        "label": "15:05\u201318:05 UTC",
+        "nm_so_far": 0.0
       },
       {
         "name": "Ali",
@@ -538,30 +538,15 @@
       }
     ],
     "next": {
-      "name": "Andrea",
-      "role": "captain",
-      "relieves": "Martino",
-      "at": "2026-12-25T15:05:00Z",
-      "at_ship": "15:05",
-      "label": "15:05 UTC"
+      "name": "Chris",
+      "role": "watchman",
+      "relieves": "Ali",
+      "at": "2026-12-25T16:35:00Z",
+      "at_ship": "16:35",
+      "label": "16:35 UTC"
     }
   },
   "recent_slices": [
-    {
-      "start": "2026-12-25T03:05:00Z",
-      "end": "2026-12-25T04:35:00Z",
-      "label": "03:05\u201304:35 UTC",
-      "crew": [
-        "Martino",
-        "Marcin"
-      ],
-      "roles": [
-        "captain",
-        "watchman"
-      ],
-      "nm": 11.9,
-      "in_progress": false
-    },
     {
       "start": "2026-12-25T04:35:00Z",
       "end": "2026-12-25T06:05:00Z",
@@ -654,10 +639,25 @@
     },
     {
       "start": "2026-12-25T13:35:00Z",
-      "end": "2026-12-25T14:49:05Z",
-      "label": "13:35\u201314:49 UTC",
+      "end": "2026-12-25T15:05:00Z",
+      "label": "13:35\u201315:05 UTC",
       "crew": [
         "Martino",
+        "Ali"
+      ],
+      "roles": [
+        "captain",
+        "watchman"
+      ],
+      "nm": 0.0,
+      "in_progress": false
+    },
+    {
+      "start": "2026-12-25T15:05:00Z",
+      "end": "2026-12-25T15:08:19Z",
+      "label": "15:05\u201315:08 UTC",
+      "crew": [
+        "Andrea",
         "Ali"
       ],
       "roles": [
@@ -672,10 +672,10 @@
   "data": {
     "sources": [
       "track.csv (+688 new fixes)",
-      "samples.jsonl (+1458 new fixes)",
+      "samples.jsonl (+1459 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 2148,
+    "fixes_used": 2149,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [
       {
