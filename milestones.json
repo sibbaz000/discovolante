@@ -1,16 +1,16 @@
 {
  "version": 2,
- "generatedUtc": "2026-12-25T06:33:09Z",
+ "generatedUtc": "2026-12-25T06:55:19Z",
  "bannerHours": 24,
  "confettiSeconds": 10,
  "departureUtc": "2026-12-02T08:30:00Z",
  "basis": {
   "totalNm": 3392.0,
   "note": "Progress = distance made good from La Palma / (made good + DTG); halfway = progress 50%. Total is the planned route length.",
-  "madeGoodNm": 3081.5,
-  "runNm": 4098.0,
-  "dtgNm": 43,
-  "progressPct": 98.63,
+  "madeGoodNm": 3083.1,
+  "runNm": 4100.5,
+  "dtgNm": 41,
+  "progressPct": 98.7,
   "speedKn": 7.9,
   "zoneRule": "Ship's clock stays on UTC+0 for the whole crossing. Nautical zone meridians (standard 15° zones from Greenwich: UTC-2 from 22.5°W, UTC-3 from 37.5°W, UTC-4 from 52.5°W, UTC-5 from 67.5°W) are geographic markers only; the clocks on board do not change."
  },
@@ -20,7 +20,7 @@
   "state": "running",
   "offSinceUtc": null,
   "offHours": null,
-  "lastSampleUtc": "2026-12-25T06:33:09Z",
+  "lastSampleUtc": "2026-12-25T06:55:19Z",
   "stale": false
  },
  "items": [
@@ -441,7 +441,7 @@
    "ladder": true,
    "progressPct": 5.47,
    "reached": true,
-   "breakCount": 57,
+   "breakCount": 58,
    "breaks": [
     {
      "lat": 26.042185,
@@ -1065,6 +1065,17 @@
      "runNm": 3999.7,
      "sogKn": 10.3,
      "utc": "2026-12-24T18:34:37Z"
+    },
+    {
+     "utc": "2026-12-25T06:55:19Z",
+     "lat": 23.732938,
+     "lon": -75.277177,
+     "sogKn": 15.66,
+     "prevSogKn": 6.59,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "runNm": 4100.5,
+     "dtgNm": 41
     }
    ],
    "detectedUtc": "2026-12-03T20:39:16Z",
@@ -1089,7 +1100,7 @@
    "ladder": true,
    "progressPct": 19.82,
    "reached": true,
-   "breakCount": 4,
+   "breakCount": 5,
    "breaks": [
     {
      "lat": 22.535635,
@@ -1129,6 +1140,17 @@
      "runNm": 3691.3,
      "sogKn": 12.69,
      "utc": "2026-12-23T03:16:18Z"
+    },
+    {
+     "utc": "2026-12-25T06:55:19Z",
+     "lat": 23.732938,
+     "lon": -75.277177,
+     "sogKn": 15.66,
+     "prevSogKn": 6.59,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "runNm": 4100.5,
+     "dtgNm": 41
     }
    ],
    "crewReported": true,
@@ -1156,7 +1178,7 @@
    "ladder": true,
    "progressPct": 22.38,
    "reached": true,
-   "breakCount": 2,
+   "breakCount": 3,
    "breaks": [
     {
      "lat": 23.44484,
@@ -1175,6 +1197,17 @@
      "runNm": 2017.5,
      "sogKn": 14.42,
      "utc": "2026-12-13T08:19:56Z"
+    },
+    {
+     "utc": "2026-12-25T06:55:19Z",
+     "lat": 23.732938,
+     "lon": -75.277177,
+     "sogKn": 15.66,
+     "prevSogKn": 6.59,
+     "nextSogKn": null,
+     "peak": "single-fix",
+     "runNm": 4100.5,
+     "dtgNm": 41
     }
    ],
    "crewReported": true,
