@@ -1,7 +1,7 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-25T17:48:23Z",
+  "generated_utc": "2026-12-25T18:05:37Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
   "data_through_utc": "2026-12-25T15:08:19Z",
@@ -517,13 +517,13 @@
   "on_watch_now": {
     "crew": [
       {
-        "name": "Andrea",
+        "name": "Olli",
         "role": "captain",
-        "start": "2026-12-25T15:05:00Z",
-        "end": "2026-12-25T18:05:00Z",
-        "start_ship": "15:05",
-        "end_ship": "18:05",
-        "label": "15:05\u201318:05 UTC",
+        "start": "2026-12-25T18:05:00Z",
+        "end": "2026-12-25T21:05:00Z",
+        "start_ship": "18:05",
+        "end_ship": "21:05",
+        "label": "18:05\u201321:05 UTC",
         "nm_so_far": 0.0
       },
       {
@@ -538,12 +538,12 @@
       }
     ],
     "next": {
-      "name": "Olli",
-      "role": "captain",
-      "relieves": "Andrea",
-      "at": "2026-12-25T18:05:00Z",
-      "at_ship": "18:05",
-      "label": "18:05 UTC"
+      "name": "Marcin",
+      "role": "watchman",
+      "relieves": "Chris",
+      "at": "2026-12-25T19:35:00Z",
+      "at_ship": "19:35",
+      "label": "19:35 UTC"
     }
   },
   "recent_slices": [
@@ -685,7 +685,7 @@
         "nm": 0.09
       }
     ],
-    "stale_minutes": 160,
+    "stale_minutes": 177,
     "check_sum_of_people_nm": 8523.8,
     "check_points": {
       "fish_assigned": 608,
