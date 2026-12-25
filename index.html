@@ -2071,23 +2071,11 @@
         boatBounds = L.latLngBounds([boat[0] - pad, boat[1] - pad], [boat[0] + pad, boat[1] + pad]);
         if (track.length > 1) boatBounds.extend(L.latLngBounds(track).pad(0.3));
       }
-      // Default view on load (Sebi, 8 Dec 2026): the "Zoom to the boat" framing (zoom 8),
-      // one zoom level out (zoom 7), centred on Discovolante. Without a boat position the
-      // old whole-route view is used. The two buttons are unchanged.
-      const DEFAULT_BOAT_ZOOM = 7;
-      // Phones only: Discovolante sits ~86% across, so both left-side boat tags fit.
-      const PHONE_VIEW_OFFSET = -0.36;
+      // Default view on load (Sebi, 25 Dec 2026): the "Whole route" view framing the sailed track.
+      // The two buttons ("Whole route" and "Zoom to the boat") are unchanged.
       function applyDefaultView(animate) {
-        if (boat) {
-          // Same horizontal offset as the "Zoom to the boat" button: Discovolante at ~42% across,
-          // so FREYA's name tags (usually south-south-west of her) fit on the right, also on mobile.
-          const Z = DEFAULT_BOAT_ZOOM, w = map.getSize().x;
-          // Phones: both boat tags sit left of their markers, so Discovolante is placed further right.
-          const phone = window.matchMedia("(max-width: 600px)").matches;
-          const centre = map.unproject(map.project(L.latLng(boat), Z).add([(phone ? PHONE_VIEW_OFFSET : 0.08) * w, 0]), Z);
-          map.setView(centre, Z, { animate: !!animate });
-        }
-        else if (routeBounds) map.fitBounds(routeBounds, { animate: !!animate });
+        if (routeBounds) map.fitBounds(routeBounds, { animate: !!animate });
+        else if (boat) map.setView(L.latLng(boat), 7, { animate: !!animate });
       }
       applyDefaultView(false);
 
