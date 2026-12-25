@@ -382,5 +382,5 @@ DV.register("es", {
   "Dots: her estimated track since the last fix.": "Puntos: su recorrido estimado desde la última posición.",
 
   /* Spring tides arrival post (Christmas Eve) */
-  "Illustration in the style of Moebius: a grand glowing full moon over calm turquoise Bahamian waters, its light shimmering across the sea toward a distant Exuma cay, and a white sailing yacht gliding in.": "Ilustración al estilo de Moebius: una gran luna llena resplandeciente sobre las tranquilas aguas turquesas de las Bahamas, con su luz brillando sobre el mar hacia un cayo lejano de las Exumas, y un velero blanco que entra navegando."
+  "Illustration in the style of Moebius: a grand glowing full moon over calm turquoise Bahamian waters, its light shimmering across the sea toward a distant Exuma cay, and a navy-hulled sailing yacht with white sails gliding in.": "Ilustración al estilo de Moebius: una gran luna llena resplandeciente sobre las tranquilas aguas turquesas de las Bahamas, con su luz brillando sobre el mar hacia un cayo lejano de las Exumas, y un velero de casco azul marino y velas blancas que entra navegando."
 });
