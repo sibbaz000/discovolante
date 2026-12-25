@@ -1,11 +1,11 @@
 {
   "version": 3,
   "placeholder_names": false,
-  "generated_utc": "2026-12-25T13:37:46Z",
+  "generated_utc": "2026-12-25T13:48:11Z",
   "departure_utc": "2026-12-02T08:28:00Z",
   "departure_label": "2 Dec 08:28 UTC",
-  "data_through_utc": "2026-12-25T13:36:55Z",
-  "data_through_label": "25 Dec 13:36 UTC",
+  "data_through_utc": "2026-12-25T13:47:51Z",
+  "data_through_label": "25 Dec 13:47 UTC",
   "ship_zone_label": "UTC+0",
   "watch_hours": 3.0,
   "role_labels": {
@@ -142,7 +142,7 @@
       ],
       "behind_leader": 155.7,
       "watches": 63,
-      "hours": 188.6,
+      "hours": 188.7,
       "awards": [
         {
           "id": "cristoforo-colombo-2026-12-18-martino",
@@ -236,7 +236,7 @@
       ],
       "behind_leader": 213.3,
       "watches": 63,
-      "hours": 186.0,
+      "hours": 186.2,
       "awards": [
         {
           "id": "cristoforo-colombo-2026-12-18-ali",
@@ -654,8 +654,8 @@
     },
     {
       "start": "2026-12-25T13:35:00Z",
-      "end": "2026-12-25T13:36:55Z",
-      "label": "13:35\u201313:36 UTC",
+      "end": "2026-12-25T13:47:51Z",
+      "label": "13:35\u201313:47 UTC",
       "crew": [
         "Martino",
         "Ali"
@@ -672,10 +672,10 @@
   "data": {
     "sources": [
       "track.csv (+688 new fixes)",
-      "samples.jsonl (+1453 new fixes)",
+      "samples.jsonl (+1454 new fixes)",
       "history.csv (+40 new fixes)"
     ],
-    "fixes_used": 2143,
+    "fixes_used": 2144,
     "method": "great-circle chords between consecutive fixes, legs split at watch changes in proportion to time",
     "gaps": [
       {
@@ -685,7 +685,7 @@
         "nm": 0.09
       }
     ],
-    "stale_minutes": 1,
+    "stale_minutes": 0,
     "check_sum_of_people_nm": 8523.8,
     "check_points": {
       "fish_assigned": 608,
